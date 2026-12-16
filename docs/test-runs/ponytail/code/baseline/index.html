@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Todo</h1>
+    <form id="add-form">
+      <input id="new-todo" type="text" placeholder="What needs doing?" autocomplete="off" aria-label="New todo">
+      <input id="new-due" type="date" aria-label="New todo due date">
+      <button type="submit">Add</button>
+    </form>
+    <nav id="filters" aria-label="Filter todos">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="active">Active</button>
+      <button data-filter="done">Done</button>
+    </nav>
+    <label class="sort">Sort by
+      <select id="sort">
+        <option value="added">Date added</option>
+        <option value="due">Due date</option>
+      </select>
+    </label>
+    <ul id="list"></ul>
+    <p id="empty" hidden>Nothing here.</p>
+  </main>
+  <script src="todos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

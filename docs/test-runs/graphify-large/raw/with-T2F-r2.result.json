@@ -1,0 +1,258 @@
+{
+ "duration_api_ms": 25301,
+ "stop_reason": "end_turn",
+ "session_id": "86f627ca-00e0-490d-aa75-fbc91226dffb",
+ "total_cost_usd": 0.07646270000000001,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 7352,
+  "cache_read_input_tokens": 141007,
+  "output_tokens": 3293,
+  "output_tokens_details": {
+   "thinking_tokens": 468
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7352,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2330,
+    "cache_read_input_tokens": 27397,
+    "cache_creation_input_tokens": 2013,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2013
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 3293,
+   "cacheReadInputTokens": 141007,
+   "cacheCreationInputTokens": 7352,
+   "webSearchRequests": 0,
+   "costUSD": 0.07646270000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 468,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7352,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've located every reference with `graphify def`, `graphify callers` and one `rg` pass for non-call references. I read only the lines the graph pointed to. The graph found no tests for the function, but `rg` found the test usages listed below.\n\n## Definition\n- `packages/common/src/utils.ts:328-346` has the new signature and body. The new body should be `([sceneX, sceneY], {zoom, offsetLeft, offsetTop, scrollX, scrollY}) => [x, y]`. Optionally tighten the parameter to `readonly [number, number]` and the return type to `[number, number]`.\n\n## Public re-export (no code change, but it is public API)\n- `packages/excalidraw/index.tsx:474` re-exports it from `@excalidraw/common`, so the change breaks `@excalidraw/excalidraw` consumers.\n\n## Call sites in library code\nEach call must change from `{ sceneX: a, sceneY: b }` to `[a, b]`. Result usage must change from `.x`/`.y` or `{x, y}` to `[x, y]`.\n\n| File:line | Result usage to change |\n|---|---|\n| `packages/excalidraw/animatedTrail.ts:212` | `[result.x, result.y]` at line 217 becomes just `result`. It is already inside a `.map(([x, y]) => …)`. |\n| `packages/excalidraw/clients.ts:87` | `let { x, y }` is reassigned at lines 94-95 (`x -= …`), so use `let [x, y]`. |\n| `packages/excalidraw/clients.ts:97` | `origin.x` and `origin.y` are used at lines 106-109, so change them to `origin[0]` and `origin[1]`, or destructure. |\n| `packages/excalidraw/components/App.tsx:2176` | `const { x: x1 }` becomes `const [x1]`. |\n| `packages/excalidraw/components/App.text.ts:332` | Destructures `{x: viewportX, y: viewportY}`. |\n| `packages/excalidraw/components/App.text.ts:1198` | Same destructuring. |\n| `packages/excalidraw/components/ConvertElementTypePopup.tsx:266` | Destructures `{ x, y }`. |\n| `packages/excalidraw/components/ElementCanvasButtons.tsx:23` | Destructures `{x: viewportX, y: viewportY}`. |\n| `packages/excalidraw/components/UnlockPopup.tsx:55` | Destructures `{x: viewX, y: viewY}`. |\n| `packages/excalidraw/components/hyperlink/Hyperlink.tsx:421` | Destructures `{x: viewportX, y: viewportY}`. |\n| `packages/excalidraw/components/hyperlink/Hyperlink.tsx:511` | `linkViewportCoords.x` and `.y` are used at about lines 519-520. |\n\nImport lines need no change: `animatedTrail.ts:5`, `clients.ts:6`, `App.tsx:55`, `App.text.ts:14`, `ConvertElementTypePopup.tsx:43`, `Hyperlink.tsx:27`, `UnlockPopup.tsx:7`, `ElementCanvasButtons.tsx:1`.\n\n## Tests\n`packages/excalidraw/tests/arrowBinding.test.tsx` has eight calls, all with object arguments and `.x`/`.y` reads:\n- Lines 285 and 292 (`originalArrowEndViewport`, `insideRectangleViewport`).\n- Lines 386 and 390 (`start`, `target`; `start.x` and `start.y` are read at about line 396).\n- Lines 426 and 430.\n- Lines 469 and 473.\n\nThe test file has no `.snap` file involved. Only the import at line 18 stays the same.\n\n## Examples\n`examples/with-script-in-browser/components/ExampleApp.tsx`:\n- Calls at lines 428, 499 and 580, each doing `const { x, y } = …`. The import and prop list at line 87 are unchanged.\n- The `examples/` and `excalidraw-app/` folders have no other usages.\n\n## Docs\n`dev-docs/docs/@excalidraw/excalidraw/api/utils/utils-intro.md:265-278` has the signature `sceneCoordsToViewportCoords({ sceneX, sceneY }, appState): { x, y }`. Update it to `(point: [number, number], appState): [number, number]`, and also reword the prose at line 267. The `rg` pass found no CHANGELOG, README or `.md` mention.\n\n## Risks\n1. **Breaking public API.** The function is exported from `@excalidraw/excalidraw` and documented in the public docs. This needs a major or breaking-change note in the changelog and the docs. Consider a temporary overload or a new function name first.\n2. **Silent mistakes where the type checker can't help.**\n   - Destructuring an array with `{ x, y }` gives type errors, so most sites are caught.\n   - A caller passing the old object into the new tuple parameter also errors.\n   - `any`-typed callers and JS-only consumers fail silently (`undefined`/`NaN`).\n   - `viewportCoordsToSceneCoords` (right next to it at `utils.ts:~310`) keeps the object style. The two functions become asymmetric, and callers might mix them up. Decide whether to change it too.\n3. **Mutation and reassignment.** `clients.ts:87` reassigns `x` and `y`, and the new tuple return doesn't change that. Don't return a shared or cached array.\n4. **Return type is not branded.** The old function returned an unbranded `{x, y}`. A tuple is assignable to `Point`-like APIs, so wrong-space coordinates (scene vs. viewport) could flow silently into `@excalidraw/math` helpers.\n5. **Verification gaps.** I did not read the exact destructuring at every call site. `rg` and `graphify callers` agree on the 25 call lines, but the bodies at `App.text.ts`, `UnlockPopup`, `ElementCanvasButtons` and the test calls at 426-473 are inferred from the matching pattern. `pnpm test:typecheck` will confirm them. Also run `pnpm test:update` and `graphify update .` afterwards.",
+ "ttft_ms": 1091,
+ "type": "result",
+ "duration_ms": 27799,
+ "uuid": "8caaeff5-3825-4c8a-8cb3-fc0379a247f6",
+ "begun_message_ids": [
+  "msg_011Ci4xyr3n17wXyiWFv4gb8",
+  "msg_011Ci4xyvrkLu4YwSgBe31xJ",
+  "msg_011Ci4xz75eyu7miwKodyxZV",
+  "msg_011Ci4xzNGiNSLBpgNCfHMCq",
+  "msg_011Ci4xzXJvdjb2DTUJUrrds",
+  "msg_011Ci4xziVsntSGF4vdHEudL"
+ ],
+ "ttft_stream_ms": 774,
+ "time_to_request_ms": 62,
+ "time_to_request_phases_ms": {
+  "other": 5,
+  "system_prompt": 8,
+  "resume_other": 0,
+  "process_user_input": 1,
+  "input_attachments": 4,
+  "input_hooks": 1,
+  "conversation_append": 0,
+  "transcript_persist": 1,
+  "tool_pool_refresh": 1,
+  "init_message": 1,
+  "init_frame_send": 2,
+  "engine_pickup": 1,
+  "loop_entry": 8,
+  "message_prep": 1,
+  "model_config_wait": 0,
+  "autocompact": 1,
+  "request_announcements": 8,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 12,
+  "message_normalization": 0,
+  "client_creation": 3,
+  "request_build": 4
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 11,
+ "time_to_request_cpu_ms": 67,
+ "time_to_request_major_faults": 0,
+ "process_rss_mib_turn_start": 122,
+ "process_anon_mib_turn_start": 34,
+ "process_rss_mib_result": 138,
+ "process_anon_mib_result": 35,
+ "process_peak_rss_mib": 138,
+ "process_cpu_ms_turn": 695,
+ "process_wall_ms_turn": 27799,
+ "tool_pool_build_count": 3,
+ "tool_pool_build_lapsed_count": 0,
+ "tool_pool_moved_at_lapse_count": 0,
+ "tool_pool_limit_ms": 30000,
+ "process_cpu_ms_streaming": 352,
+ "process_wall_ms_streaming": 21207,
+ "main_stream_count": 6,
+ "main_stream_event_count": 545,
+ "main_stream_chunk_count": 352,
+ "process_turn_states": {
+  "main_stream": {
+   "cpu_ms": 352,
+   "wall_ms": 21207,
+   "entries": 6
+  },
+  "tool": {
+   "cpu_ms": 149,
+   "wall_ms": 2402,
+   "entries": 5
+  },
+  "first_event_wait": {
+   "cpu_ms": 70,
+   "wall_ms": 4073,
+   "entries": 6
+  },
+  "before_first_request": {
+   "cpu_ms": 68,
+   "wall_ms": 62,
+   "entries": 1
+  },
+  "between_requests": {
+   "cpu_ms": 48,
+   "wall_ms": 48,
+   "entries": 5
+  },
+  "after_last_request": {
+   "cpu_ms": 8,
+   "wall_ms": 7,
+   "entries": 1
+  }
+ },
+ "input_attachments_detail": {
+  "slowest_producer": "skill_listing",
+  "slowest_producer_ms": 3,
+  "cpu_ms": 4,
+  "major_faults": 0,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 0,
+  "ambient_wait_ms": 2,
+  "render_ms": 0,
+  "producers": 45,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 6,
+  "placement_ms": 0,
+  "render_ms": 5,
+  "after_ms": 0,
+  "other_ms": 1,
+  "tools": 14,
+  "new_schemas": 14
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 11,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 1,
+  "headers_ms": 0,
+  "cache_break_record_ms": 1,
+  "plans_ms": 1,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 774,
+ "time_to_request_from_spawn_ms": 2898364,
+ "warm_spare_claimed": false,
+ "flag_fetch_kick": "not_asked_warm",
+ "time_origin_ms": 1797404081097.985,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 3293,
+   "cacheReadInputTokens": 141007,
+   "cacheCreationInputTokens": 7352,
+   "webSearchRequests": 0,
+   "costUSD": 0.07646270000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 468,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7352,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "process_start_tuning": 0,
+ "written_at": "2026-12-16T06:55:09.259Z"
+}

@@ -212,5 +212,55 @@ Không bên nào sinh subagent. Ba lần chạy baseline lệch nhau đến kho�
 
 1. **Xác nhận:** tầng hành vi kiểu ponytail cho lợi ích rõ nhất với chi phí thấp nhất. Rule rút gọn vẫn nằm trong giai đoạn 1, nhưng phải thêm một ca test riêng cho phần validation ở biên dữ liệu.
 2. **Xác nhận:** quy trình đầy đủ như superpowers chỉ đáng tiền với việc lớn. Với việc nhỏ, lợi ích chính (test trước) chỉ cần một luật ngắn khoảng 300 token, không cần cả bộ skill. Điều này ủng hộ quy trình phân cỡ S/M/L ở mục 6.
-3. **Chưa kết luận:** graphify cần test lại trên repo thật và lớn, kèm một rule ép agent tra đồ thị trước. Lần này agent bỏ qua lời nhắc khi đọc file là đủ rẻ.
+3. **graphify:** đã test lại trên repo lớn, xem mục 9. Kết luận: mặc định thì agent không dùng; chỉ có ích khi bị ép dùng, và chỉ cho câu hỏi lần theo luồng gọi.
 4. **Bộ đo:** cần chạy nhiều lần mỗi ô (n ≥ 3), vì nhiễu giữa các lần baseline lên đến khoảng 20%.
+
+---
+
+## 9. Test lại graphify trên repo lớn (16/12/2026)
+
+Mục 8 chưa đánh giá được graphify vì dự án quá nhỏ, nên test lại trên repo thật. Báo cáo đầy đủ: [test-runs/graphify-large/report.md](../test-runs/graphify-large/report.md).
+
+**Thiết lập:**
+- Repo: **excalidraw**, commit `0d01218`, khoảng **267k dòng TypeScript**, 1.469 file.
+- Dựng đồ thị (`extract --code-only`): 13 giây, 0 đồng API. Ra 8.846 node và 32.024 edge, chiếm 16 MB trên đĩa.
+- 3 tác vụ, mỗi tác vụ chạy 2 lần ở mỗi bên (bản không cài và bản có graphify), model Sonnet:
+  - **T1:** lần theo luồng gọi hàm qua nhiều file.
+  - **T2:** liệt kê mọi chỗ phải sửa khi đổi chữ ký một hàm.
+  - **T3:** sửa nhỏ trên 3 file.
+
+### Kết quả (trung bình 2 lần chạy)
+
+| Tác vụ | Tổng token: không cài → có graphify | Chi phí | Số lệnh graphify agent chạy | Độ đúng (cả hai bên) |
+|---|---|---|---|---|
+| T1 lần theo luồng | 192k → 187k (−3%) | $0.084 → $0.101 | **0** | 9/9 chỗ gọi |
+| T2 liệt kê chỗ sửa | 91k → 104k (+15%) | $0.087 → $0.094 | **0** | 24/24, không có chỗ sai |
+| T3 sửa 3 file | 119k → 96k (−19%) | $0.058 → $0.060 | **0** | Đúng, đủ |
+
+Các lần chạy trong cùng một bên lệch nhau khoảng ±20%, nên **các chênh lệch trên đều là nhiễu**.
+
+**Thử thêm: ép agent dùng graphify** bằng một câu trong prompt. Chỉ chạy ở bản có graphify, nên đây không phải cặp A/B chuẩn; số so sánh dưới đây là so với bản không cài ở bảng trên.
+- T1: agent chạy trung bình 2.5 lệnh graphify. Token giảm khoảng 37%, chi phí giảm khoảng 29%, vẫn đúng 9/9.
+- T2: agent chạy trung bình 2 lệnh graphify. Token tăng khoảng 75%, chi phí gần bằng, đúng 24/24. Token tăng vì đồ thị thiếu nhiều chỗ gọi, agent vẫn phải `rg` bổ sung.
+
+### Độ chính xác của đồ thị với TypeScript
+
+| Hàm | Chỗ gọi thật (theo `rg`) | Đồ thị bắt được | Edge sai |
+|---|---|---|---|
+| `isInvisiblySmallElement` | 9 | 9 (100%) | 0 |
+| `sceneCoordsToViewportCoords` | 22 | 11 (50%) | 0 |
+| `restoreElements` | ~71 | 10 (~14%) | 0 |
+
+`def` (tìm định nghĩa) đúng cả 3 hàm. **Edge nào có trong đồ thị cũng đúng, nhưng đồ thị thiếu nhiều.** Các chỗ bị bỏ sót là lời gọi qua alias import (`@excalidraw/excalidraw/...`), qua namespace import, trong `examples/` và trong test. Lệnh `callers` có tự đối chiếu bằng `rg` để liệt kê phần thiếu, nên câu trả lời cuối vẫn đủ.
+
+### Kết luận
+
+1. **Ở cấu hình mặc định, agent không dùng graphify kể cả trên repo 267k dòng:** 0 lệnh trong 6/6 lần chạy. Rule trong CLAUDE.md và lời nhắc từ hook (hook có chạy ở mọi lần) đều bị bỏ qua. Agent vẫn dùng `grep -rn` và `sed -n` như bản không cài.
+2. **Grep đã đủ rẻ và đúng khi tên hàm là duy nhất:** 3–8 lệnh, $0.05–0.10 mỗi lần chạy, đúng 100%. Bộ tác vụ này thiên về grep; chưa test với tên hàm trùng lặp hay câu hỏi nhiều bước sâu hơn.
+3. **Chỉ có lợi rõ khi bị ép dùng, và chỉ cho câu hỏi lần theo luồng (T1).** Với câu hỏi "liệt kê tất cả chỗ gọi" thì graphify tốn hơn, vì đồ thị TS còn thiếu.
+4. **Hệ quả cho lộ trình (mục 5):**
+   - Đưa tầng ngữ cảnh xuống **sau** tầng hành vi và tầng quy trình.
+   - Chỉ dùng `def`, `chain`, `affected` cho câu hỏi nhiều bước. Không dùng `callers` làm danh sách đầy đủ.
+   - Muốn agent dùng thì phải chặn cứng (ví dụ hook chặn grep lần đầu) hoặc ghi thẳng vào prompt của bước quy trình. Rule mềm và lời nhắc không đủ.
+   - Phần dùng graphify làm dependency vẫn đứng; phần tự viết engine riêng (giai đoạn 3) càng nên hoãn.
+5. **Chưa kiểm:** `tsc` cho T3 (không cài `node_modules`, chỉ review diff bằng tay); tên hàm mơ hồ hoặc trùng; câu hỏi nhiều bước sâu hơn; hook chặn cứng.

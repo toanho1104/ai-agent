@@ -1,0 +1,255 @@
+{
+ "duration_api_ms": 23503,
+ "stop_reason": "end_turn",
+ "session_id": "a093c2ed-fb93-45a0-a61e-e8054317213f",
+ "total_cost_usd": 0.07815710000000001,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8978,
+  "cache_read_input_tokens": 64531,
+  "output_tokens": 3578,
+  "output_tokens_details": {
+   "thinking_tokens": 215
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8978,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2506,
+    "cache_read_input_tokens": 23117,
+    "cache_creation_input_tokens": 6568,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6568
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3578,
+   "cacheReadInputTokens": 64531,
+   "cacheCreationInputTokens": 8978,
+   "webSearchRequests": 0,
+   "costUSD": 0.07815710000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 215,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8978,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`sceneCoordsToViewportCoords` has 1 definition, 1 public re-export, 16 call sites in 8 source files, and 1 docs entry. I grepped the whole repo outside `node_modules`, `.git` and `graphify-out`, and I edited nothing. TypeScript will flag every call site, because the old object argument isn't assignable to a tuple. The docs and the public API are the exceptions, because the compiler won't catch them.\n\n## Must change\n\n**Definition**\n- `packages/common/src/utils.ts:328-346`: change the first parameter to `point: readonly [number, number]`, destructure it as `[sceneX, sceneY]`, and return `[x, y]`. Give the second parameter a name, for example `viewport`.\n\n**Public re-export** (no code change, but the API changes)\n- `packages/excalidraw/index.tsx:474` exports it from `@excalidraw/excalidraw`.\n\n**Library call sites** (each needs a tuple argument and tuple destructuring of the result)\n\n| Location | Current use |\n|---|---|\n| `packages/excalidraw/animatedTrail.ts:212` | Wraps the call in `.map(([x, y]) => …)` and returns `[result.x, result.y]`. This simplifies to returning the result directly. |\n| `packages/excalidraw/clients.ts:87` | `let { x, y } = …`. The result is later mutated (`x -= …`), so it must become `let [x, y]`. |\n| `packages/excalidraw/clients.ts:97` | `const origin = …` is used as `origin.x` and `origin.y` at lines 104-107. Use `origin[0]` and `origin[1]`, or destructure. |\n| `packages/excalidraw/components/App.tsx:2176` | `{ x: x1 }` becomes `[x1]`. |\n| `packages/excalidraw/components/ElementCanvasButtons.tsx:23` | `{ x: viewportX, y: viewportY }` becomes a tuple destructure. |\n| `packages/excalidraw/components/UnlockPopup.tsx:55` | `{ x: viewX, y: viewY }` becomes a tuple destructure. |\n| `packages/excalidraw/components/App.text.ts:332` | Inside the `getViewportCoords` callback. |\n| `packages/excalidraw/components/App.text.ts:1198` | Returns `{ viewportX, viewportY, … }`. |\n| `packages/excalidraw/components/ConvertElementTypePopup.tsx:266` | The argument is already `bottomLeft[0]` and `bottomLeft[1]`, so pass `bottomLeft` directly. |\n| `packages/excalidraw/components/hyperlink/Hyperlink.tsx:421` | `{ x: viewportX, y: viewportY }` becomes a tuple destructure. |\n| `packages/excalidraw/components/hyperlink/Hyperlink.tsx:511` | `linkViewportCoords.x` and `.y` are used at lines 517-518. Change them to `[0]` and `[1]`. |\n\n**Tests**\n- `packages/excalidraw/tests/arrowBinding.test.tsx:285` and `:292` call it with `{sceneX, sceneY}` built from `GlobalPoint` tuples. Those can pass the points directly. The `.x`/`.y` uses of these results come after line 300, so check them there.\n- `packages/excalidraw/tests/arrowBinding.test.tsx:386`, `:390`, `:426`, `:430`, `:469` and `:473` define `start` and `target`. The following `mouse.downAt(start.x, start.y)` and `mouse.moveTo(target.x, target.y)` calls must change too. I saw these at lines 396, 436 and 480, and there may be more uses later in each test.\n- The import at line 18 needs no change.\n\n**Examples**\n- `examples/with-script-in-browser/components/ExampleApp.tsx:428`, `:499` and `:580` all use `const { x, y } = …`. The import at line 87 needs no change.\n\n**Docs**\n- `dev-docs/docs/@excalidraw/excalidraw/api/utils/utils-intro.md:265-277`: the signature block at line 276 shows `{ sceneX, sceneY }` in and `{ x, y }` out. Rewrite it for the tuple form. It also says the second argument is `AppState`.\n\n**Imports that need no change:** `animatedTrail.ts:5`, `clients.ts:6`, `App.tsx:55`, `ElementCanvasButtons.tsx:1`, `UnlockPopup.tsx:7`, `App.text.ts:14`, `ConvertElementTypePopup.tsx:43` and `Hyperlink.tsx:27`.\n\n## Risks\n\n1. **Breaking public API.** It's exported from `@excalidraw/excalidraw`, so every downstream consumer breaks. Because TypeScript checks the new tuple parameter, plain-JS callers fail at runtime. The old object argument destructures to `undefined` and the result is `NaN`. Consider a major or minor bump with a changelog note, or a deprecation path such as an overload or a new function name.\n2. **No runtime check from the compiler on destructuring.** Where the old result is read as `.x` or `.y` on a tuple, TypeScript errors, so those are caught. Silent breakage happens only where the result is typed loosely. The only such spots I saw are the `[result.x, result.y]` re-wrap in `animatedTrail.ts:217` and the `Hyperlink.tsx` object passed to `updateTooltipPosition`.\n3. **Asymmetry with `viewportCoordsToSceneCoords`** (`utils.ts:306`). It takes `{clientX, clientY}` and returns `{x, y}`. Changing only one function leaves an inconsistent pair. The two are used together, for example in `App.tsx` and the examples. Decide whether to convert both.\n4. **Mutation at `clients.ts:87`.** `x -= …` and `y -= …` on destructured `let` variables still work with a tuple, but the `readonly` tuple input does not cover the returned array. Return a fresh `[number, number]`, not a shared one.\n5. **Argument type.** `readonly [number, number]` accepts `GlobalPoint` and `LocalPoint` branded tuples. The repo's branded point types are tuples, so they should be assignable, but check this. The output is a plain tuple, not a branded `ViewportPoint`. Decide whether to introduce one.\n6. **Test and example type-checking.** `examples/` may not be covered by the root `tsc` or test run, so run its own type-check. The `arrowBinding` tests drive mouse coordinates, so an off-by-one swap of x and y would show up as a flaky or failing arrow-snapping assertion. Run `arrowBinding.test.tsx` after the change.\n7. **Possible hidden consumers.** I found no use in `excalidraw-app`, in `.md` or `.mdx` files outside `dev-docs`, or in any CHANGELOG. Anything outside this repo, such as the npm package and third-party plugins, is invisible to this search.",
+ "ttft_ms": 885,
+ "type": "result",
+ "duration_ms": 23978,
+ "uuid": "0058895f-d86b-4dd0-a141-dd43bbb8cde2",
+ "begun_message_ids": [
+  "msg_011Ci4xNu7bVHNbr5JvV2tSs",
+  "msg_011Ci4xP2CzDTzADTHM45QHb",
+  "msg_011Ci4xPQerdz2nVzruHvMrZ"
+ ],
+ "ttft_stream_ms": 486,
+ "time_to_request_ms": 47,
+ "time_to_request_phases_ms": {
+  "other": 3,
+  "system_prompt": 8,
+  "resume_other": 0,
+  "process_user_input": 2,
+  "input_attachments": 5,
+  "input_hooks": 0,
+  "conversation_append": 1,
+  "transcript_persist": 2,
+  "tool_pool_refresh": 0,
+  "init_message": 2,
+  "init_frame_send": 1,
+  "engine_pickup": 0,
+  "loop_entry": 5,
+  "message_prep": 1,
+  "model_config_wait": 0,
+  "autocompact": 1,
+  "request_announcements": 4,
+  "query_setup": 0,
+  "model_gates": 1,
+  "tool_schema_build": 7,
+  "message_normalization": 0,
+  "client_creation": 2,
+  "request_build": 2
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 0,
+ "time_to_request_cpu_ms": 51,
+ "time_to_request_major_faults": 0,
+ "process_rss_mib_turn_start": 122,
+ "process_anon_mib_turn_start": 33,
+ "process_rss_mib_result": 135,
+ "process_anon_mib_result": 31,
+ "process_peak_rss_mib": 135,
+ "process_cpu_ms_turn": 573,
+ "process_wall_ms_turn": 23977,
+ "tool_pool_build_count": 3,
+ "tool_pool_build_lapsed_count": 0,
+ "tool_pool_moved_at_lapse_count": 0,
+ "tool_pool_limit_ms": 30000,
+ "process_cpu_ms_streaming": 417,
+ "process_wall_ms_streaming": 22124,
+ "main_stream_count": 3,
+ "main_stream_event_count": 633,
+ "main_stream_chunk_count": 457,
+ "process_turn_states": {
+  "main_stream": {
+   "cpu_ms": 417,
+   "wall_ms": 22124,
+   "entries": 3
+  },
+  "tool": {
+   "cpu_ms": 53,
+   "wall_ms": 416,
+   "entries": 2
+  },
+  "first_event_wait": {
+   "cpu_ms": 31,
+   "wall_ms": 1369,
+   "entries": 3
+  },
+  "before_first_request": {
+   "cpu_ms": 50,
+   "wall_ms": 47,
+   "entries": 1
+  },
+  "between_requests": {
+   "cpu_ms": 16,
+   "wall_ms": 16,
+   "entries": 2
+  },
+  "after_last_request": {
+   "cpu_ms": 6,
+   "wall_ms": 5,
+   "entries": 1
+  }
+ },
+ "input_attachments_detail": {
+  "slowest_producer": "skill_listing",
+  "slowest_producer_ms": 3,
+  "cpu_ms": 5,
+  "major_faults": 0,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 0,
+  "ambient_wait_ms": 3,
+  "render_ms": 0,
+  "producers": 45,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 3,
+  "placement_ms": 0,
+  "render_ms": 4,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 14,
+  "new_schemas": 14
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 11,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 0,
+  "headers_ms": 0,
+  "cache_break_record_ms": 1,
+  "plans_ms": 1,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 0,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 486,
+ "time_to_request_from_spawn_ms": 2424271,
+ "warm_spare_claimed": false,
+ "flag_fetch_kick": "not_asked_warm",
+ "time_origin_ms": 1797403607050.812,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3578,
+   "cacheReadInputTokens": 64531,
+   "cacheCreationInputTokens": 8978,
+   "webSearchRequests": 0,
+   "costUSD": 0.07815710000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 215,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8978,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "process_start_tuning": 0,
+ "written_at": "2026-12-16T06:47:11.358Z"
+}

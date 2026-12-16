@@ -1,0 +1,60 @@
+diff --git a/dev-docs/docs/@excalidraw/excalidraw/api/utils/utils-intro.md b/dev-docs/docs/@excalidraw/excalidraw/api/utils/utils-intro.md
+index ddbc719..841cacd 100644
+--- a/dev-docs/docs/@excalidraw/excalidraw/api/utils/utils-intro.md
++++ b/dev-docs/docs/@excalidraw/excalidraw/api/utils/utils-intro.md
+@@ -53,7 +53,7 @@ Returns `true` if element is invisibly small (e.g. width & height are zero).
+ **_Signature_**
+ 
+ <pre>
+-isInvisiblySmallElement(element:  <a href="https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/element/types.ts#L114">ExcalidrawElement</a>): boolean
++isInvisiblySmallElement(element:  <a href="https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/element/types.ts#L114">ExcalidrawElement</a>, threshold: number = 0.1): boolean
+ </pre>
+ 
+ **How to use**
+diff --git a/packages/element/src/sizeHelpers.ts b/packages/element/src/sizeHelpers.ts
+index 19d5578..0a044bc 100644
+--- a/packages/element/src/sizeHelpers.ts
++++ b/packages/element/src/sizeHelpers.ts
+@@ -55,6 +55,7 @@ export const INVISIBLY_SMALL_ELEMENT_SIZE = 0.1;
+ //        - could also be part of `_clearElements`
+ export const isInvisiblySmallElement = (
+   element: ExcalidrawElement,
++  threshold: number = INVISIBLY_SMALL_ELEMENT_SIZE,
+ ): boolean => {
+   if (isLinearElement(element) || isFreeDrawElement(element)) {
+     return (
+@@ -64,7 +65,7 @@ export const isInvisiblySmallElement = (
+         pointsEqual(
+           element.points[0],
+           element.points[element.points.length - 1],
+-          INVISIBLY_SMALL_ELEMENT_SIZE,
++          threshold,
+         ))
+     );
+   }
+diff --git a/packages/excalidraw/data/restore.ts b/packages/excalidraw/data/restore.ts
+index 3616c51..b598c40 100644
+--- a/packages/excalidraw/data/restore.ts
++++ b/packages/excalidraw/data/restore.ts
+@@ -84,7 +84,10 @@ import { refreshTextDimensions } from "@excalidraw/element";
+ 
+ import { getNormalizedDimensions } from "@excalidraw/element";
+ 
+-import { isInvisiblySmallElement } from "@excalidraw/element";
++import {
++  INVISIBLY_SMALL_ELEMENT_SIZE,
++  isInvisiblySmallElement,
++} from "@excalidraw/element";
+ 
+ import type { FontFamily } from "@excalidraw/common";
+ 
+@@ -1040,7 +1043,8 @@ export const restoreElements = <T extends ExcalidrawElement>(
+         const localElement = existingElementsMap?.get(element.id);
+ 
+         const shouldMarkAsDeleted =
+-          opts?.deleteInvisibleElements && isInvisiblySmallElement(element);
++          opts?.deleteInvisibleElements &&
++          isInvisiblySmallElement(element, INVISIBLY_SMALL_ELEMENT_SIZE);
+ 
+         if (shouldMarkAsDeleted) {
+           migratedElement = bumpVersion(migratedElement, localElement?.version);

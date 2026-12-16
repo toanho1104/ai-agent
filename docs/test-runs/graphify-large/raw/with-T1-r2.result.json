@@ -1,0 +1,259 @@
+{
+ "duration_api_ms": 22886,
+ "stop_reason": "end_turn",
+ "session_id": "433119a3-5fec-428e-b33b-d977c874c92e",
+ "total_cost_usd": 0.09567469999999999,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 11126,
+  "cache_read_input_tokens": 179227,
+  "output_tokens": 3322,
+  "output_tokens_details": {
+   "thinking_tokens": 219
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11126,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1636,
+    "cache_read_input_tokens": 31195,
+    "cache_creation_input_tokens": 575,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 575
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 3322,
+   "cacheReadInputTokens": 179227,
+   "cacheCreationInputTokens": 11126,
+   "webSearchRequests": 0,
+   "costUSD": 0.09567469999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 219,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11126,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## (1) Production callers of `isInvisiblySmallElement`\n\nIt is defined at `packages/element/src/sizeHelpers.ts:56`. It returns true in two cases:\n- A linear or freedraw element has fewer than 2 points. A 2-point arrow whose points are within 0.1 of each other also counts.\n- Any other element has `width === 0 && height === 0` (`sizeHelpers.ts:72`).\n\nCall sites, excluding tests:\n\n| Location | Use |\n|---|---|\n| `packages/element/src/sceneElements.ts:56` | `getVisibleElements` filter |\n| `packages/excalidraw/components/App.tsx:10041` | pointer-up: drop the in-progress `newElement` |\n| `packages/excalidraw/components/App.tsx:10134` | pointer-up: drop the `resizingElement` |\n| `packages/excalidraw/renderer/renderNewElementScene.ts:55` | skip rendering the in-progress element |\n| `packages/excalidraw/actions/actionFinalize.tsx:163` | finalize |\n| `packages/excalidraw/actions/actionFinalize.tsx:179` | finalize (`points.length < 2 \\|\\| …`) |\n| `packages/excalidraw/actions/actionFinalize.tsx:318` | finalize: mark the element `isDeleted` |\n| `packages/excalidraw/data/restore.ts:1043` | drop elements when `opts.deleteInvisibleElements` is set |\n| `excalidraw-app/data/syncable.ts:22` | filter out elements that shouldn't be synced |\n\nTwo more matches are not call sites:\n- `sceneElements.ts:7` is the import.\n- `packages/excalidraw/index.tsx:437` re-exports the function for library consumers.\n\n## (2) Releasing the mouse after a tiny rectangle\n\n1. **Pointer-down, earlier.** The rectangle already exists in the scene before release.\n   - `App.tsx:7991` calls `createGenericElementOnPointerDown`.\n   - That function calls `newElement({type, ...})` (`App.tsx:8936`), which creates the element with width and height 0.\n   - It inserts the element with `insertNewElement` and sets `state.newElement` (`App.tsx:8947-8951`).\n   - During the drag, `renderNewElementScene.ts:55` skips drawing it while it is still invisibly small.\n2. **Release handler.** The pointer-up listener is built at `App.tsx:8014` from `onPointerUpFromPointerDownHandler` (defined at `App.tsx:9533`).\n   - It runs the tool-specific pointer-up steps and reads `newElement` and `activeTool` from state.\n   - Other tools, such as the laser and autoshape tools, return early before this point (`App.tsx:~10335`). The rectangle tool does not.\n3. **Check and removal (`App.tsx:10038-10056`).**\n   - The tool is not `selection`, and `isInvisiblySmallElement(newElement)` is true for a rectangle with width 0 and height 0.\n   - The code calls `this.updateScene`. It passes every element from `getElementsIncludingDeleted()` except the one with `newElement.id`, so the rectangle is physically removed from the array, not flagged as deleted.\n   - It also passes `appState: { newElement: null }`.\n   - It uses `captureUpdate: CaptureUpdateAction.NEVER`, so the store and undo history never record the rectangle (comment at `App.tsx:10043-10044`).\n   - It then returns, so the later steps in this handler never run for it. That includes frame handling, normalizing dimensions and the selection and history work further down.\n4. **Gone from the scene.** After `updateScene`, the element is absent from the scene's element list. State has no `newElement`, so nothing renders it.\n\n**Fallback.** If the element is not caught at `App.tsx:10041`, the finalize action is the second line of defence.\n- `actionFinalize.tsx:318` marks it `isDeleted: true` through `newElementWith` when `discard || isInvisiblySmallElement(element)`.\n- Even then, `getVisibleElements` (`sceneElements.ts:56`) hides it from rendering.\n- Sync (`syncable.ts:22`) also excludes it.\n- A TODO at `actionFinalize.tsx:319` notes that this path can be recorded by the store (issue #7348), so undo could restore it. The `NEVER` path in step 3 avoids that.\n\n**Caveat on exactness.** A rectangle is invisibly small only if width and height are both exactly 0. A 1-pixel drag does not match `sizeHelpers.ts:72`, so the element survives. I read only the sections quoted above and did not run the app, so I haven't confirmed the exact timing of the pointer-up listener at runtime. I made no edits.",
+ "ttft_ms": 1062,
+ "type": "result",
+ "duration_ms": 23784,
+ "uuid": "31cb548d-e2b1-45a3-b975-88b8bcb40bf5",
+ "begun_message_ids": [
+  "msg_011Ci4xFLrvfBFtiQHdYrgUd",
+  "msg_011Ci4xFSGcbvBa72KPYD3n2",
+  "msg_011Ci4xFffXUyinNWc6Hz27B",
+  "msg_011Ci4xFrGkY63nFds2bibsR",
+  "msg_011Ci4xG3Thiz5ZryK5n6tMZ",
+  "msg_011Ci4xGAUNozE9iMFyfHk9G",
+  "msg_011Ci4xGHcFKxXc33esMG5rb"
+ ],
+ "ttft_stream_ms": 522,
+ "time_to_request_ms": 33,
+ "time_to_request_phases_ms": {
+  "other": 2,
+  "system_prompt": 5,
+  "resume_other": 0,
+  "process_user_input": 1,
+  "input_attachments": 4,
+  "input_hooks": 0,
+  "conversation_append": 0,
+  "transcript_persist": 1,
+  "tool_pool_refresh": 1,
+  "init_message": 1,
+  "init_frame_send": 1,
+  "engine_pickup": 0,
+  "loop_entry": 4,
+  "message_prep": 0,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 4,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 5,
+  "message_normalization": 0,
+  "client_creation": 1,
+  "request_build": 2
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 0,
+ "time_to_request_cpu_ms": 35,
+ "time_to_request_major_faults": 0,
+ "process_rss_mib_turn_start": 122,
+ "process_anon_mib_turn_start": 34,
+ "process_rss_mib_result": 137,
+ "process_anon_mib_result": 34,
+ "process_peak_rss_mib": 137,
+ "process_cpu_ms_turn": 704,
+ "process_wall_ms_turn": 23784,
+ "tool_pool_build_count": 3,
+ "tool_pool_build_lapsed_count": 0,
+ "tool_pool_moved_at_lapse_count": 0,
+ "tool_pool_limit_ms": 30000,
+ "process_cpu_ms_streaming": 393,
+ "process_wall_ms_streaming": 14527,
+ "main_stream_count": 7,
+ "main_stream_event_count": 547,
+ "main_stream_chunk_count": 332,
+ "process_turn_states": {
+  "main_stream": {
+   "cpu_ms": 393,
+   "wall_ms": 14527,
+   "entries": 7
+  },
+  "tool": {
+   "cpu_ms": 120,
+   "wall_ms": 823,
+   "entries": 6
+  },
+  "first_event_wait": {
+   "cpu_ms": 92,
+   "wall_ms": 8338,
+   "entries": 7
+  },
+  "before_first_request": {
+   "cpu_ms": 35,
+   "wall_ms": 33,
+   "entries": 1
+  },
+  "between_requests": {
+   "cpu_ms": 59,
+   "wall_ms": 59,
+   "entries": 6
+  },
+  "after_last_request": {
+   "cpu_ms": 5,
+   "wall_ms": 4,
+   "entries": 1
+  }
+ },
+ "input_attachments_detail": {
+  "slowest_producer": "skill_listing",
+  "slowest_producer_ms": 2,
+  "cpu_ms": 3,
+  "major_faults": 0,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 0,
+  "ambient_wait_ms": 2,
+  "render_ms": 0,
+  "producers": 45,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 3,
+  "placement_ms": 0,
+  "render_ms": 2,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 14,
+  "new_schemas": 14
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 11,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 0,
+  "headers_ms": 0,
+  "cache_break_record_ms": 1,
+  "plans_ms": 0,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 522,
+ "time_to_request_from_spawn_ms": 2321770,
+ "warm_spare_claimed": false,
+ "flag_fetch_kick": "not_asked_warm",
+ "time_origin_ms": 1797403504528.9072,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 3322,
+   "cacheReadInputTokens": 179227,
+   "cacheCreationInputTokens": 11126,
+   "webSearchRequests": 0,
+   "costUSD": 0.09567469999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 219,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11126,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "process_start_tuning": 0,
+ "written_at": "2026-12-16T06:45:28.678Z"
+}

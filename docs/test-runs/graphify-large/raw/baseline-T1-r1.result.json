@@ -1,0 +1,260 @@
+{
+ "duration_api_ms": 25230,
+ "stop_reason": "end_turn",
+ "session_id": "ad30207a-1176-4128-9f5e-0e1e727f53a3",
+ "total_cost_usd": 0.0950318,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 10050,
+  "cache_read_input_tokens": 197198,
+  "output_tokens": 3508,
+  "output_tokens_details": {
+   "thinking_tokens": 284
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10050,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1621,
+    "cache_read_input_tokens": 29978,
+    "cache_creation_input_tokens": 606,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 606
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 3508,
+   "cacheReadInputTokens": 197198,
+   "cacheCreationInputTokens": 10050,
+   "webSearchRequests": 0,
+   "costUSD": 0.0950318,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 284,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10050,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## (1) Production callers of `isInvisiblySmallElement`\n\nDefinition: `packages/element/src/sizeHelpers.ts:56`. Re-exports, which aren't callers: `packages/excalidraw/index.tsx:437` and the import at `packages/excalidraw/components/App.tsx:140`.\n\n| Location | Use |\n|---|---|\n| `packages/element/src/sceneElements.ts:56` | `getVisibleElements` filters out invisibly small elements. |\n| `packages/excalidraw/components/App.tsx:10041` | Pointer-up with a non-selection tool: removes the just-drawn `newElement`. |\n| `packages/excalidraw/components/App.tsx:10134` | Pointer-up after a resize: removes a `resizingElement` that ended up invisible. |\n| `packages/excalidraw/renderer/renderNewElementScene.ts:55` | Skips drawing the in-progress `newElement` while it is still too small. |\n| `packages/excalidraw/actions/actionFinalize.tsx:163` | Marks the element `isDeleted` when finalizing a linear element. |\n| `packages/excalidraw/actions/actionFinalize.tsx:179` | Same, in the returned `elements` (`points.length < 2 \\|\\| …`). |\n| `packages/excalidraw/actions/actionFinalize.tsx:318` | Marks the element deleted when `discard` is set or the element is invisibly small. |\n| `packages/excalidraw/data/restore.ts:1043` | Drops the element on restore when `opts.deleteInvisibleElements` is set. `App.tsx:3588` and `App.tsx:4613` pass that option. |\n| `excalidraw-app/data/syncable.ts:22` | Excludes the element from the syncable (collab/persisted) set. |\n\n## (2) Releasing the mouse after drawing a tiny rectangle\n\n`isInvisiblySmallElement` returns true for a non-linear element only if `width === 0 && height === 0` (`sizeHelpers.ts:70`). The pointer-up check therefore fires only when the drag was effectively zero-size, not for any small rectangle. For example, a plain click with no movement leaves the width and height at 0.\n\nI read the code and ran no tests, so this trace is from reading only.\n\n1. **Pointer-down creates the element.** `handleCanvasPointerDown` (`App.tsx:7608`) calls `createGenericElementOnPointerDown` (`App.tsx:7991`, defined at `8885`). That builds the rectangle with `newElement(...)` and calls `insertNewElement(element)`. It also does `setState({ newElement: element })` (`App.tsx:~8955`). The element is in the scene from this point, with zero size.\n2. **Pointer-move.** `onPointerMoveFromPointerDownHandler` resizes `this.state.newElement` (`App.tsx:9398`) through `dragNewElement`. While the size is still 0×0, `renderNewElementScene.ts:55` returns early, so nothing is drawn.\n3. **Pointer-up starts.** The handler is registered at `App.tsx:8015` as `onPointerUpFromPointerDownHandler` and defined at `App.tsx:9533`. It reads `newElement`, `activeTool` and other values from `this.state` (destructured at `App.tsx:~9570-9578`).\n4. **Tiny-element check.** At `App.tsx:10038-10043`, `activeTool.type !== \"selection\" && newElement && isInvisiblySmallElement(newElement)` is true. The rectangle is 0×0, so it falls into this branch.\n5. **Removal from the scene.** `App.tsx:10045-10055` calls `this.updateScene`, with these arguments:\n   - `elements` is `getElementsIncludingDeleted()` with the element filtered out by id. It is removed outright, not marked `isDeleted`.\n   - `appState` is `{ newElement: null }`.\n   - `captureUpdate` is `CaptureUpdateAction.NEVER`. The comment says this keeps the store snapshot from capturing the invisible element, so undo/redo never sees it.\n\n   The handler then returns at `App.tsx:10057`. The later code is skipped, including frame handling (`10060`), `getNormalizedDimensions` (`10073`), and the selection and history work further down.\n6. **Afterwards.** Even if a 0×0 element lingered in the scene, `getVisibleElements` (`sceneElements.ts:56`) would still filter it out of rendering. `syncable.ts:22` would keep it out of collaboration and persistence.\n\nThe finalize paths (`actionFinalize.tsx:163`, `179`, `318`) apply only to linear elements such as arrows, lines and freedraw. They do not run for a rectangle.",
+ "ttft_ms": 997,
+ "type": "result",
+ "duration_ms": 25545,
+ "uuid": "da10b788-b633-4d5a-aee5-1c70838ff190",
+ "begun_message_ids": [
+  "msg_011Ci4xAKddFwwADpnaV9ein",
+  "msg_011Ci4xAPqNxGBEZE1CE7b8x",
+  "msg_011Ci4xAWWU3qTB7AyvYJRwL",
+  "msg_011Ci4xAksfjbgWxwkah5iGg",
+  "msg_011Ci4xAtiCzz6zX2e5eZrEn",
+  "msg_011Ci4xB47FdfryatGg7GRua",
+  "msg_011Ci4xBF73YJA7JEMq6NBWi",
+  "msg_011Ci4xBSJVZ6Wxcz6M6XHs1"
+ ],
+ "ttft_stream_ms": 527,
+ "time_to_request_ms": 55,
+ "time_to_request_phases_ms": {
+  "other": 3,
+  "system_prompt": 14,
+  "resume_other": 0,
+  "process_user_input": 1,
+  "input_attachments": 5,
+  "input_hooks": 1,
+  "conversation_append": 0,
+  "transcript_persist": 2,
+  "tool_pool_refresh": 1,
+  "init_message": 2,
+  "init_frame_send": 1,
+  "engine_pickup": 1,
+  "loop_entry": 5,
+  "message_prep": 0,
+  "model_config_wait": 1,
+  "autocompact": 1,
+  "request_announcements": 5,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 6,
+  "message_normalization": 1,
+  "client_creation": 1,
+  "request_build": 4
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 5,
+ "time_to_request_cpu_ms": 62,
+ "time_to_request_major_faults": 0,
+ "process_rss_mib_turn_start": 119,
+ "process_anon_mib_turn_start": 32,
+ "process_rss_mib_result": 136,
+ "process_anon_mib_result": 34,
+ "process_peak_rss_mib": 136,
+ "process_cpu_ms_turn": 765,
+ "process_wall_ms_turn": 25545,
+ "tool_pool_build_count": 3,
+ "tool_pool_build_lapsed_count": 0,
+ "tool_pool_moved_at_lapse_count": 0,
+ "tool_pool_limit_ms": 30000,
+ "process_cpu_ms_streaming": 449,
+ "process_wall_ms_streaming": 16479,
+ "main_stream_count": 8,
+ "main_stream_event_count": 596,
+ "main_stream_chunk_count": 381,
+ "process_turn_states": {
+  "main_stream": {
+   "cpu_ms": 449,
+   "wall_ms": 16479,
+   "entries": 8
+  },
+  "tool": {
+   "cpu_ms": 86,
+   "wall_ms": 215,
+   "entries": 7
+  },
+  "first_event_wait": {
+   "cpu_ms": 100,
+   "wall_ms": 8726,
+   "entries": 8
+  },
+  "before_first_request": {
+   "cpu_ms": 61,
+   "wall_ms": 54,
+   "entries": 1
+  },
+  "between_requests": {
+   "cpu_ms": 64,
+   "wall_ms": 66,
+   "entries": 7
+  },
+  "after_last_request": {
+   "cpu_ms": 5,
+   "wall_ms": 5,
+   "entries": 1
+  }
+ },
+ "input_attachments_detail": {
+  "slowest_producer": "skill_listing",
+  "slowest_producer_ms": 3,
+  "cpu_ms": 5,
+  "major_faults": 0,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 0,
+  "ambient_wait_ms": 3,
+  "render_ms": 0,
+  "producers": 45,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 2,
+  "placement_ms": 1,
+  "render_ms": 3,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 14,
+  "new_schemas": 14
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 1,
+  "other_ms": 0,
+  "messages": 11,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 0,
+  "headers_ms": 1,
+  "cache_break_record_ms": 0,
+  "plans_ms": 1,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 2,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 1
+ },
+ "first_content_frame_ms": 528,
+ "time_to_request_from_spawn_ms": 2253665,
+ "warm_spare_claimed": false,
+ "flag_fetch_kick": "not_asked_warm",
+ "time_origin_ms": 1797403436428.845,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 3508,
+   "cacheReadInputTokens": 197198,
+   "cacheCreationInputTokens": 10050,
+   "webSearchRequests": 0,
+   "costUSD": 0.0950318,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 284,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10050,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "process_start_tuning": 0,
+ "written_at": "2026-12-16T06:44:22.312Z"
+}

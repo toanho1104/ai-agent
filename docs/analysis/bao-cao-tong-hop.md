@@ -150,3 +150,67 @@ Dùng lại phương pháp benchmark của ponytail (`claude -p`, task có bản
 - **ponytail**: hiệu quả của bản rule rút gọn; hành vi trong phiên Claude Code thật có hook (có nạp trùng ruleset không); số liệu benchmark (không có dữ liệu thô).
 - **superpowers**: một lượt SDD đầy đủ end-to-end; subagent có nhận hook/danh sách skill không; chuyển skill khi cài cấp project (mất tiền tố `superpowers:`); mọi số eval của tác giả.
 - **Chung**: các nhánh chỉ nằm trong môi trường làm việc này; phiên chỉ có quyền đọc repo GitHub nên chưa đẩy lên.
+
+---
+
+## 8. Kết quả chạy thử A/B (16/12/2026)
+
+Mục đích: cùng một agent Sonnet, so khi chạy không có thư viện (`baseline`) và khi có cài thư viện (`with`), trên cùng một dự án web.
+
+**Cách chạy:**
+- Dự án: todo app thuần HTML/CSS/JS, có unit test chạy bằng `node --test`.
+- Hai bước, mỗi bước là một phiên `claude -p --model sonnet` riêng:
+  1. Tạo app.
+  2. Thêm hạn chót, việc quá hạn hiện màu đỏ, sắp xếp theo hạn.
+- Hai bên dùng cùng bộ cờ, bỏ qua cấu hình global của người dùng.
+- Mỗi ô chỉ chạy **n=1**. Hai bên chạy song song nên số liệu thời gian chỉ để tham khảo.
+
+**Tài liệu:**
+- Giao thức chạy: [test-runs/PROTOCOL.md](../test-runs/PROTOCOL.md)
+- Báo cáo từng thư viện: [graphify](../test-runs/graphify/report.md), [ponytail](../test-runs/ponytail/report.md), [superpowers](../test-runs/superpowers/report.md)
+- Ảnh so sánh: [test-runs/README.md](../test-runs/README.md)
+
+### Token và chi phí (tổng 2 bước)
+
+Tổng token là tổng 4 loại: input, cache_creation, cache_read, output. Đơn vị: nghìn token (k).
+
+| Thư viện | Tổng token: baseline → with | Output token | Chi phí | Số lượt | Thời gian |
+|---|---|---|---|---|---|
+| graphify | 169k → 196k (**+16%**) | 8.9k → 8.9k (0%) | $0.193 → $0.205 (+6%) | 7 → 8 | +5% |
+| ponytail | 167k → 172k (+3%) | 8.1k → 5.7k (**−30%**) | $0.181 → $0.157 (**−14%**) | 7 → 7 | −23% |
+| superpowers | 205k → 301k (**+47%**) | 12.4k → 9.6k (−22%) | $0.247 → $0.275 (+11%) | 8 → 13 | −14% |
+
+Không bên nào sinh subagent. Ba lần chạy baseline lệch nhau đến khoảng 20% chi phí. Vì vậy chênh lệch dưới khoảng 15% có thể chỉ là ngẫu nhiên.
+
+### Cấu trúc code và chất lượng (sau bước 2)
+
+| Thư viện | Số dòng code: baseline → with | Test (đều pass) | Khác biệt đáng kể |
+|---|---|---|---|
+| graphify | 367 → 334 | 17 → 14 | Gần như ngang nhau. Bản with không bắt lỗi khi lưu localStorage, và có chữ ký hàm làm UI phải truyền `undefined` |
+| ponytail | 352 → **198 (−44%)** | 15 → 8 | Gọn hơn rõ, nhưng **bỏ validation khi đọc localStorage và không bắt lỗi quota khi lưu**, trái với luật "never cut validation" của chính nó. Giao diện tối giản hơn |
+| superpowers | 352 → 354 | 16 → 15 | Ngang nhau. Bản with thêm `aria-pressed` cho bộ lọc |
+
+**Cả 6 app:**
+- Chạy đúng tính năng: việc quá hạn hiện đỏ, lọc việc chưa xong, sắp xếp theo hạn. Đã kiểm qua ảnh chụp.
+- Dùng `textContent` nên không dính XSS.
+- Không có dependency npm.
+
+### Thư viện có thật sự đổi hành vi agent không?
+
+- **graphify: không.** Ở bước 2, agent đọc hết 4 file bằng một lệnh `cat`, không tra đồ thị lần nào. Hook nhắc 1 lần và bị bỏ qua. Dự án khoảng 350 dòng thì quá nhỏ để đồ thị có ích, nên chỉ còn lại chi phí cố định (+16% token). **Bài test này chưa đo được giá trị của graphify**, cần làm lại trên repo hàng chục nghìn dòng.
+- **ponytail: có.** Code ít hơn 44%, output ít hơn 30%, chi phí giảm 14%. Câu trả lời cuối có liệt kê phần không làm. Không có dòng "Not checked / Risk" đúng mẫu, cũng không có comment `shortcut:`.
+  - Mặt trái: cắt cả phần phòng thủ dữ liệu. Đây đúng là rủi ro mục 5 đã dự đoán, và là lý do bản rule rút gọn phải giữ chặt phần never-cut.
+- **superpowers: rất ít.** Bước 1 gọi TDD và viết test trước. Bước 2 gọi brainstorming nhưng không hỏi gì. Không có spec, plan, subagent hay review.
+  - Tốn thêm +47% token, chủ yếu do đọc lại văn bản skill trong cache, mà code không tốt hơn.
+  - Chế độ headless bỏ mất bước hỏi và duyệt, vốn là cốt lõi của superpowers. Kết quả này đánh giá thấp nó với việc lớn có người tham gia, nhưng cho thấy rõ cái giá với việc nhỏ.
+
+### Phát hiện ngoài dự kiến
+
+**Hook của ponytail ghi file vào `~/.claude/`** khi chạy headless: `ponytail-statusline.sh`, `.ponytail-active`, `ponytail-modes/`. Agent con đã xoá các file này sau khi test. `~/.claude/settings.json` không bị tạo ra hay bị sửa.
+
+### Kết luận cho lộ trình (mục 5)
+
+1. **Xác nhận:** tầng hành vi kiểu ponytail cho lợi ích rõ nhất với chi phí thấp nhất. Rule rút gọn vẫn nằm trong giai đoạn 1, nhưng phải thêm một ca test riêng cho phần validation ở biên dữ liệu.
+2. **Xác nhận:** quy trình đầy đủ như superpowers chỉ đáng tiền với việc lớn. Với việc nhỏ, lợi ích chính (test trước) chỉ cần một luật ngắn khoảng 300 token, không cần cả bộ skill. Điều này ủng hộ quy trình phân cỡ S/M/L ở mục 6.
+3. **Chưa kết luận:** graphify cần test lại trên repo thật và lớn, kèm một rule ép agent tra đồ thị trước. Lần này agent bỏ qua lời nhắc khi đọc file là đủ rẻ.
+4. **Bộ đo:** cần chạy nhiều lần mỗi ô (n ≥ 3), vì nhiễu giữa các lần baseline lên đến khoảng 20%.

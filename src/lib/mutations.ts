@@ -12,19 +12,25 @@ type Undoable = { data: AppData; restore: (d: AppData) => AppData };
 const STATUS_LABEL: Record<TaskStatus, string> = { todo: "To do", in_progress: "In progress", review: "Review", done: "Done" };
 const column = (d: AppData, projectId: ID, status: TaskStatus) => d.tasks.filter((t) => t.projectId === projectId && t.status === status);
 const nextOrder = (d: AppData, projectId: ID, status: TaskStatus) => column(d, projectId, status).reduce((m, t) => Math.max(m, t.order + 1), 0);
-const nextNumber = (d: AppData, projectId: ID) => d.tasks.filter((t) => t.projectId === projectId).reduce((m, t) => Math.max(m, t.number), 0) + 1;
+/** Issues a never-reused number: the counter survives deletes and undo. */
+function issueNumber(d: AppData, projectId: ID): [number, AppData] {
+  const max = d.tasks.filter((t) => t.projectId === projectId).reduce((m, t) => Math.max(m, t.number), 0);
+  const n = Math.max(max, d.nextNumber?.[projectId] ?? 0) + 1;
+  return [n, { ...d, nextNumber: { ...d.nextNumber, [projectId]: n } }];
+}
 const assignNotice = (d: AppData, t: Task) => notify(d, t.assigneeId, `${actorOf(d).name} assigned you ${taskCode(d, t)}`, `/tasks/${t.id}`);
 
 export function createTask(d: AppData, i: TaskInput): { data: AppData; task: Task } {
   const status = i.status ?? "todo";
   const ts = stamp();
+  const [number, numbered] = issueNumber(d, i.projectId);
   const task: Task = {
-    id: uid("t"), projectId: i.projectId, number: nextNumber(d, i.projectId), title: i.title.trim(), description: i.description ?? "",
+    id: uid("t"), projectId: i.projectId, number, title: i.title.trim(), description: i.description ?? "",
     status, priority: i.priority ?? "medium", assigneeId: i.assigneeId ?? null, labelIds: i.labelIds ?? [], dueDate: i.dueDate ?? null,
     estimateHours: i.estimateHours ?? null, subtasks: [], timeEntries: [], recurrence: i.recurrence ?? "none",
     order: nextOrder(d, i.projectId, status), createdAt: ts, updatedAt: ts, completedAt: status === "done" ? ts : null,
   };
-  let data: AppData = { ...d, tasks: [...d.tasks, task] };
+  let data: AppData = { ...numbered, tasks: [...numbered.tasks, task] };
   data = log(data, "task.created", (a) => `${a} created ${taskCode(data, task)}`, task.projectId, task.id);
   return { data: assignNotice(data, task), task };
 }
@@ -46,7 +52,9 @@ export function updateTask(d: AppData, id: ID, patch: Partial<TaskInput>): AppDa
     : log(data, "task.updated", (a) => `${a} updated ${code}`, task.projectId, id);
   if (task.assigneeId !== old.assigneeId) data = assignNotice(data, task);
   if (statusChanged && status === "done" && task.recurrence !== "none") {
-    const copy: Task = { ...nextRecurrence(task, todayISO()), id: uid("t"), number: nextNumber(data, task.projectId), order: nextOrder(data, task.projectId, "todo"), createdAt: stamp(), updatedAt: stamp() };
+    const [number, numbered] = issueNumber(data, task.projectId);
+    data = numbered;
+    const copy: Task = { ...nextRecurrence(task, todayISO()), id: uid("t"), number, order: nextOrder(data, task.projectId, "todo"), createdAt: stamp(), updatedAt: stamp() };
     data = log({ ...data, tasks: [...data.tasks, copy] }, "task.created", (a) => `${a} created ${taskCode(data, copy)} (recurring)`, copy.projectId, copy.id);
   }
   return data;
@@ -73,8 +81,18 @@ export function deleteTask(d: AppData, id: ID): Undoable {
   if (!task) return { data: d, restore: (x) => x };
   const comments = d.comments.filter((c) => c.taskId === id);
   const code = taskCode(d, task);
+  const timers = d.timers?.filter((t) => t.taskId === id) ?? [];
   const data = log({ ...d, tasks: d.tasks.filter((t) => t.id !== id), comments: d.comments.filter((c) => c.taskId !== id), timers: d.timers?.filter((t) => t.taskId !== id) }, "task.deleted", (a) => `${a} deleted ${code}`, task.projectId, null);
-  return { data, restore: (x) => restoreTask(x, task, comments) };
+  const entryId = data.activity[data.activity.length - 1]!.id;
+  return {
+    data,
+    restore: (x) => {
+      if (x.tasks.some((t) => t.id === id)) return x;
+      const back = restoreTask(x, task, comments);
+      const free = timers.filter((t) => !back.timers?.some((y) => y.userId === t.userId));
+      return { ...back, activity: back.activity.filter((a) => a.id !== entryId), timers: [...(back.timers ?? []), ...free] };
+    },
+  };
 }
 
 const editSubtasks = (d: AppData, taskId: ID, fn: (s: Subtask[]) => Subtask[]) => mapTask(d, taskId, (t) => ({ ...t, subtasks: fn(t.subtasks) }));
@@ -121,9 +139,8 @@ export function addComment(d: AppData, taskId: ID, body: string): AppData {
   const comment: Comment = { id: uid("c"), taskId, authorId: actor.id, body: text, createdAt: stamp() };
   const code = taskCode(d, task);
   let data = log({ ...d, comments: [...d.comments, comment] }, "comment.created", (a) => `${a} commented on ${code}`, task.projectId, taskId);
-  const project = d.projects.find((p) => p.id === task.projectId);
   for (const u of d.users) {
-    if (project?.memberIds.includes(u.id) && mentioned(text, u.name)) data = notify(data, u.id, `${actor.name} mentioned you on ${code}`, `/tasks/${taskId}`);
+    if (mentioned(text, u.name)) data = notify(data, u.id, `${actor.name} mentioned you on ${code}`, `/tasks/${taskId}`);
   }
   return data;
 }
@@ -132,9 +149,12 @@ export function deleteComment(d: AppData, id: ID): Undoable {
   const idx = d.comments.findIndex((c) => c.id === id);
   const c = d.comments[idx];
   if (!c || c.authorId !== actorOf(d).id) return { data: d, restore: (x) => x };
+  const task = d.tasks.find((t) => t.id === c.taskId);
+  const data = log({ ...d, comments: d.comments.filter((x) => x.id !== id) }, "comment.deleted", (a) => `${a} deleted a comment on ${task ? taskCode(d, task) : "a task"}`, task?.projectId ?? null, c.taskId);
+  const entryId = data.activity[data.activity.length - 1]!.id;
   return {
-    data: { ...d, comments: d.comments.filter((x) => x.id !== id) },
-    restore: (x) => (x.comments.some((y) => y.id === id) ? x : { ...x, comments: [...x.comments.slice(0, idx), c, ...x.comments.slice(idx)] }),
+    data,
+    restore: (x) => (x.comments.some((y) => y.id === id) ? x : { ...x, comments: [...x.comments.slice(0, idx), c, ...x.comments.slice(idx)], activity: x.activity.filter((a) => a.id !== entryId) }),
   };
 }
 
@@ -152,7 +172,7 @@ export function stopTimer(d: AppData, taskId: ID): AppData {
 /** Starting a timer stops the user's other running timer (one per user). */
 export function startTimer(d: AppData, taskId: ID): AppData {
   const me = actorOf(d).id;
-  if (!d.tasks.some((t) => t.id === taskId)) return d;
+  if (!d.tasks.some((t) => t.id === taskId) || d.timers?.some((t) => t.userId === me && t.taskId === taskId)) return d;
   let data = d;
   const running = d.timers?.find((t) => t.userId === me);
   if (running) data = stopTimer(data, running.taskId);

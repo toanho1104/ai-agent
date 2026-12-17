@@ -59,7 +59,7 @@ export function addMember(d: AppData, i: MemberInput): { data: AppData; user: Us
 export function setRole(d: AppData, id: ID, role: Role): AppData {
   const u = d.users.find((x) => x.id === id);
   if (!u || !canManage(d) || u.role === role || (u.role === "owner" && owners(d) < 2)) return d;
-  return { ...d, users: d.users.map((x) => (x.id === id ? { ...x, role } : x)) };
+  return log({ ...d, users: d.users.map((x) => (x.id === id ? { ...x, role } : x)) }, "member.role", (a) => `${a} changed ${u.name} to ${role}`, null, null);
 }
 
 /** Blocked for non-managers, self, and the last owner. Unassigns their tasks. */

@@ -55,7 +55,7 @@ export function weekRange(iso: ISODate, ws: 0 | 1): [ISODate, ISODate] {
 export function relativeTime(iso: ISODateTime, n: Date): string {
   const diff = Math.round((n.getTime() - new Date(iso).getTime()) / 1000);
   const abs = Math.abs(diff);
-  if (abs < 45) return "just now";
+  if (abs < 60) return "just now";
   const units: [number, string][] = [[2_592_000, "month"], [86_400, "day"], [3600, "hour"], [60, "minute"]];
   const [size, name] = units.find(([s]) => abs >= s) ?? units[3]!;
   const v = Math.floor(abs / size);

@@ -50,6 +50,12 @@ describe("updateTask", () => {
     expect(copy.id).not.toBe("t1");
     expect(last(r.activity).type).toBe("task.created");
   });
+  it("no recurrence copy unless transitioning to done", () => {
+    const done = m.updateTask(d, "t1", { recurrence: "weekly", status: "done" });
+    const n = done.tasks.length;
+    expect(m.updateTask(done, "t1", { status: "done", title: "x" }).tasks).toHaveLength(n);
+    expect(m.updateTask(done, "t1", { priority: "high" }).tasks).toHaveLength(n);
+  });
   it("ignores unknown ids", () => expect(m.updateTask(d, "nope", { title: "x" })).toBe(d));
 });
 
@@ -78,6 +84,18 @@ describe("delete and restore", () => {
     expect(back.tasks.map((t) => t.id).sort()).toEqual(d.tasks.map((t) => t.id).sort());
     expect(back.comments).toHaveLength(d.comments.length);
     expect(back.tasks.find((t) => t.id === "t3")).toEqual(d.tasks[2]);
+    expect(back.activity).toHaveLength(d.activity.length); // no leftover task.deleted
+  });
+  it("restores running timers", () => {
+    const r = m.deleteTask(m.startTimer(d, "t3"), "t3");
+    expect(r.data.timers).toEqual([]);
+    expect(r.restore(r.data).timers).toHaveLength(1);
+  });
+  it("never reuses a task number, even after delete", () => {
+    const first = m.createTask(d, { projectId: "p1", title: "a" });
+    const del = m.deleteTask(first.data, first.task.id).data;
+    const second = m.createTask(del, { projectId: "p1", title: "b" });
+    expect(second.task.number).toBe(first.task.number + 1);
   });
 });
 
@@ -111,12 +129,19 @@ describe("comments", () => {
     expect(added.map((n) => n.userId).sort()).toEqual(["u2", "u3"]);
     expect(added[0]!.message).toBe("Linh Tran mentioned you on WEB-1");
   });
+  it("mentions notify non-project members too", () => {
+    const r = m.addComment(d, "t1", "hi @Bao"); // u4 is not in WEB
+    expect(r.notifications.at(-1)!.userId).toBe("u4");
+  });
   it("ignores blank bodies", () => expect(m.addComment(d, "t1", "  ")).toBe(d));
   it("deletes only own comments, with undo", () => {
     expect(m.deleteComment(d, "c1").data).toBe(d); // c1 by u2, actor u1
     const r = m.deleteComment(d, "c2");
     expect(r.data.comments.map((c) => c.id)).toEqual(["c1", "c3"]);
-    expect(r.restore(r.data).comments.map((c) => c.id)).toEqual(["c1", "c2", "c3"]);
+    expect(last(r.data.activity).type).toBe("comment.deleted");
+    const back = r.restore(r.data);
+    expect(back.comments.map((c) => c.id)).toEqual(["c1", "c2", "c3"]);
+    expect(back.activity).toHaveLength(d.activity.length);
   });
 });
 
@@ -136,6 +161,10 @@ describe("timers", () => {
     expect(r.timers!.map((t) => t.userId)).toEqual(["u2"]);
     expect(last(r.tasks[1]!.timeEntries).minutes).toBe(60);
     expect(m.stopTimer(r, "t2")).toBe(r);
+  });
+  it("starting the already-running task is a no-op", () => {
+    const r = m.startTimer(d, "t1");
+    expect(m.startTimer(r, "t1")).toBe(r);
   });
   it("manual entries", () => {
     const r = m.addTimeEntry(d, "t2", { minutes: 90, date: "2026-12-16", note: "pairing" });
@@ -174,7 +203,9 @@ describe("members", () => {
     const { data, user } = m.addMember(d, { name: "Eve Park", email: "eve@x.io", role: "member" });
     expect(data.users).toHaveLength(7);
     expect(last(data.activity).type).toBe("member.added");
-    expect(m.setRole(data, user.id, "admin").users.find((u) => u.id === user.id)!.role).toBe("admin");
+    const promoted = m.setRole(data, user.id, "admin");
+    expect(promoted.users.find((u) => u.id === user.id)!.role).toBe("admin");
+    expect(last(promoted.activity).type).toBe("member.role");
     const r = m.removeMember(d, "u3");
     expect(r.users.find((u) => u.id === "u3")).toBeUndefined();
     expect(r.tasks.some((t) => t.assigneeId === "u3")).toBe(false);

@@ -21,6 +21,10 @@ describe("store", () => {
   it("falls back on unknown version or wrong shape", async () => {
     localStorage.setItem("teamdesk:data", JSON.stringify({ version: 2 }));
     expect((await fresh()).getLoadError()).toBe(true);
+    const bad = { ...(await fresh()).getData() } as Record<string, unknown>;
+    delete bad.comments;
+    localStorage.setItem("teamdesk:data", JSON.stringify(bad));
+    expect((await fresh()).getLoadError()).toBe(true);
     localStorage.setItem("teamdesk:data", "null");
     expect((await fresh()).getLoadError()).toBe(true);
   });

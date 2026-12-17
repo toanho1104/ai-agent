@@ -1,5 +1,5 @@
 "use client";
-import { createContext, use, useCallback, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, use, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Spinner, useToast } from "@/components/ui";
 import type { AppData, Comment, Label, Project, Role, Settings, Subtask, Task, TaskStatus, User } from "@/lib/types";
 import { consumeRecovered, getData, getServerSnapshot, getSnapshot, setData, subscribe } from "@/lib/store";

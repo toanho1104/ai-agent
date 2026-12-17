@@ -51,7 +51,7 @@ function Form({ task, opts, onDone }: { task?: Task; opts?: NewTaskOptions; onDo
 
   return (
     <form id="task-form" onSubmit={submit} noValidate className="flex flex-col gap-4">
-      <Field label="Title" error={errors.title}>{(p) => <Input {...p} value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />}</Field>
+      <Field label="Title" error={errors.title}>{(p) => <Input {...p} value={title} onChange={(e) => setTitle(e.target.value)} data-autofocus />}</Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Project" error={errors.projectId}>
           {(p) => (

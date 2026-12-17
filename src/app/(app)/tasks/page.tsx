@@ -84,16 +84,16 @@ export default function TasksPage() {
       {sel.length > 0 ? (
         <div role="region" aria-label="Bulk actions" className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 shadow-sm">
           <span className="text-sm font-medium">{sel.length} selected</span>
-          <Select aria-label="Change status" className="w-40" value="" onChange={(e) => e.target.value && bulkStatus(e.target.value as TaskStatus)}>
+          <Select aria-label="Change status" className="w-40!" value="" onChange={(e) => e.target.value && bulkStatus(e.target.value as TaskStatus)}>
             <option value="">Change status…</option>
             {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
           </Select>
-          <Select aria-label="Change assignee" className="w-44" value="" onChange={(e) => e.target.value && bulkAssignee(e.target.value === "__none" ? "" : e.target.value)}>
+          <Select aria-label="Change assignee" className="w-44!" value="" onChange={(e) => e.target.value && bulkAssignee(e.target.value === "__none" ? "" : e.target.value)}>
             <option value="">Change assignee…</option>
             <option value="__none">Unassigned</option>
             {d.users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
           </Select>
-          <Select aria-label="Add label" className="w-36" value="" onChange={(e) => e.target.value && bulkLabel(e.target.value)}>
+          <Select aria-label="Add label" className="w-36!" value="" onChange={(e) => e.target.value && bulkLabel(e.target.value)}>
             <option value="">Add label…</option>
             {d.labels.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
           </Select>
@@ -110,7 +110,7 @@ export default function TasksPage() {
           <Table>
             <thead>
               <tr>
-                <Th className="w-10"><Checkbox aria-label="Select all on this page" checked={allSelected} onChange={(e) => setSelected(e.target.checked ? [...new Set([...selected, ...pageIds])] : selected.filter((id) => !pageIds.includes(id)))} /></Th>
+                <Th className="w-10!"><Checkbox aria-label="Select all on this page" checked={allSelected} onChange={(e) => setSelected(e.target.checked ? [...new Set([...selected, ...pageIds])] : selected.filter((id) => !pageIds.includes(id)))} /></Th>
                 {COLUMNS.map((c) => (
                   <Th key={c.key} aria-sort={sort === c.key ? (dir === "asc" ? "ascending" : "descending") : "none"}>
                     <button type="button" onClick={() => clickSort(c.key)} className="inline-flex items-center gap-1 uppercase tracking-wide hover:text-text">

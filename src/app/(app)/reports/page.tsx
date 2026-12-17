@@ -29,7 +29,7 @@ export default function ReportsPage() {
         description="Progress and time across projects and members."
         actions={
           <>
-            <Select aria-label="Filter by project" className="w-48" value={project} onChange={(e) => setProject(e.target.value)}>
+            <Select aria-label="Filter by project" className="w-48!" value={project} onChange={(e) => setProject(e.target.value)}>
               <option value="">All projects</option>
               {d.projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </Select>

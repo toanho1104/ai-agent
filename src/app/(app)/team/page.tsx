@@ -30,7 +30,7 @@ function AddMemberForm({ onDone }: { onDone: () => void }) {
   };
   return (
     <form id="member-form" onSubmit={submit} noValidate className="flex flex-col gap-4">
-      <Field label="Name" error={errors.name}>{(p) => <Input {...p} value={name} onChange={(e) => setName(e.target.value)} autoFocus />}</Field>
+      <Field label="Name" error={errors.name}>{(p) => <Input {...p} value={name} onChange={(e) => setName(e.target.value)} data-autofocus />}</Field>
       <Field label="Email" error={errors.email}>{(p) => <Input {...p} type="email" value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
       <Field label="Role" error={errors.role}>{(p) => <Select {...p} value={role} onChange={(e) => setRole(e.target.value as Role)}>{ROLES.map((r) => <option key={r} value={r}>{r}</option>)}</Select>}</Field>
     </form>
@@ -78,7 +78,7 @@ export default function TeamPage() {
                 </Td>
                 <Td>
                   {manage ? (
-                    <Select aria-label={`Role for ${u.name}`} className="w-28" value={u.role} onChange={(e) => setRole(u.id, e.target.value as Role)}>{ROLES.map((r) => <option key={r} value={r}>{r}</option>)}</Select>
+                    <Select aria-label={`Role for ${u.name}`} className="w-28!" value={u.role} onChange={(e) => setRole(u.id, e.target.value as Role)}>{ROLES.map((r) => <option key={r} value={r}>{r}</option>)}</Select>
                   ) : <Badge>{u.role}</Badge>}
                 </Td>
                 <Td>{open}</Td>

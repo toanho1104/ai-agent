@@ -40,7 +40,7 @@ function Form({ project, onDone }: { project: Project | null; onDone: () => void
 
   return (
     <form id="project-form" onSubmit={submit} noValidate className="flex flex-col gap-4">
-      <Field label="Name" error={errors.name}>{(p) => <Input {...p} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} autoFocus />}</Field>
+      <Field label="Name" error={errors.name}>{(p) => <Input {...p} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} data-autofocus />}</Field>
       <Field label="Key" hint="2–5 uppercase letters, used in task codes like WEB-12" error={errors.key}>
         {(p) => <Input {...p} value={key} maxLength={5} onChange={(e) => setKey(e.target.value.toUpperCase())} />}
       </Field>

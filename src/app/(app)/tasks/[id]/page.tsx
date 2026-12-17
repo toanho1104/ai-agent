@@ -12,7 +12,7 @@ import { now, todayISO } from "@/lib/clock";
 import { formatElapsed, formatHours, formatMinutes, localDateOf, relativeTime } from "@/lib/dates";
 import { PRIORITIES, PRIORITY_LABEL, RECURRENCE_LABEL, STATUSES, STATUS_LABEL, isOverdue, loggedMinutes, subtaskProgress, taskCode } from "@/lib/selectors";
 import { act, commit, useDB, useFormatDate, useMe } from "@/lib/store";
-import type { Priority, Recurrence, Task, TaskStatus } from "@/lib/types";
+import { LABEL_COLORS, type Priority, type Recurrence, type Task, type TaskStatus } from "@/lib/types";
 import { validateTaskInput, validateTimeInput, type Errors } from "@/lib/validation";
 
 /** Local draft that re-syncs whenever the stored value changes. */
@@ -96,7 +96,7 @@ function Comments({ task, readOnly }: { task: Task; readOnly: boolean }) {
               const author = d.users.find((u) => u.id === c.authorId);
               return (
                 <li key={c.id} className="flex gap-3">
-                  <UserAvatar user={author ?? { name: "Unknown", color: "#64748b" }} size={28} />
+                  <UserAvatar user={author ?? { name: "Unknown", color: LABEL_COLORS[7] }} size={28} />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px]"><span className="font-medium">{author?.name ?? "Unknown user"}</span> <span className="text-muted">{relativeTime(c.createdAt, now())}</span></p>
                     <p className="mt-0.5 text-sm"><Markdown text={c.body} /></p>

@@ -59,7 +59,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   return (
     <div>
       <input
-        autoFocus
+        data-autofocus
         role="combobox"
         aria-expanded
         aria-controls="palette-list"

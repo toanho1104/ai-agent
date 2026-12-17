@@ -102,7 +102,7 @@ export function TaskFilterBar({
       <MultiSelect label="Labels" options={data.labels.map((l) => ({ value: l.id, label: l.name }))} selected={filters.label} onChange={(label) => set({ label })} />
       <Select aria-label="Project" className="w-40" value={filters.project} disabled={lockProject} onChange={(e) => set({ project: e.target.value })}>
         <option value="">All projects</option>
-        {data.projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+        {data.projects.map((p) => <option key={p.id} value={p.id}>{p.name}{p.status === "archived" ? " (archived)" : ""}</option>)}
       </Select>
       <Select aria-label="Due date" className="w-36" value={filters.due} onChange={(e) => set({ due: e.target.value as TaskFilters["due"] })}>
         <option value="">Any due date</option>

@@ -13,3 +13,18 @@ describe("filtersHref", () => {
     expect(parseFilters(href.split("?")[1]!)).toEqual({ ...f, status: [...f.status] });
   });
 });
+
+describe("filtersHref preserving other params", () => {
+  it("keeps sort/dir and drops page", () => {
+    const href = filtersHref("/tasks", { ...emptyFilters, due: "week" }, "sort=due&dir=desc&page=3");
+    expect(href).toBe("/tasks?sort=due&dir=desc&due=week");
+  });
+  it("replaces existing filter keys", () => {
+    const href = filtersHref("/tasks", { ...emptyFilters, status: ["done"] }, "status=todo&q=old&sort=title");
+    expect(href).toBe("/tasks?sort=title&status=done");
+  });
+  it("clear removes filter keys only", () => {
+    expect(filtersHref("/tasks", emptyFilters, "q=x&status=todo&sort=due&dir=asc&page=2")).toBe("/tasks?sort=due&dir=asc");
+    expect(filtersHref("/tasks", emptyFilters, "q=x")).toBe("/tasks");
+  });
+});

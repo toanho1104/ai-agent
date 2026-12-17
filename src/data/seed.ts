@@ -46,7 +46,7 @@ function buildTasks(): Task[] {
   for (const p of projects) {
     titles[p.id]!.forEach((title, i) => {
       n += 1;
-      const status = p.status === "archived" ? "done" : statuses[(i * 3 + n) % 4]!;
+      const status = p.status === "archived" ? "done" : statuses[(i + Math.floor(i / 4)) % 4]!;
       const members = p.memberIds;
       const created = `2026-${String(11 + (i % 2)).padStart(2, "0")}-${String(1 + ((i * 2) % 27)).padStart(2, "0")}T08:00:00.000Z`;
       tasks.push({

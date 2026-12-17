@@ -4,13 +4,13 @@ import { useFormatDate } from "./common";
 /** Accessible SVG bar chart: role="img" summary, per-bar <title>, and a visually hidden data table. */
 export function BarChart({ data, label }: { data: Array<{ date: string; count: number }>; label: string }) {
   const fmt = useFormatDate();
-  const max = Math.max(1, ...data.map((d) => d.count));
+  const max = Math.max(4, ...data.map((d) => d.count));
   const W = 560, H = 180, padL = 24, padB = 22, padT = 10;
   const bw = (W - padL) / data.length;
   const total = data.reduce((s, d) => s + d.count, 0);
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}. ${total} tasks completed in total.`} className="h-auto w-full">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}. ${total} tasks completed in total.`} className="mx-auto h-auto max-h-64 w-full">
         {[0, 0.5, 1].map((f) => {
           const y = padT + (H - padB - padT) * (1 - f);
           return (

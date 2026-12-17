@@ -49,7 +49,7 @@ function ProjectForm({ options, onDone }: { options: ProjectFormOptions; onDone:
 
   return (
     <form id="project-form" onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
-      <Field label="Name" error={errors.name} className="sm:col-span-2">{(p) => <Input {...p} value={name} onChange={(e) => setName(e.target.value)} autoFocus />}</Field>
+      <Field label="Name" error={errors.name} className="sm:col-span-2">{(p) => <Input {...p} value={name} onChange={(e) => setName(e.target.value)} data-autofocus />}</Field>
       <Field label="Key" error={errors.key} hint="2–5 uppercase letters, used in task codes">{(p) => <Input {...p} value={key} maxLength={5} onChange={(e) => setKey(e.target.value.toUpperCase())} />}</Field>
       <fieldset>
         <legend className="mb-1 text-[13px] font-medium">Color</legend>

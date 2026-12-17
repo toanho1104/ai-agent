@@ -79,7 +79,7 @@ function TaskForm({ options, onDone }: { options: TaskFormOptions; onDone: () =>
 
   return (
     <form id="task-form" onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
-      <Field label="Title" error={errors.title} className="sm:col-span-2">{(p) => <Input {...p} value={title} onChange={(e) => setTitle(e.target.value)} autoFocus maxLength={200} placeholder="What needs to be done?" />}</Field>
+      <Field label="Title" error={errors.title} className="sm:col-span-2">{(p) => <Input {...p} value={title} onChange={(e) => setTitle(e.target.value)} data-autofocus maxLength={200} placeholder="What needs to be done?" />}</Field>
       <Field label="Project" error={errors.projectId}>
         {(p) => (
           <Select {...p} value={projectId} onChange={(e) => setProjectId(e.target.value)} disabled={!!task}>

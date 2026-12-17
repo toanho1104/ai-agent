@@ -60,7 +60,7 @@ function PaletteBody({ onClose, onNewTask, onNewProject, onHelp, onToggleTheme }
   return (
     <div>
       <input
-        autoFocus
+        data-autofocus
         role="combobox"
         aria-expanded
         aria-controls="palette-list"

@@ -1,5 +1,5 @@
-import { StubView } from "@/components/shell/StubView";
+import { CalendarView } from "@/components/views/CalendarView";
 
 export default function Page() {
-  return <StubView title="Calendar" />;
+  return <CalendarView />;
 }

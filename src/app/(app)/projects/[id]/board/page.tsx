@@ -1,5 +1,5 @@
-import { StubView } from "@/components/shell/StubView";
+import { BoardView } from "@/components/views/BoardView";
 
 export default function Page() {
-  return <StubView title="Board" />;
+  return <BoardView />;
 }

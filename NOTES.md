@@ -8,6 +8,8 @@
 - **Theme:** inline script in the root layout sets `data-theme` from stored settings before paint; `ThemeApplier` keeps it in sync and follows the OS in "system" mode.
 - **Notifications:** a task assigned to a user by someone else notifies the assignee; `@Name` mentions (full name or first name, case-insensitive) notify project members other than the author.
 - **Members:** only owners/admins can add, change roles and remove; there is always at least one owner; you can't remove yourself. Removing a member unassigns their tasks and drops them from projects.
+- **Archived projects:** read-only at the data layer. Task/subtask/comment/time writes and timer starts throw "Project is archived and read-only" (restore* for undo and stopTimer stay allowed); bulk actions in the table skip such tasks and toast the count. Assignees must be members of the task's project (also enforced in `updateTask`).
+- **Activity:** subtask, comment-delete, time-entry, timer-stop, role and profile changes are logged (`comment.deleted`, `member.updated` added to `ActivityType`).
 - **Undo:** delete task/subtask/comment keep exact restore data (positions, comments, timers) and restore it from the 5s toast.
 - **Filters:** URL query (`q,status,priority,assignee,label,project,due,completed`); the table also keeps `sort`, `dir`, `page` in the URL. The "Done in last 7 days" KPI links to `status=done&completed=7d`.
 - **Import:** validated strictly (version, shapes, enums, unique ids, references). Anything invalid changes nothing.

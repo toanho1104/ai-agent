@@ -5,10 +5,10 @@ import { useMemo, useState } from "react";
 import { LabelChip, PriorityBadge, StatusBadge, TaskCode, UserAvatar, DueDate, STATUSES, STATUS_LABEL } from "@/components/task/shared";
 import { TaskFilterBar } from "@/components/task/TaskFilterBar";
 import { useTaskFilters } from "@/components/task/useTaskFilters";
-import { Button, Checkbox, EmptyState, PageHeader, Select, Table, Td, Th } from "@/components/ui";
+import { Button, Checkbox, EmptyState, PageHeader, Select, Table, Td, Th, useToast } from "@/components/ui";
 import { useUI } from "@/components/ui-state";
 import { filterTasks, hasActiveFilters, paginate, sortTasks, type SortKey } from "@/lib/filters";
-import type { TaskStatus } from "@/lib/types";
+import type { Task, TaskStatus } from "@/lib/types";
 import { nextSort } from "@/lib/views";
 import { useActions } from "@/store/actions";
 import { useFmt, useLoaded, useTaskLookup } from "@/store/hooks";
@@ -31,6 +31,7 @@ export function TasksTableView() {
   const fmt = useFmt();
   const ui = useUI();
   const actions = useActions();
+  const toast = useToast();
   const lookup = useTaskLookup();
   const { filters, setFilters, clear } = useTaskFilters();
   const router = useRouter();
@@ -71,23 +72,37 @@ export function TasksTableView() {
   const allOnPage = pageIds.length > 0 && pageIds.every((id) => selected.includes(id));
   const someOnPage = pageIds.some((id) => selected.includes(id));
 
+  /** Selected tasks that can be edited; tasks in archived projects are read-only and skipped (and reported). */
+  const writableSelected = (): Task[] => {
+    const picked = selected.map((id) => d.tasks.find((x) => x.id === id)).filter((t): t is Task => !!t);
+    const ok = picked.filter((t) => d.projects.find((p) => p.id === t.projectId)?.status !== "archived");
+    if (ok.length < picked.length) toast({ message: `${picked.length - ok.length} skipped: archived project` });
+    return ok;
+  };
   const bulkStatus = (value: string) => {
     if (!value) return;
-    for (const id of selected) actions.updateTask(id, { status: value as TaskStatus });
+    for (const t of writableSelected()) actions.updateTask(t.id, { status: value as TaskStatus });
   };
   const bulkAssignee = (value: string) => {
     if (!value) return;
-    for (const id of selected) actions.updateTask(id, { assigneeId: value === "unassigned" ? null : value });
+    const userId = value === "unassigned" ? null : value;
+    let notMember = 0;
+    for (const t of writableSelected()) {
+      if (userId && !d.projects.find((p) => p.id === t.projectId)?.memberIds.includes(userId)) { notMember += 1; continue; }
+      actions.updateTask(t.id, { assigneeId: userId });
+    }
+    if (notMember > 0) toast({ message: `${notMember} skipped: not a project member` });
   };
   const bulkLabel = (labelId: string) => {
     if (!labelId) return;
-    for (const id of selected) {
-      const t = d.tasks.find((x) => x.id === id);
-      if (t && !t.labelIds.includes(labelId)) actions.updateTask(id, { labelIds: [...t.labelIds, labelId] });
+    for (const t of writableSelected()) {
+      if (!t.labelIds.includes(labelId)) actions.updateTask(t.id, { labelIds: [...t.labelIds, labelId] });
     }
   };
   const bulkDelete = async () => {
-    const n = selected.length;
+    const ids = writableSelected().map((t) => t.id);
+    if (ids.length === 0) return;
+    const n = ids.length;
     const ok = await ui.confirm({
       title: n === 1 ? "Delete 1 task?" : `Delete ${n} tasks?`,
       message: "This permanently deletes the selected tasks, their comments and time entries.",
@@ -95,7 +110,7 @@ export function TasksTableView() {
       tone: "danger",
     });
     if (!ok) return;
-    actions.deleteTasks(selected);
+    actions.deleteTasks(ids);
     setSelected([]);
   };
 

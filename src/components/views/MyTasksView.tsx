@@ -20,6 +20,7 @@ export function MyTasksView() {
   const groups = groupMyTasks(filtered, me.id, fmt.today, fmt.weekStartsOn);
   const total = MY_TASK_GROUPS.reduce((n, g) => n + groups[g.key].length, 0);
   const active = hasActiveFilters(filters);
+  const archivedIds = new Set(d.projects.filter((p) => p.status === "archived").map((p) => p.id));
 
   return (
     <div>
@@ -48,7 +49,13 @@ export function MyTasksView() {
                       <StatusBadge status={t.status} />
                       <PriorityBadge priority={t.priority} />
                       <span className="w-40 text-right text-[13px]"><DueDate task={t} /></span>
-                      <Button variant="secondary" size="sm" aria-label={`Mark ${t.title} done`} onClick={() => actions.updateTask(t.id, { status: "done" })}>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        aria-label={`Mark ${t.title} done`}
+                        disabled={archivedIds.has(t.projectId)}
+                        title={archivedIds.has(t.projectId) ? "This project is archived and read-only" : undefined}
+                        onClick={() => actions.updateTask(t.id, { status: "done" })}>
                         Mark done
                       </Button>
                     </li>

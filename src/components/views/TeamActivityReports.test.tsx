@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSeedData } from "@/data/seed";
 import type { AppData, Role } from "@/lib/types";
-import { getData, resetStoreForTests } from "@/store/store";
+import { dispatch, getData, resetStoreForTests } from "@/store/store";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/team",
@@ -111,6 +111,27 @@ describe("ActivityView", () => {
     expect(screen.queryByText("OLDEST created")).toBeNull();
     fireEvent.change(screen.getByLabelText("Filter by type"), { target: { value: "labels" } });
     expect(screen.getByText("No activity matches these filters")).toBeInTheDocument();
+  });
+
+  it("does not crash on an invalid timestamp and groups the new activity types", async () => {
+    seed("owner", (x) => { x.activity = []; });
+    renderIt(<ActivityView />);
+    await screen.findByText("No activity yet");
+    await act(async () => {
+      dispatch((x) => ({
+        ...x,
+        activity: [
+          { id: "b1", type: "member.updated", actorId: x.users[0]!.id, projectId: null, taskId: null, message: "ROLE changed", at: "not-a-date" },
+          { id: "b2", type: "comment.deleted", actorId: x.users[0]!.id, projectId: null, taskId: null, message: "COMMENT deleted", at: "2026-02-01T10:00:00.000Z" },
+        ],
+      }));
+    });
+    expect(screen.getByText("ROLE changed")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Filter by type"), { target: { value: "members" } });
+    expect(screen.getByText("ROLE changed")).toBeInTheDocument();
+    expect(screen.queryByText("COMMENT deleted")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Filter by type"), { target: { value: "comments" } });
+    expect(screen.getByText("COMMENT deleted")).toBeInTheDocument();
   });
 
   it("shows an empty state", async () => {

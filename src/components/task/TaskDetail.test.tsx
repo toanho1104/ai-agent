@@ -72,6 +72,30 @@ describe("TaskDetail", () => {
     expect(screen.getByRole("button", { name: "Start timer" })).toBeDisabled();
   });
 
+  it("disables Delete and hides Edit for an archived project", async () => {
+    setup((d) => {
+      d.projects.find((p) => p.id === d.tasks.find((x) => x.id === "t1")!.projectId)!.status = "archived";
+    });
+    expect(await screen.findByRole("button", { name: "Delete task" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Edit task" })).toBeDisabled();
+  });
+
+  it("opens the edit form prefilled from the Edit button", async () => {
+    setup();
+    fireEvent.click(await screen.findByRole("button", { name: "Edit task" }));
+    const dialog = await screen.findByRole("dialog");
+    expect((within(dialog).getByLabelText("Title") as HTMLInputElement).value).toBe(task().title);
+    expect((within(dialog).getByLabelText("Priority") as HTMLSelectElement).value).toBe(task().priority);
+  });
+
+  it("shows created and updated timestamps in the sidebar", async () => {
+    setup();
+    await screen.findByLabelText("Priority");
+    expect(screen.getByText("Created")).toBeInTheDocument();
+    expect(screen.getByText("Updated")).toBeInTheDocument();
+    expect(screen.getAllByText(/^\d{2}\/\d{2}\/\d{4}$|^\d{4}-\d{2}-\d{2}$/).length).toBeGreaterThanOrEqual(2);
+  });
+
   it("keeps Stop enabled for the user's running timer on an archived project's task", async () => {
     setup((d) => {
       const t = d.tasks.find((x) => x.id === "t1")!;

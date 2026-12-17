@@ -55,7 +55,7 @@ export function NotificationsBell() {
                 onClick={() => {
                   markNotificationRead(n.id);
                   setOpen(false);
-                  router.push(n.href);
+                  if (n.href.startsWith("/") && !n.href.startsWith("//")) router.push(n.href);
                 }}
                 className={cn("flex w-full items-start gap-2 border-b border-border px-4 py-2.5 text-left text-[13px] last:border-b-0 hover:bg-surface-2", !n.read && "bg-primary/5")}
               >

@@ -7,11 +7,11 @@ import { Markdown } from "@/components/markdown/Markdown";
 import { useUI } from "@/components/ui-state";
 import { Badge, Button, Card, CardHeader, EmptyState, Field, Input, Select, Textarea } from "@/components/ui";
 import { now } from "@/lib/clock";
-import { relativeTime } from "@/lib/dates";
+import { relativeTime, toISODate } from "@/lib/dates";
 import type { Priority, Recurrence, Task, TaskStatus } from "@/lib/types";
 import { validateTaskInput } from "@/lib/validate";
 import { useActions } from "@/store/actions";
-import { useLoaded, useTaskLookup } from "@/store/hooks";
+import { useFmt, useLoaded, useTaskLookup } from "@/store/hooks";
 import { CommentList } from "./CommentList";
 import { PRIORITIES, PRIORITY_LABEL, STATUSES, STATUS_LABEL, TaskCode } from "./shared";
 import { SubtaskList } from "./SubtaskList";
@@ -109,6 +109,7 @@ function TaskDetailBody({ task }: { task: Task }) {
   const lookup = useTaskLookup();
   const actions = useActions();
   const ui = useUI();
+  const fmt = useFmt();
   const router = useRouter();
   const project = lookup.project(task.projectId);
   const readOnly = project?.status === "archived";
@@ -155,7 +156,10 @@ function TaskDetailBody({ task }: { task: Task }) {
           {project ? <Link href={`/projects/${project.id}`} className="text-muted hover:text-primary">{project.name}</Link> : null}
           {readOnly ? <Badge tone="warning">Archived project (read-only)</Badge> : null}
         </div>
-        <Button variant="danger" size="sm" onClick={remove}><IconTrash size={14} />Delete task</Button>
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" size="sm" aria-label="Edit task" disabled={readOnly} onClick={() => ui.openTaskForm({ taskId: task.id })}>Edit</Button>
+          <Button variant="danger" size="sm" disabled={readOnly} onClick={remove}><IconTrash size={14} />Delete task</Button>
+        </div>
       </div>
       <TitleEditor key={task.title} task={task} readOnly={readOnly} />
 
@@ -229,6 +233,10 @@ function TaskDetailBody({ task }: { task: Task }) {
                   </label>
                 ))}
               </fieldset>
+              <dl className="flex flex-col gap-1 border-t border-border pt-3 text-[13px]">
+                <div className="flex justify-between gap-2"><dt className="text-muted">Created</dt><dd>{fmt.date(toISODate(new Date(task.createdAt)))}</dd></div>
+                <div className="flex justify-between gap-2"><dt className="text-muted">Updated</dt><dd>{fmt.date(toISODate(new Date(task.updatedAt)))}</dd></div>
+              </dl>
             </div>
           </Card>
           <Card>

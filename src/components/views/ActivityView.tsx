@@ -11,9 +11,9 @@ import { UserAvatar } from "@/components/task/shared";
 const TYPE_GROUPS: Array<{ id: string; label: string; types: ActivityType[] }> = [
   { id: "tasks", label: "Tasks (created, updated, deleted)", types: ["task.created", "task.updated", "task.deleted"] },
   { id: "status", label: "Status changes", types: ["task.status"] },
-  { id: "comments", label: "Comments", types: ["comment.created"] },
+  { id: "comments", label: "Comments", types: ["comment.created", "comment.deleted"] },
   { id: "projects", label: "Projects (created, updated, archived)", types: ["project.created", "project.updated", "project.archived"] },
-  { id: "members", label: "Members (added, removed)", types: ["member.added", "member.removed"] },
+  { id: "members", label: "Members (added, removed, updated)", types: ["member.added", "member.removed", "member.updated"] },
   { id: "labels", label: "Labels", types: ["label.changed"] },
 ];
 
@@ -33,7 +33,10 @@ export function ActivityView() {
   const current = now();
   const taskIds = new Set(d.tasks.map((t) => t.id));
   const filtered = project !== "" || group !== "";
-  const absolute = (iso: string) => absoluteFmt.format(Date.parse(iso));
+  const absolute = (iso: string) => {
+    const t = Date.parse(iso);
+    return Number.isNaN(t) ? "" : absoluteFmt.format(t);
+  };
 
   return (
     <div>

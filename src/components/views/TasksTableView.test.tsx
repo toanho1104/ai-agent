@@ -112,4 +112,42 @@ describe("TasksTableView", () => {
     expect(screen.queryByText(/selected$/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Delete selected" })).toBeNull();
   });
+
+  it("bulk actions skip tasks in archived projects and report the count", async () => {
+    nav.query = "project=p4";
+    await renderView();
+    const before = structuredClone(getData()!.tasks.filter((t) => t.projectId === "p4"));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all on this page" }));
+    await act(async () => { fireEvent.change(screen.getByLabelText("Bulk change status"), { target: { value: "todo" } }); });
+    expect(getData()!.tasks.filter((t) => t.projectId === "p4")).toEqual(before);
+    expect(await screen.findByText(`${before.length} skipped: archived project`)).toBeInTheDocument();
+  });
+
+  it("bulk delete leaves archived-project tasks alone", async () => {
+    nav.query = "project=p4";
+    await renderView();
+    const total = getData()!.tasks.length;
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all on this page" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete selected" }));
+    expect(getData()!.tasks).toHaveLength(total);
+    expect(await screen.findByText(/skipped: archived project/)).toBeInTheDocument();
+  });
+
+  it("bulk assignee only assigns project members and reports the rest", async () => {
+    nav.query = "project=p1";
+    await renderView();
+    const p1 = () => getData()!.tasks.filter((t) => t.projectId === "p1");
+    const before = p1().map((t) => t.assigneeId);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all on this page" }));
+    // u4 (Bao Le) is not a member of WEB
+    const select = screen.getByLabelText("Bulk change assignee");
+    const bao = within(select).getByRole("option", { name: /Bao/ }) as HTMLOptionElement;
+    await act(async () => { fireEvent.change(select, { target: { value: bao.value } }); });
+    expect(p1().map((t) => t.assigneeId)).toEqual(before);
+    expect(await screen.findByText(`${before.length} skipped: not a project member`)).toBeInTheDocument();
+    // a member is assigned everywhere
+    const an = within(select).getByRole("option", { name: /^An/ }) as HTMLOptionElement;
+    await act(async () => { fireEvent.change(select, { target: { value: an.value } }); });
+    expect(p1().every((t) => t.assigneeId === an.value)).toBe(true);
+  });
 });

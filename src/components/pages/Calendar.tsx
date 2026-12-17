@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useData, useToday } from "@/components/app/AppProvider";
 import { useTaskModal } from "@/components/app/TaskModal";
 import { Button, cn, PageHeader } from "@/components/ui";
@@ -23,6 +23,11 @@ export function Calendar() {
   const weeks = Math.ceil((offset + new Date(y, m, 0).getDate()) / 7);
   const days = Array.from({ length: weeks * 7 }, (_, i) => addDays(gridStart, i));
   const shift = (n: number) => { const t = y * 12 + (m - 1) + n; setCursor(`${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, "0")}`); setExpanded(null); };
+  const byDay = useMemo(() => {
+    const m = new Map<string, typeof data.tasks>();
+    for (const t of data.tasks) if (t.dueDate) m.set(t.dueDate, [...(m.get(t.dueDate) ?? []), t]);
+    return m;
+  }, [data.tasks]);
   const headers = Array.from({ length: 7 }, (_, i) => DAY_NAMES[(ws + i) % 7]!);
   const colorOf = (id: string) => data.projects.find((p) => p.id === id)?.color ?? "#64748b";
   const keyOf = (id: string) => data.projects.find((p) => p.id === id)?.key ?? "";
@@ -39,7 +44,7 @@ export function Calendar() {
           <div key={w} role="row" className="grid grid-cols-7">
             {days.slice(w * 7, w * 7 + 7).map((day) => {
               const inMonth = day.startsWith(cursor);
-              const tasks = data.tasks.filter((t) => t.dueDate === day);
+              const tasks = byDay.get(day) ?? [];
               const show = expanded === day ? tasks : tasks.slice(0, MAX_CHIPS);
               return (
                 <div key={day} role="gridcell" onClick={(e) => { if (e.target === e.currentTarget) openNew({ dueDate: day }); }} className={cn("min-h-28 border-b border-r border-border p-1.5", !inMonth && "bg-surface-2/60 text-muted")}>

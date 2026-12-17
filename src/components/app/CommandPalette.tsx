@@ -29,7 +29,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const items = useMemo<Item[]>(() => {
+  const catalog = useMemo(() => {
     const go = (href: string) => () => router.push(href);
     const actions: Item[] = [
       { id: "a-new", label: "New task", hint: "Action", run: () => openNew() },
@@ -42,15 +42,18 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       const key = data.projects.find((p) => p.id === t.projectId)?.key ?? "";
       return { id: t.id, label: `${key}-${t.number} ${t.title}`, hint: "Task", run: go(`/tasks/${t.id}`) };
     });
-    const all = [...actions, ...projects, ...tasks];
-    if (!query.trim()) return [...actions.slice(0, 6), ...projects.slice(0, 3)];
-    return all
+    return { actions, all: [...actions, ...projects, ...tasks], projects };
+  }, [data, router, openNew]);
+
+  const items = useMemo<Item[]>(() => {
+    if (!query.trim()) return [...catalog.actions.slice(0, 6), ...catalog.projects.slice(0, 3)];
+    return catalog.all
       .map((i) => [i, fuzzyScore(query, i.label)] as const)
       .filter((x): x is readonly [Item, number] => x[1] !== null)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 12)
       .map(([i]) => i);
-  }, [data, query, router, openNew]);
+  }, [catalog, query]);
 
   const sel = Math.min(active, Math.max(0, items.length - 1));
   const choose = (i: Item | undefined) => {

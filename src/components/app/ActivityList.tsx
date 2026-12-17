@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useMemo } from "react";
 import { Avatar } from "@/components/ui";
 import { relativeTime } from "@/lib/dates";
 import type { Activity } from "@/lib/types";
@@ -7,11 +8,12 @@ import { useData } from "./AppProvider";
 
 export function ActivityList({ items }: { items: Activity[] }) {
   const { users, tasks } = useData();
+  const taskIds = useMemo(() => new Set(tasks.map((t) => t.id)), [tasks]);
   return (
     <ul className="divide-y divide-border">
       {items.map((a) => {
         const u = users.find((x) => x.id === a.actorId);
-        const exists = a.taskId && tasks.some((t) => t.id === a.taskId);
+        const exists = a.taskId && taskIds.has(a.taskId);
         return (
           <li key={a.id} className="flex items-start gap-3 px-5 py-3">
             {u ? <Avatar name={u.name} color={u.color} size={24} /> : null}

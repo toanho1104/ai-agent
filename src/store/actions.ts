@@ -67,6 +67,25 @@ export function useActions() {
           undoToast("Task deleted", (x) => m.restoreTask(x, r.removed));
         } catch (e) { fail(e); }
       },
+      /** Bulk delete (caller confirms). One dispatch, one Undo toast that restores them all. */
+      deleteTasks(ids: ID[]) {
+        try {
+          const d = getData();
+          if (!d || ids.length === 0) return;
+          const c = ctxOf(d);
+          let cur = d;
+          const removed: Array<ReturnType<typeof m.deleteTask>["removed"]> = [];
+          for (const id of ids) {
+            const r = m.deleteTask(cur, id, c);
+            cur = r.data;
+            removed.push(r.removed);
+          }
+          dispatch(() => cur);
+          undoToast(ids.length === 1 ? "Task deleted" : `${ids.length} tasks deleted`, (x) =>
+            [...removed].reverse().reduce((acc, r) => m.restoreTask(acc, r), x),
+          );
+        } catch (e) { fail(e); }
+      },
       // subtasks
       addSubtask(taskId: ID, title: string) { return apply((d) => m.addSubtask(d, taskId, title)); },
       renameSubtask(taskId: ID, subId: ID, title: string) { return apply((d) => m.renameSubtask(d, taskId, subId, title)); },

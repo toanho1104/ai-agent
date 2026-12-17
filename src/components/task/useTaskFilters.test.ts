@@ -23,6 +23,10 @@ describe("filtersHref preserving other params", () => {
     const href = filtersHref("/tasks", { ...emptyFilters, status: ["done"] }, "status=todo&q=old&sort=title");
     expect(href).toBe("/tasks?sort=title&status=done");
   });
+  it("treats completed as a filter key (replaced and cleared)", () => {
+    expect(filtersHref("/tasks", { ...emptyFilters, status: ["done"], completed: "7d" }, "sort=due")).toBe("/tasks?sort=due&status=done&completed=7d");
+    expect(filtersHref("/tasks", emptyFilters, "status=done&completed=7d")).toBe("/tasks");
+  });
   it("clear removes filter keys only", () => {
     expect(filtersHref("/tasks", emptyFilters, "q=x&status=todo&sort=due&dir=asc&page=2")).toBe("/tasks?sort=due&dir=asc");
     expect(filtersHref("/tasks", emptyFilters, "q=x")).toBe("/tasks");

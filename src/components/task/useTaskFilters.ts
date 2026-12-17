@@ -3,7 +3,7 @@ import { useCallback, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { emptyFilters, parseFilters, serializeFilters, type TaskFilters } from "@/lib/filters";
 
-const FILTER_KEYS = ["q", "status", "priority", "assignee", "label", "project", "due"];
+const FILTER_KEYS = ["q", "status", "priority", "assignee", "label", "project", "due", "completed"];
 
 /**
  * href for a filter state on a path. Starts from the current params: filter keys and `page` are

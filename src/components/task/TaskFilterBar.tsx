@@ -111,6 +111,19 @@ export function TaskFilterBar({
         <option value="week">This week</option>
         <option value="none">No date</option>
       </Select>
+      {filters.completed === "7d" ? (
+        <span className="inline-flex items-center gap-1 rounded-full bg-info-bg py-0.5 pl-2.5 pr-1 text-xs text-info">
+          Completed in last 7 days
+          <button
+            type="button"
+            aria-label="Remove completed filter"
+            className="rounded-full px-1.5 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() => set({ completed: "" })}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </span>
+      ) : null}
       {active ? (
         <Button
           variant="ghost"

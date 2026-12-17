@@ -1,4 +1,4 @@
-import { endOfWeek, startOfWeek } from "./dates";
+import { addDays, endOfWeek, startOfWeek, toISODate } from "./dates";
 import type { ID, ISODate, Priority, Project, Task, TaskStatus, User } from "./types";
 
 export type TaskFilters = {
@@ -10,9 +10,11 @@ export type TaskFilters = {
   label: ID[];
   project: ID | "";
   due: "" | "overdue" | "today" | "week" | "none";
+  /** "7d": done tasks whose completedAt local date is within today-6..today. */
+  completed: "" | "7d";
 };
 
-export const emptyFilters: TaskFilters = { q: "", status: [], priority: [], assignee: "", label: [], project: "", due: "" };
+export const emptyFilters: TaskFilters = { q: "", status: [], priority: [], assignee: "", label: [], project: "", due: "", completed: "" };
 
 const STATUS_ORDER: TaskStatus[] = ["todo", "in_progress", "review", "done"];
 const PRIORITY_ORDER: Priority[] = ["low", "medium", "high", "urgent"];
@@ -30,6 +32,7 @@ export function parseFilters(params: URLSearchParams | string): TaskFilters {
     assignee: sp.get("assignee") ?? "",
     label: list(sp.get("label")),
     project: sp.get("project") ?? "",
+    completed: sp.get("completed") === "7d" ? "7d" : "",
     due: (DUES as readonly string[]).includes(due) ? (due as TaskFilters["due"]) : "",
   };
 }
@@ -44,12 +47,13 @@ export function serializeFilters(f: TaskFilters): string {
   if (f.label.length) parts.push(`label=${f.label.map(enc).join(",")}`);
   if (f.project) parts.push(`project=${enc(f.project)}`);
   if (f.due) parts.push(`due=${f.due}`);
+  if (f.completed) parts.push(`completed=${f.completed}`);
   if (f.q) parts.push(`q=${enc(f.q)}`);
   return parts.join("&");
 }
 
 export function hasActiveFilters(f: TaskFilters): boolean {
-  return !!(f.q || f.status.length || f.priority.length || f.assignee || f.label.length || f.project || f.due);
+  return !!(f.q || f.status.length || f.priority.length || f.assignee || f.label.length || f.project || f.due || f.completed);
 }
 
 export function taskCode(task: Task, projects: Project[]): string {
@@ -64,6 +68,7 @@ export function filterTasks(
 ): Task[] {
   const q = f.q.trim().toLowerCase();
   const wk: [ISODate, ISODate] = [startOfWeek(env.today, env.weekStartsOn), endOfWeek(env.today, env.weekStartsOn)];
+  const done7From = addDays(env.today, -6);
   return tasks.filter((t) => {
     if (q && !t.title.toLowerCase().includes(q) && !taskCode(t, env.projects).toLowerCase().includes(q)) return false;
     if (f.status.length && !f.status.includes(t.status)) return false;
@@ -73,6 +78,11 @@ export function filterTasks(
     } else if (f.assignee && t.assigneeId !== f.assignee) return false;
     if (f.label.length && !t.labelIds.some((l) => f.label.includes(l))) return false;
     if (f.project && t.projectId !== f.project) return false;
+    if (f.completed === "7d") {
+      if (t.status !== "done" || !t.completedAt) return false;
+      const c = toISODate(new Date(t.completedAt));
+      if (c < done7From || c > env.today) return false;
+    }
     switch (f.due) {
       case "overdue":
         if (!t.dueDate || t.status === "done" || t.dueDate >= env.today) return false;

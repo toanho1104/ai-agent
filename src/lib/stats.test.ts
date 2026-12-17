@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createSeedData } from "@/data/seed";
 import type { AppData, Task, TaskStatus } from "./types";
 import { setNow } from "./clock";
+import { filterTasks, parseFilters } from "./filters";
 import { completionSeries, dashboardKpis, memberReport, projectCounts, projectReport, reportCsv, upcomingForUser } from "./stats";
 
 const TODAY = "2026-12-17";
@@ -28,16 +29,26 @@ describe("projectCounts", () => {
 });
 
 describe("dashboardKpis", () => {
-  it("matches manual filter, excluding archived projects", () => {
+  it("counts tasks across all projects (same as the linked /tasks filters) and active projects only for the project card", () => {
     const d = fixture();
-    const active = new Set(d.projects.filter((p) => p.status === "active").map((p) => p.id));
-    const ts = d.tasks.filter((t) => active.has(t.projectId));
+    const ts = d.tasks;
     const k = dashboardKpis(d, TODAY);
     expect(k.open).toBe(ts.filter((t) => t.status !== "done").length);
     expect(k.overdue).toBe(ts.filter((t) => t.status !== "done" && t.dueDate && t.dueDate < TODAY).length);
     expect(k.doneLast7).toBe(ts.filter((t) => t.completedAt && t.completedAt.slice(0, 10) >= "2026-12-11" && t.completedAt.slice(0, 10) <= TODAY).length);
     expect(k.activeProjects).toBe(3);
     expect(k.overdue).toBeGreaterThan(0);
+    const env = { projects: d.projects, today: TODAY, weekStartsOn: 1 as const };
+    expect(filterTasks(d.tasks, parseFilters("status=todo,in_progress,review"), env)).toHaveLength(k.open);
+    expect(filterTasks(d.tasks, parseFilters("due=overdue"), env)).toHaveLength(k.overdue);
+    expect(filterTasks(d.tasks, parseFilters("status=done&completed=7d"), env)).toHaveLength(k.doneLast7);
+  });
+  it("includes tasks of archived projects", () => {
+    const d = fixture();
+    const p4 = d.projects.find((p) => p.status === "archived")!;
+    const before = dashboardKpis(d, TODAY).open;
+    const reopened = { ...d, tasks: [...d.tasks, { ...d.tasks[0]!, id: "extra", projectId: p4.id, status: "todo" as const, completedAt: null }] };
+    expect(dashboardKpis(reopened, TODAY).open).toBe(before + 1);
   });
 });
 

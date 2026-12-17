@@ -36,6 +36,21 @@ describe("TaskFilterBar", () => {
     expect(set).toHaveBeenCalledWith(emptyFilters);
   });
 
+  it("shows a removable chip for the completed window and Clear filters resets it", async () => {
+    const set = renderBar({ ...emptyFilters, status: ["done"], completed: "7d" });
+    expect(await screen.findByText("Completed in last 7 days")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Remove completed filter" }));
+    expect(set).toHaveBeenLastCalledWith({ ...emptyFilters, status: ["done"] });
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(set).toHaveBeenLastCalledWith(emptyFilters);
+  });
+
+  it("shows no completed chip by default", async () => {
+    renderBar(emptyFilters);
+    await screen.findByLabelText("Search tasks");
+    expect(screen.queryByText("Completed in last 7 days")).toBeNull();
+  });
+
   it("toggles a status through the popover checkbox list", async () => {
     const set = renderBar({ ...emptyFilters, status: ["todo"] });
     fireEvent.click(await screen.findByRole("button", { name: "Status filter" }));

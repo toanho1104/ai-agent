@@ -11,7 +11,7 @@ export function KpiCards() {
   const items = [
     { label: "Open tasks", value: k.open, href: "/tasks?status=todo,in_progress,review", tone: "text-text" },
     { label: "Overdue tasks", value: k.overdue, href: "/tasks?due=overdue", tone: k.overdue > 0 ? "text-danger" : "text-text" },
-    { label: "Done in last 7 days", value: k.doneLast7, href: "/tasks?status=done", tone: "text-success" },
+    { label: "Done in last 7 days", value: k.doneLast7, href: "/tasks?status=done&completed=7d", tone: "text-success" },
     { label: "Active projects", value: k.activeProjects, href: "/projects", tone: "text-text" },
   ];
   return (

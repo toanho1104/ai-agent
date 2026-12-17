@@ -28,6 +28,25 @@ describe("parse/serialize", () => {
     expect(serializeFilters(p)).toContain("label=l1,l2");
     expect(parseFilters("")).toEqual(emptyFilters);
   });
+  it("completed filter round-trips and rejects unknown values", () => {
+    expect(serializeFilters(f({ status: ["done"], completed: "7d" }))).toBe("status=done&completed=7d");
+    expect(parseFilters("status=done&completed=7d").completed).toBe("7d");
+    expect(parseFilters("completed=30d").completed).toBe("");
+    expect(hasActiveFilters(f({ completed: "7d" }))).toBe(true);
+  });
+  it("completed=7d keeps done tasks completed within today-6..today (local date)", () => {
+    const mk = (id: string, completedAt: string | null, status: "done" | "todo" = "done") => ({ ...seed.tasks[0]!, id, status, completedAt });
+    const ts = [
+      mk("in1", "2026-12-17T08:00:00"),
+      mk("in2", "2026-12-11T00:30:00"),
+      mk("out-old", "2026-12-10T23:30:00"),
+      mk("out-future", "2026-12-18T00:30:00"),
+      mk("out-null", null),
+      mk("out-open", "2026-12-15T10:00:00", "todo"),
+    ];
+    expect(filterTasks(ts, f({ completed: "7d" }), env()).map((t) => t.id)).toEqual(["in1", "in2"]);
+    expect(filterTasks(ts, f({}), env())).toHaveLength(6);
+  });
   it("hasActiveFilters", () => {
     expect(hasActiveFilters(emptyFilters)).toBe(false);
     expect(hasActiveFilters(f({ q: "x" }))).toBe(true);

@@ -13,10 +13,9 @@ export function projectCounts(d: AppData, projectId: ID): { total: number; open:
 
 const localDate = (iso: string): ISODate => toISODate(new Date(iso));
 
-/** Open/overdue/doneLast7 cover tasks of active (non-archived) projects. */
+/** Open/overdue/doneLast7 cover tasks of ALL projects, matching the filtered /tasks views the cards link to. */
 export function dashboardKpis(d: AppData, today: ISODate): { open: number; overdue: number; doneLast7: number; activeProjects: number } {
-  const active = new Set(d.projects.filter((p) => p.status === "active").map((p) => p.id));
-  const ts = d.tasks.filter((t) => active.has(t.projectId));
+  const ts = d.tasks;
   const from = addDays(today, -6);
   return {
     open: ts.filter((t) => t.status !== "done").length,
@@ -26,7 +25,7 @@ export function dashboardKpis(d: AppData, today: ISODate): { open: number; overd
       const c = localDate(t.completedAt);
       return c >= from && c <= today;
     }).length,
-    activeProjects: active.size,
+    activeProjects: d.projects.filter((p) => p.status === "active").length,
   };
 }
 

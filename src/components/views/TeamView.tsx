@@ -32,7 +32,7 @@ export function TeamView() {
     const n = d.tasks.filter((t) => t.assigneeId === u.id).length;
     const ok = await ui.confirm({
       title: `Remove ${u.name}?`,
-      message: `${u.name} will be removed from the team and from all projects. ${n} ${n === 1 ? "task" : "tasks"} will be unassigned.`,
+      message: `${u.name} will be removed from the team and from all projects. ${n} ${n === 1 ? "task" : "tasks"} (including completed) will be unassigned.`,
       confirmLabel: "Remove member",
       tone: "danger",
     });

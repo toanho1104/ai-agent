@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Card, EmptyState, PageHeader, Select, Button } from "@/components/ui";
 import { now } from "@/lib/clock";
 import { relativeTime } from "@/lib/dates";
@@ -22,6 +22,7 @@ export function ActivityView() {
   const lookup = useTaskLookup();
   const [project, setProject] = useState("");
   const [group, setGroup] = useState("");
+  const absoluteFmt = useMemo(() => new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }), []);
 
   const types = TYPE_GROUPS.find((g) => g.id === group)?.types;
   const rows = d.activity
@@ -32,7 +33,7 @@ export function ActivityView() {
   const current = now();
   const taskIds = new Set(d.tasks.map((t) => t.id));
   const filtered = project !== "" || group !== "";
-  const absolute = (iso: string) => new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(Date.parse(iso));
+  const absolute = (iso: string) => absoluteFmt.format(Date.parse(iso));
 
   return (
     <div>

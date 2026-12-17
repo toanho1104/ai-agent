@@ -75,7 +75,7 @@ describe("TeamView", () => {
     const n = d.tasks.filter((t) => t.assigneeId === target.id).length;
     renderIt(<TeamView />);
     fireEvent.click(await screen.findByRole("button", { name: `Remove ${target.name}` }));
-    expect(await screen.findByText(new RegExp(`${n} tasks? will be unassigned`))).toBeInTheDocument();
+    expect(await screen.findByText(new RegExp(`${n} tasks? \\(including completed\\) will be unassigned`))).toBeInTheDocument();
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Remove member" })); });
     expect(getData()!.users.some((u) => u.id === target.id)).toBe(false);
     expect(getData()!.tasks.some((t) => t.assigneeId === target.id)).toBe(false);

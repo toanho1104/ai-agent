@@ -56,7 +56,7 @@ export interface Comment { id: ID; taskId: ID; authorId: ID; body: string; creat
 export type ActivityType =
   | "task.created" | "task.updated" | "task.deleted" | "task.status"
   | "project.created" | "project.updated" | "project.archived"
-  | "comment.created" | "member.added" | "member.removed" | "label.changed";
+  | "comment.created" | "member.added" | "member.removed" | "member.updated" | "label.changed";
 export interface Activity { id: ID; type: ActivityType; actorId: ID; projectId: ID | null; taskId: ID | null; message: string; at: ISODateTime }
 
 export interface Notification { id: ID; userId: ID; message: string; href: string; read: boolean; at: ISODateTime }
@@ -64,6 +64,9 @@ export interface Notification { id: ID; userId: ID; message: string; href: strin
 export type Theme = "light" | "dark" | "system";
 export type DateFormat = "dd/MM/yyyy" | "MM/dd/yyyy" | "yyyy-MM-dd";
 export interface Settings { currentUserId: ID; theme: Theme; dateFormat: DateFormat; weekStartsOn: 0 | 1 }
+
+/** A running time-tracking timer (at most one per user). */
+export interface ActiveTimer { userId: ID; taskId: ID; startedAt: ISODateTime }
 
 export interface AppData {
   version: 1;
@@ -75,6 +78,8 @@ export interface AppData {
   activity: Activity[];
   notifications: Notification[];
   settings: Settings;
+  /** Optional so older exports still import. */
+  timers?: ActiveTimer[];
 }
 
 /** The only colors allowed for projects, labels and avatars. */

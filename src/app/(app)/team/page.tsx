@@ -1,5 +1,5 @@
-import { StubView } from "@/components/shell/StubView";
+import { TeamView } from "@/components/team/TeamView";
 
 export default function Page() {
-  return <StubView title="Team" />;
+  return <TeamView />;
 }

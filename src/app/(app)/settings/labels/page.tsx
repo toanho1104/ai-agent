@@ -1,5 +1,5 @@
-import { StubView } from "@/components/shell/StubView";
+import { LabelsView } from "@/components/settings/LabelsView";
 
 export default function Page() {
-  return <StubView title="Labels" />;
+  return <LabelsView />;
 }

@@ -1,5 +1,5 @@
-import { StubView } from "@/components/shell/StubView";
+import { DataView } from "@/components/settings/DataView";
 
 export default function Page() {
-  return <StubView title="Data" />;
+  return <DataView />;
 }

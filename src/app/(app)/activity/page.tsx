@@ -1,5 +1,5 @@
-import { StubView } from "@/components/shell/StubView";
+import { ActivityView } from "@/components/views/ActivityView";
 
 export default function Page() {
-  return <StubView title="Activity" />;
+  return <ActivityView />;
 }

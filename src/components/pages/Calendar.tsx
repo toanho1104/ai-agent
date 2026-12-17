@@ -23,11 +23,12 @@ export function Calendar() {
   const weeks = Math.ceil((offset + new Date(y, m, 0).getDate()) / 7);
   const days = Array.from({ length: weeks * 7 }, (_, i) => addDays(gridStart, i));
   const shift = (n: number) => { const t = y * 12 + (m - 1) + n; setCursor(`${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, "0")}`); setExpanded(null); };
+  const allTasks = data.tasks;
   const byDay = useMemo(() => {
-    const m = new Map<string, typeof data.tasks>();
-    for (const t of data.tasks) if (t.dueDate) m.set(t.dueDate, [...(m.get(t.dueDate) ?? []), t]);
+    const m = new Map<string, typeof allTasks>();
+    for (const t of allTasks) if (t.dueDate) m.set(t.dueDate, [...(m.get(t.dueDate) ?? []), t]);
     return m;
-  }, [data.tasks]);
+  }, [allTasks]);
   const headers = Array.from({ length: 7 }, (_, i) => DAY_NAMES[(ws + i) % 7]!);
   const colorOf = (id: string) => data.projects.find((p) => p.id === id)?.color ?? "#64748b";
   const keyOf = (id: string) => data.projects.find((p) => p.id === id)?.key ?? "";

@@ -75,6 +75,8 @@ export interface AppData {
   activity: Activity[];
   notifications: Notification[];
   settings: Settings;
+  /** Running timers, at most one per user. Survives reload. */
+  timers?: { userId: ID; taskId: ID; startedAt: ISODateTime }[];
 }
 
 /** The only colors allowed for projects, labels and avatars. */

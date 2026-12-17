@@ -104,7 +104,7 @@ export function sortTasks(
   const sign = dir === "asc" ? 1 : -1;
   const proj = (t: Task) => env.projects.find((p) => p.id === t.projectId);
   const assignee = (t: Task) => (t.assigneeId ? env.users.find((u) => u.id === t.assigneeId)?.name ?? null : null);
-  /** Returns null for "missing": always sorted last regardless of direction handled below. */
+  /** Ascending comparison for the non-nullable keys (due/assignee use `nullable` below). */
   const cmp = (a: Task, b: Task): number => {
     switch (key) {
       case "code":
@@ -141,6 +141,7 @@ export function sortTasks(
 }
 
 export function paginate<T>(items: T[], page: number, size: number): { items: T[]; page: number; pageCount: number } {
+  size = Math.max(1, Math.floor(size) || 1);
   const pageCount = Math.max(1, Math.ceil(items.length / size));
   const p = Math.min(Math.max(1, Math.floor(page) || 1), pageCount);
   return { items: items.slice((p - 1) * size, p * size), page: p, pageCount };

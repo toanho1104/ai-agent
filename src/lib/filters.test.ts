@@ -135,4 +135,11 @@ describe("paginate", () => {
     const e = paginate([], 4, 20);
     expect(e).toEqual({ items: [], page: 1, pageCount: 1 });
   });
+  it("guards a non-positive page size", () => {
+    for (const size of [0, -5, NaN]) {
+      const r = paginate(items, 1, size);
+      expect(r.items).toHaveLength(1);
+      expect(r.pageCount).toBe(45);
+    }
+  });
 });

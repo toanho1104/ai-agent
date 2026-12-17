@@ -71,7 +71,11 @@ describe("validateMember", () => {
 });
 
 describe("parseImport", () => {
-  const good = () => JSON.parse(JSON.stringify(createSeedData()));
+  type Rec = Record<string, unknown>;
+  type Rows = [Rec, ...Rec[]];
+  /** A parsed export document, loosely typed so tests can corrupt individual fields. */
+  type Doc = { settings: Rec; users: Rows; projects: Rows; tasks: Rows; labels: Rows; comments: Rows; activity: unknown; notifications: unknown; timers?: unknown } & Rec;
+  const good = (): Doc => JSON.parse(JSON.stringify(createSeedData())) as Doc;
   const fail = (text: string) => {
     const r = parseImport(text);
     expect(r.ok).toBe(false);
@@ -80,8 +84,8 @@ describe("parseImport", () => {
   it("not JSON", () => expect(fail("{bad")[0]).toMatch(/json/i));
   it("wrong version", () => expect(fail(JSON.stringify({ ...good(), version: 2 }))[0]).toMatch(/version/i));
   it("missing tasks", () => {
-    const g = good();
-    delete g.tasks;
+    const { tasks: _omitted, ...g } = good();
+    void _omitted;
     expect(fail(JSON.stringify(g)).join()).toMatch(/tasks/);
   });
   it("unknown project", () => {
@@ -105,7 +109,7 @@ describe("parseImport", () => {
     expect(r.ok && r.data.timers).toHaveLength(1);
   });
   describe("deep shape checks", () => {
-    const bad = (mut: (g: any) => void, re: RegExp) => {
+    const bad = (mut: (g: Doc) => void, re: RegExp) => {
       const g = good();
       mut(g);
       const r = parseImport(JSON.stringify(g));

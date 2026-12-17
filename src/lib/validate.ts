@@ -1,4 +1,4 @@
-import type { AppData, ID, ISODate, Priority, Recurrence, Role, TaskStatus } from "./types";
+import type { AppData, DateFormat, ID, ISODate, Priority, Recurrence, Role, TaskStatus } from "./types";
 import { LABEL_COLORS } from "./types";
 import type { TaskInput } from "./mutations";
 
@@ -7,6 +7,7 @@ export type Errors = Record<string, string>;
 const STATUSES: TaskStatus[] = ["todo", "in_progress", "review", "done"];
 const PRIORITIES: Priority[] = ["low", "medium", "high", "urgent"];
 const RECURRENCES: Recurrence[] = ["none", "daily", "weekly", "monthly"];
+const DATE_FORMATS: DateFormat[] = ["dd/MM/yyyy", "MM/dd/yyyy", "yyyy-MM-dd"];
 const ROLES: Role[] = ["owner", "admin", "member"];
 
 export function isValidISODate(s: unknown): s is ISODate {
@@ -101,11 +102,15 @@ export function parseImport(text: string): ImportResult {
       return [];
     }
     const items: Rec[] = [];
+    const seen = new Set<string>();
     v.forEach((x, i) => {
-      if (isObj(x) && isStr(x.id)) items.push(x);
-      else if (key !== "notifications" && key !== "activity" && key !== "comments") errors.push(`${key}[${i}] is not a valid entry.`);
-      else if (isObj(x)) items.push(x);
-      else errors.push(`${key}[${i}] is not a valid entry.`);
+      if (!isObj(x) || !isStr(x.id)) {
+        errors.push(`${key}[${i}] is not a valid entry (needs an id).`);
+        return;
+      }
+      if (seen.has(x.id)) errors.push(`Duplicate id "${x.id}" in ${key}.`);
+      seen.add(x.id);
+      items.push(x);
     });
     return items;
   };
@@ -122,28 +127,55 @@ export function parseImport(text: string): ImportResult {
   const taskIds = new Set(tasks.map((t) => t.id as string));
   const labelIds = new Set(labels.map((l) => l.id as string));
 
-  for (const u of users) if (!isStr(u.name) || !isStr(u.email) || !ROLES.includes(u.role as Role)) errors.push(`User ${String(u.id)} is missing name, email or role.`);
+  for (const u of users) if (!isStr(u.name) || !isStr(u.email) || !ROLES.includes(u.role as Role) || !isStr(u.color)) errors.push(`User ${String(u.id)} is missing name, email, color or a valid role.`);
+  for (const l of labels) if (!isStr(l.name) || !isStr(l.color)) errors.push(`Label ${String(l.id)} is missing name or color.`);
   for (const p of projects) {
-    if (!isStr(p.name) || !isStr(p.key) || !Array.isArray(p.memberIds)) errors.push(`Project ${String(p.id)} is missing name, key or members.`);
-    else for (const m of p.memberIds) if (!userIds.has(m as string)) errors.push(`Project ${String(p.id)} references unknown member ${String(m)}.`);
+    const id = String(p.id);
+    if (!isStr(p.name) || !isStr(p.key) || !Array.isArray(p.memberIds)) errors.push(`Project ${id} is missing name, key or members.`);
+    else for (const m of p.memberIds) if (!userIds.has(m as string)) errors.push(`Project ${id} references unknown member ${String(m)}.`);
+    if (p.status !== "active" && p.status !== "archived") errors.push(`Project ${id} has an invalid status.`);
+    if (!isStr(p.color)) errors.push(`Project ${id} has an invalid color.`);
+    if (!isStr(p.description) || !isStr(p.createdAt)) errors.push(`Project ${id} is missing description or createdAt.`);
   }
   for (const t of tasks) {
     const id = String(t.id);
-    if (!isStr(t.title) || !STATUSES.includes(t.status as TaskStatus) || !PRIORITIES.includes(t.priority as Priority) || typeof t.number !== "number") {
-      errors.push(`Task ${id} has a missing or invalid title, number, status or priority.`);
-      continue;
-    }
-    if (t.recurrence !== undefined && !RECURRENCES.includes(t.recurrence as Recurrence)) errors.push(`Task ${id} has an invalid recurrence.`);
-    if (!Array.isArray(t.labelIds) || !Array.isArray(t.subtasks) || !Array.isArray(t.timeEntries)) errors.push(`Task ${id} is missing labels, subtasks or time entries.`);
+    if (!isStr(t.title)) errors.push(`Task ${id} has an invalid title.`);
+    if (typeof t.number !== "number") errors.push(`Task ${id} has an invalid number.`);
+    if (typeof t.order !== "number") errors.push(`Task ${id} has an invalid order.`);
+    if (!isStr(t.createdAt) || !isStr(t.updatedAt)) errors.push(`Task ${id} is missing createdAt or updatedAt.`);
+    if (!isStr(t.description)) errors.push(`Task ${id} has an invalid description.`);
+    if (!STATUSES.includes(t.status as TaskStatus)) errors.push(`Task ${id} has an invalid status.`);
+    if (!PRIORITIES.includes(t.priority as Priority)) errors.push(`Task ${id} has an invalid priority.`);
+    if (!RECURRENCES.includes(t.recurrence as Recurrence)) errors.push(`Task ${id} has an invalid recurrence.`);
+    if (t.dueDate != null && !isValidISODate(t.dueDate)) errors.push(`Task ${id} has an invalid due date.`);
+    if (t.completedAt != null && !isStr(t.completedAt)) errors.push(`Task ${id} has an invalid completedAt.`);
+    if (t.estimateHours != null && typeof t.estimateHours !== "number") errors.push(`Task ${id} has an invalid estimate.`);
+    if (!Array.isArray(t.labelIds)) errors.push(`Task ${id} is missing labels.`);
+    else for (const l of t.labelIds) if (!labelIds.has(l as string)) errors.push(`Task ${id} references unknown label "${String(l)}".`);
+    if (!Array.isArray(t.subtasks) || !t.subtasks.every((x) => isObj(x) && isStr(x.id) && isStr(x.title) && typeof x.done === "boolean")) errors.push(`Task ${id} has invalid subtasks.`);
+    if (!Array.isArray(t.timeEntries) || !t.timeEntries.every((x) => isObj(x) && isStr(x.id) && isStr(x.userId) && isStr(x.startedAt) && typeof x.minutes === "number")) errors.push(`Task ${id} has invalid time entries.`);
     if (!isStr(t.projectId) || !projectIds.has(t.projectId)) errors.push(`Task ${id} references unknown project "${String(t.projectId)}".`);
     if (t.assigneeId != null && !userIds.has(t.assigneeId as string)) errors.push(`Task ${id} references unknown assignee "${String(t.assigneeId)}".`);
-    if (Array.isArray(t.labelIds)) for (const l of t.labelIds) if (!labelIds.has(l as string)) errors.push(`Task ${id} references unknown label "${String(l)}".`);
   }
   for (const c of comments) {
-    if (!isStr(c.body) || !taskIds.has(c.taskId as string)) errors.push(`Comment ${String(c.id)} references unknown task "${String(c.taskId)}".`);
+    const id = String(c.id);
+    if (!isStr(c.body) || !isStr(c.createdAt) || !isStr(c.authorId)) errors.push(`Comment ${id} has an invalid body, author or date.`);
+    if (!taskIds.has(c.taskId as string)) errors.push(`Comment ${id} references unknown task "${String(c.taskId)}".`);
+  }
+  for (const a of activity) {
+    if (!isStr(a.type) || !isStr(a.actorId) || !isStr(a.message) || !isStr(a.at)) errors.push(`Activity entry ${String(a.id)} has an invalid shape.`);
+  }
+  for (const n of notifications) {
+    if (!isStr(n.userId) || !isStr(n.message) || !isStr(n.href) || typeof n.read !== "boolean" || !isStr(n.at)) errors.push(`Notification ${String(n.id)} has an invalid shape.`);
   }
   const s = raw.settings;
-  if (!isObj(s) || !isStr(s.currentUserId) || !userIds.has(s.currentUserId)) errors.push("Settings are missing or the current user does not exist.");
+  if (!isObj(s)) errors.push("Settings are missing.");
+  else {
+    if (!isStr(s.currentUserId) || !userIds.has(s.currentUserId)) errors.push("Settings: the current user does not exist.");
+    if (!["light", "dark", "system"].includes(s.theme as string)) errors.push("Settings: invalid theme.");
+    if (!DATE_FORMATS.includes(s.dateFormat as DateFormat)) errors.push("Settings: invalid dateFormat.");
+    if (s.weekStartsOn !== 0 && s.weekStartsOn !== 1) errors.push("Settings: invalid weekStartsOn (expected 0 or 1).");
+  }
   if (users.length === 0) errors.push("The file contains no users.");
   let timers: AppData["timers"];
   if (raw.timers !== undefined) {

@@ -4,7 +4,7 @@ import { extractMentions } from "./mentions";
 import { buildRecurringCopy } from "./recurrence";
 import type {
   Activity, ActivityType, AppData, Comment, ID, ISODate, Label, Notification, Priority, Project,
-  Recurrence, Role, Settings, Subtask, Task, TaskStatus, TimeEntry, User,
+  Recurrence, Role, RunningTimer, Settings, Subtask, Task, TaskStatus, TimeEntry, User,
 } from "./types";
 import { LABEL_COLORS } from "./types";
 import { validateLabelName, validateMember, validateProjectInput, validateTaskInput } from "./validate";
@@ -184,11 +184,30 @@ export function moveTask(d: AppData, id: ID, status: TaskStatus, index: number, 
   return { ...next, tasks };
 }
 
-export type RemovedTask = { task: Task; comments: Comment[]; index?: number };
+export type RemovedTask = {
+  task: Task;
+  comments: Comment[];
+  /** Original positions (in `data.comments`, ascending) of `comments`. */
+  commentIndexes?: number[];
+  /** Original position in `data.tasks`. */
+  index?: number;
+  /** Running timers dropped with the task, with their original positions. */
+  timers?: Array<{ timer: RunningTimer; index: number }>;
+};
+export type RemovedComment = Comment & { index?: number };
+
+function insertAt<T>(list: T[], item: T, index: number | undefined): T[] {
+  const at = index === undefined ? list.length : Math.max(0, Math.min(index, list.length));
+  return [...list.slice(0, at), item, ...list.slice(at)];
+}
 
 export function deleteTask(d: AppData, id: ID, ctx: Ctx): { data: AppData; removed: RemovedTask } {
   const task = getTask(d, id);
-  const comments = d.comments.filter((c) => c.taskId === id);
+  const commentIndexes: number[] = [];
+  d.comments.forEach((c, i) => { if (c.taskId === id) commentIndexes.push(i); });
+  const comments = commentIndexes.map((i) => d.comments[i]!);
+  const timers: Array<{ timer: RunningTimer; index: number }> = [];
+  (d.timers ?? []).forEach((timer, index) => { if (timer.taskId === id) timers.push({ timer, index }); });
   const data: AppData = {
     ...d,
     tasks: d.tasks.filter((t) => t.id !== id),
@@ -199,19 +218,26 @@ export function deleteTask(d: AppData, id: ID, ctx: Ctx): { data: AppData; remov
     ],
     ...(d.timers ? { timers: d.timers.filter((t) => t.taskId !== id) } : {}),
   };
-  return { data, removed: { task, comments, index: d.tasks.findIndex((t) => t.id === id) } };
-}
-
-function insertByCreatedAt(list: Comment[], c: Comment): Comment[] {
-  const at = list.findIndex((x) => x.createdAt > c.createdAt);
-  return at === -1 ? [...list, c] : [...list.slice(0, at), c, ...list.slice(at)];
+  return { data, removed: { task, comments, commentIndexes, index: d.tasks.findIndex((t) => t.id === id), timers } };
 }
 
 export function restoreTask(d: AppData, removed: RemovedTask): AppData {
   if (d.tasks.some((t) => t.id === removed.task.id)) return d;
-  const at = removed.index === undefined ? d.tasks.length : Math.max(0, Math.min(removed.index, d.tasks.length));
-  const comments = removed.comments.reduce((acc, c) => (acc.some((x) => x.id === c.id) ? acc : insertByCreatedAt(acc, c)), d.comments);
-  return { ...d, tasks: [...d.tasks.slice(0, at), removed.task, ...d.tasks.slice(at)], comments };
+  let comments = d.comments;
+  removed.comments.forEach((c, i) => {
+    if (!comments.some((x) => x.id === c.id)) comments = insertAt(comments, c, removed.commentIndexes?.[i]);
+  });
+  let timers = d.timers;
+  for (const { timer, index } of removed.timers ?? []) {
+    const cur = timers ?? [];
+    if (!cur.some((t) => t.userId === timer.userId)) timers = insertAt(cur, timer, index);
+  }
+  return {
+    ...d,
+    tasks: insertAt(d.tasks, removed.task, removed.index),
+    comments,
+    ...(timers ? { timers } : {}),
+  };
 }
 
 // ---------- subtasks ----------
@@ -269,8 +295,9 @@ export function addComment(d: AppData, taskId: ID, body: string, ctx: Ctx): AppD
   if (!text) throw new Error("Comment can't be empty");
   const who = actorName(d, ctx.actorId);
   const code = codeOf(d, task);
+  const project = d.projects.find((p) => p.id === task.projectId);
   const comment: Comment = { id: newId("c"), taskId, authorId: ctx.actorId, body: text, createdAt: ctx.now.toISOString() };
-  const mentioned = extractMentions(text, d.users).filter((id) => id !== ctx.actorId);
+  const mentioned = extractMentions(text, d.users.filter((u) => project?.memberIds.includes(u.id))).filter((id) => id !== ctx.actorId);
   return {
     ...d,
     comments: [...d.comments, comment],
@@ -281,15 +308,16 @@ export function addComment(d: AppData, taskId: ID, body: string, ctx: Ctx): AppD
     ],
   };
 }
-export function deleteComment(d: AppData, id: ID, _ctx: Ctx): { data: AppData; removed: Comment } {
+export function deleteComment(d: AppData, id: ID, _ctx: Ctx): { data: AppData; removed: RemovedComment } {
   void _ctx;
-  const removed = d.comments.find((c) => c.id === id);
-  if (!removed) throw new Error("Comment not found");
-  return { data: { ...d, comments: d.comments.filter((c) => c.id !== id) }, removed };
+  const index = d.comments.findIndex((c) => c.id === id);
+  if (index === -1) throw new Error("Comment not found");
+  return { data: { ...d, comments: d.comments.filter((c) => c.id !== id) }, removed: { ...d.comments[index]!, index } };
 }
-export function restoreComment(d: AppData, comment: Comment): AppData {
-  if (d.comments.some((c) => c.id === comment.id)) return d;
-  return { ...d, comments: insertByCreatedAt(d.comments, comment) };
+export function restoreComment(d: AppData, removed: RemovedComment): AppData {
+  if (d.comments.some((c) => c.id === removed.id)) return d;
+  const { index, ...comment } = removed;
+  return { ...d, comments: insertAt(d.comments, comment, index) };
 }
 
 // ---------- time ----------
@@ -352,7 +380,8 @@ export function createProject(d: AppData, input: ProjectFields, ctx: Ctx): { dat
 export function updateProject(d: AppData, id: ID, patch: Partial<ProjectFields>, ctx: Ctx): AppData {
   const old = d.projects.find((p) => p.id === id);
   if (!old) throw new Error("Project not found");
-  const merged: Project = { ...old, ...patch, name: (patch.name ?? old.name).trim() };
+  const defined = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined)) as Partial<ProjectFields>;
+  const merged: Project = { ...old, ...defined, name: (defined.name ?? old.name).trim() };
   const err = firstError(validateProjectInput(d, merged, id));
   if (err) throw new Error(err);
   const removed = old.memberIds.filter((m) => !merged.memberIds.includes(m));
@@ -373,7 +402,7 @@ export function setProjectArchived(d: AppData, id: ID, archived: boolean, ctx: C
   return {
     ...d,
     projects: d.projects.map((p) => (p.id === id ? { ...p, status: archived ? "archived" : "active" } : p)),
-    activity: [...d.activity, mkActivity(d, ctx, "project.archived", msg, id, null)],
+    activity: [...d.activity, mkActivity(d, ctx, archived ? "project.archived" : "project.updated", msg, id, null)],
   };
 }
 

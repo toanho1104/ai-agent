@@ -104,4 +104,46 @@ describe("parseImport", () => {
     const r = parseImport(JSON.stringify(g));
     expect(r.ok && r.data.timers).toHaveLength(1);
   });
+  describe("deep shape checks", () => {
+    const bad = (mut: (g: any) => void, re: RegExp) => {
+      const g = good();
+      mut(g);
+      const r = parseImport(JSON.stringify(g));
+      expect(r.ok).toBe(false);
+      expect(r.ok ? "" : r.errors.join("\n")).toMatch(re);
+    };
+    it("settings", () => {
+      bad((g) => (g.settings.theme = "neon"), /theme/);
+      bad((g) => (g.settings.dateFormat = "dd-MM"), /dateFormat/);
+      bad((g) => (g.settings.weekStartsOn = 2), /weekStartsOn/);
+      bad((g) => (g.settings.currentUserId = "ghost"), /current user/i);
+    });
+    it("project", () => {
+      bad((g) => (g.projects[0].status = "weird"), /status/);
+      bad((g) => (g.projects[0].color = 5), /color/);
+    });
+    it("task fields", () => {
+      bad((g) => (g.tasks[0].order = "1"), /order/);
+      bad((g) => delete g.tasks[0].createdAt, /createdAt/);
+      bad((g) => (g.tasks[0].description = null), /description/);
+      bad((g) => (g.tasks[0].status = "x"), /status/);
+      bad((g) => (g.tasks[0].priority = "x"), /priority/);
+      bad((g) => (g.tasks[0].recurrence = "yearly"), /recurrence/);
+      bad((g) => delete g.tasks[0].recurrence, /recurrence/);
+      bad((g) => (g.tasks[0].subtasks = [{ id: "s", title: 1, done: false }]), /subtask/i);
+      bad((g) => (g.tasks[0].timeEntries = [{ id: "e", userId: "u1", startedAt: "x", minutes: "5" }]), /time entr/i);
+    });
+    it("duplicate ids", () => {
+      bad((g) => g.users.push({ ...g.users[0] }), /duplicate/i);
+      bad((g) => g.projects.push({ ...g.projects[0] }), /duplicate/i);
+      bad((g) => g.tasks.push({ ...g.tasks[0] }), /duplicate/i);
+      bad((g) => g.labels.push({ ...g.labels[0] }), /duplicate/i);
+      bad((g) => g.comments.push({ ...g.comments[0] }), /duplicate/i);
+    });
+    it("activity and notifications", () => {
+      bad((g) => (g.activity = {}), /activity/);
+      bad((g) => (g.notifications = [{ id: "n", userId: "u1" }]), /notification/i);
+      bad((g) => (g.activity = [{ id: "a", message: 3 }]), /activity/i);
+    });
+  });
 });

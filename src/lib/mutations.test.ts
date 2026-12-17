@@ -338,3 +338,55 @@ describe("misc", () => {
     expect(d.users[0]!.name).toBe("Linh Tran");
   });
 });
+
+describe("review fixes", () => {
+  it("mentions only notify members of the task's project", () => {
+    const d = seed();
+    // u4 (Bao) is not in WEB (p1); u3 (An) is.
+    const x = m.addComment(d, "t3", "ping @Bao and @An", ctx("u2"));
+    const added = x.notifications.filter((n) => !d.notifications.includes(n));
+    expect(added.map((n) => n.userId)).toEqual(["u3"]);
+  });
+  it("deleteTask/restoreTask restores comment positions and timers exactly", () => {
+    let d = seed();
+    d = m.addComment(d, "t1", "first", ctx("u1", new Date("2026-12-17T09:00:00.000Z")));
+    d = m.addComment(d, "t3", "later", ctx("u2", new Date("2026-12-17T09:01:00.000Z")));
+    d = m.addComment(d, "t3", "latest", ctx("u1", new Date("2026-12-10T09:01:00.000Z"))); // out-of-order createdAt
+    d = m.startTimer(d, "t2", ctx("u4"));
+    d = m.startTimer(d, "t3", ctx("u2"));
+    d = m.startTimer(d, "t5", ctx("u3"));
+    const { data, removed } = m.deleteTask(d, "t3", ctx("u1"));
+    expect(data.timers!.map((t) => t.userId)).toEqual(["u4", "u3"]);
+    const back = m.restoreTask(data, removed);
+    expect(back.tasks).toEqual(d.tasks);
+    expect(back.comments).toEqual(d.comments);
+    expect(back.timers).toEqual(d.timers);
+  });
+  it("deleteTask without timers does not add a timers key", () => {
+    const d = seed();
+    const { data, removed } = m.deleteTask(d, "t3", ctx("u1"));
+    expect("timers" in m.restoreTask(data, removed)).toBe(false);
+  });
+  it("restoreComment uses stored index even when createdAt is out of order", () => {
+    let d = seed();
+    d = m.addComment(d, "t3", "old", ctx("u1", new Date("2026-01-01T00:00:00.000Z")));
+    const id = d.comments.at(-1)!.id;
+    const del = m.deleteComment(d, id, ctx("u1"));
+    expect(m.restoreComment(del.data, del.removed).comments).toEqual(d.comments);
+    const mid = m.deleteComment(d, "c2", ctx("u1"));
+    expect(mid.removed.index).toBe(1);
+    expect(m.restoreComment(mid.data, mid.removed).comments).toEqual(d.comments);
+    expect(m.restoreComment(d, mid.removed)).toBe(d);
+  });
+  it("unarchive logs project.updated; archive logs project.archived", () => {
+    const d = seed();
+    const un = m.setProjectArchived(d, "p4", false, ctx("u1"));
+    expect(lastActivity(un)).toMatchObject({ type: "project.updated" });
+    expect(lastActivity(un).message).toMatch(/unarchived/);
+    expect(lastActivity(m.setProjectArchived(d, "p1", true, ctx("u1"))).type).toBe("project.archived");
+  });
+  it("updateProject ignores explicit undefined values", () => {
+    const x = m.updateProject(seed(), "p1", { name: undefined, memberIds: undefined, description: "d" }, ctx("u1"));
+    expect(x.projects[0]).toMatchObject({ name: "Website Redesign", memberIds: ["u1", "u2", "u3", "u5"], description: "d" });
+  });
+});

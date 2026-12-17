@@ -87,15 +87,15 @@ export function useActions() {
         } catch (e) { fail(e); }
       },
       // subtasks
-      addSubtask(taskId: ID, title: string) { return apply((d) => m.addSubtask(d, taskId, title)); },
-      renameSubtask(taskId: ID, subId: ID, title: string) { return apply((d) => m.renameSubtask(d, taskId, subId, title)); },
-      toggleSubtask(taskId: ID, subId: ID) { return apply((d) => m.toggleSubtask(d, taskId, subId)); },
-      moveSubtask(taskId: ID, subId: ID, dir: -1 | 1) { return apply((d) => m.moveSubtask(d, taskId, subId, dir)); },
+      addSubtask(taskId: ID, title: string) { return apply((d, c) => m.addSubtask(d, taskId, title, c)); },
+      renameSubtask(taskId: ID, subId: ID, title: string) { return apply((d, c) => m.renameSubtask(d, taskId, subId, title, c)); },
+      toggleSubtask(taskId: ID, subId: ID) { return apply((d, c) => m.toggleSubtask(d, taskId, subId, c)); },
+      moveSubtask(taskId: ID, subId: ID, dir: -1 | 1) { return apply((d, c) => m.moveSubtask(d, taskId, subId, dir, c)); },
       deleteSubtask(taskId: ID, subId: ID) {
         try {
           const d = getData();
           if (!d) return;
-          const r = m.deleteSubtask(d, taskId, subId);
+          const r = m.deleteSubtask(d, taskId, subId, ctxOf(d));
           dispatch(() => r.data);
           undoToast("Subtask deleted", (x) => m.restoreSubtask(x, taskId, r.removed));
         } catch (e) { fail(e); }
@@ -118,7 +118,7 @@ export function useActions() {
       startTimer(taskId: ID) { return apply((d, c) => m.startTimer(d, taskId, c)); },
       stopTimer(userId: ID) { return apply((d, c) => m.stopTimer(d, userId, c)); },
       addTimeEntry(taskId: ID, e: { minutes: number; date: ISODate; note?: string; userId: ID }) {
-        return apply((d) => m.addTimeEntry(d, taskId, e));
+        return apply((d, c) => m.addTimeEntry(d, taskId, e, c));
       },
       // projects
       createProject(input: ProjectFields): Project {
@@ -142,7 +142,7 @@ export function useActions() {
       markNotificationRead(id: ID) { return apply((d) => m.markNotificationRead(d, id)); },
       markAllRead(userId: ID) { return apply((d) => m.markAllRead(d, userId)); },
       updateSettings(patch: Partial<Settings>) { return apply((d) => m.updateSettings(d, patch)); },
-      updateUser(id: ID, patch: Partial<Pick<User, "name" | "color">>) { return apply((d) => m.updateUser(d, id, patch)); },
+      updateUser(id: ID, patch: Partial<Pick<User, "name" | "color">>) { return apply((d, c) => m.updateUser(d, id, patch, c)); },
       // data
       importData(d: AppData) {
         replaceData(d);

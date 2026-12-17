@@ -160,7 +160,7 @@ describe("delete / restore", () => {
   it("subtask round-trips", () => {
     const d = seed();
     const t = d.tasks.find((t) => t.subtasks.length === 3)!;
-    const { data, removed } = m.deleteSubtask(d, t.id, t.subtasks[1]!.id);
+    const { data, removed } = m.deleteSubtask(d, t.id, t.subtasks[1]!.id, ctx("u1"));
     expect(task(data, t.id).subtasks).toHaveLength(2);
     expect(removed.index).toBe(1);
     expect(m.restoreSubtask(data, t.id, removed).tasks).toEqual(d.tasks);
@@ -176,24 +176,24 @@ describe("delete / restore", () => {
 describe("subtasks", () => {
   it("add, rename, toggle, move", () => {
     let d = seed();
-    d = m.addSubtask(d, "t2", "One");
-    d = m.addSubtask(d, "t2", "Two");
+    d = m.addSubtask(d, "t2", "One", ctx("u1"));
+    d = m.addSubtask(d, "t2", "Two", ctx("u1"));
     const subs = () => task(d, "t2").subtasks;
     expect(subs().map((s) => s.title)).toEqual(["One", "Two"]);
     expect(subs()[0]!.done).toBe(false);
-    d = m.renameSubtask(d, "t2", subs()[0]!.id, "Uno");
-    d = m.toggleSubtask(d, "t2", subs()[1]!.id);
+    d = m.renameSubtask(d, "t2", subs()[0]!.id, "Uno", ctx("u1"));
+    d = m.toggleSubtask(d, "t2", subs()[1]!.id, ctx("u1"));
     expect(subs()[1]!.done).toBe(true);
-    d = m.moveSubtask(d, "t2", subs()[1]!.id, -1);
+    d = m.moveSubtask(d, "t2", subs()[1]!.id, -1, ctx("u1"));
     expect(subs().map((s) => s.title)).toEqual(["Two", "Uno"]);
-    d = m.moveSubtask(d, "t2", subs()[0]!.id, -1);
+    d = m.moveSubtask(d, "t2", subs()[0]!.id, -1, ctx("u1"));
     expect(subs().map((s) => s.title)).toEqual(["Two", "Uno"]);
   });
   it("addSubtask rejects empty title and is immutable", () => {
     const d = seed();
     const copy = structuredClone(d);
-    expect(() => m.addSubtask(d, "t2", "  ")).toThrow();
-    m.addSubtask(d, "t2", "x");
+    expect(() => m.addSubtask(d, "t2", "  ", ctx("u1"))).toThrow();
+    m.addSubtask(d, "t2", "x", ctx("u1"));
     expect(d).toEqual(copy);
   });
 });
@@ -239,11 +239,11 @@ describe("timers", () => {
   });
   it("addTimeEntry appends, rejects bad minutes", () => {
     const d = seed();
-    const x = m.addTimeEntry(d, "t1", { minutes: 90, date: "2026-12-16", note: "pairing", userId: "u1" });
+    const x = m.addTimeEntry(d, "t1", { minutes: 90, date: "2026-12-16", note: "pairing", userId: "u1" }, ctx("u1"));
     const e = task(x, "t1").timeEntries.at(-1)!;
     expect(e).toMatchObject({ minutes: 90, note: "pairing", userId: "u1" });
     expect(e.startedAt.startsWith("2026-12-16")).toBe(true);
-    expect(() => m.addTimeEntry(d, "t1", { minutes: 0, date: "2026-12-16", userId: "u1" })).toThrow();
+    expect(() => m.addTimeEntry(d, "t1", { minutes: 0, date: "2026-12-16", userId: "u1" }, ctx("u1"))).toThrow();
   });
 });
 
@@ -334,7 +334,7 @@ describe("misc", () => {
     expect(m.markNotificationRead(d, "n1").notifications[0]!.read).toBe(true);
     expect(m.markAllRead(d, "u1").notifications.every((n) => n.read)).toBe(true);
     expect(m.updateSettings(d, { theme: "dark" }).settings.theme).toBe("dark");
-    expect(m.updateUser(d, "u1", { name: "L T" }).users[0]!.name).toBe("L T");
+    expect(m.updateUser(d, "u1", { name: "L T" }, ctx("u1")).users[0]!.name).toBe("L T");
     expect(d.users[0]!.name).toBe("Linh Tran");
   });
 });
@@ -388,5 +388,115 @@ describe("review fixes", () => {
   it("updateProject ignores explicit undefined values", () => {
     const x = m.updateProject(seed(), "p1", { name: undefined, memberIds: undefined, description: "d" }, ctx("u1"));
     expect(x.projects[0]).toMatchObject({ name: "Website Redesign", memberIds: ["u1", "u2", "u3", "u5"], description: "d" });
+  });
+});
+
+describe("archived projects are read-only at the data layer", () => {
+  const arch = (d: AppData) => d.tasks.find((t) => t.projectId === "p4")!;
+  const MSG = /archived and read-only/;
+  it("rejects every task/subtask/comment/time write and timer start", () => {
+    let d = seed();
+    const t = arch(d);
+    d = m.addComment({ ...d, projects: d.projects.map((p) => (p.id === "p4" ? { ...p, status: "active" as const } : p)) }, t.id, "hello", ctx("u1"));
+    d = { ...d, projects: d.projects.map((p) => (p.id === "p4" ? { ...p, status: "archived" as const } : p)) };
+    const cid = d.comments.find((c) => c.taskId === t.id)!.id;
+    const sub = t.subtasks[0]!.id;
+    expect(() => m.updateTask(d, t.id, { title: "x" }, ctx("u1"))).toThrow(MSG);
+    expect(() => m.moveTask(d, t.id, "todo", 0, ctx("u1"))).toThrow(MSG);
+    expect(() => m.moveTask(d, t.id, t.status, 0, ctx("u1"))).toThrow(MSG);
+    expect(() => m.deleteTask(d, t.id, ctx("u1"))).toThrow(MSG);
+    expect(() => m.addSubtask(d, t.id, "x", ctx("u1"))).toThrow(MSG);
+    expect(() => m.renameSubtask(d, t.id, sub, "x", ctx("u1"))).toThrow(MSG);
+    expect(() => m.toggleSubtask(d, t.id, sub, ctx("u1"))).toThrow(MSG);
+    expect(() => m.moveSubtask(d, t.id, sub, 1, ctx("u1"))).toThrow(MSG);
+    expect(() => m.deleteSubtask(d, t.id, sub, ctx("u1"))).toThrow(MSG);
+    expect(() => m.addComment(d, t.id, "x", ctx("u1"))).toThrow(MSG);
+    expect(() => m.deleteComment(d, cid, ctx("u1"))).toThrow(MSG);
+    expect(() => m.addTimeEntry(d, t.id, { minutes: 5, date: "2026-12-16", userId: "u1" }, ctx("u1"))).toThrow(MSG);
+    expect(() => m.startTimer(d, t.id, ctx("u1"))).toThrow(MSG);
+  });
+  it("restore functions and stopTimer still work", () => {
+    let d = seed();
+    const t = arch(d);
+    d = { ...d, timers: [{ userId: "u1", taskId: t.id, startedAt: NOW.toISOString() }] };
+    const stopped = m.stopTimer(d, "u1", ctx("u1", new Date(NOW.getTime() + 120000)));
+    expect(stopped.timers).toEqual([]);
+    expect(task(stopped, t.id).timeEntries.at(-1)!.minutes).toBe(2);
+    const sub = { subtask: t.subtasks[0]!, index: 0 };
+    expect(() => m.restoreSubtask(d, t.id, sub)).not.toThrow();
+  });
+  it("a recurring task in an archived project never spawns a copy", () => {
+    const d = seed();
+    const t = arch(d);
+    const dd = { ...d, tasks: d.tasks.map((x) => (x.id === t.id ? { ...x, status: "todo" as const, recurrence: "weekly" as const } : x)) };
+    expect(() => m.updateTask(dd, t.id, { status: "done" }, ctx("u1"))).toThrow(MSG);
+    expect(dd.tasks.length).toBe(d.tasks.length);
+  });
+});
+
+describe("updateTask assignee membership", () => {
+  it("rejects a non-member assignee, allows members and null", () => {
+    const d = seed(); // u4 is not in WEB (p1)
+    expect(() => m.updateTask(d, "t3", { assigneeId: "u4" }, ctx("u1"))).toThrow(/member/i);
+    expect(task(m.updateTask(d, "t3", { assigneeId: "u3" }, ctx("u1")), "t3").assigneeId).toBe("u3");
+    expect(task(m.updateTask(d, "t3", { assigneeId: null }, ctx("u1")), "t3").assigneeId).toBeNull();
+  });
+});
+
+describe("activity coverage", () => {
+  it("subtask changes log task.updated and bump updatedAt", () => {
+    let d = seed();
+    const t0 = d.tasks.find((t) => t.subtasks.length === 3)!;
+    const code = `${d.projects.find((p) => p.id === t0.projectId)!.key}-${t0.number}`;
+    const c = ctx("u1");
+    const check = (x: AppData, msg: RegExp) => {
+      expect(lastActivity(x)).toMatchObject({ type: "task.updated", taskId: t0.id, actorId: "u1" });
+      expect(lastActivity(x).message).toMatch(msg);
+      expect(task(x, t0.id).updatedAt).toBe(NOW.toISOString());
+    };
+    d = m.addSubtask(d, t0.id, "Fresh", c);
+    check(d, new RegExp(`Linh Tran added subtask 'Fresh' on ${code}`));
+    d = m.renameSubtask(d, t0.id, t0.subtasks[0]!.id, "Drafty", c);
+    check(d, new RegExp(`Linh Tran renamed subtask 'Draft' to 'Drafty' on ${code}`));
+    d = m.toggleSubtask(d, t0.id, t0.subtasks[1]!.id, c);
+    expect(lastActivity(d).message).toMatch(new RegExp(`Linh Tran (completed|reopened) subtask 'Review' on ${code}`));
+    d = m.moveSubtask(d, t0.id, t0.subtasks[1]!.id, 1, c);
+    check(d, new RegExp(`Linh Tran reordered subtasks on ${code}`));
+    d = m.deleteSubtask(d, t0.id, t0.subtasks[2]!.id, c).data;
+    check(d, new RegExp(`Linh Tran deleted subtask 'Ship' on ${code}`));
+  });
+  it("completing a subtask reads naturally", () => {
+    const d = seed();
+    const t0 = d.tasks.find((t) => t.subtasks.some((s) => !s.done))!;
+    const s0 = t0.subtasks.find((s) => !s.done)!;
+    expect(lastActivity(m.toggleSubtask(d, t0.id, s0.id, ctx("u1"))).message).toMatch(/Linh Tran completed subtask '.+' on [A-Z]+-\d+/);
+  });
+  it("a no-op subtask move logs nothing", () => {
+    const d = seed();
+    const t0 = d.tasks.find((t) => t.subtasks.length === 3)!;
+    expect(m.moveSubtask(d, t0.id, t0.subtasks[0]!.id, -1, ctx("u1"))).toBe(d);
+  });
+  it("comment delete logs comment.deleted", () => {
+    const x = m.deleteComment(seed(), "c1", ctx("u2")).data;
+    expect(lastActivity(x)).toMatchObject({ type: "comment.deleted", taskId: "t3", message: "Minh Nguyen deleted a comment on WEB-3" });
+  });
+  it("time entries and timer stop log task.updated", () => {
+    const d = seed();
+    const a = m.addTimeEntry(d, "t3", { minutes: 90, date: "2026-12-16", userId: "u1" }, ctx("u1"));
+    expect(lastActivity(a)).toMatchObject({ type: "task.updated", message: "Linh Tran logged 1h 30m on WEB-3" });
+    expect(task(a, "t3").updatedAt).toBe(NOW.toISOString());
+    const s = m.stopTimer(m.startTimer(d, "t3", ctx("u1")), "u1", ctx("u1", new Date(NOW.getTime() + 25 * 60000)));
+    expect(lastActivity(s)).toMatchObject({ type: "task.updated", message: "Linh Tran logged 25m on WEB-3" });
+  });
+  it("role changes and profile edits are logged as member.updated", () => {
+    const r = m.setMemberRole(seed(), "u3", "admin", ctx("u1"));
+    expect(lastActivity(r)).toMatchObject({ type: "member.updated" });
+    expect(lastActivity(r).message).toBe(`Linh Tran changed ${seed().users.find((u) => u.id === "u3")!.name}'s role to Admin`);
+    const n = m.updateUser(seed(), "u1", { name: "L T" }, ctx("u1"));
+    expect(lastActivity(n)).toMatchObject({ type: "member.updated", message: "Linh Tran changed their name to L T" });
+    const col = m.updateUser(seed(), "u1", { color: "#ef4444" }, ctx("u1"));
+    expect(lastActivity(col)).toMatchObject({ type: "member.updated", message: "Linh Tran changed their profile colour" });
+    const same = seed();
+    expect(m.updateUser(same, "u1", { name: "Linh Tran" }, ctx("u1"))).toBe(same);
   });
 });

@@ -73,6 +73,29 @@ function renumberColumn(tasks: Task[], projectId: ID, status: TaskStatus): Task[
     .map(({ t }) => t.id);
   return tasks.map((t) => (ids.includes(t.id) ? { ...t, order: ids.indexOf(t.id) } : t));
 }
+/** Archived projects are read-only: every task, subtask, comment and time write goes through this. */
+function assertWritable(d: AppData, projectId: ID): void {
+  if (d.projects.find((p) => p.id === projectId)?.status === "archived") throw new Error("Project is archived and read-only");
+}
+function fmtMinutes(min: number): string {
+  const h = Math.floor(min / 60);
+  const r = min % 60;
+  return h && r ? `${h}h ${r}m` : h ? `${h}h` : `${r}m`;
+}
+/** Applies `fn` to a task's subtasks/time entries, bumps updatedAt and logs a task.updated entry. */
+function touchTask(d: AppData, taskId: ID, ctx: Ctx, message: (who: string, code: string, t: Task) => string, fn: (t: Task) => Task): AppData {
+  const old = getTask(d, taskId);
+  assertWritable(d, old.projectId);
+  const next = fn(old);
+  if (next === old) return d;
+  const msg = message(actorName(d, ctx.actorId), codeOf(d, old), old);
+  return {
+    ...d,
+    tasks: d.tasks.map((t) => (t.id === taskId ? { ...next, updatedAt: ctx.now.toISOString() } : t)),
+    activity: [...d.activity, mkActivity(d, ctx, "task.updated", msg, old.projectId, taskId)],
+  };
+}
+
 function requireManager(d: AppData, ctx: Ctx): void {
   const actor = d.users.find((u) => u.id === ctx.actorId);
   if (!actor || !canManageMembers(actor)) throw new Error("Only owners and admins can manage members");
@@ -126,6 +149,7 @@ export function createTask(d: AppData, input: TaskInput, ctx: Ctx): { data: AppD
 
 export function updateTask(d: AppData, id: ID, patch: TaskPatch, ctx: Ctx): AppData {
   const old = getTask(d, id);
+  assertWritable(d, old.projectId);
   const nowIso = ctx.now.toISOString();
   const changed = (Object.keys(patch) as Array<keyof TaskPatch>).filter((k) => {
     const a = old[k];
@@ -133,6 +157,10 @@ export function updateTask(d: AppData, id: ID, patch: TaskPatch, ctx: Ctx): AppD
     return b !== undefined && JSON.stringify(a) !== JSON.stringify(b);
   });
   if (changed.length === 0) return d;
+  if (changed.includes("assigneeId") && patch.assigneeId) {
+    const project = d.projects.find((p) => p.id === old.projectId);
+    if (!project?.memberIds.includes(patch.assigneeId)) throw new Error("Assignee must be a member of the project");
+  }
 
   const statusChanged = changed.includes("status");
   const updated: Task = { ...old, ...patch, labelIds: patch.labelIds ? [...patch.labelIds] : old.labelIds, updatedAt: nowIso };
@@ -156,6 +184,7 @@ export function updateTask(d: AppData, id: ID, patch: TaskPatch, ctx: Ctx): AppD
     notifications.push(mkNotification(updated.assigneeId, `${who} assigned you ${code}`, `/tasks/${id}`, ctx));
   }
   if (statusChanged && updated.status === "done" && updated.recurrence !== "none") {
+    assertWritable(d, old.projectId);
     const copy = buildRecurringCopy(updated, {
       id: newId("t"),
       number: nextNumber(tasks, old.projectId),
@@ -171,6 +200,7 @@ export function updateTask(d: AppData, id: ID, patch: TaskPatch, ctx: Ctx): AppD
 
 export function moveTask(d: AppData, id: ID, status: TaskStatus, index: number, ctx: Ctx): AppData {
   const old = getTask(d, id);
+  assertWritable(d, old.projectId);
   const from = old.status;
   const next = from === status ? d : updateTask(d, id, { status }, ctx);
   const moved = getTask(next, id);
@@ -203,6 +233,7 @@ function insertAt<T>(list: T[], item: T, index: number | undefined): T[] {
 
 export function deleteTask(d: AppData, id: ID, ctx: Ctx): { data: AppData; removed: RemovedTask } {
   const task = getTask(d, id);
+  assertWritable(d, task.projectId);
   const commentIndexes: number[] = [];
   d.comments.forEach((c, i) => { if (c.taskId === id) commentIndexes.push(i); });
   const comments = commentIndexes.map((i) => d.comments[i]!);
@@ -242,48 +273,53 @@ export function restoreTask(d: AppData, removed: RemovedTask): AppData {
 
 // ---------- subtasks ----------
 
-function mapSubtasks(d: AppData, taskId: ID, fn: (s: Subtask[]) => Subtask[]): AppData {
-  return mapTask(d, taskId, (t) => ({ ...t, subtasks: fn(t.subtasks) }));
-}
 function cleanTitle(title: string): string {
   const t = title.trim();
   if (!t) throw new Error("Title is required");
   return t;
 }
+const subtaskTitle = (t: Task, subId: ID): string => t.subtasks.find((x) => x.id === subId)?.title ?? "";
 
-export function addSubtask(d: AppData, taskId: ID, title: string): AppData {
+export function addSubtask(d: AppData, taskId: ID, title: string, ctx: Ctx): AppData {
   const t = cleanTitle(title);
-  return mapSubtasks(d, taskId, (s) => [...s, { id: newId("s"), title: t, done: false }]);
+  return touchTask(d, taskId, ctx, (who, code) => `${who} added subtask '${t}' on ${code}`, (task) => ({ ...task, subtasks: [...task.subtasks, { id: newId("s"), title: t, done: false }] }));
 }
-export function renameSubtask(d: AppData, taskId: ID, subId: ID, title: string): AppData {
+export function renameSubtask(d: AppData, taskId: ID, subId: ID, title: string, ctx: Ctx): AppData {
   const t = cleanTitle(title);
-  return mapSubtasks(d, taskId, (s) => s.map((x) => (x.id === subId ? { ...x, title: t } : x)));
+  return touchTask(d, taskId, ctx, (who, code, old) => `${who} renamed subtask '${subtaskTitle(old, subId)}' to '${t}' on ${code}`, (task) =>
+    task.subtasks.some((x) => x.id === subId && x.title !== t) ? { ...task, subtasks: task.subtasks.map((x) => (x.id === subId ? { ...x, title: t } : x)) } : task);
 }
-export function toggleSubtask(d: AppData, taskId: ID, subId: ID): AppData {
-  return mapSubtasks(d, taskId, (s) => s.map((x) => (x.id === subId ? { ...x, done: !x.done } : x)));
+export function toggleSubtask(d: AppData, taskId: ID, subId: ID, ctx: Ctx): AppData {
+  return touchTask(
+    d, taskId, ctx,
+    (who, code, old) => `${who} ${old.subtasks.find((x) => x.id === subId)?.done ? "reopened" : "completed"} subtask '${subtaskTitle(old, subId)}' on ${code}`,
+    (task) => (task.subtasks.some((x) => x.id === subId) ? { ...task, subtasks: task.subtasks.map((x) => (x.id === subId ? { ...x, done: !x.done } : x)) } : task),
+  );
 }
-export function moveSubtask(d: AppData, taskId: ID, subId: ID, dir: -1 | 1): AppData {
-  return mapSubtasks(d, taskId, (s) => {
+export function moveSubtask(d: AppData, taskId: ID, subId: ID, dir: -1 | 1, ctx: Ctx): AppData {
+  return touchTask(d, taskId, ctx, (who, code) => `${who} reordered subtasks on ${code}`, (task) => {
+    const s = task.subtasks;
     const i = s.findIndex((x) => x.id === subId);
     const j = i + dir;
-    if (i === -1 || j < 0 || j >= s.length) return s;
+    if (i === -1 || j < 0 || j >= s.length) return task;
     const copy = [...s];
     [copy[i], copy[j]] = [copy[j]!, copy[i]!];
-    return copy;
+    return { ...task, subtasks: copy };
   });
 }
-export function deleteSubtask(d: AppData, taskId: ID, subId: ID): { data: AppData; removed: { subtask: Subtask; index: number } } {
+export function deleteSubtask(d: AppData, taskId: ID, subId: ID, ctx: Ctx): { data: AppData; removed: { subtask: Subtask; index: number; updatedAt?: string } } {
   const task = getTask(d, taskId);
   const index = task.subtasks.findIndex((s) => s.id === subId);
   if (index === -1) throw new Error("Subtask not found");
   const subtask = task.subtasks[index]!;
-  return { data: mapSubtasks(d, taskId, (s) => s.filter((x) => x.id !== subId)), removed: { subtask, index } };
+  const data = touchTask(d, taskId, ctx, (who, code) => `${who} deleted subtask '${subtask.title}' on ${code}`, (t) => ({ ...t, subtasks: t.subtasks.filter((x) => x.id !== subId) }));
+  return { data, removed: { subtask, index, updatedAt: task.updatedAt } };
 }
-export function restoreSubtask(d: AppData, taskId: ID, removed: { subtask: Subtask; index: number }): AppData {
-  return mapSubtasks(d, taskId, (s) => {
-    if (s.some((x) => x.id === removed.subtask.id)) return s;
-    const at = Math.max(0, Math.min(removed.index, s.length));
-    return [...s.slice(0, at), removed.subtask, ...s.slice(at)];
+export function restoreSubtask(d: AppData, taskId: ID, removed: { subtask: Subtask; index: number; updatedAt?: string }): AppData {
+  return mapTask(d, taskId, (t) => {
+    if (t.subtasks.some((x) => x.id === removed.subtask.id)) return t;
+    const at = Math.max(0, Math.min(removed.index, t.subtasks.length));
+    return { ...t, subtasks: [...t.subtasks.slice(0, at), removed.subtask, ...t.subtasks.slice(at)], ...(removed.updatedAt ? { updatedAt: removed.updatedAt } : {}) };
   });
 }
 
@@ -291,6 +327,7 @@ export function restoreSubtask(d: AppData, taskId: ID, removed: { subtask: Subta
 
 export function addComment(d: AppData, taskId: ID, body: string, ctx: Ctx): AppData {
   const task = getTask(d, taskId);
+  assertWritable(d, task.projectId);
   const text = body.trim();
   if (!text) throw new Error("Comment can't be empty");
   const who = actorName(d, ctx.actorId);
@@ -308,11 +345,16 @@ export function addComment(d: AppData, taskId: ID, body: string, ctx: Ctx): AppD
     ],
   };
 }
-export function deleteComment(d: AppData, id: ID, _ctx: Ctx): { data: AppData; removed: RemovedComment } {
-  void _ctx;
+export function deleteComment(d: AppData, id: ID, ctx: Ctx): { data: AppData; removed: RemovedComment } {
   const index = d.comments.findIndex((c) => c.id === id);
   if (index === -1) throw new Error("Comment not found");
-  return { data: { ...d, comments: d.comments.filter((c) => c.id !== id) }, removed: { ...d.comments[index]!, index } };
+  const comment = d.comments[index]!;
+  const task = d.tasks.find((t) => t.id === comment.taskId);
+  if (task) assertWritable(d, task.projectId);
+  const activity = task
+    ? [...d.activity, mkActivity(d, ctx, "comment.deleted", `${actorName(d, ctx.actorId)} deleted a comment on ${codeOf(d, task)}`, task.projectId, task.id)]
+    : d.activity;
+  return { data: { ...d, comments: d.comments.filter((c) => c.id !== id), activity }, removed: { ...comment, index } };
 }
 export function restoreComment(d: AppData, removed: RemovedComment): AppData {
   if (d.comments.some((c) => c.id === removed.id)) return d;
@@ -328,21 +370,24 @@ export function stopTimer(d: AppData, userId: ID, ctx: Ctx): AppData {
   const elapsed = (ctx.now.getTime() - new Date(timer.startedAt).getTime()) / 60000;
   const entry: TimeEntry = { id: newId("e"), userId, startedAt: timer.startedAt, minutes: Math.max(1, Math.round(elapsed)) };
   const timers = (d.timers ?? []).filter((t) => t.userId !== userId);
-  const hasTask = d.tasks.some((t) => t.id === timer.taskId);
+  const task = d.tasks.find((t) => t.id === timer.taskId);
+  if (!task) return { ...d, timers };
+  const msg = `${actorName(d, userId)} logged ${fmtMinutes(entry.minutes)} on ${codeOf(d, task)}`;
   return {
     ...d,
     timers,
-    tasks: hasTask ? d.tasks.map((t) => (t.id === timer.taskId ? { ...t, timeEntries: [...t.timeEntries, entry] } : t)) : d.tasks,
+    tasks: d.tasks.map((t) => (t.id === task.id ? { ...t, timeEntries: [...t.timeEntries, entry], updatedAt: ctx.now.toISOString() } : t)),
+    activity: [...d.activity, mkActivity(d, ctx, "task.updated", msg, task.projectId, task.id)],
   };
 }
 export function startTimer(d: AppData, taskId: ID, ctx: Ctx): AppData {
-  getTask(d, taskId);
+  assertWritable(d, getTask(d, taskId).projectId);
   const running = d.timers?.find((t) => t.userId === ctx.actorId);
   if (running?.taskId === taskId) return d;
   const stopped = stopTimer(d, ctx.actorId, ctx);
   return { ...stopped, timers: [...(stopped.timers ?? []), { userId: ctx.actorId, taskId, startedAt: ctx.now.toISOString() }] };
 }
-export function addTimeEntry(d: AppData, taskId: ID, e: { minutes: number; date: ISODate; note?: string; userId: ID }): AppData {
+export function addTimeEntry(d: AppData, taskId: ID, e: { minutes: number; date: ISODate; note?: string; userId: ID }, ctx: Ctx): AppData {
   if (!Number.isFinite(e.minutes) || e.minutes <= 0) throw new Error("Minutes must be greater than 0");
   const entry: TimeEntry = {
     id: newId("e"),
@@ -351,7 +396,7 @@ export function addTimeEntry(d: AppData, taskId: ID, e: { minutes: number; date:
     minutes: Math.round(e.minutes),
     ...(e.note?.trim() ? { note: e.note.trim() } : {}),
   };
-  return mapTask(d, taskId, (t) => ({ ...t, timeEntries: [...t.timeEntries, entry] }));
+  return touchTask(d, taskId, ctx, (who, code) => `${who} logged ${fmtMinutes(entry.minutes)} on ${code}`, (t) => ({ ...t, timeEntries: [...t.timeEntries, entry] }));
 }
 
 // ---------- projects ----------
@@ -470,7 +515,12 @@ export function setMemberRole(d: AppData, userId: ID, role: Role, ctx: Ctx): App
   if (!user) throw new Error("Member not found");
   if (user.role === role) return d;
   if (user.role === "owner" && ownerCount(d) <= 1) throw new Error("There must always be at least one owner");
-  return { ...d, users: d.users.map((u) => (u.id === userId ? { ...u, role } : u)) };
+  const msg = `${actorName(d, ctx.actorId)} changed ${user.name}'s role to ${role[0]!.toUpperCase()}${role.slice(1)}`;
+  return {
+    ...d,
+    users: d.users.map((u) => (u.id === userId ? { ...u, role } : u)),
+    activity: [...d.activity, mkActivity(d, ctx, "member.updated", msg, null, null)],
+  };
 }
 
 export function removeMember(d: AppData, userId: ID, ctx: Ctx): AppData {
@@ -503,6 +553,16 @@ export function markAllRead(d: AppData, userId: ID): AppData {
 export function updateSettings(d: AppData, patch: Partial<Settings>): AppData {
   return { ...d, settings: { ...d.settings, ...patch } };
 }
-export function updateUser(d: AppData, id: ID, patch: Partial<Pick<User, "name" | "color">>): AppData {
-  return { ...d, users: d.users.map((u) => (u.id === id ? { ...u, ...patch } : u)) };
+export function updateUser(d: AppData, id: ID, patch: Partial<Pick<User, "name" | "color">>, ctx: Ctx): AppData {
+  const old = d.users.find((u) => u.id === id);
+  if (!old) return d;
+  const parts: string[] = [];
+  if (patch.name !== undefined && patch.name !== old.name) parts.push(`changed their name to ${patch.name}`);
+  if (patch.color !== undefined && patch.color !== old.color) parts.push("changed their profile colour");
+  if (parts.length === 0) return d;
+  return {
+    ...d,
+    users: d.users.map((u) => (u.id === id ? { ...u, ...patch } : u)),
+    activity: [...d.activity, mkActivity(d, { ...ctx, actorId: id }, "member.updated", `${old.name} ${parts.join(" and ")}`, null, null)],
+  };
 }

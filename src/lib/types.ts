@@ -56,7 +56,7 @@ export interface Comment { id: ID; taskId: ID; authorId: ID; body: string; creat
 export type ActivityType =
   | "task.created" | "task.updated" | "task.deleted" | "task.status"
   | "project.created" | "project.updated" | "project.archived"
-  | "comment.created" | "member.added" | "member.removed" | "label.changed";
+  | "comment.created" | "comment.deleted" | "member.added" | "member.removed" | "member.updated" | "label.changed";
 export interface Activity { id: ID; type: ActivityType; actorId: ID; projectId: ID | null; taskId: ID | null; message: string; at: ISODateTime }
 
 export interface Notification { id: ID; userId: ID; message: string; href: string; read: boolean; at: ISODateTime }

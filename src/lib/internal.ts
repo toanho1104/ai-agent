@@ -19,3 +19,6 @@ export function notify(d: AppData, userId: ID | null, message: string, href: str
 
 export const mapTask = (d: AppData, id: ID, fn: (t: Task) => Task): AppData =>
   ({ ...d, tasks: d.tasks.map((t) => (t.id === id ? { ...fn(t), updatedAt: stamp() } : t)) });
+
+/** Tasks in archived projects are read-only. */
+export const isLocked = (d: AppData, projectId: ID): boolean => d.projects.find((p) => p.id === projectId)?.status === "archived";

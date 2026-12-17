@@ -43,3 +43,13 @@ describe("store", () => {
     off();
   });
 });
+
+describe("store deep validation", () => {
+  it("falls back to seed with loadError on malformed task items", async () => {
+    const good = (await fresh()).getData();
+    localStorage.setItem("teamdesk:data", JSON.stringify({ ...good, tasks: [{ id: "x" }] }));
+    const s = await fresh();
+    expect(s.getLoadError()).toBe(true);
+    expect(s.getData().tasks.length).toBe(good.tasks.length);
+  });
+});

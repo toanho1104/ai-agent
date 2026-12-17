@@ -50,7 +50,7 @@ export function DashboardView() {
   const cards = [
     { label: "Open tasks", value: k.open, href: tasksHref({ status: ["todo", "in_progress", "review"] }) },
     { label: "Overdue", value: k.overdue, href: tasksHref({ due: "overdue" }) },
-    { label: "Done last 7 days", value: k.doneLast7, href: tasksHref({ status: ["done"] }) },
+    { label: "Done last 7 days", value: k.doneLast7, href: tasksHref({ completed: "7d" }) },
     { label: "Active projects", value: k.activeProjects, href: "/projects" },
   ];
   return (

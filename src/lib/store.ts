@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
 import { createSeedData } from "@/data/seed";
+import { checkAppData } from "./importData";
 import type { AppData } from "./types";
 
 export const STORAGE_KEY = "teamdesk:data";
@@ -9,14 +10,12 @@ let data: AppData | null = null;
 let loadError = false;
 const listeners = new Set<() => void>();
 
-const REQUIRED = ["users", "projects", "labels", "tasks", "comments", "activity", "notifications"] as const;
-
 function load(): AppData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw === null) return createSeedData();
-    const parsed = JSON.parse(raw) as AppData | null;
-    if (parsed && parsed.version === 1 && REQUIRED.every((k) => Array.isArray(parsed[k])) && parsed.settings) return parsed;
+    const parsed: unknown = JSON.parse(raw);
+    if (checkAppData(parsed).length === 0) return parsed as AppData;
   } catch {
     // fall through to seed
   }

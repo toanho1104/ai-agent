@@ -8,9 +8,10 @@ import { useTaskModal } from "@/components/shell/AppProviders";
 import { todayISO } from "@/lib/dates";
 import { filterTasks, paginate, sortTasks, type SortKey } from "@/lib/filters";
 import { deleteTask, updateTask } from "@/lib/mutations";
+import { isLocked } from "@/lib/internal";
 import { isOverdue, taskCode, userById } from "@/lib/selectors";
 import { getData, useAppData, useUpdate } from "@/lib/store";
-import type { TaskStatus } from "@/lib/types";
+import type { Task, TaskStatus } from "@/lib/types";
 
 const PAGE_SIZE = 20;
 const COLUMNS: { key: SortKey; label: string }[] = [
@@ -44,25 +45,37 @@ export function TasksView() {
   const allOnPage = pageIds.length > 0 && pageIds.every((id) => ids.includes(id));
 
   const toggleSort = (key: SortKey) => set(sort === key ? { sort: key, dir: dir === "asc" ? "desc" : "asc" } : { sort: key, dir: "asc" });
-  const bulk = (patch: Parameters<typeof updateTask>[2]) => {
-    update((d) => ids.reduce((acc, id) => updateTask(acc, id, patch), d));
-    setBulkKey((k) => k + 1);
-  };
-  const addLabel = (labelId: string) => {
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const projectOf = (id: string) => data.projects.find((p) => p.id === data.tasks.find((t) => t.id === id)?.projectId);
+  const assignees = data.users.filter((u) => ids.some((id) => projectOf(id)?.memberIds.includes(u.id)));
+  /** Applies `pick(task)` as a patch to each selected task, skipping archived-project tasks and (for assignee) non-members. */
+  const bulk = (pick: (t: Task) => Parameters<typeof updateTask>[2] | null) => {
+    let archived = 0, members = 0;
     update((d) => ids.reduce((acc, id) => {
       const t = acc.tasks.find((x) => x.id === id);
-      return t && !t.labelIds.includes(labelId) ? updateTask(acc, id, { labelIds: [...t.labelIds, labelId] }) : acc;
+      if (!t) return acc;
+      if (isLocked(acc, t.projectId)) { archived++; return acc; }
+      const patch = pick(t);
+      if (!patch) return acc;
+      if (patch.assigneeId && !acc.projects.find((p) => p.id === t.projectId)?.memberIds.includes(patch.assigneeId)) { members++; return acc; }
+      return updateTask(acc, id, patch);
     }, d));
     setBulkKey((k) => k + 1);
+    if (archived) toast({ message: `${plural(archived, "task")} in archived projects ${archived === 1 ? "was" : "were"} skipped` });
+    if (members) toast({ message: `${plural(members, "task")} skipped: assignee is not a project member` });
   };
+  const addLabel = (labelId: string) => bulk((t) => (t.labelIds.includes(labelId) ? null : { labelIds: [...t.labelIds, labelId] }));
   const remove = () => {
     let d = getData();
-    const restores = ids.map((id) => { const r = deleteTask(d, id); d = r.data; return r.restore; });
-    const n = ids.length;
+    const restores: ((x: typeof d) => typeof d)[] = [];
+    for (const id of ids) { const r = deleteTask(d, id); if (r.data !== d) { d = r.data; restores.push(r.restore); } }
+    const n = restores.length;
+    const archived = ids.length - n;
     update(() => d);
     setSelected([]);
     setConfirm(false);
-    toast({ message: `Deleted ${n} task${n === 1 ? "" : "s"}`, action: { label: "Undo", onClick: () => update((x) => restores.reduceRight((a, r) => r(a), x)) } });
+    if (archived) toast({ message: `${plural(archived, "task")} in archived projects ${archived === 1 ? "was" : "were"} skipped` });
+    if (n) toast({ message: `Deleted ${plural(n, "task")}`, action: { label: "Undo", onClick: () => update((x) => restores.reduceRight((a, r) => r(a), x)) } });
   };
 
   return (
@@ -72,14 +85,14 @@ export function TasksView() {
       {ids.length ? (
         <div role="region" aria-label="Bulk actions" className="mb-3 flex flex-wrap items-center gap-2 rounded-md border border-border bg-surface-2 px-3 py-2">
           <span className="text-sm font-medium">{ids.length} selected</span>
-          <Select key={`s${bulkKey}`} aria-label="Change status" className="w-40" defaultValue="" onChange={(e) => bulk({ status: e.target.value as TaskStatus })}>
+          <Select key={`s${bulkKey}`} aria-label="Change status" className="w-40" defaultValue="" onChange={(e) => bulk(() => ({ status: e.target.value as TaskStatus }))}>
             <option value="" disabled>Change status</option>
             {Object.entries(STATUS_LABELS).map(([id, l]) => <option key={id} value={id}>{l}</option>)}
           </Select>
-          <Select key={`a${bulkKey}`} aria-label="Change assignee" className="w-40" defaultValue="" onChange={(e) => bulk({ assigneeId: e.target.value === "none" ? null : e.target.value })}>
+          <Select key={`a${bulkKey}`} aria-label="Change assignee" className="w-40" defaultValue="" onChange={(e) => bulk(() => ({ assigneeId: e.target.value === "none" ? null : e.target.value }))}>
             <option value="" disabled>Change assignee</option>
             <option value="none">Unassigned</option>
-            {data.users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+            {assignees.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
           </Select>
           <Select key={`l${bulkKey}`} aria-label="Add label" className="w-36" defaultValue="" onChange={(e) => addLabel(e.target.value)}>
             <option value="" disabled>Add label</option>

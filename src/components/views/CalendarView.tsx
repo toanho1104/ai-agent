@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button, PageHeader } from "@/components/ui";
 import { useTaskModal } from "@/components/shell/AppProviders";
 import { groupByDay, monthTitle, shiftMonth, weekdayHeader } from "@/lib/calendar";
-import { monthGrid, todayISO } from "@/lib/dates";
+import { formatDate, monthGrid, todayISO } from "@/lib/dates";
 import { useAppData } from "@/lib/store";
 import { taskCode } from "@/lib/selectors";
 
@@ -41,7 +41,7 @@ export function CalendarView() {
           const list = open ? tasks : tasks.slice(0, MAX);
           return (
             <div key={iso} className={`relative min-h-24 border-b border-r border-border p-1 ${inMonth ? "" : "bg-surface-2 text-muted"} ${iso === today ? "ring-2 ring-inset ring-primary" : ""}`}>
-              <button type="button" aria-label={`New task on ${iso}`} className="absolute inset-0 hover:bg-surface-2" onClick={() => modal.open({ dueDate: iso })} />
+              <button type="button" aria-label={`New task on ${formatDate(iso, data.settings.dateFormat)}`} className="absolute inset-0 hover:bg-surface-2" onClick={() => modal.open({ dueDate: iso })} />
               <div className="pointer-events-none relative">
                 <div className={`mb-1 px-1 text-xs ${iso === today ? "font-semibold text-primary" : ""}`}>{Number(iso.slice(8))}</div>
                 <ul className="flex flex-col gap-0.5">

@@ -234,3 +234,40 @@ describe("settings, user, notifications", () => {
     expect(all.notifications.filter((n) => n.userId === "u1").every((n) => n.read)).toBe(true);
   });
 });
+
+describe("archived projects are read-only", () => {
+  it("no-ops update, move, delete, comment, subtask, time", () => {
+    const a = m.setProjectArchived(d, "p1", true);
+    expect(m.updateTask(a, "t1", { title: "x" })).toBe(a);
+    expect(m.moveTask(a, "t1", "review", 0)).toBe(a);
+    expect(m.deleteTask(a, "t1").data).toBe(a);
+    expect(m.addComment(a, "t1", "hi")).toBe(a);
+    expect(m.addSubtask(a, "t1", "s")).toBe(a);
+    expect(m.addTimeEntry(a, "t1", { minutes: 5, date: "2026-12-01", note: "" })).toBe(a);
+  });
+});
+
+describe("recurrence spawns once", () => {
+  it("re-completing does not create another copy", () => {
+    const base = m.updateTask(d, "t1", { recurrence: "weekly", status: "todo" });
+    const once = m.updateTask(base, "t1", { status: "done" });
+    expect(once.tasks.find((t) => t.id === "t1")!.recurredAt).toBeTruthy();
+    expect(last(once.tasks).recurredAt).toBeUndefined();
+    const again = m.updateTask(m.updateTask(once, "t1", { status: "todo" }), "t1", { status: "done" });
+    expect(again.tasks).toHaveLength(once.tasks.length);
+  });
+});
+
+describe("activity for subtasks, time, and member removal from project", () => {
+  it("logs subtask and time entry changes", () => {
+    const a = m.addSubtask(d, "t1", "s");
+    expect(last(a.activity)).toMatchObject({ type: "task.updated", taskId: "t1" });
+    const b = m.addTimeEntry(d, "t1", { minutes: 30, date: "2026-12-01", note: "" });
+    expect(last(b.activity).message).toContain("30m");
+  });
+  it("dropping a member from a project unassigns their tasks there", () => {
+    const t = d.tasks.find((x) => x.projectId === "p1" && x.assigneeId)!;
+    const r = m.updateProject(d, "p1", { memberIds: d.projects[0]!.memberIds.filter((x) => x !== t.assigneeId) });
+    expect(r.tasks.find((x) => x.id === t.id)!.assigneeId).toBeNull();
+  });
+});

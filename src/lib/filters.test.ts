@@ -43,3 +43,13 @@ it("paginate clamps", () => {
   expect(r).toEqual({ items: [5], page: 3, pages: 3, total: 5 });
   expect(paginate([], 0, 2)).toEqual({ items: [], page: 1, pages: 1, total: 0 });
 });
+
+it("completed=7d filters by completion day and round-trips", () => {
+  const f: TaskFilters = { ...empty, completed: "7d" };
+  expect(parseFilters(serializeFilters(f)).completed).toBe("7d");
+  expect(parseFilters(new URLSearchParams("completed=1y")).completed).toBeUndefined();
+  const at = (c: string | null) => ({ ...T[0]!, completedAt: c, dueDate: null });
+  const day = (iso: string) => `${iso}T12:00:00.000Z`;
+  const r = filterTasks(d, [at(day("2026-12-17")), at(day("2026-12-11")), at(day("2026-12-10")), at(null)], f, "2026-12-17", 1);
+  expect(r.map((t) => t.completedAt)).toEqual([day("2026-12-17"), day("2026-12-11")]);
+});

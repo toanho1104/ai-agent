@@ -21,3 +21,8 @@ it("mentions: case-insensitive, longest first", () => {
   const n = parseMarkdown("hi @ana maria and @Ana.", ["Ana", "Ana Maria"]);
   expect(n.filter((x) => x.type === "mention")).toEqual([{ type: "mention", name: "Ana Maria" }, { type: "mention", name: "Ana" }]);
 });
+
+it("mention requires start or non-word char before @", () => {
+  const n = parseMarkdown("x@an.com and @an", ["an"]);
+  expect(n.filter((x) => x.type === "mention")).toEqual([{ type: "mention", name: "an" }]);
+});

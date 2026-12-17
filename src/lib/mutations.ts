@@ -1,5 +1,5 @@
-import { todayISO } from "./dates";
-import { actorOf, log, mapTask, notify, stamp, uid } from "./internal";
+import { formatDuration, todayISO } from "./dates";
+import { actorOf, isLocked, log, mapTask, notify, stamp, uid } from "./internal";
 import { nextRecurrence } from "./recur";
 import { taskCode } from "./selectors";
 import type { AppData, Comment, ID, Subtask, Task, TaskStatus } from "./types";
@@ -37,7 +37,7 @@ export function createTask(d: AppData, i: TaskInput): { data: AppData; task: Tas
 
 export function updateTask(d: AppData, id: ID, patch: Partial<TaskInput>): AppData {
   const old = d.tasks.find((t) => t.id === id);
-  if (!old) return d;
+  if (!old || isLocked(d, old.projectId)) return d;
   const { title, ...rest } = patch;
   const status = patch.status ?? old.status;
   const statusChanged = status !== old.status;
@@ -51,9 +51,9 @@ export function updateTask(d: AppData, id: ID, patch: Partial<TaskInput>): AppDa
     ? log(data, "task.status", (a) => `${a} moved ${code} to ${STATUS_LABEL[status]}`, task.projectId, id)
     : log(data, "task.updated", (a) => `${a} updated ${code}`, task.projectId, id);
   if (task.assigneeId !== old.assigneeId) data = assignNotice(data, task);
-  if (statusChanged && status === "done" && task.recurrence !== "none") {
+  if (statusChanged && status === "done" && task.recurrence !== "none" && !old.recurredAt) {
     const [number, numbered] = issueNumber(data, task.projectId);
-    data = numbered;
+    data = { ...numbered, tasks: numbered.tasks.map((t) => (t.id === id ? { ...t, recurredAt: stamp() } : t)) };
     const copy: Task = { ...nextRecurrence(task, todayISO()), id: uid("t"), number, order: nextOrder(data, task.projectId, "todo"), createdAt: stamp(), updatedAt: stamp() };
     data = log({ ...data, tasks: [...data.tasks, copy] }, "task.created", (a) => `${a} created ${taskCode(data, copy)} (recurring)`, copy.projectId, copy.id);
   }
@@ -63,7 +63,7 @@ export function updateTask(d: AppData, id: ID, patch: Partial<TaskInput>): AppDa
 /** Moves a task to `index` within the project's `status` column and renumbers `order`. */
 export function moveTask(d: AppData, id: ID, status: TaskStatus, index: number): AppData {
   const t = d.tasks.find((x) => x.id === id);
-  if (!t) return d;
+  if (!t || isLocked(d, t.projectId)) return d;
   let data = status === t.status ? d : updateTask(d, id, { status });
   const ids = column(data, t.projectId, status).sort((a, b) => a.order - b.order).map((x) => x.id).filter((x) => x !== id);
   ids.splice(Math.max(0, Math.min(index, ids.length)), 0, id);
@@ -78,7 +78,7 @@ export function restoreTask(d: AppData, task: Task, comments: Comment[] = []): A
 
 export function deleteTask(d: AppData, id: ID): Undoable {
   const task = d.tasks.find((t) => t.id === id);
-  if (!task) return { data: d, restore: (x) => x };
+  if (!task || isLocked(d, task.projectId)) return { data: d, restore: (x) => x };
   const comments = d.comments.filter((c) => c.taskId === id);
   const code = taskCode(d, task);
   const timers = d.timers?.filter((t) => t.taskId === id) ?? [];
@@ -95,14 +95,20 @@ export function deleteTask(d: AppData, id: ID): Undoable {
   };
 }
 
-const editSubtasks = (d: AppData, taskId: ID, fn: (s: Subtask[]) => Subtask[]) => mapTask(d, taskId, (t) => ({ ...t, subtasks: fn(t.subtasks) }));
+/** `what` (if given) is logged as a task.updated activity; undo passes none. */
+function editSubtasks(d: AppData, taskId: ID, fn: (s: Subtask[]) => Subtask[], what?: string): AppData {
+  const task = d.tasks.find((t) => t.id === taskId);
+  if (!task || isLocked(d, task.projectId)) return d;
+  const data = mapTask(d, taskId, (t) => ({ ...t, subtasks: fn(t.subtasks) }));
+  return what ? log(data, "task.updated", (a) => `${a} ${what} on ${taskCode(d, task)}`, task.projectId, taskId) : data;
+}
 
 export const addSubtask = (d: AppData, taskId: ID, title: string): AppData =>
-  title.trim() ? editSubtasks(d, taskId, (s) => [...s, { id: uid("s"), title: title.trim(), done: false }]) : d;
+  title.trim() ? editSubtasks(d, taskId, (s) => [...s, { id: uid("s"), title: title.trim(), done: false }], "added a subtask") : d;
 export const renameSubtask = (d: AppData, taskId: ID, subId: ID, title: string): AppData =>
-  title.trim() ? editSubtasks(d, taskId, (s) => s.map((x) => (x.id === subId ? { ...x, title: title.trim() } : x))) : d;
+  title.trim() ? editSubtasks(d, taskId, (s) => s.map((x) => (x.id === subId ? { ...x, title: title.trim() } : x)), "renamed a subtask") : d;
 export const toggleSubtask = (d: AppData, taskId: ID, subId: ID): AppData =>
-  editSubtasks(d, taskId, (s) => s.map((x) => (x.id === subId ? { ...x, done: !x.done } : x)));
+  editSubtasks(d, taskId, (s) => s.map((x) => (x.id === subId ? { ...x, done: !x.done } : x)), "toggled a subtask");
 export function moveSubtask(d: AppData, taskId: ID, subId: ID, dir: -1 | 1): AppData {
   return editSubtasks(d, taskId, (s) => {
     const i = s.findIndex((x) => x.id === subId);
@@ -111,7 +117,7 @@ export function moveSubtask(d: AppData, taskId: ID, subId: ID, dir: -1 | 1): App
     const c = [...s];
     [c[i], c[j]] = [c[j]!, c[i]!];
     return c;
-  });
+  }, "reordered subtasks");
 }
 export function deleteSubtask(d: AppData, taskId: ID, subId: ID): Undoable {
   const subs = d.tasks.find((t) => t.id === taskId)?.subtasks ?? [];
@@ -119,7 +125,7 @@ export function deleteSubtask(d: AppData, taskId: ID, subId: ID): Undoable {
   if (idx < 0) return { data: d, restore: (x) => x };
   const sub = subs[idx]!;
   return {
-    data: editSubtasks(d, taskId, (s) => s.filter((x) => x.id !== subId)),
+    data: editSubtasks(d, taskId, (s) => s.filter((x) => x.id !== subId), "deleted a subtask"),
     restore: (x) => editSubtasks(x, taskId, (s) => (s.some((y) => y.id === subId) ? s : [...s.slice(0, idx), sub, ...s.slice(idx)])),
   };
 }
@@ -134,7 +140,7 @@ function mentioned(body: string, name: string): boolean {
 export function addComment(d: AppData, taskId: ID, body: string): AppData {
   const task = d.tasks.find((t) => t.id === taskId);
   const text = body.trim();
-  if (!task || !text) return d;
+  if (!task || !text || isLocked(d, task.projectId)) return d;
   const actor = actorOf(d);
   const comment: Comment = { id: uid("c"), taskId, authorId: actor.id, body: text, createdAt: stamp() };
   const code = taskCode(d, task);
@@ -150,6 +156,7 @@ export function deleteComment(d: AppData, id: ID): Undoable {
   const c = d.comments[idx];
   if (!c || c.authorId !== actorOf(d).id) return { data: d, restore: (x) => x };
   const task = d.tasks.find((t) => t.id === c.taskId);
+  if (task && isLocked(d, task.projectId)) return { data: d, restore: (x) => x };
   const data = log({ ...d, comments: d.comments.filter((x) => x.id !== id) }, "comment.deleted", (a) => `${a} deleted a comment on ${task ? taskCode(d, task) : "a task"}`, task?.projectId ?? null, c.taskId);
   const entryId = data.activity[data.activity.length - 1]!.id;
   return {
@@ -158,8 +165,12 @@ export function deleteComment(d: AppData, id: ID): Undoable {
   };
 }
 
-const addEntry = (d: AppData, taskId: ID, e: { userId: ID; startedAt: string; minutes: number; note?: string }) =>
-  mapTask(d, taskId, (t) => ({ ...t, timeEntries: [...t.timeEntries, { id: uid("e"), ...e }] }));
+function addEntry(d: AppData, taskId: ID, e: { userId: ID; startedAt: string; minutes: number; note?: string }): AppData {
+  const task = d.tasks.find((t) => t.id === taskId);
+  if (!task || isLocked(d, task.projectId)) return d;
+  const data = mapTask(d, taskId, (t) => ({ ...t, timeEntries: [...t.timeEntries, { id: uid("e"), ...e }] }));
+  return log(data, "task.updated", (a) => `${a} logged ${formatDuration(e.minutes)} on ${taskCode(d, task)}`, task.projectId, taskId);
+}
 
 export function stopTimer(d: AppData, taskId: ID): AppData {
   const me = actorOf(d).id;

@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { Button, Checkbox, Field, Input, Modal, Textarea, useToast } from "@/components/ui";
 import { createProject, updateProject, validateProjectInput } from "@/lib/mutations";
 import { getData, useAppData, useUpdate } from "@/lib/store";
+import { COLOR_NAMES } from "@/lib/colors";
 import { LABEL_COLORS } from "@/lib/types";
 
 function Form({ projectId, formId, onClose }: { projectId?: string; formId: string; onClose: () => void }) {
@@ -41,7 +42,7 @@ function Form({ projectId, formId, onClose }: { projectId?: string; formId: stri
         <div className="flex gap-2">
           {LABEL_COLORS.map((c) => (
             <label key={c} className="cursor-pointer">
-              <input type="radio" name={`${formId}-color`} value={c} checked={color === c} onChange={() => setColor(c)} aria-label={`Color ${c}`} className="peer sr-only" />
+              <input type="radio" name={`${formId}-color`} value={c} checked={color === c} onChange={() => setColor(c)} aria-label={`Color ${COLOR_NAMES[c]}`} className="peer sr-only" />
               <span className="block size-7 rounded-full ring-offset-2 ring-offset-surface peer-checked:ring-2 peer-checked:ring-ring peer-focus-visible:ring-2 peer-focus-visible:ring-ring" style={{ background: c }} />
             </label>
           ))}

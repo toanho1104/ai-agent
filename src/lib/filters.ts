@@ -1,4 +1,4 @@
-import { weekRange } from "./dates";
+import { addDays, formatDate, weekRange } from "./dates";
 import { taskCode } from "./selectors";
 import type { AppData, ID, ISODate, Priority, Task, TaskStatus } from "./types";
 
@@ -10,6 +10,8 @@ export interface TaskFilters {
   labels: ID[];
   project: ID | null;
   due: "" | "overdue" | "today" | "week" | "none";
+  /** Completed within the last N days (inclusive of today), independent of due date. */
+  completed?: "7d";
 }
 export type SortKey = "code" | "title" | "project" | "status" | "priority" | "assignee" | "due" | "labels";
 
@@ -27,6 +29,7 @@ export function parseFilters(sp: URLSearchParams): TaskFilters {
     assignee: sp.get("assignee") || null,
     labels: list(sp.get("labels")),
     project: sp.get("project") || null,
+    completed: sp.get("completed") === "7d" ? "7d" : undefined,
     due: (DUES as readonly string[]).includes(due ?? "") ? (due as TaskFilters["due"]) : "",
   };
 }
@@ -40,6 +43,7 @@ export function serializeFilters(f: TaskFilters): URLSearchParams {
   if (f.labels.length) sp.set("labels", f.labels.join(","));
   if (f.project) sp.set("project", f.project);
   if (f.due) sp.set("due", f.due);
+  if (f.completed) sp.set("completed", f.completed);
   return sp;
 }
 
@@ -53,6 +57,7 @@ export function filterTasks(d: AppData, tasks: Task[], f: TaskFilters, today: IS
     if (f.assignee && (f.assignee === "none" ? t.assigneeId !== null : t.assigneeId !== f.assignee)) return false;
     if (f.labels.length && !f.labels.some((l) => t.labelIds.includes(l))) return false;
     if (f.project && t.projectId !== f.project) return false;
+    if (f.completed && !(t.completedAt && formatDate(t.completedAt, "yyyy-MM-dd") >= addDays(today, -6) && formatDate(t.completedAt, "yyyy-MM-dd") <= today)) return false;
     const due = t.dueDate;
     if (f.due === "none") return due === null;
     if (f.due === "overdue") return t.status !== "done" && due !== null && due < today;

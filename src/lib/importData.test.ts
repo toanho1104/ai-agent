@@ -15,3 +15,17 @@ it("rejects bad input", () => {
     if (!r.ok) expect(r.errors.length).toBeGreaterThan(0);
   }
 });
+it("rejects malformed items deeply", () => {
+  const bads = [
+    { ...d, tasks: [{ id: "x" }] },
+    { ...d, users: [{ ...d.users[0], role: "king" }] },
+    { ...d, projects: [{ ...d.projects[0], memberIds: "a" }] },
+    { ...d, tasks: [{ ...d.tasks[0], subtasks: [{ id: 1 }] }] },
+    { ...d, settings: { ...d.settings, currentUserId: "nobody" } },
+    { ...d, settings: { ...d.settings, weekStartsOn: 3 } },
+    { ...d, comments: [null] },
+  ];
+  for (const b of bads) expect(validateImport(JSON.stringify(b)).ok).toBe(false);
+  const r = validateImport(JSON.stringify(bads[0]));
+  if (!r.ok) expect(r.errors[0]).toMatch(/^tasks\[0\]/);
+});

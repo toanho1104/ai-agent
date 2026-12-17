@@ -49,6 +49,8 @@ export interface Task {
   createdAt: ISODateTime;
   updatedAt: ISODateTime;
   completedAt: ISODateTime | null;
+  /** Set when the recurring copy of this task was created, so it is spawned only once. */
+  recurredAt?: ISODateTime;
 }
 
 export interface Comment { id: ID; taskId: ID; authorId: ID; body: string; createdAt: ISODateTime }

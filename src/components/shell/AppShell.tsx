@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Avatar, Button, cn, Kbd } from "@/components/ui";
@@ -89,11 +89,22 @@ function Bell() {
   );
 }
 
+const MD = "(min-width: 768px)";
+/** True at the md breakpoint and up (assumed on the server, where there is no layout). */
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (cb) => { const m = window.matchMedia(MD); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); },
+    () => window.matchMedia(MD).matches,
+    () => true,
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const data = useAppData()!;
   const update = useUpdate();
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
+  const hidden = !useIsDesktop() && !menu; // collapsed off-canvas sidebar must not be focusable or announced
   const [palette, setPalette] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) { setLastPath(pathname); setMenu(false); }
@@ -114,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-bg text-text">
       {menu ? <div className="fixed inset-0 z-30 bg-text/40 md:hidden" onClick={() => setMenu(false)} aria-hidden="true" /> : null}
-      <aside className={cn("fixed inset-y-0 left-0 z-40 w-60 border-r border-border bg-surface transition-transform md:translate-x-0", menu ? "translate-x-0" : "-translate-x-full")}>
+      <aside inert={hidden} aria-hidden={hidden || undefined} className={cn("fixed inset-y-0 left-0 z-40 w-60 border-r border-border bg-surface transition-transform md:translate-x-0", menu ? "translate-x-0" : "-translate-x-full")}>
         <div className="flex h-14 items-center px-5 text-lg font-semibold">TeamDesk</div>
         <nav aria-label="Main" className="space-y-0.5 px-3">
           {NAV.map(([label, href, icon]) => {

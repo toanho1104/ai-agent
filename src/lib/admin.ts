@@ -17,7 +17,9 @@ export function updateProject(d: AppData, id: ID, patch: Partial<ProjectInput>):
   const p = d.projects.find((x) => x.id === id);
   if (!p) return d;
   const next = { ...p, ...patch, name: patch.name?.trim() ?? p.name };
-  return log({ ...d, projects: d.projects.map((x) => (x.id === id ? next : x)) }, "project.updated", (a) => `${a} updated project ${next.name}`, id, null);
+  const dropped = p.memberIds.filter((m) => !next.memberIds.includes(m));
+  const tasks = dropped.length ? d.tasks.map((t) => (t.projectId === id && t.assigneeId && dropped.includes(t.assigneeId) ? { ...t, assigneeId: null, updatedAt: stamp() } : t)) : d.tasks;
+  return log({ ...d, tasks, projects: d.projects.map((x) => (x.id === id ? next : x)) }, "project.updated", (a) => `${a} updated project ${next.name}`, id, null);
 }
 
 export function setProjectArchived(d: AppData, id: ID, archived: boolean): AppData {

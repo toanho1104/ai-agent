@@ -15,6 +15,7 @@ export function BoardCard({ data, task, today, interactive, isFirst, isLast, dra
   return (
     <li
       data-card-id={task.id}
+      tabIndex={-1}
       draggable={interactive}
       onDragStart={(e) => { e.dataTransfer.setData("text/plain", task.id); e.dataTransfer.effectAllowed = "move"; onDragStart(); }}
       onDragEnd={onDragEnd}

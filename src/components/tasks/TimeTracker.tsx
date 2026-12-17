@@ -7,6 +7,9 @@ import { totalMinutes, userById } from "@/lib/selectors";
 import { useAppData, useUpdate } from "@/lib/store";
 import type { Task } from "@/lib/types";
 
+// Manual entries are stored at noon UTC for a calendar day: show that stored date, not a local conversion.
+const MANUAL_TIME = "T12:00:00.000Z";
+
 export function TimeTracker({ task, readOnly }: { task: Task; readOnly: boolean }) {
   const data = useAppData()!;
   const update = useUpdate();
@@ -49,7 +52,7 @@ export function TimeTracker({ task, readOnly }: { task: Task; readOnly: boolean 
         {[...task.timeEntries].reverse().map((e) => (
           <li key={e.id} className="flex gap-2">
             <span className="w-16 font-medium">{formatDuration(e.minutes)}</span>
-            <span className="text-muted">{userById(data, e.userId)?.name ?? "Unknown"} · {formatDate(e.startedAt, data.settings.dateFormat)}{e.note ? ` · ${e.note}` : ""}</span>
+            <span className="text-muted">{userById(data, e.userId)?.name ?? "Unknown"} · {formatDate(e.startedAt.endsWith(MANUAL_TIME) ? e.startedAt.slice(0, 10) : e.startedAt, data.settings.dateFormat)}{e.note ? ` · ${e.note}` : ""}</span>
           </li>
         ))}
         {task.timeEntries.length === 0 && <li className="text-[13px] text-muted">No time logged yet.</li>}

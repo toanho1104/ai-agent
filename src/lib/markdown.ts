@@ -16,8 +16,8 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Never produces HTML: output is a node tree the renderer maps to React elements. */
 export function parseMarkdown(src: string, mentionNames: string[]): MdNode[] {
   const names = [...mentionNames].sort((a, b) => b.length - a.length);
-  const mention = names.length ? `|@(${names.map(esc).join("|")})(?!\\w)` : "";
-  const re = () => new RegExp(`\\*\\*(.+?)\\*\\*|\\*(.+?)\\*|\`([^\`]+)\`|\\[([^\\]]+)\\]\\(([^)\\s]+)\\)|\\n${mention}`, "gi");
+  const mention = names.length ? `|(?<![\\p{L}\\p{N}])@(${names.map(esc).join("|")})(?!\\w)` : "";
+  const re = () => new RegExp(`\\*\\*(.+?)\\*\\*|\\*(.+?)\\*|\`([^\`]+)\`|\\[([^\\]]+)\\]\\(([^)\\s]+)\\)|\\n${mention}`, "giu");
 
   const inline = (s: string): MdNode[] => {
     const out: MdNode[] = [];

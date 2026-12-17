@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/dates";
 import { addComment, deleteComment } from "@/lib/mutations";
 import { getData, useAppData, useUpdate } from "@/lib/store";
 import { userById } from "@/lib/selectors";
-import type { Task } from "@/lib/types";
+import { LABEL_COLORS, type Task } from "@/lib/types";
 
 export function Comments({ task, readOnly }: { task: Task; readOnly: boolean }) {
   const data = useAppData()!;
@@ -36,7 +36,7 @@ export function Comments({ task, readOnly }: { task: Task; readOnly: boolean }) 
           const a = userById(data, c.authorId);
           return (
             <li key={c.id} className="flex gap-3">
-              <Avatar name={a?.name ?? "?"} color={a?.color ?? "#64748b"} size={28} />
+              <Avatar name={a?.name ?? "?"} color={a?.color ?? LABEL_COLORS[7]} size={28} />
               <div className="min-w-0 flex-1 text-sm">
                 <p className="text-[13px] text-muted"><span className="font-medium text-text">{a?.name ?? "Unknown"}</span> · {formatDate(c.createdAt, data.settings.dateFormat)}</p>
                 <Markdown source={c.body} mentionNames={names} />

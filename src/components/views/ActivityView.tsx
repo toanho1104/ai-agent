@@ -13,6 +13,13 @@ const TYPES: ActivityType[] = [
   "comment.created", "comment.deleted", "member.added", "member.removed", "member.role", "label.changed",
 ];
 
+const TYPE_LABELS: Record<ActivityType, string> = {
+  "task.created": "Task created", "task.updated": "Task updated", "task.deleted": "Task deleted", "task.status": "Task status changed",
+  "project.created": "Project created", "project.updated": "Project updated", "project.archived": "Project archived",
+  "comment.created": "Comment added", "comment.deleted": "Comment deleted", "member.added": "Member added", "member.removed": "Member removed",
+  "member.role": "Role changed", "label.changed": "Label changed",
+};
+
 export function ActivityView() {
   const data = useAppData()!;
   const [projectId, setProjectId] = useState("");
@@ -32,7 +39,7 @@ export function ActivityView() {
         <Field label="Type">{(p) => (
           <Select {...p} value={type} onChange={(e) => setType(e.target.value)}>
             <option value="">All types</option>
-            {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+            {TYPES.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
           </Select>
         )}</Field>
       </div>

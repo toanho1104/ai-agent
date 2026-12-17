@@ -6,7 +6,7 @@ import { parseFilters, serializeFilters, type TaskFilters } from "@/lib/filters"
 import { useAppData } from "@/lib/store";
 import { PRIORITY_LABELS, STATUS_LABELS } from "./badges";
 
-const FILTER_KEYS = ["q", "status", "priority", "assignee", "labels", "project", "due"];
+const FILTER_KEYS = ["q", "status", "priority", "assignee", "labels", "project", "due", "completed"];
 export type FilterField = "q" | "status" | "priority" | "assignee" | "labels" | "project" | "due";
 
 /** Writes URL params with router.replace; null deletes. Changing anything but `page` resets page. */
@@ -79,7 +79,7 @@ export function TaskFilterBar({ hide = [], extra }: { hide?: FilterField[]; extr
   const data = useAppData()!;
   const { filters, setFilters, clear } = useTaskFilters();
   const show = (f: FilterField) => !hide.includes(f);
-  const active = filters.q || filters.status.length || filters.priority.length || filters.assignee || filters.labels.length || filters.project || filters.due;
+  const active = filters.q || filters.status.length || filters.priority.length || filters.assignee || filters.labels.length || filters.project || filters.due || filters.completed;
   return (
     <div role="search" aria-label="Filter tasks" className="mb-4 flex flex-wrap items-center gap-2">
       {show("q") ? <SearchBox value={filters.q} onCommit={(q) => setFilters({ q })} /> : null}

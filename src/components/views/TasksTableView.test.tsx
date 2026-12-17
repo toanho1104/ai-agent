@@ -97,4 +97,19 @@ describe("TasksTableView", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "Clear filters" })[0]!);
     expect(nav.replace).toHaveBeenCalledWith("/tasks", { scroll: false });
   });
+
+  it("drops selected rows that leave the filtered view after a bulk change", async () => {
+    const d = structuredClone(createSeedData());
+    d.tasks.forEach((t) => { t.status = "todo"; });
+    localStorage.setItem("teamdesk:data", JSON.stringify(d));
+    resetStoreForTests();
+    nav.query = "status=todo";
+    await renderView();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all on this page" }));
+    expect(screen.getByText("20 selected")).toBeInTheDocument();
+    await act(async () => { fireEvent.change(screen.getByLabelText("Bulk change status"), { target: { value: "review" } }); });
+    // the 20 tasks now no longer match status=todo; nothing hidden may stay selected
+    expect(screen.queryByText(/selected$/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Delete selected" })).toBeNull();
+  });
 });

@@ -48,4 +48,14 @@ describe("TaskFilterBar", () => {
     expect(await screen.findByRole("option", { name: "Unassigned" })).toBeInTheDocument();
     expect(screen.getByLabelText("Project")).toBeDisabled();
   });
+
+  it("with a locked project, Clear is hidden until another filter is active and keeps the project", async () => {
+    const { unmount } = render(<AppProviders><TaskFilterBar filters={{ ...emptyFilters, project: "p1" }} setFilters={vi.fn()} lockProject /></AppProviders>);
+    await screen.findByLabelText("Search tasks");
+    expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
+    unmount();
+    const set = renderBar({ ...emptyFilters, project: "p1", due: "overdue" }, vi.fn(), true);
+    fireEvent.click(await screen.findByRole("button", { name: "Clear filters" }));
+    expect(set).toHaveBeenCalledWith({ ...emptyFilters, project: "p1" });
+  });
 });

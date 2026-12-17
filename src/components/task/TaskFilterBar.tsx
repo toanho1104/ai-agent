@@ -76,7 +76,7 @@ export function TaskFilterBar({
     setSeenQ(filters.q);
     setText(filters.q);
   }
-  const active = hasActiveFilters(filters);
+  const active = hasActiveFilters(lockProject ? { ...filters, project: "" } : filters);
 
   return (
     <div role="search" aria-label="Task filters" className="flex flex-wrap items-center gap-2">

@@ -164,7 +164,7 @@ export function BoardView() {
               <header className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-semibold">
                   {STATUS_LABEL[status]}
-                  <span className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted" aria-label={`${visible.length} ${visible.length === 1 ? "task" : "tasks"}`}>{visible.length}</span>
+                  <span className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted">{visible.length}<span className="sr-only"> {visible.length === 1 ? "task" : "tasks"}</span></span>
                 </h2>
                 <Button
                   variant="ghost"

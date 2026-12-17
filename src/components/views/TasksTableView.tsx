@@ -48,6 +48,7 @@ export function TasksTableView() {
     return sortTasks(filtered, sortKey, sortDir, { projects: d.projects, users: d.users });
   }, [d.tasks, d.projects, d.users, filters, fmt.today, fmt.weekStartsOn, sortKey, sortDir]);
   const page = paginate(rows, pageParam, PAGE_SIZE);
+  const rowIds = useMemo(() => new Set(rows.map((t) => t.id)), [rows]);
 
   const replaceParams = (mutate: (sp: URLSearchParams) => void) => {
     const sp = new URLSearchParams(query);
@@ -64,7 +65,7 @@ export function TasksTableView() {
   // Selection is scoped to the current view (filters, sort, page); it resets when any of them changes.
   const viewKey = `${query}`;
   const [selection, setSelection] = useState<{ key: string; ids: string[] }>({ key: viewKey, ids: [] });
-  const selected = selection.key === viewKey ? selection.ids.filter((id) => d.tasks.some((t) => t.id === id)) : [];
+  const selected = selection.key === viewKey ? selection.ids.filter((id) => rowIds.has(id)) : [];
   const setSelected = (ids: string[]) => setSelection({ key: viewKey, ids });
   const pageIds = page.items.map((t) => t.id);
   const allOnPage = pageIds.length > 0 && pageIds.every((id) => selected.includes(id));
@@ -169,7 +170,7 @@ export function TasksTableView() {
                 const isSel = selected.includes(t.id);
                 const project = lookup.project(t.projectId);
                 return (
-                  <tr key={t.id} aria-selected={isSel} className={isSel ? "bg-surface-2" : undefined}>
+                  <tr key={t.id} className={isSel ? "bg-surface-2 shadow-[inset_3px_0_0_var(--primary)]" : undefined}>
                     <Td>
                       <Checkbox
                         aria-label={`Select ${lookup.code(t)}`}

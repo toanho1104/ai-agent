@@ -11,7 +11,7 @@ export function dropIndex(y: number, midpoints: number[]): number {
   return i;
 }
 
-/** Ids of cards the keyboard "Move up / Move down" menu can move; returns new index or null at the edge. */
+/** Index after moving one step up (-1) or down (+1) among `count` items, or null when already at the edge. */
 export function stepIndex(index: number, count: number, dir: -1 | 1): number | null {
   const next = index + dir;
   return next < 0 || next >= count ? null : next;

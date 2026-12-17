@@ -65,6 +65,9 @@ export type Theme = "light" | "dark" | "system";
 export type DateFormat = "dd/MM/yyyy" | "MM/dd/yyyy" | "yyyy-MM-dd";
 export interface Settings { currentUserId: ID; theme: Theme; dateFormat: DateFormat; weekStartsOn: 0 | 1 }
 
+/** A running time-tracking timer (one per user). */
+export interface RunningTimer { userId: ID; taskId: ID; startedAt: ISODateTime }
+
 export interface AppData {
   version: 1;
   users: User[];
@@ -75,6 +78,8 @@ export interface AppData {
   activity: Activity[];
   notifications: Notification[];
   settings: Settings;
+  /** Running timers; optional so older exports without it stay valid. */
+  timers?: RunningTimer[];
 }
 
 /** The only colors allowed for projects, labels and avatars. */

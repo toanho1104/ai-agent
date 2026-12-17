@@ -1,6 +1,11 @@
-import { PageHeader } from "@/components/ui";
+import { Suspense } from "react";
+import { DashboardView } from "@/components/dashboard/DashboardView";
+import { Spinner } from "@/components/ui";
 
-// Stub until Task 6 provides <DashboardView />.
 export default function Home() {
-  return <PageHeader title="Dashboard" description="Overview of your work." />;
+  return (
+    <Suspense fallback={<Spinner label="Loading dashboard" />}>
+      <DashboardView />
+    </Suspense>
+  );
 }

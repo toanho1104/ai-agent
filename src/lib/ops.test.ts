@@ -42,15 +42,17 @@ describe("ops", () => {
   });
   it("moves tasks within and across columns", () => {
     let d = createSeedData();
-    const col = d.tasks.filter((t) => t.projectId === "p2" && t.status === "todo").sort((a, b) => a.order - b.order);
+    const key = d.tasks.find((a) => d.tasks.filter((b) => b.projectId === a.projectId && b.status === a.status).length > 1)!;
+    const inCol = (t: Task) => t.projectId === key.projectId && t.status === key.status;
+    const col = d.tasks.filter(inCol).sort((a, b) => a.order - b.order);
     expect(col.length).toBeGreaterThan(1);
     const last = col[col.length - 1]!;
-    d = moveTask(d, last.id, "todo", col[0]!.id, ctx);
-    const after = d.tasks.filter((t) => t.projectId === "p2" && t.status === "todo").sort((a, b) => a.order - b.order);
+    d = moveTask(d, last.id, key.status, col[0]!.id, ctx);
+    const after = d.tasks.filter(inCol).sort((a, b) => a.order - b.order);
     expect(after[0]!.id).toBe(last.id);
-    d = moveTask(d, last.id, "done", null, ctx);
-    expect(get(d, last.id).status).toBe("done");
-    expect(get(d, last.id).completedAt).not.toBeNull();
+    d = moveTask(d, last.id, key.status === "done" ? "todo" : "done", null, ctx);
+    expect(get(d, last.id).status).not.toBe(key.status);
+    expect(get(d, last.id).completedAt !== null).toBe(key.status !== "done" ? true : false);
   });
   it("deletes and restores tasks with comments", () => {
     const d = createSeedData();

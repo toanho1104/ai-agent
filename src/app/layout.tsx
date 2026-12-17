@@ -10,9 +10,15 @@ export const metadata: Metadata = {
   description: "Team task and project management",
 };
 
+/** Runs before first paint so the saved theme is applied with no flash. */
+const THEME_SCRIPT = `try{var d=JSON.parse(localStorage.getItem("teamdesk:data")||"null");var t=(d&&d.settings&&d.settings.theme)||"system";var k=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",k?"dark":"light")}catch(e){}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );

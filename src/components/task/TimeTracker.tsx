@@ -68,7 +68,7 @@ export function TimeTracker({ task, readOnly = false }: { task: Task; readOnly?:
       <div className="flex items-center gap-3">
         {onThis && running ? (
           <>
-            <Button variant="secondary" onClick={() => actions.stopTimer(me.id)} disabled={readOnly}><IconStop size={14} />Stop timer</Button>
+            <Button variant="secondary" onClick={() => actions.stopTimer(me.id)}><IconStop size={14} />Stop timer</Button>
             <span className="font-mono text-sm tabular-nums" role="timer" aria-label="Elapsed time">{formatElapsed(tick - new Date(running.startedAt).getTime())}</span>
           </>
         ) : (

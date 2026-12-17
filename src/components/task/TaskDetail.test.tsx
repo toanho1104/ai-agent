@@ -72,6 +72,19 @@ describe("TaskDetail", () => {
     expect(screen.getByRole("button", { name: "Start timer" })).toBeDisabled();
   });
 
+  it("keeps Stop enabled for the user's running timer on an archived project's task", async () => {
+    setup((d) => {
+      const t = d.tasks.find((x) => x.id === "t1")!;
+      d.projects.find((p) => p.id === t.projectId)!.status = "archived";
+      d.timers = [{ userId: d.settings.currentUserId, taskId: "t1", startedAt: "2026-12-17T08:00:00.000Z" }];
+    });
+    const stop = await screen.findByRole("button", { name: "Stop timer" });
+    expect(stop).toBeEnabled();
+    fireEvent.click(stop);
+    expect(getData()!.timers).toHaveLength(0);
+    expect(screen.getByRole("button", { name: "Start timer" })).toBeDisabled();
+  });
+
   it("deletes the task after confirm and navigates to /tasks", async () => {
     setup();
     await act(async () => { fireEvent.click(await screen.findByRole("button", { name: "Delete task" })); });

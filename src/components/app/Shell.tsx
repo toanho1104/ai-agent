@@ -69,7 +69,7 @@ function Bell() {
             <Button variant="ghost" size="sm" disabled={!unread} onClick={() => run((d) => A.markAllRead(d, me.id))}>Mark all read</Button>
           </div>
           <ul className="max-h-80 overflow-y-auto">
-            {mine.length === 0 ? <li className="px-4 py-6 text-center text-[13px] text-muted">You're all caught up.</li> : null}
+            {mine.length === 0 ? <li className="px-4 py-6 text-center text-[13px] text-muted">You&apos;re all caught up.</li> : null}
             {mine.map((n) => (
               <li key={n.id}>
                 <button type="button" className={cn("flex w-full items-start gap-2 px-4 py-2 text-left text-[13px] hover:bg-surface-2", !n.read && "font-medium")}
@@ -97,7 +97,6 @@ function Chrome({ children }: { children: ReactNode }) {
   const gPending = useRef(0);
   useTheme();
 
-  useEffect(() => setMenu(false), [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); return; }
@@ -121,7 +120,7 @@ function Chrome({ children }: { children: ReactNode }) {
       {NAV.map(([label, href, icon]) => {
         const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
-          <Link key={href} href={href} aria-current={active ? "page" : undefined}
+          <Link key={href} href={href} onClick={() => setMenu(false)} aria-current={active ? "page" : undefined}
             className={cn("flex items-center gap-3 rounded-md px-3 py-2 text-sm", active ? "bg-surface-2 font-medium text-text" : "text-muted hover:bg-surface-2")}>
             <span aria-hidden className="w-4 text-center">{icon}</span>{label}
           </Link>

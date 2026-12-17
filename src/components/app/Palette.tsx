@@ -8,7 +8,7 @@ import { useApp, useTaskForm } from "./context";
 
 interface Item { id: string; label: string; hint: string; run: () => void }
 
-export function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
+function PaletteBody({ onClose }: { onClose: () => void }) {
   const { data } = useApp();
   const router = useRouter();
   const openTask = useTaskForm();
@@ -32,7 +32,6 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     return all.map((i) => ({ i, s: fuzzyScore(q, i.label) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 12).map((x) => x.i);
   }, [data, q, router, openTask]);
 
-  useEffect(() => { if (open) { setQ(""); setSel(0); } }, [open]);
   useEffect(() => { list.current?.children[sel]?.scrollIntoView({ block: "nearest" }); }, [sel]);
 
   const choose = (i?: Item) => { if (!i) return; onClose(); i.run(); };
@@ -43,7 +42,6 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
   };
 
   return (
-    <Modal open={open} onClose={onClose} title="Command palette">
       <div onKeyDown={onKey}>
         <input
           autoFocus role="combobox" aria-expanded aria-controls="palette-list" aria-activedescendant={items[sel] ? `po-${items[sel]!.id}` : undefined}
@@ -62,6 +60,9 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
         </ul>
         <p className="mt-2 text-xs text-muted"><Kbd>↑</Kbd> <Kbd>↓</Kbd> to move, <Kbd>Enter</Kbd> to open, <Kbd>Esc</Kbd> to close</p>
       </div>
-    </Modal>
   );
+}
+
+export function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return <Modal open={open} onClose={onClose} title="Command palette">{open ? <PaletteBody onClose={onClose} /> : null}</Modal>;
 }

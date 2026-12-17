@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ToastProvider } from "@/components/ui";
+import { Suspense } from "react";
+import { Spinner, ToastProvider } from "@/components/ui";
 import { Shell } from "@/components/app/Shell";
 import "./globals.css";
 
@@ -20,7 +21,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="min-h-dvh antialiased">
-        <ToastProvider><Shell>{children}</Shell></ToastProvider>
+        <ToastProvider>
+          <Suspense fallback={<div className="flex min-h-dvh items-center justify-center"><Spinner label="Loading TeamDesk" /></div>}>
+            <Shell>{children}</Shell>
+          </Suspense>
+        </ToastProvider>
       </body>
     </html>
   );

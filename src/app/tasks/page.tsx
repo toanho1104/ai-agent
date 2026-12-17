@@ -39,10 +39,6 @@ export default function TasksPage() {
   };
   const sel = selected.filter((id) => data.tasks.some((t) => t.id === id));
   const allOnPage = visible.length > 0 && visible.every((t) => sel.includes(t.id));
-  const bulk = (patch: (t: { id: string }) => Parameters<typeof A.updateTask>[2], msg: string) => {
-    run((d, c) => sel.reduce((acc, id) => A.updateTask(acc, id, patch({ id }), c), d));
-    toast({ message: `${msg} (${sel.length} tasks)`, tone: "success" });
-  };
   const bulkDelete = async () => {
     if (!(await confirm({ title: "Delete tasks", message: `Delete ${sel.length} selected task${sel.length === 1 ? "" : "s"}? This cannot be undone.`, confirmLabel: "Delete" }))) return;
     run((d, c) => sel.reduce((acc, id) => A.deleteTask(acc, id, c).data, d));

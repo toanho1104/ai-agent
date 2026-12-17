@@ -41,7 +41,7 @@ export default function Calendar() {
                 const inMonth = parseISODate(day).getMonth() === ym.m;
                 const shown = expanded === day ? tasks : tasks.slice(0, MAX);
                 return (
-                  <div key={day} role="gridcell" aria-label={day} className={cn("min-h-28 border-b border-r border-border p-1.5", !inMonth && "bg-surface-2/60 text-muted")}>
+                  <div key={day} role="gridcell" aria-label={day} onClick={(e) => { if (e.target === e.currentTarget) openTask({ dueDate: day, projectId: data.projects.find((p) => activeProjects.has(p.id))?.id }); }} className={cn("min-h-28 border-b border-r border-border p-1.5", !inMonth && "bg-surface-2/60 text-muted")}>
                     <div className="mb-1 flex items-center justify-between">
                       <span className={cn("flex size-6 items-center justify-center rounded-full text-xs", day === today && "bg-primary text-primary-fg font-semibold")}>{Number(day.slice(8))}</span>
                       <button type="button" aria-label={`New task on ${day}`} className="rounded px-1 text-xs text-muted hover:bg-surface-2" onClick={() => openTask({ dueDate: day, projectId: data.projects.find((p) => activeProjects.has(p.id))?.id })}>+</button>

@@ -5,3 +5,5 @@ export { Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, Pa
 export { Modal, Tabs } from "./Overlay";
 export { ToastProvider, useToast, type ToastOptions } from "./Toast";
 export { Table, Th, Td } from "./Table";
+export { Popover } from "./Popover";
+export { ConfirmDialog, type ConfirmDialogProps } from "./ConfirmDialog";

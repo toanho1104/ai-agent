@@ -1,0 +1,62 @@
+CHECK typecheck PASS
+CHECK lint PASS
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /home/user/bench/arms/C
+
+
+ Test Files  34 passed (34)
+      Tests  275 passed (275)
+   Start at  17:20:57
+   Duration  14.27s (environment 57%, tests 23%, setup 13%, import 4%, transform 2%)
+
+Environment  jsdom was created 34 times · 21.51s total, 57% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+CHECK test PASS
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 126ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 797ms
+  Running TypeScript ...
+  Finished TypeScript in 2.2s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/18) ...
+  Generating static pages using 3 workers (4/18) 
+  Generating static pages using 3 workers (8/18) 
+  Generating static pages using 3 workers (13/18) 
+✓ Generating static pages using 3 workers (18/18) in 648ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /activity
+├ ○ /calendar
+├ ○ /design
+├ ○ /my-tasks
+├ ○ /projects
+├   /projects/[id]
+│ └ ◐ /projects/[id]
+├   /projects/[id]/board
+│ └ ◐ /projects/[id]/board
+├ ○ /reports
+├ ○ /settings
+├ ○ /settings/data
+├ ○ /settings/labels
+├ ○ /tasks
+├   /tasks/[id]
+│ └ ◐ /tasks/[id]
+└ ○ /team
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+
+CHECK build PASS

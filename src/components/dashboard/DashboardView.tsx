@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { Card, CardHeader, EmptyState, PageHeader } from "@/components/ui";
 import { TaskCard } from "@/components/task/TaskCard";
-import { useUI } from "@/components/ui-state";
 import { now } from "@/lib/clock";
 import { relativeTime } from "@/lib/dates";
 import { completionSeries, upcomingForUser } from "@/lib/stats";
@@ -19,7 +18,6 @@ export function DashboardView() {
   const d = useLoaded();
   const user = useCurrentUser();
   const fmt = useFmt();
-  const ui = useUI();
   const series = completionSeries(d, fmt.today, 14);
   const upcoming = upcomingForUser(d, user.id, fmt.today, 7);
   const recent = recentActivity(d, 8);
@@ -42,7 +40,7 @@ export function DashboardView() {
               ) : (
                 <ul className="flex flex-col gap-3" aria-label="Upcoming tasks">
                   {upcoming.map((t) => (
-                    <li key={t.id}><TaskCard task={t} onOpen={(task) => ui.openTaskForm({ taskId: task.id })} /></li>
+                    <li key={t.id}><TaskCard task={t} /></li>
                   ))}
                 </ul>
               )}

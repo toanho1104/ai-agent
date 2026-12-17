@@ -87,7 +87,7 @@ export function ProjectOverview() {
                   ) : (
                     <ul className="flex flex-col gap-2" aria-label={`${STATUS_LABEL[s]} tasks`}>
                       {list.map((t) => (
-                        <li key={t.id}><TaskCard task={t} onOpen={(task) => ui.openTaskForm({ taskId: task.id })} /></li>
+                        <li key={t.id}><TaskCard task={t} /></li>
                       ))}
                     </ul>
                   )}

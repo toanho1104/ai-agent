@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Kbd, Modal } from "@/components/ui";
 import { useUI, useUIHost } from "@/components/ui-state";
 import { initialShortcutState, resolveShortcut, type ShortcutState } from "@/lib/shortcuts";
+import { now } from "@/lib/clock";
 
 const ROWS: Array<{ keys: string[]; label: string }> = [
   { keys: ["⌘K", "Ctrl+K"], label: "Open command palette" },
@@ -56,6 +57,7 @@ export function GlobalShortcuts() {
         altKey: e.altKey,
         shiftKey: e.shiftKey,
         target: e.target as HTMLElement | null,
+        now: now().getTime(),
       });
       state.current = r.nextState;
       if (!r.action) return;

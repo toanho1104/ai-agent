@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveShortcut, type KeyInfo, type ShortcutState } from "./shortcuts";
+import { G_TIMEOUT_MS, resolveShortcut, type KeyInfo, type ShortcutState } from "./shortcuts";
 
 const idle: ShortcutState = { pendingG: false };
 const key = (k: string, extra: Partial<KeyInfo> = {}): KeyInfo => ({ key: k, ...extra });
@@ -45,5 +45,23 @@ describe("resolveShortcut", () => {
   it("ignores unrelated keys and keeps state idle", () => {
     const r = resolveShortcut(idle, key("z"));
     expect(r).toEqual({ action: null, nextState: { pendingG: false } });
+  });
+  describe("pending g expiry", () => {
+    const T0 = 1_000_000;
+    it("records when g was pressed", () => {
+      expect(resolveShortcut(idle, key("g", { now: T0 })).nextState).toEqual({ pendingG: true, gAt: T0 });
+    });
+    it("still navigates within the window", () => {
+      const s: ShortcutState = { pendingG: true, gAt: T0 };
+      expect(resolveShortcut(s, key("d", { now: T0 + G_TIMEOUT_MS })).action).toBe("go:/");
+    });
+    it("expires after ~1.5s: the second key is handled as a fresh key", () => {
+      const s: ShortcutState = { pendingG: true, gAt: T0 };
+      expect(G_TIMEOUT_MS).toBe(1500);
+      const late = resolveShortcut(s, key("d", { now: T0 + G_TIMEOUT_MS + 1 }));
+      expect(late).toEqual({ action: null, nextState: { pendingG: false } });
+      expect(resolveShortcut(s, key("n", { now: T0 + 5000 })).action).toBe("newTask");
+      expect(resolveShortcut(s, key("g", { now: T0 + 5000 })).nextState).toEqual({ pendingG: true, gAt: T0 + 5000 });
+    });
   });
 });

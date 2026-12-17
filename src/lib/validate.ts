@@ -77,6 +77,8 @@ export function validateMember(data: AppData, input: { name: string; email: stri
 type Rec = Record<string, unknown>;
 const isObj = (v: unknown): v is Rec => typeof v === "object" && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === "string";
+/** A string that Date.parse understands. */
+const isTs = (v: unknown): v is string => isStr(v) && !Number.isNaN(Date.parse(v));
 
 export type ImportResult =
   | { ok: true; data: AppData; counts: { users: number; projects: number; tasks: number } }
@@ -135,38 +137,42 @@ export function parseImport(text: string): ImportResult {
     else for (const m of p.memberIds) if (!userIds.has(m as string)) errors.push(`Project ${id} references unknown member ${String(m)}.`);
     if (p.status !== "active" && p.status !== "archived") errors.push(`Project ${id} has an invalid status.`);
     if (!isStr(p.color)) errors.push(`Project ${id} has an invalid color.`);
-    if (!isStr(p.description) || !isStr(p.createdAt)) errors.push(`Project ${id} is missing description or createdAt.`);
+    if (!isStr(p.description) || !isTs(p.createdAt)) errors.push(`Project ${id} is missing a description or has an invalid createdAt timestamp.`);
   }
   for (const t of tasks) {
     const id = String(t.id);
     if (!isStr(t.title)) errors.push(`Task ${id} has an invalid title.`);
     if (typeof t.number !== "number") errors.push(`Task ${id} has an invalid number.`);
     if (typeof t.order !== "number") errors.push(`Task ${id} has an invalid order.`);
-    if (!isStr(t.createdAt) || !isStr(t.updatedAt)) errors.push(`Task ${id} is missing createdAt or updatedAt.`);
+    if (!isTs(t.createdAt)) errors.push(`Task ${id} has an invalid createdAt timestamp.`);
+    if (!isTs(t.updatedAt)) errors.push(`Task ${id} has an invalid updatedAt timestamp.`);
     if (!isStr(t.description)) errors.push(`Task ${id} has an invalid description.`);
     if (!STATUSES.includes(t.status as TaskStatus)) errors.push(`Task ${id} has an invalid status.`);
     if (!PRIORITIES.includes(t.priority as Priority)) errors.push(`Task ${id} has an invalid priority.`);
     if (!RECURRENCES.includes(t.recurrence as Recurrence)) errors.push(`Task ${id} has an invalid recurrence.`);
     if (t.dueDate != null && !isValidISODate(t.dueDate)) errors.push(`Task ${id} has an invalid due date.`);
-    if (t.completedAt != null && !isStr(t.completedAt)) errors.push(`Task ${id} has an invalid completedAt.`);
+    if (t.completedAt != null && !isTs(t.completedAt)) errors.push(`Task ${id} has an invalid completedAt timestamp.`);
     if (t.estimateHours != null && typeof t.estimateHours !== "number") errors.push(`Task ${id} has an invalid estimate.`);
     if (!Array.isArray(t.labelIds)) errors.push(`Task ${id} is missing labels.`);
     else for (const l of t.labelIds) if (!labelIds.has(l as string)) errors.push(`Task ${id} references unknown label "${String(l)}".`);
     if (!Array.isArray(t.subtasks) || !t.subtasks.every((x) => isObj(x) && isStr(x.id) && isStr(x.title) && typeof x.done === "boolean")) errors.push(`Task ${id} has invalid subtasks.`);
-    if (!Array.isArray(t.timeEntries) || !t.timeEntries.every((x) => isObj(x) && isStr(x.id) && isStr(x.userId) && isStr(x.startedAt) && typeof x.minutes === "number")) errors.push(`Task ${id} has invalid time entries.`);
+    if (!Array.isArray(t.timeEntries) || !t.timeEntries.every((x) => isObj(x) && isStr(x.id) && isStr(x.userId) && isTs(x.startedAt) && typeof x.minutes === "number")) errors.push(`Task ${id} has invalid time entries (check userId, startedAt timestamp and minutes).`);
     if (!isStr(t.projectId) || !projectIds.has(t.projectId)) errors.push(`Task ${id} references unknown project "${String(t.projectId)}".`);
     if (t.assigneeId != null && !userIds.has(t.assigneeId as string)) errors.push(`Task ${id} references unknown assignee "${String(t.assigneeId)}".`);
   }
   for (const c of comments) {
     const id = String(c.id);
-    if (!isStr(c.body) || !isStr(c.createdAt) || !isStr(c.authorId)) errors.push(`Comment ${id} has an invalid body, author or date.`);
+    if (!isStr(c.body) || !isTs(c.createdAt) || !isStr(c.authorId)) errors.push(`Comment ${id} has an invalid body, author or date.`);
     if (!taskIds.has(c.taskId as string)) errors.push(`Comment ${id} references unknown task "${String(c.taskId)}".`);
   }
   for (const a of activity) {
-    if (!isStr(a.type) || !isStr(a.actorId) || !isStr(a.message) || !isStr(a.at)) errors.push(`Activity entry ${String(a.id)} has an invalid shape.`);
+    if (!isStr(a.type) || !isStr(a.actorId) || !isStr(a.message)) errors.push(`Activity entry ${String(a.id)} has an invalid shape.`);
+    else if (!isTs(a.at)) errors.push(`Activity entry ${String(a.id)} has an invalid timestamp.`);
   }
   for (const n of notifications) {
-    if (!isStr(n.userId) || !isStr(n.message) || !isStr(n.href) || typeof n.read !== "boolean" || !isStr(n.at)) errors.push(`Notification ${String(n.id)} has an invalid shape.`);
+    if (!isStr(n.userId) || !isStr(n.message) || !isStr(n.href) || typeof n.read !== "boolean") errors.push(`Notification ${String(n.id)} has an invalid shape.`);
+    else if (!isTs(n.at)) errors.push(`Notification ${String(n.id)} has an invalid timestamp.`);
+    else if (!n.href.startsWith("/") || n.href.startsWith("//")) errors.push(`Notification ${String(n.id)} has an invalid href (must be an in-app path starting with "/").`);
   }
   const s = raw.settings;
   if (!isObj(s)) errors.push("Settings are missing.");
@@ -183,7 +189,7 @@ export function parseImport(text: string): ImportResult {
     else {
       timers = [];
       for (const t of raw.timers) {
-        if (isObj(t) && isStr(t.userId) && isStr(t.taskId) && isStr(t.startedAt) && userIds.has(t.userId) && taskIds.has(t.taskId)) {
+        if (isObj(t) && isStr(t.userId) && isStr(t.taskId) && isTs(t.startedAt) && userIds.has(t.userId) && taskIds.has(t.taskId)) {
           timers.push({ userId: t.userId, taskId: t.taskId, startedAt: t.startedAt });
         }
       }

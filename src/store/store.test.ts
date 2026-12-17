@@ -41,6 +41,16 @@ describe("store", () => {
     expect(consumeRecoveredFlag()).toBe(false);
   });
 
+  it("persists the seed right after recovery so corrupt data and the toast do not return", () => {
+    localStorage.setItem(STORAGE_KEY, "{not json");
+    getData();
+    expect(consumeRecoveredFlag()).toBe(true);
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(1);
+    resetStoreForTests();
+    getData();
+    expect(consumeRecoveredFlag()).toBe(false);
+  });
+
   it("recovers from an unknown version", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 99 }));
     expect(getData()).not.toBeNull();

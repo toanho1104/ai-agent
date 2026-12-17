@@ -12,7 +12,9 @@ export function extractMentions(body: string, members: User[]): ID[] {
     if (first && first !== full) cands.push({ key: first, id: m.id });
   }
   cands.sort((a, b) => b.key.length - a.key.length);
-  const lower = body.toLowerCase();
+  // Blank out fenced and inline code (keeping offsets) so `@Name` in code is not a mention.
+  const blank = (m: string) => " ".repeat(m.length);
+  const lower = body.replace(/```[\s\S]*?(```|$)/g, blank).replace(/`[^`\n]*`/g, blank).toLowerCase();
   const found: ID[] = [];
   for (let i = 0; i < lower.length; i++) {
     if (lower[i] !== "@" || isWord(lower[i - 1])) continue;

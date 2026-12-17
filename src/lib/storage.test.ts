@@ -19,6 +19,13 @@ describe("storage", () => {
   it("getItem throwing -> recovered", () => {
     expect(loadData({ getItem: () => { throw new Error("denied"); } }).recovered).toBe(true);
   });
+  it("invalid timestamps -> seed, recovered", () => {
+    const bad = createSeedData();
+    bad.activity.push({ id: "ax", type: "task.updated", actorId: "u1", projectId: null, taskId: null, message: "m", at: "garbage" });
+    const r = loadData(store(JSON.stringify(bad)));
+    expect(r.recovered).toBe(true);
+    expect(r.data).toEqual(createSeedData());
+  });
   it("round trip", () => {
     const data = createSeedData();
     data.settings.theme = "dark";

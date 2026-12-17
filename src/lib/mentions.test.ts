@@ -15,3 +15,8 @@ test("dedupe and none", () => {
   expect(extractMentions("@Linh @Linh Tran", users)).toEqual(["u1"]);
   expect(extractMentions("", users)).toEqual([]);
 });
+test("ignores @Name inside inline and fenced code", () => {
+  expect(extractMentions("run `echo @Linh` now", users)).toEqual([]);
+  expect(extractMentions("```\n@Linh\n```\nthanks @Minh", users)).toEqual(["u2"]);
+  expect(extractMentions("`a` @Linh `b @Minh`", users)).toEqual(["u1"]);
+});

@@ -74,7 +74,7 @@ describe("parseImport", () => {
   type Rec = Record<string, unknown>;
   type Rows = [Rec, ...Rec[]];
   /** A parsed export document, loosely typed so tests can corrupt individual fields. */
-  type Doc = { settings: Rec; users: Rows; projects: Rows; tasks: Rows; labels: Rows; comments: Rows; activity: unknown; notifications: unknown; timers?: unknown } & Rec;
+  type Doc = { settings: Rec; users: Rows; projects: Rows; tasks: Rows; labels: Rows; comments: Rows; activity: Rows; notifications: Rows; timers?: unknown } & Rec;
   const good = (): Doc => JSON.parse(JSON.stringify(createSeedData())) as Doc;
   const fail = (text: string) => {
     const r = parseImport(text);
@@ -116,6 +116,19 @@ describe("parseImport", () => {
       expect(r.ok).toBe(false);
       expect(r.ok ? "" : r.errors.join("\n")).toMatch(re);
     };
+    it("rejects unparseable timestamps with a readable message", () => {
+      bad((g) => (g.tasks[0].createdAt = "yesterday"), /Task .* invalid createdAt/);
+      bad((g) => (g.tasks[0].updatedAt = "nope"), /Task .* invalid updatedAt/);
+      bad((g) => (g.tasks[0].completedAt = "soon"), /Task .* invalid completedAt/);
+      bad((g) => (g.tasks[0].timeEntries = [{ id: "e", userId: "u1", startedAt: "x", minutes: 5 }]), /time entr/i);
+      bad((g) => (g.comments[0].createdAt = "x"), /Comment .* date/);
+      bad((g) => (g.activity[0].at = "x"), /Activity entry .* timestamp/);
+      bad((g) => (g.notifications[0].at = "x"), /Notification .* timestamp/);
+    });
+    it("rejects notifications whose href is not an in-app path", () => {
+      bad((g) => (g.notifications[0].href = "https://evil.example/x"), /Notification .* href/);
+      bad((g) => (g.notifications[0].href = "//evil.example"), /Notification .* href/);
+    });
     it("settings", () => {
       bad((g) => (g.settings.theme = "neon"), /theme/);
       bad((g) => (g.settings.dateFormat = "dd-MM"), /dateFormat/);
@@ -145,7 +158,7 @@ describe("parseImport", () => {
       bad((g) => g.comments.push({ ...g.comments[0] }), /duplicate/i);
     });
     it("activity and notifications", () => {
-      bad((g) => (g.activity = {}), /activity/);
+      bad((g) => (g.activity = {} as unknown as Rows), /activity/);
       bad((g) => (g.notifications = [{ id: "n", userId: "u1" }]), /notification/i);
       bad((g) => (g.activity = [{ id: "a", message: 3 }]), /activity/i);
     });

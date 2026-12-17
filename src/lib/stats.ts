@@ -76,8 +76,10 @@ export function memberReport(
   now: Date,
 ): Array<{ user: User; open: Record<Priority, number>; hours7: number; hours30: number }> {
   const ts = d.tasks.filter((t) => !projectId || t.projectId === projectId);
-  const t7 = now.getTime() - 7 * 86400000;
-  const t30 = now.getTime() - 30 * 86400000;
+  // Compare by local calendar date: manual entries are stored at noon UTC of their day, which may be "later than now".
+  const today = toISODate(now);
+  const from7 = addDays(today, -6);
+  const from30 = addDays(today, -29);
   return d.users.map((user) => {
     const open = Object.fromEntries(PRIORITIES.map((p) => [p, 0])) as Record<Priority, number>;
     let m7 = 0;
@@ -86,10 +88,10 @@ export function memberReport(
       if (t.assigneeId === user.id && t.status !== "done") open[t.priority] += 1;
       for (const e of t.timeEntries) {
         if (e.userId !== user.id) continue;
-        const at = new Date(e.startedAt).getTime();
-        if (at > now.getTime()) continue;
-        if (at >= t7) m7 += e.minutes;
-        if (at >= t30) m30 += e.minutes;
+        const day = toISODate(new Date(e.startedAt));
+        if (day > today) continue;
+        if (day >= from7) m7 += e.minutes;
+        if (day >= from30) m30 += e.minutes;
       }
     }
     return { user, open, hours7: Math.round((m7 / 60) * 100) / 100, hours30: Math.round((m30 / 60) * 100) / 100 };

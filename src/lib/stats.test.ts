@@ -134,6 +134,24 @@ describe("memberReport", () => {
     expect(r.find((x) => x.user.id === "u2")!.hours7).toBe(0.5);
     expect(r).toHaveLength(6);
   });
+  it("counts manually logged time for today even before 12:00 and uses local calendar days", () => {
+    const d = fixture();
+    const now = new Date(2026, 11, 17, 8, 0, 0); // 08:00 local
+    const noon = (day: number) => new Date(2026, 11, day, 12, 0, 0).toISOString();
+    const t: Task = {
+      ...d.tasks[0]!, projectId: "p1", assigneeId: "u1", status: "in_progress",
+      timeEntries: [
+        { id: "a", userId: "u1", startedAt: noon(17), minutes: 60 }, // today, later than now
+        { id: "b", userId: "u1", startedAt: noon(11), minutes: 120 }, // today-6: inside 7d
+        { id: "c", userId: "u1", startedAt: noon(10), minutes: 180 }, // today-7: only 30d
+        { id: "d", userId: "u1", startedAt: noon(18), minutes: 600 }, // tomorrow: ignored
+        { id: "e", userId: "u1", startedAt: noon(-13), minutes: 60 }, // 17 Nov: today-30, outside
+      ],
+    };
+    const u1 = memberReport({ ...d, tasks: [t] }, "", now).find((x) => x.user.id === "u1")!;
+    expect(u1.hours7).toBe(3);
+    expect(u1.hours30).toBe(6);
+  });
   it("project filter restricts tasks", () => {
     const d = fixture();
     const now = new Date(2026, 11, 17, 12);

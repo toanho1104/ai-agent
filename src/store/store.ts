@@ -18,6 +18,8 @@ function ensureLoaded(): void {
   const r = loadData(storage ?? { getItem: () => null });
   data = r.data;
   recovered = r.recovered;
+  // Replace unreadable data right away so it (and the recovery toast) does not come back on every reload.
+  if (r.recovered && storage) saveData(storage as Storage, r.data);
 }
 
 function emit(): void {

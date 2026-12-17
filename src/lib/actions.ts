@@ -54,7 +54,7 @@ export function createTask(d: AppData, input: TaskInput, c: Ctx): Result & { tas
 export function updateTask(d: AppData, id: ID, patch: TaskPatch, c: Ctx): Result & { spawned?: Task } {
   const old = d.tasks.find((t) => t.id === id);
   if (!old) return { data: d };
-  let task: Task = { ...old, ...patch, updatedAt: c.now };
+  const task: Task = { ...old, ...patch, updatedAt: c.now };
   if (patch.title !== undefined) task.title = patch.title.trim();
   const statusChanged = patch.status !== undefined && patch.status !== old.status;
   if (patch.projectId && patch.projectId !== old.projectId) {

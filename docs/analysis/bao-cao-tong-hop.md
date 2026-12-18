@@ -299,3 +299,23 @@ Chi tiết đầy đủ ở [../bench/BAO-CAO-BENCHMARK.md](../bench/BAO-CAO-BEN
 5. **Bài học về cơ chế (bổ sung mục 1, ý 3):**
    - Agent Sonnet ghi và đọc file chủ yếu bằng `cat`/heredoc trong Bash. Vì vậy mọi hook làm cổng chặn phải bắt ở **tầng Bash**, không chỉ ở Write/Edit/Read. Nếu không, cổng chặn bị lách mà agent không hề cố ý.
    - Đồng thời hook nên cấm `pkill`/`killall`, vì agent từng tắt nhầm tiến trình của dự án khác.
+
+## 11. Chạy lại cả 6 nhánh bằng Haiku (18/12/2026)
+
+Chi tiết ở [../bench/BAO-CAO-HAIKU.md](../bench/BAO-CAO-HAIKU.md). Giả thuyết cần kiểm: "thư viện chỉ có ích cho model yếu hơn".
+
+| Nhánh | Haiku $ / điểm | Sonnet $ / điểm |
+|---|---|---|
+| A thuần | **$1.26 / 87** | $2.51 / 85–88 |
+| B ponytail | $0.87 / 82 | $1.50 / 83 |
+| C superpowers | $4.68 / 87 (subagent chạy Sonnet/Opus) | $11.68 / 90 |
+| D′ graphify ép | $1.90 / 87 (143 turn) | $2.20 / 85 |
+| E′ skill ép | $2.66 / 85 (151 turn) | $2.03 / 85 |
+| F kết hợp | $12.40 / 88 (Opus $5.99) | $5.09 / 89 |
+
+**Hệ quả cho lộ trình:**
+1. **Model nhỏ đủ dùng cho việc có spec rõ.** Toolkit nên chọn model theo độ mơ hồ của việc, không mặc định dùng model lớn.
+2. **Giả thuyết bị bác trong bài này.** Biến số quyết định là độ khó và độ mơ hồ của đề, không phải cỡ model. Lần đo tiếp theo nên dùng đề mơ hồ hoặc đề sửa trên codebase có sẵn.
+3. **Phải ghim model cho subagent.** Nếu không, quy trình kiểu superpowers sẽ tự nâng lên Opus.
+4. **Thông điệp của cổng chặn phải rõ ràng**, vì model nhỏ bị chặn nhiều hơn và tốn thêm turn để xoay xở.
+5. **Các bug lặp lại ở cả Sonnet lẫn Haiku là điểm mù của cả họ model:** cửa sổ N ngày, undo, ràng buộc ở tầng domain, state cũ. Toolkit nên vá những chỗ này bằng checklist và quy tắc.

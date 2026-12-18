@@ -1,7 +1,7 @@
 # Thiết kế bộ công cụ v1 — "may đo cho Claude"
 
 > Trạng thái: **bản nháp để duyệt**. Chưa có gì được build.
-> Phạm vi v1: Claude Code, dự án web TypeScript/Next.js (giống TeamDesk trong benchmark).
+> Phạm vi v1: chỉ Claude Code; hệ JS/TS gồm BE (Node), FE (Next/React) và mobile (React Native/Expo). Xem các quyết định đã chốt ở mục 9.
 
 ## 1. Mục tiêu
 
@@ -186,14 +186,42 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
 
 ## 8. Không làm trong v1
 
-- Engine code graph riêng.
+- Engine code graph riêng; sơ đồ quan hệ file để sau v1 (xem mục 9, quyết định 6).
 - Bộ skill chung chung lấy từ internet.
 - Quy trình nhiều bước bắt buộc cho mọi việc.
-- Hỗ trợ agent khác ngoài Claude Code.
+- Hỗ trợ agent khác ngoài Claude Code, và ngôn ngữ ngoài hệ JS/TS.
 
-## 9. Câu hỏi mở
+## 9. Các quyết định đã chốt
 
-1. Tool đóng gói dạng gì: plugin Claude Code, hay một thư mục `.claude/` mẫu kèm script?
-2. Ở M1, khi nào agent được tự quyết theo giả định và khi nào phải dừng để hỏi?
-3. Ở M5, review bằng model khác hay cùng model nhưng phiên sạch?
-4. ~~Ở M7, skill sinh ra lưu riêng từng dự án hay dùng chung cho mọi dự án?~~ **Đã chốt: lưu riêng trong từng repo có cài tool.** Hướng tương lai, khi có kinh phí và server: thu lỗi từ nhiều người dùng (có đồng ý) để tự sinh skill chung cho từng model và từng ngôn ngữ.
+1. **Phạm vi v1:** chỉ Claude Code. Chỉ hệ JS/TS: BE (Node), FE (Next/React), mobile (React Native/Expo). Làm tốt một thứ trước rồi mới mở rộng.
+2. **Đóng gói và phát hành:**
+   - Tool là **plugin Claude Code**. Plugin gồm:
+     - hooks;
+     - agent tester;
+     - các lệnh `/toolkit:...`;
+     - script của lõi.
+   - **Lõi viết bằng Node.** Dự án JS luôn có sẵn Node. Mỗi lần chạy hook mất khoảng 28 ms (đã đo), đủ nhanh.
+     - Lõi đóng gói thành một file, không kèm `node_modules`.
+     - Công cụ kiểm tra (dependency-cruiser, knip, jscpd…) cài làm devDependency của dự án.
+   - **Bộ chuyển đơn giản:** các lệnh test, lint, typecheck khai báo trong `.toolkit/config.json`. Nhờ vậy BE, FE và mobile chỉ khác nhau ở cấu hình.
+   - **`/toolkit:init`** sinh vào repo các file: `CLAUDE.md`, `ARCHITECTURE.md`, mẫu `REQUIREMENTS.md` và thư mục `.toolkit/`.
+   - **Phát hành:**
+     - v1: repo GitHub làm marketplace, nguồn plugin là GitHub.
+     - Sau này: chuyển nguồn plugin sang npm (marketplace của Claude Code hỗ trợ nguồn npm), để có phiên bản semver và dùng được lõi qua `npx` trong CI.
+3. **Hỏi hay tự quyết:** agent tự quyết khi người dùng cho phép. Các trường hợp sau **phải hỏi**:
+   - thay đổi yêu cầu, hoặc hành vi mà người dùng thấy;
+   - thêm thư viện;
+   - đổi cấu trúc thư mục;
+   - xóa dữ liệu hoặc file;
+   - **thêm skill**.
+
+   Chi tiết bên trong (đặt tên, chia hàm) thì agent tự quyết; các kiểm tra máy canh chừng phần này. Câu hỏi được gom lại, hỏi một lần ở mục "Câu hỏi / giả định" của M1 trước khi code. Skill mới phải viết theo chuẩn `SKILL.md` của Claude Code: thư mục `.claude/skills/<ten>/`, frontmatter có `name` và `description`. Tester soạn nháp, người dùng xác nhận rồi mới ghi.
+4. **Tester (M5, M7):**
+   - Dùng cùng model, chạy **phiên sạch**: chỉ nhận yêu cầu, code hoặc diff, và rubric; không đọc lời giải thích của agent đã viết code.
+   - Muốn đổi sang model khác thì phải đo lại bằng benchmark trước.
+5. **Skill học từ lỗi:**
+   - Lưu riêng trong từng repo có cài tool.
+   - Hướng tương lai, khi có kinh phí và server: thu lỗi từ nhiều người dùng (có đồng ý) để sinh skill chung cho từng model và từng ngôn ngữ.
+6. **Sơ đồ quan hệ file:** để sau v1.
+   - v1 dùng typecheck để bắt lỗi đổi chữ ký hàm. Typecheck bắt đủ mọi chỗ gọi bị hỏng.
+   - Khi cần bắt lỗi "giữ chữ ký nhưng đổi hành vi" trên dự án lớn: làm thành bộ chuyển (ví dụ dùng ts-morph), xuất JSON theo định dạng chuẩn. Lõi chỉ đọc JSON để trả lời câu hỏi "sửa hàm X thì ảnh hưởng ai?".

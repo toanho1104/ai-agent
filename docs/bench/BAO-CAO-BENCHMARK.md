@@ -1,8 +1,8 @@
-# Báo cáo benchmark 6 nhánh: TeamDesk (30 tính năng)
+# Báo cáo benchmark TeamDesk (30 tính năng): 6 nhánh + test lại có ép dùng
 
-> Ngày chạy: 17/12/2026. Câu hỏi cần trả lời: **ponytail, superpowers, graphify và skill Next.js có hiệu quả như quảng cáo không? Nhồi tất cả vào một dự án có đáng không, có tiết kiệm hơn không?**
+> Ngày chạy: 17/12/2026, test lại ngày 18/12/2026. Câu hỏi cần trả lời: **ponytail, superpowers, graphify và skill Next.js có hiệu quả như quảng cáo không? Nhồi tất cả vào một dự án có đáng không, có tiết kiệm hơn không?**
 
-> **Cập nhật 18/12:** graphify và skill Next.js đã được test lại với hook ép bắt buộc dùng. Xem [BAO-CAO-RETEST-GRAPHIFY-SKILLS.md](BAO-CAO-RETEST-GRAPHIFY-SKILLS.md). Tóm tắt: khi graphify được dùng thật thì chi phí tăng 26% so với D mà điểm không đổi. Khi skill Next.js được gọi thật thì chi phí không đổi, điểm cũng không đổi, chỉ có thêm 3 sửa lỗi hiệu năng ở vòng review cuối.
+> **Bản này đã gộp kết quả test lại ngày 18/12.** Ở lần chạy đầu, agent không dùng graphify (D) và không gọi skill Next.js (E). Vì vậy hai nhánh này được chạy lại, với hook **ép bắt buộc dùng** và có nhật ký chứng minh: **D′** (graphify, nhánh `Dy`) và **E′** (skill, nhánh `Ex`). Chi tiết đầy đủ ở [BAO-CAO-RETEST-GRAPHIFY-SKILLS.md](BAO-CAO-RETEST-GRAPHIFY-SKILLS.md).
 
 ## TL;DR
 
@@ -14,14 +14,25 @@
 | **D** | + graphify | 2.91 M | $1.75 | 11.3 phút | 85 | 49 |
 | **E** | + skill Next.js (Vercel) | 4.25 M | $2.14 | 13.2 phút | 84 | 39 |
 | **F** | Kết hợp B+C+D+E | 9.46 M | $5.09 | ~25 phút | 89 | 17 |
+| **D′** | graphify, **ép dùng** (tra graph 11 lần) | 4.51 M | $2.20 | 11.4 phút | 85 | 39 |
+| **E′** | skill Next.js, **ép dùng** (gọi skill 4 lần) | 3.97 M | $2.03 | 13.1 phút | 85 | 42 |
+
+Điểm của D′, E′ và lần chấm lại A do 4 reviewer mới chấm mù. Lần đó, chính code của A được **88** thay vì 85, nên sai số giữa các reviewer khoảng **±3 điểm**.
 
 **Kết luận ngắn:**
 1. **Cả 6 nhánh đều làm xong** 30 tính năng ở mức 29–30/30, qua cả typecheck, lint, test và build ngay lần chạy đầu. Chênh lệch chất lượng chỉ **83 → 90 điểm**, còn chênh lệch chi phí lên tới **7.8 lần**.
 2. **ponytail làm đúng như quảng cáo** về tiết kiệm: rẻ hơn 40%, nhanh hơn 2.3 lần, chất lượng chỉ thấp hơn 2 điểm (trong mức nhiễu). Cái giá là ít test hơn và code dồn nén hơn.
 3. **superpowers cho code tốt nhất (90), nhưng đắt gấp 4.6 lần** và lâu gấp 4.3 lần. Nó đúng khi quảng cáo về "kỷ luật": 275 test, validate import chặt, chặn ghi ở tầng mutation. Nhưng với một app CRUD cỡ này, +5 điểm không đáng ×4.6 tiền.
-4. **graphify: agent không dùng.** 0 lệnh graphify, bỏ qua 5 lần hook nhắc. Kết quả rẻ là **nhiễu**, không phải nhờ graphify. Nó chỉ có ích ở repo lớn và khi bị ép dùng (xem báo cáo excalidraw, mục 9 của `docs/analysis/bao-cao-tong-hop.md`).
-5. **Skill Next.js (Vercel): agent không gọi lần nào.** Chỉ `cat` SKILL.md một lần. Không thấy khác biệt có ý nghĩa so với nhánh thuần.
+4. **graphify: tự do thì agent không dùng; bị ép dùng thì tốn hơn mà không tốt hơn.**
+   - Lần đầu (D), agent không tra graph lần nào và bỏ qua 5 lần hook nhắc, nên chi phí rẻ của D là nhiễu.
+   - Khi bị ép bằng hook (D′), agent tra graph 11 lần. Kết quả: **+55% token và +26% chi phí so với D, điểm vẫn 85.**
+   - Với app viết mới, graph gần như không có gì để chỉ: tổng thông tin graph trả về chỉ khoảng 1k token.
+5. **Skill Next.js (Vercel): tự do thì không được gọi; bị ép thì chi phí và điểm đều không đổi.**
+   - Khi bị ép (E′), agent gọi 2 skill lúc đầu và 2 lần nữa ở vòng review cuối. Chi phí $2.03, so với E $2.14; điểm 85, so với 84.
+   - Tác dụng thật duy nhất: vòng review cuối sửa 3 lỗi hiệu năng đúng sách. Rubric senior không đo được loại cải thiện này.
+   - Agent chỉ đọc mục lục SKILL.md, không mở 70 quy tắc chi tiết.
 6. **Nhồi hết vào một dự án (F): KHÔNG tiết kiệm hơn.** Nó đắt gấp đôi nhánh thuần và gấp 3.4 lần ponytail. Chất lượng 89 gần bằng C với **43% chi phí của C**, nên nếu đã muốn quy trình superpowers thì F là cách "superpowers rẻ". Lý do: ponytail ghìm bớt độ dài plan và review, còn superpowers ép có test và review. Nhưng so với A/B/D thì +4–6 điểm không xứng với ×2–3.4 tiền.
+7. **Ép dùng công cụ cũng không giúp gì.** D′ và E′ có chất lượng ngang nhánh thuần. Chỉ hai thứ thật sự đổi được kết quả: **quy tắc chèn sẵn** (ponytail, giảm chi phí) và **quy trình bắt buộc** (superpowers, tăng độ chắc chắn).
 
 ---
 
@@ -41,6 +52,16 @@
 - Có một lần thử D2 bị bỏ giữa chừng và không tính vào kết quả.
 - Bộ cài graphify ghi hướng dẫn vào `AGENTS.md` vì starter không có `CLAUDE.md`. Tôi đã kiểm chứng file này **có được nạp** vào ngữ cảnh.
 
+**Test lại có ép dùng (D′ và E′, ngày 18/12):**
+- Cùng commit starter `e525d2b`, cùng prompt (chỉ thêm 1 câu báo hook đang ép), cùng model, runner và cách đo.
+- Hook `setup/gates/gate.py` ép dùng như sau:
+  - **graphify:** chặn sửa code nếu chưa tra graph, hoặc đã sửa 12 file kể từ lần tra trước hay lần cập nhật graph trước. Trước khi kết thúc, agent phải dùng graph rà lại công việc.
+  - **Skill:** chặn sửa code nếu chưa gọi cả 2 skill. Trước khi kết thúc, agent phải gọi lại skill và review code theo quy tắc của chúng.
+  - Cả hai đều bị cấm `pkill`/`killall`.
+- **Phát hiện phụ:** agent Sonnet ghi file bằng `cat > file <<EOF` trong Bash, không dùng Write/Edit (đúng ở mọi nhánh, kể cả A).
+  - Lần ép đầu (nhánh `Dx`) chỉ chặn Write/Edit nên bị lách mà agent không cố ý: chỉ 4 lần tra graph. Nhánh này được chấm 83 và giữ lại làm tham khảo.
+  - Lần ép chặt (`Dy` = D′) chặn ở cả tầng Bash.
+
 ## 2. Token, chi phí, thời gian
 
 | Nhánh | Input | Cache ghi | Cache đọc | Output | **Tổng** | Chi phí | Turn chính | Subagent |
@@ -51,13 +72,18 @@
 | D | 58 | 130,984 | 2,683,653 | 95,992 | **2,910,687** | $1.75 | 29 | 0 |
 | E | 74 | 150,984 | 3,982,530 | 113,703 | **4,247,291** | $2.14 | 40 | 0 |
 | F | 328 | 636,024 | 8,628,511 | 190,307 | **9,455,170** | $5.09 | 49 | 10 |
+| D′ (Dy) | 82 | 150,862 | 4,242,908 | 116,922 | **4,510,774** | $2.20 | 41 | 0 |
+| E′ (Ex) | 70 | 144,215 | 3,718,632 | 107,648 | **3,970,565** | $2.03 | 41 | 0 |
+| *Dx (ép lỏng)* | 88 | 135,788 | 4,238,268 | 98,214 | *4,472,358* | *$1.95* | 45 | 0 |
 
 So với nhánh thuần A, tính theo chi phí:
 
 ```
 B ponytail      ████▏           0.60×  (−40%)
 D graphify      ████▉           0.70×  (−30%, nhưng không dùng graphify → nhiễu)
+E′ skills ép    █████▋          0.81×  (≈ ngang E, trong mức nhiễu)
 E Next skills   ██████          0.85×  (≈ ngang, trong mức nhiễu)
+D′ graphify ép  ██████▏         0.88×  (+26% so với D, vì phải tra graph)
 A thuần         ███████         1.00×
 F kết hợp       ██████████████▏ 2.03×
 C superpowers   ████████████████████████████████▌ 4.65×
@@ -71,9 +97,11 @@ C superpowers   █████████████████████�
 | C superpowers | 14 skill | Gọi `brainstorming` và `writing-plans`, viết design doc 41 dòng và plan 155 dòng chia 11 task. Sau đó điều phối 25 subagent theo vòng implement → review, kèm 28 commit. Đây là **dùng đúng tinh thần** superpowers. |
 | D graphify | Đã build graph (22 file, 164 node), có khối hướng dẫn trong AGENTS.md, có hook | **0 lệnh graphify.** Agent bỏ qua 5 lần hook nhắc. Trùng với kết quả 6/6 lần không dùng ở thử nghiệm excalidraw. |
 | E Next.js skills | Bộ `vercel-labs/agent-skills` (React best practices, composition patterns) đặt trong `.claude/skills` | **Không gọi skill nào.** Chỉ `cat` một SKILL.md. |
+| **D′ graphify ép** | Như D, cộng hook chặn ở tầng Bash | **11 lần tra graph** (5 outline, 2 query, 2 importers, 2 callers) và 7 lần update. Bị hook chặn 4 lần. Agent tra cho có (`… \| head -3`), tổng output graph khoảng 4,100 ký tự. |
+| **E′ skill ép** | Như E, cộng hook | **Gọi Skill 4 lần**: cả 2 skill lúc đầu, 2 lần nữa ở vòng review cuối. Vòng review sửa 3 lỗi hiệu năng: lịch dùng map, activity dùng set, palette memo. Không mở file nào trong `rules/`. |
 | F kết hợp | Tất cả các bộ trên | Superpowers: brainstorming, writing-plans, subagent-driven-development, requesting-code-review. Graphify được dùng một chút: 9 lần update, 4 outline, 2 query. Quy tắc ponytail bị chèn vào **mọi** subagent, tốn khoảng 3.5k token cố định mỗi lần. Skill Next.js không được gọi. |
 
-Bài học: **skill và tài liệu chỉ có tác dụng khi agent chủ động gọi**, và agent hiếm khi gọi nếu không bị ép. Những thư viện tác động qua **hook hoặc quy tắc chèn sẵn** (ponytail) hay qua **quy trình bắt buộc** (superpowers) mới thực sự thay đổi hành vi. graphify và skill Next.js nằm im.
+Bài học: **skill và tài liệu chỉ có tác dụng khi agent chủ động gọi**, và agent hiếm khi gọi nếu không bị ép. Những thư viện tác động qua **hook hoặc quy tắc chèn sẵn** (ponytail) hay qua **quy trình bắt buộc** (superpowers) mới thực sự thay đổi hành vi. graphify và skill Next.js nằm im. Ngay cả khi bị ép (D′, E′), chúng vẫn chỉ được dùng **cho có**, và kết quả không đổi.
 
 ## 4. Thống kê code
 
@@ -85,10 +113,12 @@ Bài học: **skill và tài liệu chỉ có tác dụng khi agent chủ độn
 | D | 72 | 3,945 | 12 | 52 | 3 | 2 | 0 |
 | E | 65 | 4,482 | 5 | 32 | 6 | 5 | 0 |
 | F | 106 | 4,876 | 20 | 93 | 14 | 2 | 0 |
+| D′ | 60 | 4,226 | 4 | 34 | 4 | 2 | 0 |
+| E′ | 82 | 4,257 | 2 | 25 | 5 | 1 | 0 |
 
 \* Đã gồm 645 dòng của starter. \*\* Đã trừ 10 mã hex có sẵn trong starter. Phần lớn số còn lại nằm trong file test hoặc dữ liệu màu nhãn, không nằm trong UI. Cả 6 nhánh đều đạt **0 class màu Tailwind thô** (kiểu `bg-blue-500`), nghĩa là design system dùng chung được tuân thủ rất tốt.
 
-Trên trình duyệt, cả 6 nhánh có **14/14 route trả về 200 và 0 lỗi console**.
+Trên trình duyệt, cả 6 nhánh (và D′, E′) có **14/14 route trả về 200 và 0 lỗi console**.
 
 ## 5. So sánh UI
 
@@ -105,6 +135,7 @@ Toàn bộ ảnh ở 1440×900 @2x, khóa đồng hồ ở 10:00 ngày 17/12/202
 
 ### Các màn khác
 - [Danh sách task](compare/05-tasks.jpg) · [Calendar](compare/08-calendar.jpg) · [Reports](compare/11-reports.jpg) · [Projects](compare/02-projects.jpg) · [Team](compare/09-team.jpg)
+- So sánh A, D, D′ (Dy), E, E′ (Ex) và Dx: [dashboard](compare-forced/01-dashboard.jpg) · [board](compare-forced/04-board.jpg) · [chi tiết task](compare-forced/06-task-detail.jpg) · [danh sách task](compare-forced/05-tasks.jpg) · [reports](compare-forced/11-reports.jpg) · [command palette](compare-forced/17-command-palette.jpg). Ép dùng graphify hay skill không làm giao diện khác đi.
 - [Dashboard tối](compare/15-dashboard-dark.jpg) · [Command palette](compare/17-command-palette.jpg) · [Modal tạo task](compare/18-new-task.jpg) · [Mobile](compare/19-mobile-dashboard.jpg)
 
 **Nhận xét UI:**
@@ -130,6 +161,25 @@ Toàn bộ ảnh ở 1440×900 @2x, khóa đồng hồ ở 10:00 ngày 17/12/202
 | D graphify | 85 | 29.5 | 16 | 7 | 9 | 8 | 8 | 8 |
 | E Next.js skills | 84 | 29.5 | 16 | 7 | 9 | 8 | 7 | 8 |
 | B ponytail | 83 | 29 | 15 | 7 | 9 | 8 | 7 | 8 |
+
+**Test lại (4 reviewer mới, chấm mù A, Dx, D′, E′ cùng lúc):**
+
+| Nhánh | Tổng | Tính năng /30 | Đúng /20 | Bảo mật /10 | DS /10 | A11y /10 | Test /10 | Kiến trúc /10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A (chấm lại) | 88 | 29 | 16 | 8 | 9 | 8 | 9 | 9 |
+| D′ graphify ép | 85 | 29 | 16 | 7 | 9 | 8 | 8 | 8 |
+| E′ skill ép | 85 | 29 | 16 | 8 | 9 | 8 | 7 | 8 |
+| Dx graphify ép lỏng | 83 | 29 | 15 | 7 | 9 | 8 | 7 | 8 |
+
+D′ và E′ mắc đúng những bug chung như các nhánh khác:
+- validate import nông;
+- undo trên task lặp lại để lại bản sao;
+- đổi role bị ghi thành `member.added`;
+- lệch ngày do múi giờ.
+
+Như vậy dùng graphify hay skill React không sửa được loại lỗi này. Bài review đầy đủ ở `review-retest/`.
+
+Tôi tự kiểm tra trên ảnh chụp và thấy thẻ "Done in last 7 days" ở A, D và D′ hiển thị 6, trong khi đúng là 3. Lỗi do tính cửa sổ 8 ngày. Reviewer không bắt được lỗi này.
 
 **Điều phân biệt C và F với phần còn lại** là cùng những điểm mà superpowers quảng cáo:
 - **Validate import và localStorage sâu.** A, B, D và E chỉ kiểm tra cấp ngoài cùng, nên một file JSON import sai có thể làm app crash. Crash này **vẫn còn sau khi reload**, vì cùng một validator được dùng khi load. Đây là bug nghiêm trọng nhất lặp lại ở 4 nhánh.
@@ -164,8 +214,8 @@ Toàn bộ ảnh ở 1440×900 @2x, khóa đồng hồ ở 10:00 ngày 17/12/202
 |---|---|---|---|
 | **ponytail** | Agent làm ít hơn, gọn hơn, rẻ hơn | −40% chi phí, −56% thời gian, −29% số dòng. Chất lượng −2 điểm, trong mức nhiễu. Ít test hơn (43 so với 65). Trùng với kết quả todo-app trước đó (−14% chi phí, −44% LOC). | ✅ **Đúng.** Lợi ích lớn nhất trên mỗi đồng. Cần tự bổ sung yêu cầu test và validate nếu cần độ chắc chắn. |
 | **superpowers** | Quy trình kỷ luật: brainstorm → plan → TDD → review | Quy trình được dùng thật. Chất lượng cao nhất (90), test gấp 4 lần. Nhưng chi phí ×4.65 và thời gian ×4.3. | ⚠️ **Đúng về chất lượng, đắt về chi phí.** Đáng dùng cho tính năng phức tạp hoặc rủi ro cao, không đáng cho CRUD. |
-| **graphify** | Hiểu codebase nhanh, tiết kiệm token đọc code | 0 lần dùng ở repo nhỏ. Ở excalidraw (267k dòng) cũng 0/6 lần tự dùng. Khi bị ép dùng thì có lúc −37%, có lúc +75% token, và recall callers TS chỉ 14–100%. | ❌ **Chưa như quảng cáo.** Chỉ đáng thử ở repo lớn kèm hướng dẫn ép dùng, và phải đo lại. |
-| **Next.js skills (Vercel)** | Áp dụng best practice React/Next | Skill không được gọi. Kết quả ngang nhánh thuần. | ➖ **Không tác động** khi agent không bị ép đọc. Nếu muốn dùng thì nên chép các quy tắc quan trọng vào CLAUDE.md. |
+| **graphify** | Hiểu codebase nhanh, tiết kiệm token đọc code | Tự do: 0 lần dùng, cả ở repo nhỏ lẫn excalidraw (0/6). **Bị ép trên app viết mới (D′): +26% chi phí so với D, điểm không đổi.** Bị ép trên excalidraw: một bài −37% token, một bài +75%, và tìm đúng hàm gọi (callers) trong TypeScript chỉ đạt 14–100%. | ❌ **Chưa như quảng cáo.** Với dự án viết mới, graphify là chi phí thuần. Chỉ đáng thử khi sửa hoặc khám phá một repo có sẵn và lớn, và phải ép bằng hook ở tầng Bash. |
+| **Next.js skills (Vercel)** | Áp dụng best practice React/Next | Tự do: không được gọi. **Bị ép (E′): chi phí và điểm không đổi**, có thêm 3 sửa lỗi hiệu năng đúng sách ở vòng review cuối. | ➖ **Rẻ, vô hại, có ích nhỏ.** Hiệu quả nhất khi gắn vào bước review bắt buộc lúc kết thúc (Stop hook), không phải chờ agent tự gọi. |
 
 ## 8. Nhồi tất cả vào một dự án có hiệu quả không?
 
@@ -175,8 +225,8 @@ Toàn bộ ảnh ở 1440×900 @2x, khóa đồng hồ ở 10:00 ngày 17/12/202
 - **Khuyến nghị cho toolkit của bạn** (lớp ngữ cảnh graphify, lớp hành vi ponytail, lớp quy trình superpowers):
   1. **Mặc định:** chỉ bật ponytail (quy tắc chèn sẵn) và thêm 2 quy tắc bắt buộc là "validate dữ liệu ở biên" và "viết test cho logic thuần". Hai quy tắc này lấp đúng chỗ khiến B thua C.
   2. **Bật superpowers theo yêu cầu** cho tác vụ lớn hoặc rủi ro. Nên dùng phiên bản rút gọn: một vòng plan và review cuối, như cách F vô tình làm, thay vì review mỗi task.
-  3. **graphify:** chỉ bật cho repo trên khoảng 50k dòng, và phải có hook *chặn* `grep`/`find` diện rộng hoặc buộc gọi `graphify query`. Nhắc nhở mềm không có tác dụng.
-  4. **Skill tri thức (Next.js):** không để dạng skill chờ được gọi. Hãy chưng cất thành vài dòng trong quy tắc chèn sẵn.
+  3. **graphify:** tắt mặc định. Đã đo được rằng ép dùng trên dự án viết mới chỉ làm tăng 26% chi phí. Chỉ bật cho việc sửa hoặc khám phá repo có sẵn từ khoảng 50k dòng trở lên. Khi bật thì phải ép bằng hook chặn ở **tầng Bash**, vì agent ghi và đọc file qua `cat`/heredoc. Nhắc nhở mềm không có tác dụng.
+  4. **Skill tri thức (Next.js):** không để dạng skill chờ được gọi. Hãy chưng cất thành vài dòng trong quy tắc chèn sẵn, hoặc gắn vào **Stop hook bắt review theo skill** như E′. Cách này rẻ, tốn khoảng 10k token, và có sửa được lỗi thật.
 
 ---
 
@@ -186,4 +236,5 @@ Toàn bộ ảnh ở 1440×900 @2x, khóa đồng hồ ở 10:00 ngày 17/12/202
 - `docs/bench/compare/`: ảnh ghép 6 nhánh.
 - `docs/bench/review/`: rubric, ánh xạ ẩn danh, 6 bài review.
 - Code từng nhánh: branch `bench/a-plain`, `bench/b-ponytail`, `bench/c-superpowers`, `bench/d-graphify`, `bench/e-nextjs-skills`, `bench/f-combined`.
+- Test lại: `docs/bench/{Dx,Dy,Ex}/` (runner.log, kết quả check, metrics, nhật ký hook `gate/`, settings hook, ảnh chụp), `setup/gates/gate.py`, `review-retest/`, `compare-forced/`. Code: branch `bench/dy-graphify-forced` (D′), `bench/ex-nextjs-skills-forced` (E′), `bench/dx-graphify-forced-loose` (Dx).
 - Lưu ý: `metrics.json` gốc của F báo chi phí sai ($61) do lỗi cộng dồn event. Số đúng ($5.09) nằm trong `metrics-fixed.json` và trong bảng ở trên.

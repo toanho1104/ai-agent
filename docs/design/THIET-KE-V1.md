@@ -132,44 +132,26 @@ Phần lớn công sức dồn vào loại 2. Loại 1 được thiết kế đ�
 
 ### M7. Bài học từ lỗi (loại 1, tự sinh và tự hết hạn)
 
-Ý tưởng của người dùng: **mặc định không có skill nào.** Skill hình thành khi agent vấp ngã. Một lỗi mắc **từ 2 lần trở lên** thì tự thêm thành bài học cho lần sau. Không ai cần được dạy "1+1=2"; điều đáng nói trước là lỗi mà chính mình hay mắc.
+Ý tưởng của người dùng: **mặc định không có skill nào.** Skill chỉ hình thành khi agent vấp ngã. Không ai cần được dạy "1+1=2"; điều đáng nói trước là lỗi mà chính mình hay mắc.
 
-Thiết kế cụ thể:
+Một người không tự thấy lỗi của mình, vì chẳng ai biết là sai mà vẫn cố làm. Vì vậy **việc tìm lỗi do một agent tester độc lập đảm nhận**, chính là reviewer ở M5. Agent viết code không tự ghi nhận lỗi của mình.
 
-1. **Nguồn bằng chứng:** chỉ lấy lỗi có bằng chứng thật.
-   - Test fail, check fail (M3, M4), phát hiện của review (M5), hoặc người dùng sửa.
-   - Không lấy từ việc agent tự nhận "tôi hay sai chỗ này".
-2. **Thời điểm chạy:** một lần ở **cuối mỗi quy trình**, không chạy liên tục.
-   - Đọc kết quả test và review đã có sẵn.
-   - Gom các lỗi thành "mẫu lỗi", mỗi mẫu có một khóa ổn định, ví dụ `date-range-off-by-one`.
-   - Cập nhật sổ lỗi `.toolkit/lessons/ledger.json` gồm: số lần, lần gần nhất, ví dụ, nguồn.
-3. **Ngưỡng:** một mẫu lỗi xuất hiện ở **≥2 task hoặc phiên khác nhau** thì sinh bài học. Hai lần trong cùng một lỗi không được tính là 2.
-4. **Hình thức bài học:** ngắn, tối đa khoảng 5 dòng.
-   - **Triệu chứng:** "Done in last 7 days" ra 6 thay vì 3.
-   - **Nguyên nhân:** khoảng ngày tính cả hai đầu, và cắt ngày theo UTC.
-   - **Cách kiểm:** viết test cho mốc biên, cố định múi giờ.
-   - **Phạm vi kích hoạt:** đường dẫn file hoặc loại việc, ví dụ `**/*date*`, hoặc khi làm thống kê.
-5. **Nạp đúng lúc:** hook nạp bài học khi agent sửa file khớp phạm vi. Không nạp tất cả ngay từ đầu phiên. Số bài học nạp cùng lúc có giới hạn, khoảng 10.
-6. **Nâng cấp thành kiểm tra máy:** bài học nào chuyển được thành test hoặc lint rule thì chuyển, rồi bỏ phần chữ.
-7. **Hết hạn:**
-   - Mỗi bài học có bộ đếm: đã nạp bao nhiêu lần, lỗi tái phát bao nhiêu lần.
-   - Khi có model mới, hoặc bài học không còn bị kích hoạt sau N task, thì chạy thử tắt bài học đó trên benchmark. Lỗi không quay lại thì gỡ.
-8. **Phạm vi lưu:**
-   - Bài học riêng của dự án lưu trong dự án.
-   - Mẫu lỗi xuất hiện ở ≥2 dự án được nâng lên bài học chung.
-9. **Kiểm soát của người dùng:** sổ lỗi và bài học là file đọc được. Người dùng xem, sửa hoặc xóa được. Mỗi bài học ghi rõ nguồn bằng chứng.
+Quy trình gồm 3 bước, chỉ chạy **một lần ở cuối mỗi quy trình**:
 
-**Rủi ro và cách giảm:**
+1. **Tester chạy xong thì ghi lỗi tìm được vào `.toolkit/loi-da-gap.md`.** Mỗi lỗi chỉ một dòng ngắn: mô tả và ngày.
+2. **Ở lần test sau, tester đọc lại file đó.** Nếu thấy một lỗi tương tự lỗi đã ghi, tức là mắc lần thứ 2, tester **chuyển lỗi đó thành skill** và xóa dòng tương ứng khỏi file.
+3. **Skill viết thật ngắn**, gồm 3 phần:
+   - triệu chứng;
+   - nguyên nhân;
+   - cách kiểm.
 
-| Rủi ro | Cách giảm |
-|---|---|
-| Bài học sai do quá khớp một trường hợp | Ngưỡng ≥2 ở các task khác nhau; ghi nguồn; người dùng xóa được |
-| Gom nhầm hai lỗi khác nhau vào một mẫu | Khóa mẫu lỗi do lượt cuối quy trình đặt, có ví dụ kèm theo để người dùng soát |
-| Bài học phình to thành nhiễu | Giới hạn số bài học nạp; nạp theo phạm vi; tự hết hạn |
+   Ví dụ: "Done in last 7 days" ra 6 thay vì 3 → khoảng ngày tính cả hai đầu và cắt ngày theo UTC → viết test cho mốc biên, cố định múi giờ.
 
-**Chi phí:** một lượt ở cuối quy trình, đọc kết quả đã có, cỡ vài nghìn token. So với $1–12 cho một lần build trong benchmark thì không đáng kể.
+**Chi phí:** chỉ một lượt ghi và so ở cuối quy trình, dựa trên kết quả tester đã có. So với $1–12 cho một lần build thì không đáng kể.
 
-**Đo bằng:** chạy cùng một bộ việc nhiều vòng và so tỷ lệ tái phát của các mẫu lỗi khi bật và tắt M7.
+**Gỡ bỏ:** skill cũng tuân theo nguyên tắc 3.2. Khi có model mới, tắt skill đó rồi chạy lại benchmark. Lỗi không quay lại thì gỡ.
+
+**Đo bằng:** chạy cùng một bộ việc nhiều vòng, so tỷ lệ tái phát lỗi khi bật và tắt M7.
 
 ### M8. Bàn giao tiến độ (loại 2)
 
@@ -181,7 +163,7 @@ Thiết kế cụ thể:
 1. **M1** Hợp đồng yêu cầu, cùng **M6** Hàng rào an toàn (rẻ, làm kèm).
 2. **M3** Kiểm tra kiến trúc, cùng **M2** Bối cảnh ngắn.
 3. **M5** Review cuối task.
-4. **M7** Bài học từ lỗi. Cần có M1, M3, M5 trước để có nguồn bằng chứng.
+4. **M7** Bài học từ lỗi. Cần có tester ở M5 trước.
 5. **M4** Kiểm tra UI.
 6. **M8** Bàn giao tiến độ.
 
@@ -212,4 +194,4 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
 1. Tool đóng gói dạng gì: plugin Claude Code, hay một thư mục `.claude/` mẫu kèm script?
 2. Ở M1, khi nào agent được tự quyết theo giả định và khi nào phải dừng để hỏi?
 3. Ở M5, review bằng model khác hay cùng model nhưng phiên sạch?
-4. Ở M7, ai đặt khóa mẫu lỗi (lượt cuối quy trình hay người dùng)? Bài học chung lưu ở đâu?
+4. Ở M7, skill sinh ra lưu riêng từng dự án hay dùng chung cho mọi dự án?

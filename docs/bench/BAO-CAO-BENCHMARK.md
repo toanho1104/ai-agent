@@ -2,6 +2,8 @@
 
 > Ngày chạy: 17/12/2026. Câu hỏi cần trả lời: **ponytail, superpowers, graphify và skill Next.js có hiệu quả như quảng cáo không? Nhồi tất cả vào một dự án có đáng không, có tiết kiệm hơn không?**
 
+> **Cập nhật 18/12:** graphify và skill Next.js đã được test lại với hook ép bắt buộc dùng. Xem [BAO-CAO-RETEST-GRAPHIFY-SKILLS.md](BAO-CAO-RETEST-GRAPHIFY-SKILLS.md). Tóm tắt: khi graphify được dùng thật thì chi phí tăng 26% so với D mà điểm không đổi. Khi skill Next.js được gọi thật thì chi phí không đổi, điểm cũng không đổi, chỉ có thêm 3 sửa lỗi hiệu năng ở vòng review cuối.
+
 ## TL;DR
 
 | Nhánh | Cấu hình | Token (lúc build) | Chi phí | Thời gian | Điểm senior (chấm mù) | Điểm / $ |

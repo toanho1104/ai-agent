@@ -54,6 +54,33 @@ Phần lớn công sức dồn vào loại 2. Loại 1 được thiết kế đ�
 6. **Hook phải bắt cả lệnh Bash**, không chỉ Write/Edit.
 7. **Tool phải biết khi nào nó lỗi thời.** Khi có model mới, chạy lại benchmark với từng module bật và tắt. Tắt đi mà điểm không giảm thì gỡ module đó.
 
+### 3.3. Rule, skill hay hook: chọn chỗ đặt nội dung
+
+| | Rule (`CLAUDE.md`) | Skill (`.claude/skills/<ten>/SKILL.md`) | Hook |
+|---|---|---|---|
+| Nạp khi nào | Luôn nạp, từ đầu phiên | Lúc đầu chỉ nạp mô tả; nội dung nạp khi skill được gọi | Không nạp gì; là script chạy theo sự kiện |
+| Dùng cho | Sự thật ngắn, luôn đúng | Quy trình chỉ cần vào lúc nhất định | Ép buộc chắc chắn |
+| Điểm yếu | Gây nhiễu cho cả việc nhỏ | Agent có thể quên gọi (benchmark đã chứng minh) | Không chứa được hướng dẫn dài |
+
+Cách phối hợp mặc định: **nội dung đặt trong skill, việc kích hoạt giao cho hook**, còn rule chỉ cần nhiều nhất một dòng trỏ tới skill.
+
+**Chi phí nạp:** mỗi lượt, toàn bộ ngữ cảnh được gửi lại cho model, nhưng nhờ prompt cache các lượt sau chỉ tốn khoảng 10% giá. Vì vậy một đoạn quy tắc vài trăm token gần như không tốn gì. Vấn đề thật là **độ nhớ**: phiên càng dài, agent càng dễ quên áp dụng. Do đó cần hook nhắc đúng lúc.
+
+### 3.4. Nguyên tắc viết skill (theo cơ chế compact của Claude Code)
+
+Đã kiểm theo tài liệu chính thức ([skills](https://code.claude.com/docs/en/skills), [context window](https://code.claude.com/docs/en/context-window)). Khi ngữ cảnh bị nén, Claude Code gắn lại các skill đã gọi theo các quy tắc sau:
+- Mỗi skill chỉ được gắn lại **lần gọi gần nhất**.
+- Mỗi skill giữ **tối đa 5.000 token đầu**; phần vượt quá bị cắt.
+- Tất cả skill dùng chung **ngân sách 25.000 token**, xếp từ skill gọi gần nhất. Skill cũ có thể bị bỏ hẳn.
+
+Vì vậy, mọi skill của tool phải tuân thủ:
+1. **Ngắn, dưới 5k token.** Mục tiêu khoảng 1k; skill "học từ lỗi" chỉ vài dòng.
+2. **Việc quan trọng nhất viết ở đầu file.** Ví dụ minh họa để cuối.
+3. **Ít skill.** Mặc định không có skill nào, chỉ sinh ra khi vấp lỗi. Như vậy các skill không phải tranh nhau ngân sách 25k.
+4. **Không trông vào trí nhớ.** Được gắn lại không có nghĩa là agent sẽ áp dụng, nên việc kích hoạt vẫn cần hook.
+
+> **Ghi chú cho README:** đây là một điểm cộng nên giới thiệu. Skill của tool được thiết kế theo đúng cơ chế compact của Claude Code: ngắn, việc quan trọng ở đầu, số lượng ít. Vì vậy skill không bị cắt hay rơi mất khi phiên dài, khác với các bộ skill dài và nhiều đang được chia sẻ.
+
 ## 4. Nhu cầu của agent khi code
 
 Đây là nhu cầu do agent tự nêu, nên **chỉ là giả thuyết**, cần đo lại.
@@ -83,7 +110,20 @@ Phần lớn công sức dồn vào loại 2. Loại 1 được thiết kế đ�
 - **Mục đích:** đúng yêu cầu và cải tiến yêu cầu.
 - **Cách làm:**
   - Trước khi code, yêu cầu được viết thành `REQUIREMENTS.md`: danh sách tiêu chí nghiệm thu, mỗi tiêu chí có mã `R1`, `R2`, …
-  - Agent bổ sung mục **"Câu hỏi / giả định"** cho những chỗ mơ hồ. Người dùng trả lời, hoặc chấp nhận giả định.
+  - **Làm hiện các quyết định ngầm.** Mỗi yêu cầu kéo theo nhiều quyết định mà agent thường tự chốt trong im lặng; riêng "làm login" đã có khoảng 15. Agent phải liệt kê chúng, mỗi quyết định kèm một lựa chọn mặc định.
+  - **Lọc từng quyết định qua 3 điều kiện.** Một quyết định chỉ được hỏi khi thỏa **cả ba**:
+    1. *Người dùng thấy khác biệt:* chọn cách A hay cách B cho kết quả khác nhau mà người dùng nhìn thấy.
+    2. *Đoán sai thì sửa đắt:* mất dữ liệu, đổi kiến trúc, phải làm lại nhiều.
+    3. *Không tự tìm ra được:* yêu cầu, code, tài liệu và quy ước đều chưa có câu trả lời.
+  - Quyết định không qua bộ lọc thì **agent tự quyết và ghi thành giả định**. Riêng quyết định về bảo mật hoặc mất dữ liệu thì không được chìm: luôn đứng **đầu** danh sách giả định.
+  - **Số câu hỏi không có chỉ tiêu.** Nó tự co giãn: yêu cầu càng chi tiết thì càng ít câu hỏi, có thể là 0. Các câu hỏi được gom lại, hỏi **một lượt**, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần trả lời "ok" hoặc sửa.
+  - **Thế nào là đủ:** một tester độc lập đọc tiêu chí là chấm được đạt hay không đạt, không cần hỏi lại ai.
+  - Tất cả ghi vào mục **"Câu hỏi / giả định"** của `REQUIREMENTS.md`.
+  - **Đóng gói thành skill `clarify-requirements`**, kèm hook làm "cò súng" (xem mục 3.3):
+    - hook `UserPromptSubmit` nhắc dùng skill mỗi khi có yêu cầu mới;
+    - hoặc chặn sửa code khi task chưa có danh sách quyết định.
+
+    Nên nhắc hay chặn, và cách phân biệt "yêu cầu tính năng" với "sửa nhỏ": quyết định khi làm phần hook.
   - Hook Stop kiểm tra truy vết: mỗi `Rn` phải có test, hoặc bằng chứng (ảnh, lệnh kiểm), hoặc lý do bỏ qua. Thiếu thì chặn kết thúc và chỉ rõ `Rn` nào còn thiếu.
 - **Đo bằng:**
   - số tiêu chí trượt khi chấm mù;

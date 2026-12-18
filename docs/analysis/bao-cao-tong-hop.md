@@ -264,3 +264,38 @@ Các lần chạy trong cùng một bên lệch nhau khoảng ±20%, nên **các
    - Muốn agent dùng thì phải chặn cứng (ví dụ hook chặn grep lần đầu) hoặc ghi thẳng vào prompt của bước quy trình. Rule mềm và lời nhắc không đủ.
    - Phần dùng graphify làm dependency vẫn đứng; phần tự viết engine riêng (giai đoạn 3) càng nên hoãn.
 5. **Chưa kiểm:** `tsc` cho T3 (không cài `node_modules`, chỉ review diff bằng tay); tên hàm mơ hồ hoặc trùng; câu hỏi nhiều bước sâu hơn; hook chặn cứng.
+
+## 10. Benchmark 30 tính năng và test lại có ép dùng (17–18/12/2026)
+
+Chi tiết đầy đủ ở [../bench/BAO-CAO-BENCHMARK.md](../bench/BAO-CAO-BENCHMARK.md) và [../bench/BAO-CAO-RETEST-GRAPHIFY-SKILLS.md](../bench/BAO-CAO-RETEST-GRAPHIFY-SKILLS.md).
+
+**Cách làm:**
+- App TeamDesk gồm 30 tính năng, dựng trên một starter chung (cùng design system và seed).
+- Model Sonnet chạy headless; token chỉ tính từ lúc build.
+- Mỗi nhánh chạy 1 lần, nên chênh lệch dưới khoảng 25% coi như nhiễu.
+- Chất lượng do senior review chấm mù, ẩn danh theo cùng một rubric. Sai số giữa các reviewer khoảng ±3 điểm: cùng code A được chấm 85 và 88.
+
+| Nhánh | Chi phí | Điểm | Ghi chú |
+|---|---:|---:|---|
+| A thuần | $2.51 | 85 / 88 | mốc so sánh |
+| B ponytail | **$1.50** | 83 | rẻ nhất, nhanh nhất (9 phút) |
+| C superpowers | $11.68 | **90** | 25 subagent, 275 test, lâu nhất (87 phút) |
+| D graphify, tự do | $1.75 | 85 | 0 lần tra graph, nên số liệu là nhiễu |
+| **D′ graphify, ép bằng hook** | $2.20 | 85 | tra graph 11 lần, +26% chi phí so với D |
+| E skill Next.js, tự do | $2.14 | 84 | 0 lần gọi skill |
+| **E′ skill Next.js, ép bằng hook** | $2.03 | 85 | gọi skill 4 lần, review cuối sửa 3 lỗi hiệu năng |
+| F kết hợp tất cả | $5.09 | 89 | gấp đôi A; khoảng 43% chi phí của C |
+
+**Hệ quả cho lộ trình (mục 5):**
+1. **Tầng hành vi (ponytail) làm trước, và là mặc định.** Đây là thứ duy nhất vừa giảm chi phí (−40%) vừa giữ chất lượng. Cần bù thêm 2 quy tắc: "validate dữ liệu ở biên" và "test cho logic thuần". Đó đúng là hai chỗ khiến B thua C.
+2. **Tầng quy trình (superpowers) bật theo yêu cầu, dùng bản rút gọn.**
+   - Bản đầy đủ đắt gấp 4.6 lần để hơn 5 điểm.
+   - Khi đi cùng ponytail (F), chất lượng còn 89 với chi phí chưa bằng một nửa.
+   - Chỉ nên lấy cơ chế: plan ngắn, review gom một lần lúc cuối, và script làm cổng chặn.
+3. **Tầng ngữ cảnh (graphify): kết luận ở mục 9 nay đã có thêm bằng chứng.**
+   - "Hook chặn cứng" từng nằm trong danh sách chưa kiểm (mục 9). Nay đã kiểm: chặn cứng thì agent **có** dùng. Nhưng trên dự án viết mới, nó chỉ tăng chi phí mà không tăng chất lượng, vì graph trả về tổng cộng chỉ khoảng 1k token thông tin.
+   - Chỉ giữ graphify cho việc sửa hoặc khám phá repo có sẵn và lớn. Tầng này tiếp tục xếp sau cùng.
+4. **Skill tri thức** (ví dụ bộ của Vercel) không tự được gọi. Cách rẻ để nó có tác dụng là **Stop hook bắt review theo skill** lúc kết thúc: tốn khoảng 10k token và có sửa lỗi thật.
+5. **Bài học về cơ chế (bổ sung mục 1, ý 3):**
+   - Agent Sonnet ghi và đọc file chủ yếu bằng `cat`/heredoc trong Bash. Vì vậy mọi hook làm cổng chặn phải bắt ở **tầng Bash**, không chỉ ở Write/Edit/Read. Nếu không, cổng chặn bị lách mà agent không hề cố ý.
+   - Đồng thời hook nên cấm `pkill`/`killall`, vì agent từng tắt nhầm tiến trình của dự án khác.

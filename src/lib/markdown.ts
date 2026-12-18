@@ -10,7 +10,6 @@ export type MdToken =
 
 export function isSafeUrl(url: string): boolean {
   const u = url.trim();
-  // eslint-disable-next-line no-control-regex
   const cleaned = u.replace(/[\u0000-\u0020]/g, "");
   return /^(https?:\/\/|mailto:)/i.test(cleaned) || /^[/#]/.test(cleaned);
 }

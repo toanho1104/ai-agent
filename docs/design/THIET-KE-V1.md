@@ -149,6 +149,8 @@ Quy trình gồm 3 bước, chỉ chạy **một lần ở cuối mỗi quy trì
 
 **Chi phí:** chỉ một lượt ghi và so ở cuối quy trình, dựa trên kết quả tester đã có. So với $1–12 cho một lần build thì không đáng kể.
 
+**Phạm vi:** skill lưu riêng trong repo có cài tool, không dùng chung giữa các dự án.
+
 **Gỡ bỏ:** skill cũng tuân theo nguyên tắc 3.2. Khi có model mới, tắt skill đó rồi chạy lại benchmark. Lỗi không quay lại thì gỡ.
 
 **Đo bằng:** chạy cùng một bộ việc nhiều vòng, so tỷ lệ tái phát lỗi khi bật và tắt M7.
@@ -194,4 +196,4 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
 1. Tool đóng gói dạng gì: plugin Claude Code, hay một thư mục `.claude/` mẫu kèm script?
 2. Ở M1, khi nào agent được tự quyết theo giả định và khi nào phải dừng để hỏi?
 3. Ở M5, review bằng model khác hay cùng model nhưng phiên sạch?
-4. Ở M7, skill sinh ra lưu riêng từng dự án hay dùng chung cho mọi dự án?
+4. ~~Ở M7, skill sinh ra lưu riêng từng dự án hay dùng chung cho mọi dự án?~~ **Đã chốt: lưu riêng trong từng repo có cài tool.** Hướng tương lai, khi có kinh phí và server: thu lỗi từ nhiều người dùng (có đồng ý) để tự sinh skill chung cho từng model và từng ngôn ngữ.

@@ -17,6 +17,17 @@
 | **D′** | graphify, **ép dùng** (tra graph 11 lần) | 4.51 M | $2.20 | 11.4 phút | 85 | 39 |
 | **E′** | skill Next.js, **ép dùng** (gọi skill 4 lần) | 3.97 M | $2.03 | 13.1 phút | 85 | 42 |
 
+**Chạy lại bằng Haiku** (18/12, chi tiết ở [BAO-CAO-HAIKU.md](BAO-CAO-HAIKU.md)):
+
+| Nhánh (Haiku) | A | B | C | D′ | E′ | F |
+|---|---:|---:|---:|---:|---:|---:|
+| Chi phí | **$1.26** | **$0.87** | $4.68 ⚠️ | $1.90 | $2.66 | $12.40 ⚠️ |
+| Điểm | 87 | 82 | 87 | 87 | 85 | 88 |
+
+- Haiku thuần ngang Sonnet thuần với nửa giá.
+- Trên Haiku, không thư viện nào nâng điểm.
+- ⚠️ Ở C và F, superpowers tự giao việc cho subagent Sonnet/Opus, nên đây không còn là "Haiku thuần" và chi phí khó đoán.
+
 Điểm của D′, E′ và lần chấm lại A do 4 reviewer mới chấm mù. Lần đó, chính code của A được **88** thay vì 85, nên sai số giữa các reviewer khoảng **±3 điểm**.
 
 **Kết luận ngắn:**

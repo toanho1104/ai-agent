@@ -52,7 +52,8 @@ Phần lớn công sức dồn vào loại 2. Loại 1 được thiết kế đ�
 4. **Ít nhiễu.** Không nạp sẵn hướng dẫn dài, không đưa best practice chung chung. Chỉ nạp đúng thứ liên quan, đúng lúc.
 5. **Thông báo lỗi phải chỉ rõ sai ở đâu và sửa thế nào.**
 6. **Hook phải bắt cả lệnh Bash**, không chỉ Write/Edit.
-7. **Tool phải biết khi nào nó lỗi thời.** Khi có model mới, chạy lại benchmark với từng module bật và tắt. Tắt đi mà điểm không giảm thì gỡ module đó.
+7. **Thêm dần, mỗi lần thêm đều đo.** MVP chỉ gồm phần cơ bản: code đẹp, chi phí vừa phải. Mỗi tính năng được thêm riêng lẻ, sau đó đo ngay bằng benchmark, để biết chính xác tính năng nào đáng giữ. Không thêm nhiều thứ cùng lúc, vì khi đó không biết chỗ nào cần tối ưu.
+8. **Tool phải biết khi nào nó lỗi thời.** Khi có model mới, chạy lại benchmark với từng module bật và tắt. Tắt đi mà điểm không giảm thì gỡ module đó.
 
 ### 3.3. Rule, skill hay hook: chọn chỗ đặt nội dung
 
@@ -327,6 +328,16 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
      - Công cụ: ts-morph cho mức hàm, dependency-cruiser hoặc madge cho mức file.
    - **Điều kiện để đưa vào:** đo trên bài test thực tế thấy (a) chi phí token mỗi phiên không đáng kể, và (b) bắt được nhiều lỗi "sửa lan".
    - Trước mắt, lỗi đổi chữ ký hàm đã có typecheck bắt.
+   - **Hai mức, đã đo trên TeamDesk** (73 file):
+
+     | Mức | Câu hỏi trả lời | Thời gian | RAM | Ghi chú |
+     |---|---|---|---|---|
+     | File | File nào import `dates.ts` | 72 ms | 97 MB | Chỉ đọc dòng `import`. Có thể báo thừa |
+     | Hàm | Dòng nào gọi `formatDate` (10 chỗ) | 5,6 s lần đầu, 32 ms các lần sau nếu có tiến trình chạy nền | 376 MB | Nạp 759 file, gồm cả khai báo kiểu của thư viện |
+
+     Token đưa vào ngữ cảnh ở hai mức gần như bằng nhau (khoảng 100). "Nặng" ở đây là tốn máy, không phải tốn token.
+   - **Bước bổ sung đầu tiên, sau MVP:** lưu thêm bản đồ import ngược (mức file) vào tầng 0 của danh mục (M2a). Dùng để cảnh báo "file dùng chung được N file import" khi sắp sửa file đó, và để liệt kê các file bị ảnh hưởng ở cuối task cho tester.
+   - **Mức hàm làm sau nữa**, có thể chỉ chạy một lần ở hook `Stop` để khỏi phải duy trì tiến trình chạy nền.
 
 ## Phụ lục A. Ghi chú tạm: chi phí token và cách giảm số lượt
 

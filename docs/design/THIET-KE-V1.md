@@ -202,12 +202,15 @@ Quy trình gồm 3 bước, chỉ chạy **một lần ở cuối mỗi quy trì
 
 ## 6. Thứ tự làm
 
+**Ưu tiên của MVP: chất lượng code đầu ra.** Code phải sạch, đúng kiến trúc, tái sử dụng được, không phải kiểu "đụng đâu code đó".
+
 1. **M1** Hợp đồng yêu cầu, cùng **M6** Hàng rào an toàn (rẻ, làm kèm).
-2. **M3** Kiểm tra kiến trúc, cùng **M2** Bối cảnh ngắn.
+2. **M3** Kiểm tra kiến trúc, cùng **M2** Bối cảnh ngắn (gồm danh mục export để tái sử dụng).
 3. **M5** Review cuối task.
 4. **M7** Bài học từ lỗi. Cần có tester ở M5 trước.
 5. **M4** Kiểm tra UI.
 6. **M8** Bàn giao tiến độ.
+7. *(Tùy chọn, sau MVP)* Cây quan hệ: xem mục 9, quyết định 6.
 
 Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc bỏ.**
 
@@ -262,6 +265,18 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
 5. **Skill học từ lỗi:**
    - Lưu riêng trong từng repo có cài tool.
    - Hướng tương lai, khi có kinh phí và server: thu lỗi từ nhiều người dùng (có đồng ý) để sinh skill chung cho từng model và từng ngôn ngữ.
-6. **Sơ đồ quan hệ file:** để sau v1.
-   - v1 dùng typecheck để bắt lỗi đổi chữ ký hàm. Typecheck bắt đủ mọi chỗ gọi bị hỏng.
-   - Khi cần bắt lỗi "giữ chữ ký nhưng đổi hành vi" trên dự án lớn: làm thành bộ chuyển (ví dụ dùng ts-morph), xuất JSON theo định dạng chuẩn. Lõi chỉ đọc JSON để trả lời câu hỏi "sửa hàm X thì ảnh hưởng ai?".
+6. **Cây quan hệ (sơ đồ quan hệ file và hàm): tùy chọn, làm sau MVP.**
+   - **Điểm yếu nó bù:** agent chỉ thấy những gì mình chủ động tìm. Agent lần theo import để đi *xuống* thì dễ, nhưng không thấy chiều *lên* (ai đang gọi hàm mình sửa). Hậu quả là "sửa một chỗ hỏng chỗ khác".
+   - **Định vị:** công cụ giúp **đúng**, không phải công cụ **tiết kiệm token**.
+     - Nó chỉ thay phần "tìm vị trí". Phần này vốn rẻ: grep mất khoảng 25 ms và vài trăm token.
+     - Nó không thay được phần đắt là đọc code để hiểu và sửa, khoảng 4k token mỗi file.
+     - Benchmark: ép dùng graphify **đắt hơn 26%** mà điểm không đổi.
+   - **Thiết kế nếu làm** (chủ động báo, không đợi agent hỏi):
+     - Sơ đồ lưu ở `.toolkit/graph.json` trên đĩa, **không bao giờ nạp nguyên** vào ngữ cảnh.
+     - Hook SessionStart (chạy khi mở phiên mới, resume, `/clear`, compact) kiểm tra sơ đồ còn mới không và cập nhật phần code đã đổi.
+     - PreToolUse: khi agent sắp sửa một file dùng chung, báo "file được N file import". **Mỗi file chỉ báo một lần trong một task.**
+     - Stop: từ `git diff`, gom **một** thông báo liệt kê các hàm dùng chung đã đổi và chỗ gọi của chúng. Thông báo này đưa cho agent và cho tester.
+     - Chi phí: hook chạy trên máy (khoảng 30 ms, 0 token). Chỉ thông báo ngắn được nạp vào ngữ cảnh, khoảng 60–150 token mỗi lần.
+     - Công cụ: ts-morph cho mức hàm, dependency-cruiser hoặc madge cho mức file.
+   - **Điều kiện để đưa vào:** đo trên bài test thực tế thấy (a) chi phí token mỗi phiên không đáng kể, và (b) bắt được nhiều lỗi "sửa lan".
+   - Trước mắt, lỗi đổi chữ ký hàm đã có typecheck bắt.

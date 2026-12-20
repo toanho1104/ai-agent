@@ -142,6 +142,53 @@ Vì vậy, mọi skill của tool phải tuân thủ:
   - tỷ lệ code trùng lặp (jscpd);
   - số hàm viết lại trong khi đã có sẵn.
 
+### M2a. Danh mục hàm dùng chung (đã chốt, thuộc MVP)
+
+**Điểm yếu cần bù:** trong một phiên ngắn, agent nhớ các helper mình vừa viết. Khi sang phiên mới, sau `/clear` hoặc compact, hay ở subagent, agent không còn biết những hàm đã có, nên viết lại hàm tương tự.
+
+Bằng chứng từ benchmark:
+- jscpd: nhánh C (nhiều subagent) có 19 đoạn trùng, nhánh A (một phiên) chỉ có 3.
+- Nhánh B: jscpd báo 0 đoạn trùng, nhưng người chấm mù tìm ra hàm tạo mã task bị viết lại 4 lần (`code` / `taskCode`). Các hàm này ngắn, khác tên, khác thứ tự tham số nên công cụ không bắt được.
+- Kết luận: "trùng = 0" không có nghĩa là code tốt.
+
+**Lưu 3 tầng** (đo trên TeamDesk: 25 file, 217 export, chỉ 12% có JSDoc):
+
+| Tầng | File | Nội dung | Nạp vào ngữ cảnh | Token |
+|---|---|---|---|---|
+| 0 | `.toolkit/index.json` | Đầy đủ, cho máy đọc: hash từng file, export (tên, loại, chữ ký, kiểu, JSDoc, dòng), số nơi import, dấu vân tay thân hàm đã chuẩn hóa | **Không bao giờ** | (JSON đầy đủ ~10,5k) |
+| 1 | `.toolkit/catalog.md` | Bản đồ: mỗi file một dòng, chỉ tên export (không kèm kiểu dữ liệu) | Qua `@.toolkit/catalog.md` trong `CLAUDE.md`: lúc mở phiên, `/clear`, compact, và khi subagent khởi động | ~750 |
+| 2 | Sinh tại chỗ | Lát cắt chi tiết của các file liên quan: chữ ký, kiểu, mô tả JSDoc | Hook `PreToolUse`, **một lần mỗi task**, ở lần ghi đầu tiên vào `src/` | ~300–500 |
+
+- So sánh: nạp cả danh mục đầy đủ tốn khoảng 3,6k token mỗi phiên; cách 3 tầng tốn khoảng 1,2k.
+- JSON tốn gấp khoảng 9 lần markdown gọn, nên không bao giờ nạp JSON.
+
+**Thời điểm nạp:**
+- Mọi việc nạp tính theo **giai đoạn**, không theo số tin nhắn hay số lần sửa file.
+- Hook chạy ở mỗi lần sửa file (trên máy, 0 token), nhưng chỉ nạp vào ngữ cảnh khi chưa nạp.
+- `UserPromptSubmit` đặt lại trạng thái "chưa nạp" ở mỗi tin nhắn mới. Hook dựa vào **hành động** của agent (ghi vào `src/`), không dựa vào câu chữ của người dùng.
+- Trạng thái "đã nạp" tính riêng cho phiên chính và cho từng subagent.
+- Đang phiên mà file trên đĩa thay đổi: không nạp lại vào ngữ cảnh, để không phá prompt cache. Bản mới sẽ được nạp ở lần mở phiên, `/clear` hoặc compact tiếp theo.
+- Hàm mới do subagent viết: hook `SubagentStop` chèn một dòng ngắn (~50 token) vào phiên chính.
+- *(Tùy chọn)* Với task dài, nạp thêm tầng 2 khi lần đầu chạm vào một thư mục tính năng mới.
+
+**Cập nhật** (chạy trên máy, 0 token):
+- `SessionStart` khớp lại danh mục khi code bị đổi từ bên ngoài, ví dụ sau `git pull`.
+- `PostToolUse` phân tích lại file vừa sửa trong `lib/`, `utils/`, `hooks/`, `components/ui/`. Với lệnh Bash thì dựa vào `git status` để biết file nào đổi.
+- Chỉ phân tích lại file có hash thay đổi.
+
+**Kiểm tra:**
+- Khi tạo export mới trong thư mục dùng chung: nhắc các hàm có tên gần giống (~40 token).
+- `Stop`: so các export mới với danh mục, theo tên gần giống và theo dấu vân tay thân hàm. Nghi trùng thì báo.
+- Phần trùng về ý nghĩa giao cho tester.
+
+**Quy tắc lưu:**
+- Thứ tự cố định để kết quả sinh ra luôn giống nhau.
+- Kiểu dữ liệu dài thì cắt còn khoảng 30 ký tự.
+- Tầng 1 có trần khoảng 1,5k token. Vượt trần thì các file ít được import chỉ ghi số lượng export.
+- JSDoc chỉ hiện ở tầng 2. Luật lint bắt buộc JSDoc cho hàm export trong thư mục dùng chung.
+- Cả `.toolkit/` được đưa vào `.gitignore` và tự sinh lại trên mỗi máy.
+- Chỗ cần kiểm khi build: file nhúng bằng `@` có được đọc lại sau compact không. Nếu không, dùng hook `SessionStart` in danh mục ra.
+
 ### M3. Kiểm tra kiến trúc tự động (loại 2)
 
 - dependency-cruiser hoặc eslint-boundaries để kiểm tra luồng phụ thuộc theo `ARCHITECTURE.md`;

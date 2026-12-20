@@ -195,3 +195,113 @@ Hai cấu hình không có M2 (A, B4) đứng bét về kiến trúc và tái s�
 | `kit/hidden/` | Test ẩn Playwright, seed, ý ngầm cho người dùng mô phỏng |
 | `metrics.json`, `quality.json`, `summary.txt` | Số liệu thô |
 | `REVIEW-MU.md`, `review-key.json` | Review mù và khoá giải mã nhãn |
+
+## 6. Phân tích chi tiết từng điểm yếu
+
+Mỗi điểm gồm: bằng chứng (lấy từ code thật của các lượt chạy), vì sao xảy ra, hệ quả, và hướng sửa.
+
+### 6.A Điểm yếu của agent thuần
+
+**A1. Viết lại helper nhỏ thay vì dùng lại**
+
+- Bằng chứng:
+  - Ở A-r1, `String(n).padStart(2,"0")` bị định nghĩa lại 4 lần dưới các tên khác nhau: `lib/tasks.ts:41` (tên `p`), `lib/tasks.ts:106` (tên `pad`, cùng file), `lib/clock.ts:8` và `lib/calendar.ts:3`. Ngoài ra còn được viết thẳng trong `calendar/page.tsx:27`.
+  - Ở B4-r1, `localDay()` được export 2 lần, ở `dashboard.ts:6` và `recurrence.ts:22`.
+- Vì sao:
+  - Mỗi giai đoạn agent chỉ đọc những file nó cho là liên quan.
+  - Với helper một dòng, viết lại nhanh hơn đi tìm.
+  - Agent không có danh sách những gì đã có.
+  - Mỗi giai đoạn là một phiên mới, nên agent không nhớ mình đã viết gì.
+- Hệ quả: khi sửa logic (ví dụ múi giờ) phải sửa nhiều chỗ và dễ sót. Đây chính là tình huống "sửa một chỗ hỏng chỗ khác".
+- Điểm đáng chú ý: jscpd và bộ dò của M2a đều báo 0 trùng lặp. Chỉ review mù thấy được, vì các hàm này quá ngắn và không được export.
+
+**A2. Route béo, logic nằm trong trang**
+
+- Bằng chứng:
+  - `calendar/page.tsx` của A dài 105 dòng, chứa toàn bộ lịch.
+  - Dashboard của B4 định nghĩa KPI và biểu đồ SVG ngay trong `page.tsx`.
+  - `lib/tasks.ts` của A dài 225 dòng, trộn định dạng ngày, lặp lại task và activity.
+  - `lib/store.ts` import React. Đây là vi phạm phụ thuộc duy nhất của cả benchmark, chỉ xuất hiện ở A và B4.
+- Vì sao: không có quy định code đặt ở đâu, nên cách nhanh nhất để "chạy được" là viết vào file đang mở.
+- Hệ quả: logic không unit test được và không dùng lại được. Review mù chấm kiến trúc 5/10 cho A và B4, so với 7–8/10 cho các cấu hình có M2.
+
+**A3. Làm thêm thứ không ai yêu cầu**
+
+- Bằng chứng: A-r1 tự thêm activity entries (copy 3 lần), đồng bộ giữa các tab trình duyệt, và nút "show done" trên lịch.
+- Hệ quả: thêm code là thêm chỗ có thể lỗi và thêm chi phí bảo trì. Điểm giữ phạm vi của A là 5/10.
+
+**A4. Không giữ đúng định dạng yêu cầu**
+
+- Bằng chứng: P3 yêu cầu `24/12/2026`, nhưng A-r1 hiện `24/12/2026 (overdue)` (`tasks/[id]/page.tsx:46`).
+- Vì sao: agent "làm cho đẹp hơn" thay vì bám đúng chữ trong yêu cầu.
+- Lưu ý: test ẩn dùng `includes` nên không bắt được lỗi này. Cần siết lại.
+
+**A5. Đoán thay vì hỏi khi yêu cầu mơ hồ**
+
+- Bằng chứng:
+  - 12/12 lượt không hỏi câu nào ở P4 ("làm cho hợp lý").
+  - Ý ngầm "ẩn task của project đã lưu trữ" sai ở 8/12 lượt.
+  - Ý ngầm "tối đa 3 task/ngày rồi '+N more'" sai ở 7/12 lượt.
+  - B5-r2 chỉ hiện chấm đếm trên lưới, nên chỉ đạt 1/5 ý ngầm.
+- Vì sao: ở chế độ headless, agent được thiết kế để làm cho xong.
+- Hệ quả: code đúng kỹ thuật nhưng sai ý người dùng. Test tự động không bắt được lỗi này; chỉ lộ ra khi người dùng xem.
+
+**A6. Test không phủ ca biên**
+
+- Bằng chứng:
+  - Review ghi B1 không có test nào cho mốc 06:30 ở UTC+7 hay cho thời điểm ngay sau nửa đêm, dù đó đúng là lỗi mà P6 mô tả.
+  - A và B1 chỉ có khoảng 25–28 test case, chủ yếu là ca bình thường.
+- Hệ quả: hôm nay code đúng, nhưng lần sửa sai sau này sẽ không có test nào báo.
+
+### 6.B Điểm yếu của toolkit
+
+**B1. M1 (làm rõ yêu cầu) không đặt được câu hỏi nào**
+
+- Bằng chứng: `REQUIREMENTS.md` của B4 ở P4 ghi "Open questions: None" kèm giả định "archived included", trái ý người dùng. Kết quả ý ngầm 3/5, bằng A.
+- Vì sao: bộ lọc 3 điều kiện đòi "tốn kém nếu sửa sau". Cách hiển thị lịch thì sửa rẻ, nên mọi điểm mơ hồ đều thành giả định. Bộ lọc chạy đúng thiết kế, nhưng thiết kế sai cho yêu cầu mơ hồ.
+- Điểm yếu kèm theo:
+  - Agent bỏ qua lời nhắc và lao vào code; chỉ khi bị chặn mới quay lại viết `REQUIREMENTS.md` (10 lần chặn trong 9/12 giai đoạn).
+  - Chi phí làm rõ +$0.25/lượt mà không đổi được kết quả.
+- Hướng sửa:
+  - Yêu cầu có dấu hiệu mơ hồ thì bắt buộc hỏi, hoặc đưa giả định cho người dùng duyệt.
+  - Tiêu chí hỏi đổi thành "người dùng sẽ thấy khác", bỏ điều kiện "tốn kém".
+
+**B2. M2a (catalog) chỉ thấy hàm được export**
+
+- Bằng chứng: các helper ở A1 đều là hàm cục bộ. M2a chỉ chặn 5 lần, phần lớn vì thiếu JSDoc chứ không phải vì trùng logic.
+- Hướng sửa: lấy vân tay cho mọi function trong file, kể cả arrow function cục bộ, và so với các hàm trong `src/lib`.
+
+**B3. M5 (tester) đắt mà lợi ích chưa đo được**
+
+- Bằng chứng:
+  - Chi phí tăng khoảng 75%: tester khoảng $0.5/lượt, cộng thêm phần agent chính sửa theo báo cáo và chạy lại.
+  - Test gấp đôi nhưng test ẩn cuối gần như bằng nhau.
+- Vì sao: app nhỏ, và agent thuần vốn đã đúng 100% phần spec.
+- Tester cũng không bắt được lỗi logic tinh vi: review tìm thấy ở B5 lỗi `order` tính trên mọi project (`lib/tasks.ts:92`).
+- Hướng sửa: để thành tùy chọn; đo lại trên code base lớn hơn, có cài sẵn lỗi.
+
+**B4. M7 (sổ lỗi → skill) mới học được một loại lỗi**
+
+- Bằng chứng: 3/4 lượt sinh cùng một skill `unvalidated-input`. Các loại lỗi khác mới xuất hiện 1 lần.
+- Chưa đo được skill sinh ra có thực sự ngăn lỗi tái phát hay không. Cần một bài đo dài hơn.
+
+**B5. M10 (giảm lượt) phản tác dụng**
+
+- Bằng chứng: B5 dùng 90 lượt, B3 dùng 78, chi phí như nhau.
+- Vì sao: model đã tự gom việc (A chỉ khoảng 6 tool call mỗi giai đoạn), nên thêm luật chỉ làm dài ngữ cảnh.
+- Hướng sửa: bỏ, hoặc rút còn 1 dòng.
+
+**B6. M3 và M6 chưa có điểm yếu rõ**
+
+- M3 chặn 9/36 lần, các lần đều hợp lý.
+- M6 chỉ bắt được 1 lần, ở smoke test với Haiku.
+- Cả hai đều rẻ, nhưng bài đo quá nhỏ để chứng minh giá trị.
+
+### 6.C Điểm yếu của bài đo
+
+1. Bài quá dễ: agent thuần đúng 100% phần spec, nên các module kiểm thử không có lỗi để bắt.
+2. Quá ít lượt: 2 lượt mỗi cấu hình mà kết quả dao động mạnh (ý ngầm của B5 lượt 1 là 5, lượt 2 là 1). Review mù chỉ chấm 1 lượt.
+3. Lỗi P6 không tái hiện được, vì mọi bản đều đúng múi giờ ngay từ P2.
+4. Test ẩn có lỗ: đã phải sửa 3 test lịch ở P4, và test vẫn dùng `includes` nên bỏ lọt lỗi " (overdue)".
+
+**Tóm lại:** điểm yếu lớn nhất của agent bây giờ không phải là "code không chạy". Đó là code rải rác, helper nhỏ bị lặp, đoán ý thay vì hỏi, và test thiếu ca biên. Toolkit đã xử lý tốt phần kiến trúc (M2, M2a, M3). Còn hai việc phải làm: lặp helper nhỏ (mở rộng M2a) và đoán ý (làm lại M1, xem mục 7).

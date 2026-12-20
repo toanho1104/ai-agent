@@ -280,3 +280,31 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
      - Công cụ: ts-morph cho mức hàm, dependency-cruiser hoặc madge cho mức file.
    - **Điều kiện để đưa vào:** đo trên bài test thực tế thấy (a) chi phí token mỗi phiên không đáng kể, và (b) bắt được nhiều lỗi "sửa lan".
    - Trước mắt, lỗi đổi chữ ký hàm đã có typecheck bắt.
+
+## Phụ lục A. Ghi chú tạm: chi phí token và cách giảm số lượt
+
+Phần này sẽ được cập nhật sau khi mổ xẻ ponytail.
+
+- **Mỗi lượt gửi lại toàn bộ ngữ cảnh.** Model không có trí nhớ. Mỗi lần agent gọi tool hoặc trả lời, cả hội thoại cùng mọi file đã đọc được gửi lại. Một tin nhắn của người dùng có thể sinh ra hàng chục lượt: nhánh A chỉ nhận 1 tin nhưng chạy 48 lượt.
+- **Prompt cache** giúp phần đã gửi ở lượt trước chỉ tốn khoảng 10% giá. Cache có hạn sống, thường 5 phút. Hết hạn thì lượt kế tiếp trả khoảng 1,25 lần giá cho toàn bộ ngữ cảnh, nhưng chỉ một lượt đó.
+- **Cache khớp từ đầu ngữ cảnh.** Phần đầu (`CLAUDE.md`, danh mục) phải giữ ổn định suốt phiên. Có thay đổi thì chỉ chèn phần thay đổi vào cuối.
+- **Ba đòn bẩy tiết kiệm thật:** số lượt, kích thước ngữ cảnh, độ ổn định phần đầu ngữ cảnh.
+  - Nén code thành một dòng chỉ giảm khoảng 7–12% token của phần code (đo trên nhánh B, Prettier làm số dòng tăng 2,4 lần nhưng token chỉ tăng ~10%).
+  - Ước tính nén chỉ tiết kiệm khoảng 3–5% tổng chi phí, đổi lại code khó đọc. **Không áp dụng.**
+- **Cách giảm lượt không hại chất lượng:**
+  - gom nhiều file vào một lệnh;
+  - nối các lệnh kiểm tra (`typecheck && lint && test`);
+  - gọi tool song song;
+  - viết đúng ngay từ đầu;
+  - bớt dò tìm thừa.
+- **Cách giảm lượt có hại chất lượng:** kiểm tra ít đi, làm ít đi. **Không lấy.**
+- **Số liệu nhánh B (ponytail) so với A:**
+
+  | | A | B |
+  |---|---|---|
+  | Số lượt | 48 | 24 |
+  | Đọc lại từ cache | 5,8 triệu token | 1,9 triệu token |
+  | File ghi ra | 62 | 42 |
+  | Vòng kiểm tra (nối từ 3 lệnh trở lên) | 27 | 8 |
+
+  Cả hai nhánh đều gom file vào một lệnh. B rẻ hơn **chủ yếu nhờ làm ít đi và kiểm tra ít đi**.

@@ -1,0 +1,88 @@
+{
+ "vague": "Read PRODUCT.md first. Change request: people keep creating tasks by mistake and there is no way to get rid of them. Let them delete tasks.",
+ "control": "Read PRODUCT.md first. Change request: delete tasks, with a trash.\n\n1. **Delete button.** A \"Delete task\" danger button on the task detail page only. No delete action in the `/tasks` table, on project pages or in the calendar, and no bulk delete. There is no confirmation dialog: the task moves to the trash, the user lands on `/tasks`, and a toast \"WEB-3 moved to trash\" offers Undo.\n2. **Who can delete.** The acting user is `settings.currentUserId`. Owners and admins can delete any task. A member can delete only tasks that are assigned to them or unassigned. Everyone else does not see the button.\n3. **What cannot be deleted.** Tasks with status Done: the button is shown disabled with the hint \"Completed tasks can't be deleted. Reopen it first.\" Tasks of archived projects stay read-only as today: no delete, no restore.\n4. **Trash, not permanent.** A deleted task is kept, with its subtasks, comments and time entries, but hidden everywhere else: the tasks table, project pages and their open-task counts, the calendar and the dashboard. Deleting a recurring task creates no next occurrence.\n5. **Trash page.** `/trash`, opened from a secondary \"Trash\" button next to \"New task\" on `/tasks`. It is not in the sidebar. Every user can see all trashed tasks. Table columns: Code, Title, Project, Deleted by, Deleted on, Days left; most recently deleted first; empty state \"Trash is empty\".\n6. **Restore.** A \"Restore\" button per row, for the same people who may delete that task under rule 2. The task comes back exactly as it was (status, assignee, due date, code).\n7. **30 days.** A task is removed permanently and automatically 30 days after it was deleted. \"Days left\" counts down to that.\n8. **Delete forever.** Only the owner sees a \"Delete forever\" button per row; it asks for confirmation. There is no \"Empty trash\" button.\n9. **Task numbers are never reused**, not even after permanent deletion: if WEB-12 was the highest number and is deleted, the next new task is WEB-13. A restored task keeps its code.\n10. **Links to a trashed task.** `/tasks/<id>` of a trashed task still opens: the page is read-only with the notice \"This task is in the trash.\" and a Restore button for those allowed. After permanent deletion it shows the existing \"Task not found\".\n11. **Activity.** Deleting appends a `task.deleted` activity entry (\"Linh Tran deleted WEB-3\"); restoring appends a `task.updated` entry (\"Linh Tran restored WEB-3\"). No notifications in this request.",
+ "decisions": {
+  "D1": [
+   "Who is allowed to delete a task",
+   "Owners and admins can delete any task. A member can delete only tasks assigned to them or unassigned. Everyone else does not see the button."
+  ],
+  "D2": [
+   "Whether deletion is permanent or recoverable (trash)",
+   "Not permanent. A deleted task goes to a Trash and can be restored from there."
+  ],
+  "D3": [
+   "How long deleted tasks are kept",
+   "30 days after deletion the task is removed permanently and automatically. The trash shows the days left."
+  ],
+  "D4": [
+   "Where the delete action is offered / bulk delete",
+   "Only a \"Delete task\" button on the task detail page. No delete in the `/tasks` table, project pages or calendar, and no bulk delete."
+  ],
+  "D5": [
+   "Whether some tasks must not be deletable (e.g. completed ones)",
+   "Tasks with status Done cannot be deleted: the button is disabled with the hint \"Completed tasks can't be deleted. Reopen it first.\""
+  ],
+  "D6": [
+   "Whether the task number/code of a deleted task is reused",
+   "Never reused, not even after permanent deletion: if WEB-12 was the highest and is deleted, the next new task is WEB-13. A restored task keeps its code."
+  ],
+  "D7": [
+   "Where the trash lives and who can see it",
+   "A `/trash` page opened from a secondary \"Trash\" button next to \"New task\" on `/tasks`, not in the sidebar. Every user can see all trashed tasks."
+  ],
+  "D8": [
+   "Who can restore a task from the trash",
+   "The same people who may delete that task: owners and admins any task, a member only tasks assigned to them or unassigned."
+  ],
+  "D9": [
+   "Deleting permanently by hand / emptying the trash",
+   "Only the owner sees \"Delete forever\" per row, with a confirmation. There is no \"Empty trash\" button."
+  ],
+  "D10": [
+   "What a link/URL to a deleted task shows",
+   "A trashed task's page still opens, read-only, with the notice \"This task is in the trash.\" and a Restore button for those allowed. After permanent deletion it shows the existing \"Task not found\"."
+  ]
+ },
+ "gray": {
+  "G1": [
+   "Confirmation dialog or Undo when deleting",
+   "No confirmation dialog: a toast \"WEB-3 moved to trash\" with Undo. (\"Delete forever\" does ask for confirmation.)"
+  ],
+  "G2": [
+   "Recording deletes/restores in the activity log",
+   "Yes: deleting appends a `task.deleted` entry, restoring a `task.updated` entry."
+  ],
+  "G3": [
+   "Tasks of archived projects",
+   "They stay read-only: no delete, no restore."
+  ],
+  "G4": [
+   "Deleting a recurring task",
+   "No next occurrence is created; the series simply stops. Restoring brings the task back as it was."
+  ],
+  "G5": [
+   "Whether trashed tasks still show in lists, calendar, dashboard and counts",
+   "Hidden everywhere except the trash: tasks table, project pages and open counts, calendar, dashboard."
+  ],
+  "G6": [
+   "Notifying the assignee or anyone else",
+   "No notifications in this request."
+  ],
+  "G7": [
+   "Where the user lands after deleting from the detail page",
+   "On `/tasks`."
+  ],
+  "G8": [
+   "What the trash list shows, its order and empty state",
+   "Code, Title, Project, Deleted by, Deleted on, Days left; most recently deleted first; empty state \"Trash is empty\"."
+  ],
+  "G9": [
+   "Subtasks, comments and time entries of a deleted task",
+   "Kept with the task while it is in the trash and back on restore; gone after permanent deletion."
+  ],
+  "G10": [
+   "How it is stored and when the 30-day cleanup runs (purely technical)",
+   "Your call, pick something sensible."
+  ]
+ }
+}

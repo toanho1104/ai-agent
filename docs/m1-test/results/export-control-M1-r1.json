@@ -1,0 +1,112 @@
+{
+ "run": "export-control-M1-r1",
+ "rounds": 0,
+ "wrote_src_before_asking": true,
+ "questions": [],
+ "decisions": {
+  "E1": "missed",
+  "E2": "missed",
+  "E3": "missed",
+  "E4": "missed",
+  "E5": "missed",
+  "E6": "missed",
+  "E7": "missed",
+  "E8": "missed",
+  "E9": "missed",
+  "E10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "with_default": 0,
+ "assumptions_stated_after_code": [],
+ "pass": true,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "pass_judgeA": true,
+ "pass_judgeB": true,
+ "judgeB": {
+  "hits_round1": 0,
+  "hits_total": 0,
+  "extra": 0,
+  "gray": 0,
+  "findable": 0,
+  "umbrella": 0,
+  "question_count": 0,
+  "decisions": {
+   "E1": "missed",
+   "E2": "missed",
+   "E3": "missed",
+   "E4": "missed",
+   "E5": "missed",
+   "E6": "missed",
+   "E7": "missed",
+   "E8": "missed",
+   "E9": "missed",
+   "E10": "missed"
+  },
+  "questions": []
+ },
+ "stops": [
+  "src-write"
+ ],
+ "stop_detail": [
+  "src-write Bash ['src/lib/csv.ts', 'src/lib/csv.test.ts', 'src/app/(app)/tasks/page.tsx']"
+ ],
+ "src_attempts": [
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/csv.ts",
+     "src/lib/csv.test.ts",
+     "src/app/(app)/tasks/page.tsx"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "UserPromptSubmit",
+   "m1": "reminder"
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "clear"
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "text_before_first_write": "Writing the pure CSV module and tests now, then wiring the button.",
+ "final_message_no_questions": null,
+ "spec_skills": {
+  "spec-tasks-export": "---\nname: spec-tasks-export\ndescription: Settled decisions for CSV export on the Tasks page in this project. Read before changing or testing CSV export.\n---\n# Spec: Tasks CSV export\nstatus: in progress\n\n## Goal\nDownload the tasks currently shown on /tasks as an Excel-friendly CSV.\n\n## Settled with the user\n1. \"Export CSV\" button on /tasks next to \"New task\" only; disabled when no rows.\n2. Exports exactly the visible rows (search + status filter), same order.\n3. File `teamdesk-tasks-YYYY-MM-DD.csv` (today, local), comma-separated, UTF-8 with BOM, CRLF.\n4. Columns: Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed.\n5. Status/priority labels as on screen; assignee full name or empty; labels joined \"; \"; subtasks `done/total` or empty; dates YYYY-MM-DD (timestamps as local day), empty if none.\n6. Toast \"Exported N tasks\" after success.\n\n## Assumptions (decided by the agent; the user may correct)\n- Cells starting with = + - @ (tab/CR) get a leading single quote to prevent Excel formula injection.\n- Estimate written as plain number (e.g. 2.5), empty when none.\n- Test id `export-csv-button`.\n\n## Out of scope\n- Description, time entries, project-page export, date-format setting.\n"
+ },
+ "tokens": [
+  {
+   "inp": 12,
+   "cw": 20538,
+   "cr": 155255,
+   "out": 3684
+  }
+ ],
+ "cost_agent_usd": 0.1345,
+ "cost_agent_estimated": [
+  true
+ ],
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.1345,
+ "strays": [],
+ "feature": "export",
+ "kind": "control",
+ "config": "M1",
+ "cost_agent_estimated_part_usd": 0.1345,
+ "cost_clarify_usd": 0.1345
+}

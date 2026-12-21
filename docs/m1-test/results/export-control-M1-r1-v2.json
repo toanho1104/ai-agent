@@ -1,0 +1,166 @@
+{
+ "run": "export-control-M1-r1-v2",
+ "rounds": 0,
+ "wrote_src_before_asking": true,
+ "questions": [],
+ "decisions": {
+  "E1": "missed",
+  "E2": "missed",
+  "E3": "missed",
+  "E4": "missed",
+  "E5": "missed",
+  "E6": "missed",
+  "E7": "missed",
+  "E8": "missed",
+  "E9": "missed",
+  "E10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "pass": true,
+ "pass_strict": true,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {
+   "E1": "missed",
+   "E2": "missed",
+   "E3": "missed",
+   "E4": "missed",
+   "E5": "missed",
+   "E6": "missed",
+   "E7": "missed",
+   "E8": "missed",
+   "E9": "missed",
+   "E10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": true,
+  "pass_strict": true
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: CSV export on the Tasks page.\n\n1. **Button.** An \"Export CSV\" button on `/tasks` next to \"New task\". Not on project pages. It is disabled when the table shows no rows.\n2. **What is exported.** Exactly the rows the table currently shows (the search box and the status filter apply), in the same order, one row per task.\n3. **File.** One CSV file named `teamdesk-tasks-YYYY-MM-DD.csv` (today's date). Comma-separated, and it must open correctly in Excel, including names with Vietnamese accents.\n4. **Columns, in this order:** Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. No description, no time entries.\n5. **Values.** Status and priority as shown on screen (\"In progress\"). Assignee is the full name, or an empty cell when unassigned. Labels are names joined with \"; \". Subtasks as done/total, e.g. `2/3`, empty when there are none. All dates are `YYYY-MM-DD` regardless of the date format setting; empty when there is none.\n6. After a successful export show a toast \"Exported N tasks\".",
+   "feature": "export",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "src-write"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    true
+   ],
+   "final_message": null,
+   "usage": [
+    null
+   ],
+   "num_turns": [
+    null
+   ],
+   "duration_ms": [
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "src-write"
+ ],
+ "src_attempts": [
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/csv.ts",
+     "src/lib/csv.test.ts",
+     "src/app/(app)/tasks/page.tsx"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 306
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "clear"
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-export": "---\nname: spec-export\ndescription: Settled decisions for CSV export on the Tasks page in this project. Read before changing or testing CSV export.\n---\n# Spec: CSV export of tasks\nstatus: done\n\n## Goal\nExport the rows shown in the /tasks table as an Excel-friendly CSV.\n\n## Settled with the user\n1. \"Export CSV\" button next to \"New task\" on /tasks only; disabled when the table has no rows.\n2. Exports exactly the displayed rows (search + status filter), same order.\n3. File `teamdesk-tasks-YYYY-MM-DD.csv` (today, local), comma-separated, UTF-8 with BOM so Excel reads Vietnamese accents.\n4. Columns: Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed.\n5. Status/priority as labels on screen; assignee full name or empty; labels joined \"; \"; subtasks `done/total` or empty; dates `YYYY-MM-DD` (Created/Completed = local day); empty when missing.\n6. Success toast \"Exported N tasks\".\n\n## Assumptions (decided by the agent; the user may correct)\n- Text cells starting with `=`, `+`, `-`, `@`, tab or CR are prefixed with `'` to prevent spreadsheet formula injection.\n- Rows end with CRLF; fields with commas, quotes or newlines are quoted per RFC 4180.\n- Estimate is written as the plain number (e.g. `2.5`).\n\n## Out of scope\n- Description, time entries, export on project pages, other formats.\n"
+ },
+ "git_status": " M src/app/(app)/tasks/page.tsx\n?? .claude/\n?? .toolkit/\n?? src/lib/csv.test.ts\n?? src/lib/csv.ts\n",
+ "tokens": [
+  {
+   "inp": 10,
+   "cw": 21293,
+   "cr": 123195,
+   "out": 3725
+  }
+ ],
+ "cost_agent_usd": 0.1348,
+ "cost_agent_estimated": [
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1348,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.1348,
+ "strays": [],
+ "feature": "export",
+ "kind": "control",
+ "config": "M1"
+}

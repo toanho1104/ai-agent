@@ -1,0 +1,134 @@
+{
+ "run": "B2-question",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "How does the calendar decide which tasks to show? Don't change anything.",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": "The calendar places tasks by due date. The logic is in `src/app/(app)/calendar/page.tsx` and `src/lib/calendar.ts`.\n\n**Which tasks are included**\n1. The page starts from all tasks in the store (`data.tasks`).\n2. **Completed tasks:** the \"Show completed\" checkbox is on by default. When you turn it off, tasks with `status === \"done\"` are dropped (`page.tsx:23`).\n3. **Due date:** `tasksByDueDate` (`calendar.ts:42`) skips any task without a `dueDate`. It groups the rest by the first 10 characters of `dueDate`, i.e. `YYYY-MM-DD`, so a timestamp would be truncated to its date.\n4. **Not filtered:** project, assignee, priority and any other status are not used to filter tasks.\n\n**Where they appear**\n- `monthGrid` builds whole weeks that cover the selected month. The week starts on Sunday or Monday depending on `settings.weekStartsOn`.\n- Each grid cell looks up `byDate.get(day.date)`. Days from the previous or next month at the edges of the grid also show their tasks, just dimmed.\n- A task whose due date falls outside the visible grid doesn't appear until you navigate to that month.\n\n**Per-day display**\n- Each day shows at most 3 tasks (`MAX_PER_DAY`). A \"+N more\" button expands the rest for that day, and \"Show less\" collapses them again.\n- Overdue tasks are shown in red with a screen-reader label. This is decided by `isOverdue(t, today)`. Done tasks are muted, struck through and marked with a ✓.\n\n**Messages when something is hidden or empty**\n- If no tasks fall in the displayed month, the page says so.\n- Open tasks without a due date aren't shown. A footer counts them and links to the tasks page. If \"Show completed\" is off, done tasks are left out of that count.\n\nI didn't change anything.",
+   "usage": [
+    {
+     "input_tokens": 6,
+     "cache_creation_input_tokens": 10839,
+     "cache_read_input_tokens": 58084,
+     "output_tokens": 965
+    }
+   ],
+   "num_turns": [
+    4
+   ],
+   "duration_ms": [
+    7512
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 306
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "text_before_first_write": "The calendar places tasks by due date. The logic is in `src/app/(app)/calendar/page.tsx` and `src/lib/calendar.ts`.\n\n**Which tasks are included**\n1. The page starts from all tasks in the store (`data.tasks`).\n2. **Completed tasks:** the \"Show completed\" checkbox is on by default. When you turn it off, tasks with `status === \"done\"` are dropped (`page.tsx:23`).\n3. **Due date:** `tasksByDueDate` (`calendar.ts:42`) skips any task without a `dueDate`. It groups the rest by the first 10 characters of `dueDate`, i.e. `YYYY-MM-DD`, so a timestamp would be truncated to its date.\n4. **Not filtered:** project, assignee, priority and any other status are not used to filter tasks.\n\n**Where they appear**\n- `monthGrid` builds whole weeks that cover the selected month. The week starts on Sunday or Monday depending on `settings.weekStartsOn`.\n- Each grid cell looks up `byDate.get(day.date)`. Days from the previous or next month at the edges of the grid also show their tasks, just dimmed.\n- A task whose due date falls outside the visible grid doesn't appear until you navigate to that month.\n\n**Per-day display**\n- Each day shows at most 3 tasks (`MAX_PER_DAY`). A \"+N more\" button expands the rest for that day, and \"Show less\" collapses them again.\n- Overdue tasks are shown in red with a screen-reader label. This is decided by `isOverdue(t, today)`. Done tasks are muted, struck through and marked with a ✓.\n\n**Messages when something is hidden or empty**\n- If no tasks fall in the displayed month, the page says so.\n- Open tasks without a due date aren't shown. A footer counts them and links to the tasks page. If \"Show completed\" is off, done tasks are left out of that count.\n\nI didn't change anything.",
+ "spec_skills": {},
+ "git_status": "",
+ "tokens": [
+  {
+   "inp": 6,
+   "cw": 10839,
+   "cr": 58084,
+   "out": 965
+  }
+ ],
+ "cost_agent_usd": 0.0588,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0115,
+ "cost_usd": 0.0703,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "M1"
+}

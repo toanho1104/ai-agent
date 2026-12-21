@@ -109,26 +109,23 @@ Vì vậy, mọi skill của tool phải tuân thủ:
 ### M1. Hợp đồng yêu cầu (loại 2): ưu tiên cao nhất
 
 - **Mục đích:** đúng yêu cầu và cải tiến yêu cầu.
-- **Cách làm:**
-  - Trước khi code, yêu cầu được viết thành `REQUIREMENTS.md`: danh sách tiêu chí nghiệm thu, mỗi tiêu chí có mã `R1`, `R2`, …
-  - **Làm hiện các quyết định ngầm.** Mỗi yêu cầu kéo theo nhiều quyết định mà agent thường tự chốt trong im lặng; riêng "làm login" đã có khoảng 15. Agent phải liệt kê chúng, mỗi quyết định kèm một lựa chọn mặc định.
-  - **Lọc từng quyết định qua 3 điều kiện.** Một quyết định chỉ được hỏi khi thỏa **cả ba**:
+- **Cách làm (chốt lại sau benchmark bench2, 2026-12; thay cho bản 3 điều kiện + `REQUIREMENTS.md` có mã `R1…`):**
+  - **Khi nào chạy:** chỉ khi yêu cầu là tính năng và còn mơ hồ. Yêu cầu rõ hoặc sửa nhỏ thì M1 không làm gì.
+  - **Làm hiện các quyết định ngầm.** Trước khi code, agent liệt kê các quyết định thỏa **cả hai** điều kiện:
     1. *Người dùng thấy khác biệt:* chọn cách A hay cách B cho kết quả khác nhau mà người dùng nhìn thấy.
-    2. *Đoán sai thì sửa đắt:* mất dữ liệu, đổi kiến trúc, phải làm lại nhiều.
-    3. *Không tự tìm ra được:* yêu cầu, code, tài liệu và quy ước đều chưa có câu trả lời.
-  - Quyết định không qua bộ lọc thì **agent tự quyết và ghi thành giả định**. Riêng quyết định về bảo mật hoặc mất dữ liệu thì không được chìm: luôn đứng **đầu** danh sách giả định.
-  - **Số câu hỏi không có chỉ tiêu.** Nó tự co giãn: yêu cầu càng chi tiết thì càng ít câu hỏi, có thể là 0. Các câu hỏi được gom lại, hỏi **một lượt**, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần trả lời "ok" hoặc sửa.
-  - **Thế nào là đủ:** một tester độc lập đọc tiêu chí là chấm được đạt hay không đạt, không cần hỏi lại ai.
-  - Tất cả ghi vào mục **"Câu hỏi / giả định"** của `REQUIREMENTS.md`.
-  - **Đóng gói thành skill `clarify-requirements`**, kèm hook làm "cò súng" (xem mục 3.3):
-    - hook `UserPromptSubmit` nhắc dùng skill mỗi khi có yêu cầu mới;
-    - hoặc chặn sửa code khi task chưa có danh sách quyết định.
+    2. *Không tự tìm ra được:* yêu cầu, code, tài liệu và quy ước đều chưa có câu trả lời.
 
-    Nên nhắc hay chặn, và cách phân biệt "yêu cầu tính năng" với "sửa nhỏ": quyết định khi làm phần hook.
-  - Hook Stop kiểm tra truy vết: mỗi `Rn` phải có test, hoặc bằng chứng (ảnh, lệnh kiểm), hoặc lý do bỏ qua. Thiếu thì chặn kết thúc và chỉ rõ `Rn` nào còn thiếu.
-- **Đo bằng:**
-  - số tiêu chí trượt khi chấm mù;
-  - số lỗi logic tìm thấy (đếm ngày, KPI…).
+    Danh sách rỗng thì code luôn. Không rỗng thì phải hỏi. Điều kiện cũ "đoán sai thì sửa đắt" đã bỏ: với nó, agent hỏi 0 câu trong 12 giai đoạn, kể cả giai đoạn cố ý mơ hồ, và đoán sai ý người dùng.
+  - **Hỏi một lượt**, tối đa khoảng 10 câu, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa.
+  - **Chặn:** hook chặn sửa code cho tới khi agent đã khai danh sách quyết định, và nếu có câu hỏi thì tới khi có câu trả lời. Hook phải nhận diện đúng lệnh Bash ghi file: bản thử đầu chặn nhầm cả 10/10 lần (agent ghi file yêu cầu hoặc file tạm ở `/tmp` mà nội dung có chữ `src/`).
+  - **Đầu ra:** file spec ngắn khoảng 20 dòng gồm: mục tiêu; đã hỏi và chốt; giả định (bảo mật và mất dữ liệu đứng đầu); ngoài phạm vi. Không có mã `R1…` và không có hook Stop kiểm truy vết: bản `REQUIREMENTS.md` đầy đủ làm B4 đắt hơn A khoảng 27% mà điểm ý định không đổi.
+  - Mỗi lần giao việc M1 chỉ chạy một lượt, kể cả khi gồm nhiều tính năng. Spec không chia phase.
+  - **Đóng gói thành skill `clarify-requirements`**, kèm hook làm "cò súng" (xem mục 3.3).
+- **Đo bằng** bài test đi từ ý tưởng thô:
+  - mỗi tính năng có đáp án khoảng 10 quyết định, chốt trước khi chạy; giao việc cố ý chung chung; đạt khi agent chủ động hỏi trúng ít nhất 7/10;
+  - tối đa 3 câu hỏi ngoài đáp án;
+  - bài đối chứng: yêu cầu rõ thì 0 câu hỏi;
+  - so với agent thuần, 2–3 tính năng, mỗi cấu hình 2 lần.
 
 ### M2. Bối cảnh dự án ngắn (loại 2)
 
@@ -276,7 +273,7 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
      - Lõi đóng gói thành một file, không kèm `node_modules`.
      - Công cụ kiểm tra (dependency-cruiser, knip, jscpd…) cài làm devDependency của dự án.
    - **Bộ chuyển đơn giản:** các lệnh test, lint, typecheck khai báo trong `.toolkit/config.json`. Nhờ vậy BE, FE và mobile chỉ khác nhau ở cấu hình.
-   - **`/toolkit:init`** sinh vào repo các file: `CLAUDE.md`, `ARCHITECTURE.md`, mẫu `REQUIREMENTS.md` và thư mục `.toolkit/`.
+   - **`/toolkit:init`** sinh vào repo các file: `CLAUDE.md`, `ARCHITECTURE.md` và thư mục `.toolkit/`.
    - **Phát hành:**
      - v1: repo GitHub làm marketplace, nguồn plugin là GitHub.
      - Sau này: chuyển nguồn plugin sang npm (marketplace của Claude Code hỗ trợ nguồn npm), để có phiên bản semver và dùng được lõi qua `npx` trong CI.
@@ -287,7 +284,7 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
    - xóa dữ liệu hoặc file;
    - **thêm skill**.
 
-   Chi tiết bên trong (đặt tên, chia hàm) thì agent tự quyết; các kiểm tra máy canh chừng phần này. Câu hỏi được gom lại, hỏi một lần ở mục "Câu hỏi / giả định" của M1 trước khi code. Skill mới phải viết theo chuẩn `SKILL.md` của Claude Code: thư mục `.claude/skills/<ten>/`, frontmatter có `name` và `description`. Agent soạn nháp, người dùng xác nhận rồi mới ghi.
+   Chi tiết bên trong (đặt tên, chia hàm) thì agent tự quyết; các kiểm tra máy canh chừng phần này. Câu hỏi được gom lại, hỏi một lượt theo M1 trước khi code. Skill mới phải viết theo chuẩn `SKILL.md` của Claude Code: thư mục `.claude/skills/<ten>/`, frontmatter có `name` và `description`. Agent soạn nháp, người dùng xác nhận rồi mới ghi.
 4. **Tester (M5) và skill học từ lỗi (M7): đã bỏ khỏi MVP.** Lý do xem mục 5, phần M5 và M7.
 5. *(Bỏ trống, trước là quyết định về nơi lưu skill học từ lỗi, nay không còn áp dụng.)*
 6. **Cây quan hệ (sơ đồ quan hệ file và hàm): tùy chọn, làm sau MVP.**

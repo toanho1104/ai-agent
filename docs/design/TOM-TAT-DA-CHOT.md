@@ -38,20 +38,22 @@
 
 **Bù điểm yếu:** agent tự đoán chỗ mơ hồ và đưa ra hàng chục quyết định ngầm mà không ai biết (riêng "làm login" đã khoảng 15 quyết định).
 
-**Cách làm:**
-- Trước khi code, agent **liệt kê các quyết định ngầm**, mỗi quyết định kèm một lựa chọn mặc định.
-- Lọc từng quyết định qua **3 điều kiện**. Chỉ hỏi khi thỏa **cả ba**:
-  1. người dùng **thấy được** sự khác biệt;
-  2. đoán sai thì **sửa đắt**;
-  3. **không tự tìm ra** câu trả lời từ yêu cầu, code hay tài liệu.
-- Quyết định không cần hỏi thì **ghi thành giả định**. Quyết định về bảo mật hoặc mất dữ liệu luôn đứng đầu danh sách giả định.
-- Số câu hỏi **không có chỉ tiêu**. Gom lại hỏi một lần, mỗi câu kèm đề xuất mặc định.
-- Yêu cầu được coi là "đủ rõ" khi một tester độc lập đọc vào là chấm được đạt hay không đạt.
-- Ghi vào `REQUIREMENTS.md`, mỗi tiêu chí có mã `R1`, `R2`… Cuối task, hook kiểm tra mỗi tiêu chí đều có bằng chứng.
+**Cách làm (bản chốt lại sau benchmark bench2, 2026-12):**
+1. **Khi nào chạy:** chỉ khi yêu cầu là **tính năng** và còn **mơ hồ**. Yêu cầu rõ, hoặc sửa nhỏ, thì M1 không làm gì và không tốn gì.
+2. **Ai xét "mơ hồ":** agent tự xét. Trước khi code, agent liệt kê các quyết định mà người dùng **thấy được** và agent **không tự tìm ra** câu trả lời (từ yêu cầu, code, tài liệu). Danh sách rỗng thì code luôn. Không rỗng thì phải hỏi.
+3. **Hỏi thế nào:** gom lại hỏi **một lượt**, tối đa khoảng **10 câu**, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa. Đã bỏ điều kiện "đoán sai thì sửa đắt": nó làm agent không hỏi câu nào.
+4. **Chặn:** trong lúc chờ trả lời, hook **chặn** sửa code. Hook phải nhận diện đúng lệnh Bash ghi file (bản thử đầu chặn nhầm 10/10 lần).
+5. **Đầu ra:** một file spec ngắn khoảng 20 dòng: mục tiêu, đã hỏi và chốt, giả định (bảo mật và dữ liệu đứng đầu), ngoài phạm vi. **Không** có mã `R1…`, **không** kiểm truy vết cuối task: bản đầy đủ làm tốn thêm khoảng 27% mà không cải thiện kết quả.
+6. Spec không chia phase. M1 chỉ chạy một lượt cho mỗi lần giao việc, kể cả khi lần giao việc gồm nhiều tính năng.
+
+**Cách đo:** đi từ **ý tưởng thô**.
+- Mỗi tính năng (ví dụ login) có sẵn một **đáp án** khoảng 10 quyết định người dùng thấy được và không có trong code, chốt trước khi chạy.
+- Giao việc cố ý chung chung ("làm tính năng login"). Agent **đạt** khi chủ động hỏi trúng ít nhất **7/10**.
+- Đếm cả câu hỏi thừa: tối đa 3 câu ngoài đáp án.
+- Bài đối chứng: yêu cầu viết rõ thì phải ra 0 câu hỏi.
+- So với agent thuần, trên 2–3 tính năng, mỗi cấu hình chạy 2 lần.
 
 **Đóng gói:** skill `clarify-requirements`, kèm hook làm "cò súng".
-
-**Còn chờ chốt:** hook chỉ **nhắc** hay **chặn**; và cách phân biệt "yêu cầu tính năng" với "sửa nhỏ".
 
 ### M2. Bối cảnh dự án ngắn — **chốt, thuộc MVP**
 
@@ -133,7 +135,6 @@ File `PROGRESS.md` ghi: đã xong gì, đang làm gì, còn lại gì, các quy�
 | **M9 Giữ phạm vi thay đổi** | Agent khai báo trước sẽ sửa những file nào, cuối task so với `git diff`; diff quá lớn so với một "sửa lỗi" thì báo |
 | Nhắc dùng Edit thay cho `sed`/Python | Edit báo lỗi khi sửa trượt; `sed`/Python thì im lặng |
 | Bản đồ UI | Trang → file → component → chữ hiển thị, giúp tìm code từ lời mô tả |
-| Hook M1 nhắc hay chặn | Xem mục M1 |
 
 ## 5. Đã quyết **không làm**
 

@@ -90,7 +90,7 @@ Nhận xét:
 - **M1 (B4):**
   - làm rõ yêu cầu tốn thêm khoảng $0.25 mỗi lượt;
   - phần code tăng khoảng 18% so với A: agent bám REQUIREMENTS.md, viết lại tiêu chí và tự kiểm theo.
-  - M1 chặn lần ghi `src/` đầu tiên 1–2 lần mỗi giai đoạn: agent thường bỏ qua lời nhắc và lao vào code, chỉ quay lại viết REQUIREMENTS.md khi bị chặn.
+  - M1 chặn 10 lần ở 9/12 giai đoạn, nhưng **cả 10 lần đều là chặn nhầm** (đính chính sau khi soát log): 8 lần agent đang ghi chính `REQUIREMENTS.md` bằng Bash, nội dung có nhắc đường dẫn `src/`; 2 lần ghi file test tạm ở `/tmp` có dòng import `@/lib/...`. Agent đã làm theo lời nhắc ngay từ đầu; lỗi nằm ở cách hook nhận diện lệnh Bash ghi file.
 - **M10** không giảm lượt: B5 dùng 90 lượt, B3 dùng 78. Vốn dĩ A đã gom việc rất tốt, chỉ khoảng 6 tool call mỗi giai đoạn.
 
 ### 2.2 Đúng yêu cầu (test ẩn)
@@ -152,7 +152,7 @@ Hai cấu hình không có M2 (A, B4) đứng bét về kiến trúc và tái s�
 | M3 (gate kiến trúc) | 9 lần chặn / 36 giai đoạn có M3: store import UI, export thừa, file chưa dùng; các lần đã xem đều hợp lý |
 | M5 (tester) | Chặn đúng 1 lần mỗi giai đoạn để buộc gọi tester. Tester thêm test và báo lỗi thật (input chưa kiểm, logic nằm trong component, helper song song…) |
 | M7 (sổ lỗi → skill) | 3/4 lượt B3/B5 tự sinh skill `unvalidated-input` khi lỗi này lặp lại |
-| M1 (làm rõ yêu cầu) | 10 lần chặn ghi code, ở 9/12 giai đoạn. REQUIREMENTS.md đầy đủ, **0 câu hỏi** |
+| M1 (làm rõ yêu cầu) | 10 lần chặn ở 9/12 giai đoạn, **đều là chặn nhầm** do hook nhận diện sai lệnh Bash (xem mục chi phí, phần M1). REQUIREMENTS.md đầy đủ, **0 câu hỏi** |
 
 ## 3. Kết luận và đề xuất
 
@@ -165,7 +165,7 @@ Hai cấu hình không có M2 (A, B4) đứng bét về kiến trúc và tái s�
 3. **M1 cần thiết kế lại:**
    - (a) Khi đề có dấu hiệu mơ hồ ("hợp lý", "tuỳ bạn", thiếu tiêu chí), **phải** hỏi hoặc trình bày giả định cho người dùng duyệt, kể cả khi sửa sau rẻ.
    - (b) Trong phiên tương tác, đưa danh sách giả định quan trọng lên đầu câu trả lời.
-   - (c) Nhắc lúc UserPromptSubmit là không đủ. Agent luôn lao vào code và chỉ viết REQUIREMENTS.md khi bị chặn, nên giữ cơ chế chặn.
+   - (c) *(Đính chính)* Agent đã làm theo lời nhắc lúc UserPromptSubmit ở cả 12 giai đoạn; các lần chặn đều là chặn nhầm. Vẫn giữ cơ chế chặn theo quyết định của người dùng, nhưng phải sửa cách nhận diện lệnh Bash ghi file.
 4. **M10:** bỏ, hoặc rút còn 1 dòng ("gom lệnh kiểm tra"). Model hiện tại đã tối ưu lượt sẵn.
 5. **Việc tiếp theo cho M2a:** dò trùng cả hàm nội bộ và helper một dòng (vân tay cho mọi function trong file, không chỉ export). Đây là loại trùng mà review mù vẫn bắt được ở A và B4.
 
@@ -260,7 +260,7 @@ Mỗi điểm gồm: bằng chứng (lấy từ code thật của các lượt c
 - Bằng chứng: `REQUIREMENTS.md` của B4 ở P4 ghi "Open questions: None" kèm giả định "archived included", trái ý người dùng. Kết quả ý ngầm 3/5, bằng A.
 - Vì sao: bộ lọc 3 điều kiện đòi "tốn kém nếu sửa sau". Cách hiển thị lịch thì sửa rẻ, nên mọi điểm mơ hồ đều thành giả định. Bộ lọc chạy đúng thiết kế, nhưng thiết kế sai cho yêu cầu mơ hồ.
 - Điểm yếu kèm theo:
-  - Agent bỏ qua lời nhắc và lao vào code; chỉ khi bị chặn mới quay lại viết `REQUIREMENTS.md` (10 lần chặn trong 9/12 giai đoạn).
+  - *(Đính chính)* Hook M1 chặn nhầm 10 lần trong 9/12 giai đoạn: agent đang ghi `REQUIREMENTS.md` hoặc file tạm ở `/tmp` bằng Bash thì bị coi là sửa `src/`. Không có lần nào agent thật sự code trước khi viết yêu cầu.
   - Chi phí làm rõ +$0.25/lượt mà không đổi được kết quả.
 - Hướng sửa:
   - Yêu cầu có dấu hiệu mơ hồ thì bắt buộc hỏi, hoặc đưa giả định cho người dùng duyệt.

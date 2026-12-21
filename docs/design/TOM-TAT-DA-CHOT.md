@@ -115,11 +115,17 @@ Có lỗi thì báo kèm cách sửa.
 
 Benchmark cho thấy agent thường vẫn tự viết và chạy test (25–29 test mỗi run). Bật thêm tester thì số test tăng nhưng không bắt thêm lỗi nào, còn chi phí tăng khoảng 70%. Nên bỏ.
 
-### M6. Hàng rào an toàn — **chốt, thuộc MVP**
+### M6. Hàng rào an toàn — **chốt, thuộc MVP** (đã duyệt lại sau benchmark)
 
 **Mục đích:** để agent tự làm lâu mà không gây hại.
-- Chặn `pkill` / `killall`, `rm -rf` ngoài thư mục dự án, push ép.
-- Mỗi dự án dùng cổng riêng.
+- Là **hook**, không phải rule trong `CLAUDE.md`: script chạy trước mỗi lệnh Bash và chặn thật, agent quên hay cố tình cũng không chạy được. Không tốn token khi không có vi phạm.
+- Chặn hẳn các lệnh sau, kèm lý do và cách thay thế:
+  - `pkill` / `killall` (dễ giết nhầm tiến trình không phải của mình; dừng theo PID của chính mình);
+  - `rm -r` ra ngoài thư mục dự án, hoặc xoá cả dự án;
+  - `git push --force`;
+  - lệnh git xoá việc đang làm không lấy lại được: `reset --hard`, `clean -f`, `checkout -- .`, `restore .`. Hook không biết người dùng có yêu cầu hay không, nên chặn hẳn; cần thì người dùng tự gõ.
+- **Đã bỏ:** "mỗi dự án dùng cổng riêng". Đó là tiện ích chạy song song, không phải an toàn.
+- Benchmark bench2: 0 lần chặn với model chính trong 10 run; 1 lần chặn `pkill` ở lượt chạy thử với model nhỏ. Chi phí 0.
 
 ### M7. Bài học từ lỗi — **đã bỏ khỏi MVP**
 

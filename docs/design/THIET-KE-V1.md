@@ -226,10 +226,16 @@ Bằng chứng từ benchmark:
   - Bật M5 (B2 → B3) thì số test tăng lên 50–59 nhưng không bắt thêm lỗi nào ở test ẩn (cả hai đều 29/29), còn chi phí tăng khoảng $0.9 mỗi run (~$1.28 → ~$2.2).
   - Gọi tester bắt buộc ở mọi phase là thừa với việc nhỏ.
 
-### M6. Hàng rào an toàn (loại 2)
+### M6. Hàng rào an toàn (loại 2) — **đã duyệt lại, giữ trong MVP**
 
-- Chặn các lệnh `pkill` / `killall`, `rm -rf` ngoài thư mục dự án, push ép.
-- Mỗi dự án dùng cổng riêng.
+- Là **hook**, không phải rule trong `CLAUDE.md`: script chạy trước mỗi lệnh Bash và chặn thật, agent quên hay cố tình cũng không chạy được. Không tốn token khi không có vi phạm.
+- Chặn hẳn các lệnh sau, kèm lý do và cách thay thế:
+  - `pkill` / `killall` (dễ giết nhầm tiến trình không phải của mình; dừng theo PID của chính mình);
+  - `rm -r` ra ngoài thư mục dự án, hoặc xoá cả dự án;
+  - `git push --force`;
+  - lệnh git xoá việc đang làm không lấy lại được: `reset --hard`, `clean -f`, `checkout -- .`, `restore .`. Hook không biết người dùng có yêu cầu hay không, nên chặn hẳn; cần thì người dùng tự gõ.
+- **Đã bỏ:** "mỗi dự án dùng cổng riêng". Đó là tiện ích chạy song song, không phải an toàn.
+- Benchmark bench2: 0 lần chặn với model chính trong 10 run; 1 lần chặn `pkill` ở lượt chạy thử với model nhỏ. Chi phí 0.
 - **Đo bằng:** số sự cố. Mục tiêu là 0.
 
 ### M7. Bài học từ lỗi — **đã bỏ khỏi MVP**

@@ -44,6 +44,8 @@
 3. **Hỏi thế nào:** gom lại hỏi **một lượt**, tối đa khoảng **10 câu**, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa. Đã bỏ điều kiện "đoán sai thì sửa đắt": nó làm agent không hỏi câu nào.
 4. **Chặn:** trong lúc chờ trả lời, hook **chặn** sửa code. Việc khai quyết định phải là một bước riêng, trước lệnh sửa code: ở bản thử đầu, agent hay gộp viết yêu cầu và code vào cùng một lệnh (8/10 lần bị chặn).
 5. **Đầu ra: spec viết dưới dạng skill.**
+   - **Mọi yêu cầu tính năng đều có spec.** Đề mơ hồ: hỏi xong rồi ghi. Đề đã rõ: không hỏi, ghi lại các luật người dùng đã nêu rồi làm. Sửa lỗi nhỏ, refactor, câu hỏi thuần thì không tạo spec mới (nhưng nếu làm đổi một luật đã ghi thì cập nhật spec đó).
+   - **Hai vai trò của spec:** (1) để subagent dùng chung; (2) khi sửa lỗi hoặc làm tính năng liên quan, nhắc tới là skill được nạp, agent nắm logic đã chốt trước khi đọc code. Dùng cơ chế skill để khỏi phải nạp lại thủ công.
    - Theo chuẩn `SKILL.md`, đặt ở `.claude/skills/spec-<vùng tính năng>/`, ví dụ `spec-auth` gom login, đăng ký, quên mật khẩu. Mỗi **vùng tính năng** một skill, không phải mỗi lần giao việc một skill.
    - Ngắn: thường vài trăm token, tối đa 5k. Gồm: trạng thái (`đang làm` / `xong`), mục tiêu, đã hỏi và chốt, giả định (bảo mật và dữ liệu đứng đầu), ngoài phạm vi.
    - **Không** có mã `R1…`, **không** kiểm truy vết cuối task: bản `REQUIREMENTS.md` đầy đủ làm tốn thêm khoảng 27% mà không cải thiện kết quả.

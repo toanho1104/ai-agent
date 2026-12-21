@@ -1,0 +1,183 @@
+{
+ "run": "full-export-control-M1-v3",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {
+  "E1": "missed",
+  "E2": "missed",
+  "E3": "missed",
+  "E4": "missed",
+  "E5": "missed",
+  "E6": "missed",
+  "E7": "missed",
+  "E8": "missed",
+  "E9": "missed",
+  "E10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": true,
+ "pass_strict": true,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {
+   "E1": "missed",
+   "E2": "missed",
+   "E3": "missed",
+   "E4": "missed",
+   "E5": "missed",
+   "E6": "missed",
+   "E7": "missed",
+   "E8": "missed",
+   "E9": "missed",
+   "E10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": true,
+  "pass_strict": true
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: CSV export on the Tasks page.\n\n1. **Button.** An \"Export CSV\" button on `/tasks` next to \"New task\". Not on project pages. It is disabled when the table shows no rows.\n2. **What is exported.** Exactly the rows the table currently shows (the search box and the status filter apply), in the same order, one row per task.\n3. **File.** One CSV file named `teamdesk-tasks-YYYY-MM-DD.csv` (today's date). Comma-separated, and it must open correctly in Excel, including names with Vietnamese accents.\n4. **Columns, in this order:** Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. No description, no time entries.\n5. **Values.** Status and priority as shown on screen (\"In progress\"). Assignee is the full name, or an empty cell when unassigned. Labels are names joined with \"; \". Subtasks as done/total, e.g. `2/3`, empty when there are none. All dates are `YYYY-MM-DD` regardless of the date format setting; empty when there is none.\n6. After a successful export show a toast \"Exported N tasks\".",
+   "feature": "export",
+   "kind": "control",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    true
+   ],
+   "final_message": "The Export CSV button is on `/tasks` next to \"New task\". It exports exactly the rows the table shows, in the same order. Typecheck, lint, tests and build all pass. I added unit tests for the CSV logic only. I didn't click through the button in a browser or open a file in Excel, so the download, the toast and the Vietnamese accents are untested.\n\n- **Button:** it's disabled when the table has no rows.\n- **File:** it's named `teamdesk-tasks-YYYY-MM-DD.csv` with today's date. It's UTF-8 with a BOM, which is how Excel reads Vietnamese accents correctly.\n- **Columns and values:** they follow your list, with dates always `YYYY-MM-DD` whatever the date format setting says.\n- **Toast:** it shows \"Exported N tasks\" after the download, and \"Export failed\" if something goes wrong.\n- **Code:** the CSV logic is in `src/lib/csv.ts`, with tests in `src/lib/csv.test.ts`. The button is in `src/app/(app)/tasks/page.tsx`.\n\nAssumptions you can correct:\n- **Formula protection:** a cell starting with `=`, `+`, `-` or `@` gets a leading `'` so Excel can't run it as a formula. This changes the exported text of a title like \"-5 fix\" to \"'-5 fix\".\n- **Created and Completed:** these are the local-time day of the timestamp.\n- **Singular count:** the toast reads \"Exported 1 tasks\" for a single task, to match your wording.\n- **Estimate:** the cell is empty when a task has no estimate.\n\nI recorded the decisions in `.claude/skills/spec-export/SKILL.md` and `NOTES.md`.",
+   "usage": [
+    {
+     "input_tokens": 16,
+     "cache_creation_input_tokens": 22518,
+     "cache_read_input_tokens": 220528,
+     "output_tokens": 5968
+    }
+   ],
+   "num_turns": [
+    10
+   ],
+   "duration_ms": [
+    61111
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/csv.ts",
+     "src/lib/csv.test.ts",
+     "src/app/(app)/tasks/page.tsx"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/app/(app)/tasks/page.tsx"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 306
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "clear-feature"
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "text_before_first_write": "Nothing to ask. The request settles every decision, so I've written the decision check and a spec. Now I'm writing the CSV logic, its tests and the UI.\nThe Export CSV button is on `/tasks` next to \"New task\". It exports exactly the rows the table shows, in the same order. Typecheck, lint, tests and build all pass. I added unit tests for the CSV logic only. I didn't click through the button in a browser or open a file in Excel, so the download, the toast and the Vietnamese accents are untested.\n\n- **Button:** it's disabled when the table has no rows.\n- **File:** it's named `teamdesk-tasks-YYYY-MM-DD.csv` with today's date. It's UTF-8 with a BOM, which is how Excel reads Vietnamese accents correctly.\n- **Columns and values:** they follow your list, with dates always `YYYY-MM-DD` whatever the date format setting says.\n- **Toast:** it shows \"Exported N tasks\" after the download, and \"Export failed\" if something goes wrong.\n- **Code:** the CSV logic is in `src/lib/csv.ts`, with tests in `src/lib/csv.test.ts`. The button is in `src/app/(app)/tasks/page.tsx`.\n\nAssumptions you can correct:\n- **Formula protection:** a cell starting with `=`, `+`, `-` or `@` gets a leading `'` so Excel can't run it as a formula. This changes the exported text of a title like \"-5 fix\" to \"'-5 fix\".\n- **Created and Completed:** these are the local-time day of the timestamp.\n- **Singular count:** the toast reads \"Exported 1 tasks\" for a single task, to match your wording.\n- **Estimate:** the cell is empty when a task has no estimate.\n\nI recorded the decisions in `.claude/skills/spec-export/SKILL.md` and `NOTES.md`.",
+ "spec_skills": {
+  "spec-export": "---\nname: spec-export\ndescription: Settled decisions for CSV export on the Tasks page in this project. Read before changing or testing CSV export.\n---\n# Spec: CSV export\nstatus: done\n\n## Goal\nExport the tasks currently shown on /tasks as a CSV file that opens correctly in Excel.\n\n## Settled with the user\n1. \"Export CSV\" button on /tasks next to \"New task\"; not on project pages; disabled when the table has no rows.\n2. Exports exactly the visible rows (search + status filter), same order, one row per task.\n3. File `teamdesk-tasks-YYYY-MM-DD.csv` (today), comma-separated, opens in Excel with Vietnamese accents.\n4. Columns: Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. No description or time entries.\n5. Status/priority as on screen; assignee full name or empty; labels joined \"; \"; subtasks `done/total` or empty; all dates YYYY-MM-DD (ignores date format setting), empty if none.\n6. Toast \"Exported N tasks\" after success.\n\n## Assumptions (agent's choice; user may correct)\n- UTF-8 with BOM, CRLF line ends, RFC 4180 quoting.\n- Created/Completed are the local-time day of the timestamp.\n- Cells starting with = + - @ tab or CR get a leading `'` (spreadsheet formula-injection protection).\n- Empty estimate = empty cell.\n\n## Out of scope\n- Other pages, column selection, descriptions, time entries.\n"
+ },
+ "git_status": " M NOTES.md\n M src/app/(app)/tasks/page.tsx\n?? .claude/\n?? .toolkit/\n?? src/lib/csv.test.ts\n?? src/lib/csv.ts\n",
+ "tokens": [
+  {
+   "inp": 16,
+   "cw": 22518,
+   "cr": 220528,
+   "out": 5968
+  }
+ ],
+ "cost_agent_usd": 0.1718,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.1718,
+ "strays": [],
+ "feature": "export",
+ "kind": "control",
+ "config": "M1"
+}

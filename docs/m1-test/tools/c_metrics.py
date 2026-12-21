@@ -11,6 +11,8 @@ out = {}
 for rf in sorted(glob.glob(f"{ROOT}/results/*.json")):
     r = json.load(open(rf))
     if "judgeA_sets" not in r or r["config"] != "M1": continue
+    if len(sys.argv) > 1 and not re.search(sys.argv[1], r["run"]): continue
+    if len(sys.argv) <= 1 and r["run"].endswith("-v3"): continue
     n = r["run"]; m = dict(hooks_run={}, hook_ms={}, blocks={}, tool_uses_matching=0, skill_calls={}, spec_reads=0,
                            skill_body_chars=0, spec_body_chars=0, emit_chars={}, sessions=set())
     started = {}
@@ -54,7 +56,7 @@ for rf in sorted(glob.glob(f"{ROOT}/results/*.json")):
     m["blocks_total"] = sum(m["blocks"].values()); m["cost_usd"] = r["cost_usd"]; m["cost_agent_usd"] = r["cost_agent_usd"]
     m["kind"] = r["kind"]; m["stops"] = r["stops"]; m["tokens"] = r["tokens"]
     out[n] = m
-json.dump(out, open(f"{ROOT}/results/_partC.json", "w"), indent=1)
+json.dump(out, open(f"{ROOT}/results/" + (sys.argv[2] if len(sys.argv) > 2 else "_partC.json"), "w"), indent=1)
 print("skill file chars", len(SK), "description chars", len(DESC))
 hd = ["SessionStart", "UserPromptSubmit", "PreToolUse", "Stop"]
 for n, m in out.items():

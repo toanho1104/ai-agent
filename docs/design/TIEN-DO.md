@@ -19,7 +19,7 @@ Cập nhật lần cuối: 2026-12-21.
 
 | Module | Trạng thái | Ghi chú ngắn |
 |---|---|---|
-| M1 Làm rõ yêu cầu | **Thiết kế đã chốt. Đang tối ưu bằng test (vòng 3).** | Xem mục 3 |
+| M1 Làm rõ yêu cầu | **Thiết kế đã chốt. Đã test 3 vòng; còn 2 điểm yếu, đang đề xuất vòng 4.** | Xem mục 3 |
 | M2 Bối cảnh dự án ngắn | **Đang chờ duyệt** | Xem mục 4 |
 | M2a Danh mục hàm dùng chung | Chưa duyệt lại | Benchmark: chặn 5/48 giai đoạn, chủ yếu vì thiếu JSDoc |
 | M3 Kiểm tra kiến trúc | Chưa duyệt lại | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
@@ -63,11 +63,30 @@ Chi phí và token (vòng 2, ước tính ký tự/4): thân skill khoảng 1.00
 
 Báo cáo đầy đủ: `docs/m1-test/KET-QUA-M1.md` (vòng 1), `docs/m1-test/KET-QUA-M1-V2.md` (vòng 2).
 
-### 3.3. Vòng 3 (đang chạy)
+### 3.3. Vòng 3 (đã xong, 15 lượt, $2.19)
 
-Sửa trong plugin: đề rõ cũng có spec (`NONE: feature` → hook đòi spec; `NONE: other` → không cần); skill buộc soát phần đề không nói (cho đề nửa rõ và việc nhỏ mơ hồ); hỏi có điều kiện + cho một vòng hỏi tiếp ngắn; thứ code đã gợi ý thì nêu thành giả định dưới câu hỏi; lời nhắc liệt kê spec đang có; hook cuối phiên chỉ nhắc spec đã nạp.
+Sửa trong plugin: đề rõ cũng có spec (`NONE: feature` → hook đòi spec; `NONE: other` → không cần); skill buộc soát phần đề không nói; hỏi có điều kiện + cho một vòng hỏi tiếp ngắn; thứ code đã gợi ý thì nêu thành giả định dưới câu hỏi; lời nhắc liệt kê spec đang có; hook cuối phiên chỉ nhắc spec đã nạp.
 
-Kết quả sẽ nằm ở `KET-QUA-M1-V3.md`, kèm `GHI-CHU-TRIEN-KHAI-M1.md`: ghi chú chi tiết để viết bản thật (cách nào đã thử, cái nào tốt hơn, ca biên, chi phí, việc phải làm).
+| Mục | Vòng 2 | Vòng 3 |
+|---|---|---|
+| Đề rõ → không hỏi, có spec trước khi code | spec 2/8 | **đạt 3/3** |
+| Sửa chính tả, refactor thật → không hỏi, không spec | đạt (refactor chưa đo) | **đạt 2/2** |
+| **Đề nửa rõ** (login nêu 5/10 quyết định) | 0/2 | **0/2** (ghi `NONE: feature`, tự quyết phần còn hở) |
+| **Xoá task** (quyết định phụ thuộc) | 3 và 4 trúng | **4 và 4**; không có câu hỏi có điều kiện, không có vòng 2 |
+| Bình luận | 6 và 6 | 5 và 6–7; câu vùng xám giảm 3,0 → 2,0 |
+| Việc nhỏ mơ hồ | 0 câu hỏi | 0 câu hỏi, viện dẫn DESIGN.md (cần người dùng quyết có chấp nhận không) |
+
+- **Cặp chạy trọn, số thật (đề rõ, export):** agent thuần $0.158, M1 $0.172 → M1 đắt hơn **+8,8%** (+671 token đầu ra, chủ yếu là spec). Mới 1 cặp.
+- Token nạp vào: khoảng 1.050 mỗi phiên có gọi skill (thân skill khoảng 890); khoảng 200 khi không gọi skill.
+- **Kết luận:** sửa câu chữ trong skill **không** sửa được hai điểm yếu chính. Agent tự coi là "đã soát đủ" rồi đưa các quyết định người dùng thấy được vào mục "Giả định" của spec mà không hỏi. Cần đổi cơ chế, không phải đổi lời.
+- Lỗi mới: `srcWrites` lọt `sed -i 's|a|b|' src/…` (tách lệnh theo `|`), và các mẫu `cd src && …`, script file, formatter. Thống kê 92 log: chỉ 5/116 lần ghi `src/` đi qua Write/Edit; còn lại script nội dòng 47%, heredoc 39%, `sed -i` 10%.
+- Báo cáo: `docs/m1-test/KET-QUA-M1-V3.md`. **Ghi chú để viết bản thật: `docs/m1-test/GHI-CHU-TRIEN-KHAI-M1.md`** (8 phần, bằng chứng cả 3 vòng).
+
+### 3.3b. Hướng đang đề xuất cho vòng 4 (chờ người dùng duyệt)
+
+"Spec trước, giả định phải được duyệt": mọi yêu cầu tính năng → agent viết nháp spec ngay; mục giả định tách làm hai: **người dùng thấy được** và **nội bộ**. Nếu còn câu hỏi mở hoặc còn giả định người dùng thấy được → hook buộc dừng, trình cho người dùng "ok / sửa" rồi mới code. Thay phán đoán "có cần hỏi không" (chỗ agent hay tự cho qua) bằng một điều kiện máy kiểm được. Kèm: hook kiểm `git status` sau mỗi lệnh Bash để bắt chắc việc sửa `src/` sớm.
+
+Tổng chi phí đo M1 tới giờ: khoảng $12 tiền `claude -p` (chưa kể token phiên chính và subagent).
 
 ### 3.4. Những lần tôi kết luận sai, đã sửa
 

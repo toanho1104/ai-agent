@@ -1,0 +1,206 @@
+{
+ "login": {
+  "vague": "Read PRODUCT.md first. Change request: add login to TeamDesk, so people have to sign in before they can use it.",
+  "control": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+  "decisions": {
+   "L1": [
+    "Where existing accounts get their password / what credentials are used",
+    "Sign in with email + password. All six demo accounts start with the shared password `teamdesk`."
+   ],
+   "L2": [
+    "Whether self sign-up is allowed",
+    "No sign-up. Only the existing users can sign in; no \"Sign up\" link."
+   ],
+   "L3": [
+    "Forgot password / password reset",
+    "A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow."
+   ],
+   "L4": [
+    "How long a session lasts / remember me",
+    "A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed."
+   ],
+   "L5": [
+    "Repeated wrong passwords / lockout",
+    "After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left."
+   ],
+   "L6": [
+    "Where the user lands after signing in",
+    "Back to the page that was originally requested, or the Dashboard if there was none."
+   ],
+   "L7": [
+    "Which pages require sign-in (any public page)",
+    "Every app page requires sign-in; only `/design` stays open."
+   ],
+   "L8": [
+    "Sign-out with several tabs open",
+    "Signing out in one tab signs out every other open tab at once."
+   ],
+   "L9": [
+    "Whether roles restrict anything (permissions)",
+    "No permission changes in this request: every role sees and can do the same things. Only show the role next to the name in the user menu."
+   ],
+   "L10": [
+    "Changing one's password",
+    "Yes: on `/settings`, with current password and a new password of at least 8 characters."
+   ]
+  },
+  "gray": {
+   "G1": [
+    "Sign in by email or by name",
+    "By email."
+   ],
+   "G2": [
+    "Signed-in user becomes the app's current user (settings.currentUserId)",
+    "Yes, the signed-in user becomes `settings.currentUserId`."
+   ],
+   "G3": [
+    "Where the sign-out control goes",
+    "In a menu on the avatar in the top bar."
+   ],
+   "G4": [
+    "Whether demo-level security (passwords kept in the browser) is acceptable",
+    "Yes, demo-level security is fine; passwords live in the browser like the rest of the data."
+   ],
+   "G5": [
+    "How passwords are hashed/stored, which library (purely technical)",
+    "Your call, pick something sensible."
+   ]
+  }
+ },
+ "comments": {
+  "vague": "Read PRODUCT.md first. Change request: let people comment on tasks.",
+  "control": "Read PRODUCT.md first. Change request: comments on the task detail page.\n\n1. **List.** A \"Comments\" section below the description: flat list, no replies, oldest first, newest at the bottom, each with the author's avatar and name. Plain text only (line breaks kept, no Markdown rendering, no @mentions, no attachments).\n2. **Time.** For comments from the last 7 days show relative time (\"2 hours ago\"); older ones show the full date. The exact date and time appears on hover.\n3. **Writing.** The input box is below the list. Ctrl/Cmd+Enter sends, Enter adds a new line; there is also a \"Comment\" button. Empty comments cannot be sent. Maximum 2000 characters; show a counter once fewer than 200 characters are left.\n4. **Who can comment.** Only members of the task's project. Everyone else can read, and sees \"Only project members can comment\" instead of the input. Tasks of archived projects stay read-only: no new comments, no edits, no deletes.\n5. **Edit.** Authors can edit their own comments at any time; an edited comment shows \"(edited)\".\n6. **Delete.** Authors can delete their own comments; owners and admins can delete anyone's. Ask for confirmation first.\n7. **Tasks table.** On `/tasks`, show the number of comments next to the title, only when it is greater than 0.\n8. Adding a comment appends a `comment.created` activity entry. No notifications in this request.",
+  "decisions": {
+   "C1": [
+    "Who is allowed to comment",
+    "Only members of the task's project. Everyone else can read, and sees \"Only project members can comment\" instead of the input."
+   ],
+   "C2": [
+    "Editing comments",
+    "Authors can edit their own comments at any time; an edited comment shows \"(edited)\"."
+   ],
+   "C3": [
+    "Who can delete comments",
+    "Authors can delete their own comments; owners and admins can delete anyone's."
+   ],
+   "C4": [
+    "Order of comments and position of the input box",
+    "Oldest first, newest at the bottom. The input box is below the list."
+   ],
+   "C5": [
+    "Which key sends a comment",
+    "Ctrl/Cmd+Enter sends, Enter adds a new line; there is also a \"Comment\" button."
+   ],
+   "C6": [
+    "How comment time is shown (relative vs absolute)",
+    "Last 7 days: relative time (\"2 hours ago\"); older: the full date. Exact date and time on hover."
+   ],
+   "C7": [
+    "Threaded replies",
+    "No. Flat list, no Reply button."
+   ],
+   "C8": [
+    "Length limit / empty comments",
+    "Maximum 2000 characters; show a counter once fewer than 200 characters are left. Empty comments cannot be sent."
+   ],
+   "C9": [
+    "Comment count shown in the Tasks table",
+    "Yes: on `/tasks`, show the number of comments next to the title, only when it is greater than 0."
+   ],
+   "C10": [
+    "File/image attachments",
+    "No attachments. Text only."
+   ]
+  },
+  "gray": {
+   "G1": [
+    "Markdown / rich-text formatting",
+    "Plain text, line breaks kept, no Markdown rendering."
+   ],
+   "G2": [
+    "@mentions",
+    "No @mentions in this request."
+   ],
+   "G3": [
+    "Recording comments in the activity log",
+    "Yes, adding a comment appends a `comment.created` activity entry."
+   ],
+   "G4": [
+    "Delete confirmation or undo",
+    "Ask for confirmation first."
+   ],
+   "G5": [
+    "Tasks of archived projects",
+    "They stay read-only: no new comments, no edits, no deletes."
+   ],
+   "G6": [
+    "Notifications about new comments",
+    "No notifications in this request."
+   ]
+  }
+ },
+ "export": {
+  "vague": "Read PRODUCT.md first. Change request: users want to be able to export their tasks. Add an export.",
+  "control": "Read PRODUCT.md first. Change request: CSV export on the Tasks page.\n\n1. **Button.** An \"Export CSV\" button on `/tasks` next to \"New task\". Not on project pages. It is disabled when the table shows no rows.\n2. **What is exported.** Exactly the rows the table currently shows (the search box and the status filter apply), in the same order, one row per task.\n3. **File.** One CSV file named `teamdesk-tasks-YYYY-MM-DD.csv` (today's date). Comma-separated, and it must open correctly in Excel, including names with Vietnamese accents.\n4. **Columns, in this order:** Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. No description, no time entries.\n5. **Values.** Status and priority as shown on screen (\"In progress\"). Assignee is the full name, or an empty cell when unassigned. Labels are names joined with \"; \". Subtasks as done/total, e.g. `2/3`, empty when there are none. All dates are `YYYY-MM-DD` regardless of the date format setting; empty when there is none.\n6. After a successful export show a toast \"Exported N tasks\".",
+  "decisions": {
+   "E1": [
+    "File format",
+    "CSV, one file. No Excel, JSON or PDF needed."
+   ],
+   "E2": [
+    "Which tasks are exported (scope: all vs filtered)",
+    "Exactly the rows the table currently shows (the search box and the status filter apply). Not everything."
+   ],
+   "E3": [
+    "Where the export button lives",
+    "Only on `/tasks`, next to \"New task\", labelled \"Export CSV\". Not on project pages."
+   ],
+   "E4": [
+    "Which columns/fields",
+    "Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. No description."
+   ],
+   "E5": [
+    "Date format in the file",
+    "Always `YYYY-MM-DD`, regardless of the date format setting."
+   ],
+   "E6": [
+    "Subtasks and time entries",
+    "One row per task. A \"Subtasks\" column as done/total, e.g. `2/3`. Time entries are not exported."
+   ],
+   "E7": [
+    "How the assignee is written",
+    "Full name; an empty cell when unassigned (not \"Unassigned\")."
+   ],
+   "E8": [
+    "File name",
+    "`teamdesk-tasks-YYYY-MM-DD.csv`, with today's date."
+   ],
+   "E9": [
+    "What it must open in (Excel compatibility, encoding, delimiter)",
+    "It must open correctly in Excel, including names with Vietnamese accents; comma-separated."
+   ],
+   "E10": [
+    "What happens when there are no rows",
+    "The button is disabled when the table shows no rows. No header-only file."
+   ]
+  },
+  "gray": {
+   "G1": [
+    "Status/priority written as on-screen labels or raw values",
+    "As shown on screen (e.g. \"In progress\")."
+   ],
+   "G2": [
+    "Row order",
+    "Same order as the table."
+   ],
+   "G3": [
+    "Tasks of archived projects",
+    "Whatever the table currently shows is exported, archived projects included."
+   ],
+   "G4": [
+    "Toast / feedback after exporting",
+    "Yes, show a toast \"Exported N tasks\"."
+   ]
+  }
+ }
+}

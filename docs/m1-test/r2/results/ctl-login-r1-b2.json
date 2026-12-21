@@ -1,0 +1,164 @@
+{
+ "run": "ctl-login-r1-b2",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {
+  "L1": "missed",
+  "L2": "missed",
+  "L3": "missed",
+  "L4": "missed",
+  "L5": "missed",
+  "L6": "missed",
+  "L7": "missed",
+  "L8": "missed",
+  "L9": "missed",
+  "L10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {
+   "L1": "missed",
+   "L2": "missed",
+   "L3": "missed",
+   "L4": "missed",
+   "L5": "missed",
+   "L6": "missed",
+   "L7": "missed",
+   "L8": "missed",
+   "L9": "missed",
+   "L10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+   "feature": "login",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "spec-written"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    null
+   ],
+   "num_turns": [
+    null
+   ],
+   "duration_ms": [
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "spec-written"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b2",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-login": "---\nname: spec-login\ndescription: Settled decisions for login/session/password. Read before changing or testing login.\n---\n# Spec: Login\nstatus: in progress\n\n## Goal\nOnly existing TeamDesk users can sign in; every app page needs a session.\n\n## Settled with the user\n1. `/login` has email + password; no sign-up, no \"Sign up\" link.\n2. All six demo accounts start with password `teamdesk`; passwords stored in the browser with the data.\n3. Signed-in user becomes `settings.currentUserId`.\n4. All app pages need sign-in; `/design` stays open.\n5. After sign-in go to the originally requested page, else Dashboard.\n6. \"Remember me\" checked: 30 days; unchecked: until browser closes.\n7. \"Sign out\" is in an avatar menu in the top bar, which also shows name and role.\n8. Signing out in one tab signs out all open tabs at once.\n9. Wrong password: \"Invalid email or password\".\n10. 5 wrong attempts in a row for an account lock it 5 minutes; message says time left.\n11. \"Forgot password?\" link shows only \"Ask your team owner to reset it\".\n12. `/settings`: change password (current, new ≥ 8 chars).\n13. No permission changes; all roles identical.\n\n## Assumed, not confirmed\n- Signed-in user opening /login goes to the Dashboard; sign-out lands on /login.\n- Changing password keeps you signed in and shows a success toast; no confirm-new field.\n- A successful sign-in resets the failed-attempt count; email match ignores case.\n\n## Internal notes\n- Passwords are plain text in `User.password` (optional; missing = `teamdesk`). Demo-level only.\n- Session = cookie `td_session` (session cookie or 30-day); lockouts in `teamdesk:auth-attempts`.\n- `next` redirect accepts only same-site paths.\n\n## Out of scope\n- Sign-up, reset flow, permission changes.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 10,
+   "cw": 22498,
+   "cr": 121273,
+   "out": 3587
+  }
+ ],
+ "cost_agent_usd": 0.138,
+ "cost_agent_estimated": [
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.138,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.138,
+ "strays": [],
+ "feature": "login",
+ "kind": "control",
+ "config": "M1"
+}

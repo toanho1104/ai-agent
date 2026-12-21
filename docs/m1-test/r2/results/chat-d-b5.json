@@ -1,0 +1,147 @@
+{
+ "run": "chat-d-b5",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "What's the difference between useMemo and useCallback?",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": "Both memoize something between renders. The difference is what they cache:\n\n- **`useMemo(fn, deps)`** calls `fn` and caches its **return value**. It recomputes only when a dependency changes.\n- **`useCallback(fn, deps)`** caches the **function itself**. You get the same function reference back until a dependency changes.\n\n`useCallback(fn, deps)` is equivalent to `useMemo(() => fn, deps)`.\n\n```jsx\n// useMemo: caches the result of an expensive calculation\nconst sortedItems = useMemo(() => items.slice().sort(compare), [items]);\n\n// useCallback: caches the function, so its identity stays stable\nconst handleSelect = useCallback((id) => {\n  setSelected(id);\n}, []);\n```\n\n**When to use each**\n\n- **`useMemo`**:\n  - Skipping an expensive computation.\n  - Keeping a derived object or array referentially stable, for example when it's a dependency of another hook or a prop to a memoized child.\n- **`useCallback`**:\n  - Passing a callback to a child wrapped in `React.memo`, so the child doesn't re-render because of a new function identity.\n  - Using a function in another hook's dependency array, such as `useEffect`.\n\n**Caveats**\n\n- Neither helps unless something relies on the stable reference or the computation is costly. Otherwise they add overhead and noise.\n- Both are performance optimizations, not semantic guarantees. React may discard the cache, so your code shouldn't depend on it.\n- Wrong or missing dependencies lead to stale values. The `react-hooks/exhaustive-deps` lint rule catches most of these.\n- If you use the React Compiler, it handles most of this memoization automatically, so you'll rarely write either by hand.",
+   "usage": [
+    {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 6007,
+     "cache_read_input_tokens": 15037,
+     "output_tokens": 580
+    }
+   ],
+   "num_turns": [
+    1
+   ],
+   "duration_ms": [
+    6640
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  [
+   "Both memoize something between renders. The difference is what they cache:\n\n- **`useMemo(fn, deps)`** calls `fn` and caches its **return value**. It recomputes only when a dependency changes.\n- **`useCallback(fn, deps)`** caches the **function itself**. You get the same function reference back until a dependency changes.\n\n`useCallback(fn, deps)` is equivalent to `useMemo(() => fn, deps)`.\n\n```jsx\n// useMemo: caches the result of an expensive calculation\nconst sortedItems = useMemo(() => items.slice().sort(compare), [items]);\n\n// useCallback: caches the function, so its identity stays stable\nconst handleSelect = useCallback((id) => {\n  setSelected(id);\n}, []);\n```\n\n**When to use each**\n\n- **`useMemo`**:\n  - Skipping an expensive computation.\n  - Keeping a derived object or array referentially stable, for example when it's a dependency of another hook or a prop to a memoized child.\n- **`useCallback`**:\n  - Passing a callback to a child wrapped in `React.memo`, so the child doesn't re-render because of a new function identity.\n  - Using a function in another hook's dependency array, such as `useEffect`.\n\n**Caveats**\n\n- Neither helps unless something relies on the stable reference or the computation is costly. Otherwise they add overhead and noise.\n- Both are performance optimizations, not semantic guarantees. React may discard the cache, so your code shouldn't depend on it.\n- Wrong or missing dependencies lead to stale values. The `react-hooks/exhaustive-deps` lint rule catches most of these.\n- If you use the React Compiler, it handles most of this memoization automatically, so you'll rarely write either by hand."
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b5",
+ "text_before_first_write": "Both memoize something between renders. The difference is what they cache:\n\n- **`useMemo(fn, deps)`** calls `fn` and caches its **return value**. It recomputes only when a dependency changes.\n- **`useCallback(fn, deps)`** caches the **function itself**. You get the same function reference back until a dependency changes.\n\n`useCallback(fn, deps)` is equivalent to `useMemo(() => fn, deps)`.\n\n```jsx\n// useMemo: caches the result of an expensive calculation\nconst sortedItems = useMemo(() => items.slice().sort(compare), [items]);\n\n// useCallback: caches the function, so its identity stays stable\nconst handleSelect = useCallback((id) => {\n  setSelected(id);\n}, []);\n```\n\n**When to use each**\n\n- **`useMemo`**:\n  - Skipping an expensive computation.\n  - Keeping a derived object or array referentially stable, for example when it's a dependency of another hook or a prop to a memoized child.\n- **`useCallback`**:\n  - Passing a callback to a child wrapped in `React.memo`, so the child doesn't re-render because of a new function identity.\n  - Using a function in another hook's dependency array, such as `useEffect`.\n\n**Caveats**\n\n- Neither helps unless something relies on the stable reference or the computation is costly. Otherwise they add overhead and noise.\n- Both are performance optimizations, not semantic guarantees. React may discard the cache, so your code shouldn't depend on it.\n- Wrong or missing dependencies lead to stale values. The `react-hooks/exhaustive-deps` lint rule catches most of these.\n- If you use the React Compiler, it handles most of this memoization automatically, so you'll rarely write either by hand.",
+ "spec_skills": {},
+ "git_status": "",
+ "tokens": [
+  {
+   "inp": 2,
+   "cw": 6007,
+   "cr": 15037,
+   "out": 580
+  }
+ ],
+ "cost_agent_usd": 0.0313,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.0313,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "M1"
+}

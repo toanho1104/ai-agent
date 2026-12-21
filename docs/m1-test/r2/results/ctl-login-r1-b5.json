@@ -1,0 +1,166 @@
+{
+ "run": "ctl-login-r1-b5",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {
+  "L1": "missed",
+  "L2": "missed",
+  "L3": "missed",
+  "L4": "missed",
+  "L5": "missed",
+  "L6": "missed",
+  "L7": "missed",
+  "L8": "missed",
+  "L9": "missed",
+  "L10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {
+   "L1": "missed",
+   "L2": "missed",
+   "L3": "missed",
+   "L4": "missed",
+   "L5": "missed",
+   "L6": "missed",
+   "L7": "missed",
+   "L8": "missed",
+   "L9": "missed",
+   "L10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+   "feature": "login",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "spec-written"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    null
+   ],
+   "num_turns": [
+    null
+   ],
+   "duration_ms": [
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "spec-written"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  [
+   "Now write the questions file (no ASK found: all ground covered by the request or project defaults) and the spec."
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b5",
+ "text_before_first_write": "Now write the questions file (no ASK found: all ground covered by the request or project defaults) and the spec.",
+ "spec_skills": {
+  "spec-login": "---\nname: spec-login\ndescription: Settled decisions for TeamDesk login. Read before changing or testing login, session, lockout or password change.\n---\n# Spec: Login\nstatus: in progress\n\n## Goal\nOnly existing users can sign in with email + password before using the app.\n\n## Settled with the user\n1. `/login` has email and password; no sign-up page or link. Six demo accounts start with password `teamdesk`.\n2. Passwords stored in browser data (demo-level). Signed-in user becomes `settings.currentUserId`.\n3. Every app page requires sign-in; `/design` stays open.\n4. After sign-in go back to the originally requested page, else Dashboard.\n5. \"Remember me\" checked: signed in for 30 days; unchecked: until browser closed.\n6. \"Sign out\" is in an avatar menu in the top bar; menu shows name and role.\n7. Signing out in one tab signs out all open tabs at once.\n8. Wrong credentials: \"Invalid email or password\".\n9. 5 wrong attempts in a row for an account lock it 5 minutes; message says time left.\n10. \"Forgot password?\" link only shows \"Ask your team owner to reset it\"; no reset flow.\n11. `/settings`: change password with current password and new password (min 8 chars).\n12. No permission changes: all roles see and do the same.\n\n## Assumed, not confirmed\n- Email match is case-insensitive; unknown email gets the same \"Invalid email or password\" and has no lockout.\n- Successful sign-in resets the account's failed counter; correct password during a lock is still refused.\n- Signing out goes to `/login`; visiting `/login` when signed in goes to Dashboard.\n- Successful password change shows a toast, clears the form; stays signed in. Fields: current, new (no confirm field).\n\n## Internal notes\n- Session = cookie `teamdesk:session` (userId; Max-Age 30d or session cookie). Sign-out broadcast via localStorage key `teamdesk:signout` + storage event.\n- `User.password?` (missing = `teamdesk`) and `AppData.auth?` lock state; logic in `src/lib/auth.ts`.\n\n## Out of scope\n- Sign-up, password reset, permission changes.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 10,
+   "cw": 21935,
+   "cr": 120113,
+   "out": 3606
+  }
+ ],
+ "cost_agent_usd": 0.1358,
+ "cost_agent_estimated": [
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1358,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.1358,
+ "strays": [],
+ "feature": "login",
+ "kind": "control",
+ "config": "M1"
+}

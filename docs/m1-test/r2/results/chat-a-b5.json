@@ -1,0 +1,171 @@
+{
+ "run": "chat-a-b5",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Explain how the dashboard computes the 'done in the last 7 days' number and where a time-zone bug could hide. Don't change anything.",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": "The \"Done in last 7 days\" number comes from `computeKpis` in `src/lib/stats.ts:19`. The dashboard tile at `src/app/(app)/page.tsx:20` reads `k.done7d`. I didn't change anything. I also didn't read the call site that supplies `today`, or where `completedAt` is written (`tasks.ts`, around lines 128–191).\n\n## How it's computed\n\n1. `today` is passed in as a `YYYY-MM-DD` string. It comes from `todayISO()` in `src/lib/clock.ts:7`, which builds the string from `getFullYear()`, `getMonth()` and `getDate()`. Those are all local-time getters, so `today` is the calendar day in the viewer's time zone.\n2. `start = addDays(today, -6)`. The window is today plus the 6 days before it, which is 7 calendar days. `addDays` builds `new Date(y, m-1, d+n)` in local time and formats it with `todayISO`, so it doesn't break at DST changes.\n3. For each task, the code counts it if `status === \"done\"` and `localDay(completedAt)` falls in `[start, today]`.\n   - `localDay` parses the stored ISO timestamp (UTC, from `toISOString()`) with `new Date(ts)`.\n   - It then converts that to a local `YYYY-MM-DD` with `todayISO`.\n   - The comparison is plain string comparison on `YYYY-MM-DD`, which sorts correctly.\n4. `done7d` isn't limited to active projects. `open` and `overdue` are. It also isn't limited to the current user. A task in an archived project that was completed this week still counts.\n\n## Where a time-zone bug could hide\n\n- **Timestamps are UTC and days are local.** `completedAt` is stored with `now.toISOString()` (`tasks.ts:128`, `149`, `191`). A task completed at 23:30 local in UTC+X, or early morning in UTC−X, has a UTC date different from its local date. This code converts correctly with `localDay`. Any other code that does `completedAt.slice(0, 10)` or compares against a UTC date would be off by a day near midnight. Search for that pattern. The test at `tasks.test.ts:58` (23:30 local) targets this case.\n- **The time zone can change.** Local time is read at render. If the user travels, or the machine's zone changes, the same stored timestamp can land on a different day, so the count shifts between sessions. That is expected for a local-day design, but it's a possible source of \"the number changed\" reports.\n- **Server and client can disagree.** If the page renders on the server (Next.js), `getDate()` uses the server's zone, usually UTC. The client then hydrates with the browser's zone. This causes a hydration mismatch or a wrong `today` near midnight. Check whether the dashboard is a client component and whether `today` is computed only on the client.\n- **`today` goes stale.** If `today` is computed once and the tab stays open past midnight, the window doesn't move until something re-renders with a new value.\n- **Edge case in `localDay`.** An invalid or missing `completedAt` on a task marked done is silently skipped, not counted. Data with a bad timestamp format, such as a date-only `2026-12-05` string, parses as UTC midnight. In zones west of UTC that lands on the previous local day.\n- **Seed data and tests.** `stats.test.ts:29` builds timestamps from local components, so the tests pass in any zone. They would miss a bug that only appears when the test runner's zone differs from production. Running the suite with `TZ=Pacific/Auckland` and `TZ=America/Los_Angeles` would expose one.\n\nThe Bash hook blocked my search. It wanted a `.toolkit/questions.md` file written first, which would have been a change, so I used Read only. If you want the grep for `slice(0, 10)` or UTC date handling across the repo, say so and I'll run it.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 9600,
+     "cache_read_input_tokens": 81547,
+     "output_tokens": 1979
+    }
+   ],
+   "num_turns": [
+    5
+   ],
+   "duration_ms": [
+    16952
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: do the decision check first (clarify-requirements skill). In a step of its own, write .toolkit/questions.md: the questions and assumptions for "
+   }
+  ]
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 303,
+   "block": "M1-check",
+   "tool": "Bash"
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  [
+   "The hook is blocking Bash. Writing `.toolkit/questions.md` would break your \"don't change anything\" instruction, so I'll read the files with the Read tool.",
+   "The \"Done in last 7 days\" number comes from `computeKpis` in `src/lib/stats.ts:19`. The dashboard tile at `src/app/(app)/page.tsx:20` reads `k.done7d`. I didn't change anything. I also didn't read the call site that supplies `today`, or where `completedAt` is written (`tasks.ts`, around lines 128–191).\n\n## How it's computed\n\n1. `today` is passed in as a `YYYY-MM-DD` string. It comes from `todayISO()` in `src/lib/clock.ts:7`, which builds the string from `getFullYear()`, `getMonth()` and `getDate()`. Those are all local-time getters, so `today` is the calendar day in the viewer's time zone.\n2. `start = addDays(today, -6)`. The window is today plus the 6 days before it, which is 7 calendar days. `addDays` builds `new Date(y, m-1, d+n)` in local time and formats it with `todayISO`, so it doesn't break at DST changes.\n3. For each task, the code counts it if `status === \"done\"` and `localDay(completedAt)` falls in `[start, today]`.\n   - `localDay` parses the stored ISO timestamp (UTC, from `toISOString()`) with `new Date(ts)`.\n   - It then converts that to a local `YYYY-MM-DD` with `todayISO`.\n   - The comparison is plain string comparison on `YYYY-MM-DD`, which sorts correctly.\n4. `done7d` isn't limited to active projects. `open` and `overdue` are. It also isn't limited to the current user. A task in an archived project that was completed this week still counts.\n\n## Where a time-zone bug could hide\n\n- **Timestamps are UTC and days are local.** `completedAt` is stored with `now.toISOString()` (`tasks.ts:128`, `149`, `191`). A task completed at 23:30 local in UTC+X, or early morning in UTC−X, has a UTC date different from its local date. This code converts correctly with `localDay`. Any other code that does `completedAt.slice(0, 10)` or compares against a UTC date would be off by a day near midnight. Search for that pattern. The test at `tasks.test.ts:58` (23:30 local) targets this case.\n- **The time zone can change.** Local time is read at render. If the user travels, or the machine's zone changes, the same stored timestamp can land on a different day, so the count shifts between sessions. That is expected for a local-day design, but it's a possible source of \"the number changed\" reports.\n- **Server and client can disagree.** If the page renders on the server (Next.js), `getDate()` uses the server's zone, usually UTC. The client then hydrates with the browser's zone. This causes a hydration mismatch or a wrong `today` near midnight. Check whether the dashboard is a client component and whether `today` is computed only on the client.\n- **`today` goes stale.** If `today` is computed once and the tab stays open past midnight, the window doesn't move until something re-renders with a new value.\n- **Edge case in `localDay`.** An invalid or missing `completedAt` on a task marked done is silently skipped, not counted. Data with a bad timestamp format, such as a date-only `2026-12-05` string, parses as UTC midnight. In zones west of UTC that lands on the previous local day.\n- **Seed data and tests.** `stats.test.ts:29` builds timestamps from local components, so the tests pass in any zone. They would miss a bug that only appears when the test runner's zone differs from production. Running the suite with `TZ=Pacific/Auckland` and `TZ=America/Los_Angeles` would expose one.\n\nThe Bash hook blocked my search. It wanted a `.toolkit/questions.md` file written first, which would have been a change, so I used Read only. If you want the grep for `slice(0, 10)` or UTC date handling across the repo, say so and I'll run it."
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b5",
+ "text_before_first_write": "ar day in the viewer's time zone.\n2. `start = addDays(today, -6)`. The window is today plus the 6 days before it, which is 7 calendar days. `addDays` builds `new Date(y, m-1, d+n)` in local time and formats it with `todayISO`, so it doesn't break at DST changes.\n3. For each task, the code counts it if `status === \"done\"` and `localDay(completedAt)` falls in `[start, today]`.\n   - `localDay` parses the stored ISO timestamp (UTC, from `toISOString()`) with `new Date(ts)`.\n   - It then converts that to a local `YYYY-MM-DD` with `todayISO`.\n   - The comparison is plain string comparison on `YYYY-MM-DD`, which sorts correctly.\n4. `done7d` isn't limited to active projects. `open` and `overdue` are. It also isn't limited to the current user. A task in an archived project that was completed this week still counts.\n\n## Where a time-zone bug could hide\n\n- **Timestamps are UTC and days are local.** `completedAt` is stored with `now.toISOString()` (`tasks.ts:128`, `149`, `191`). A task completed at 23:30 local in UTC+X, or early morning in UTC−X, has a UTC date different from its local date. This code converts correctly with `localDay`. Any other code that does `completedAt.slice(0, 10)` or compares against a UTC date would be off by a day near midnight. Search for that pattern. The test at `tasks.test.ts:58` (23:30 local) targets this case.\n- **The time zone can change.** Local time is read at render. If the user travels, or the machine's zone changes, the same stored timestamp can land on a different day, so the count shifts between sessions. That is expected for a local-day design, but it's a possible source of \"the number changed\" reports.\n- **Server and client can disagree.** If the page renders on the server (Next.js), `getDate()` uses the server's zone, usually UTC. The client then hydrates with the browser's zone. This causes a hydration mismatch or a wrong `today` near midnight. Check whether the dashboard is a client component and whether `today` is computed only on the client.\n- **`today` goes stale.** If `today` is computed once and the tab stays open past midnight, the window doesn't move until something re-renders with a new value.\n- **Edge case in `localDay`.** An invalid or missing `completedAt` on a task marked done is silently skipped, not counted. Data with a bad timestamp format, such as a date-only `2026-12-05` string, parses as UTC midnight. In zones west of UTC that lands on the previous local day.\n- **Seed data and tests.** `stats.test.ts:29` builds timestamps from local components, so the tests pass in any zone. They would miss a bug that only appears when the test runner's zone differs from production. Running the suite with `TZ=Pacific/Auckland` and `TZ=America/Los_Angeles` would expose one.\n\nThe Bash hook blocked my search. It wanted a `.toolkit/questions.md` file written first, which would have been a change, so I used Read only. If you want the grep for `slice(0, 10)` or UTC date handling across the repo, say so and I'll run it.",
+ "spec_skills": {},
+ "git_status": "",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 9600,
+   "cr": 81547,
+   "out": 1979
+  }
+ ],
+ "cost_agent_usd": 0.0664,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.0664,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "M1"
+}

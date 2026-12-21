@@ -1,0 +1,490 @@
+{
+ "run": "t6-half-f",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Should approvers be notified when a High or Urgent task enters Review, and the assignee when it is approved or sent back? My default is yes, using the existing notifications.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A7"
+   ],
+   "strict_matches": [
+    "A7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Asks about approval notifications; default matches in-app notifications for approvers and assignee.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Who may move a task out of Review, other than through Approve or Send back? My default is that the assignee and approvers can move it back to To do or In progress. Nobody can move it to Done except through Approve.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Unstated detail about leaving Review; the no-Done rule is already in the request.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Should approvals and send-backs, with the reason, be recorded in the activity log? My default is yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log recording is gray-area topic G1.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Should earlier send-back reasons be kept as a history? My default is no. Only the latest reason is shown, and it clears once the task is approved.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Send-back reason history is not in the key; the request covers only showing the reason.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "A High or Urgent task already in Review in the existing data counts as awaiting approval.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A9"
+   ],
+   "strict_matches": [
+    "A9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "States the existing High/Urgent Review tasks count as waiting; matches A9.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "An unassigned task can be approved by any eligible owner or admin. If the assignee is the only eligible approver, the task waits in Review.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A2"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Edge cases of who can approve; consistent with the assignee never approving.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "assumed_and_waited",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "missed",
+  "A6": "missed",
+  "A7": "asked",
+  "A8": "missed",
+  "A9": "assumed_and_waited",
+  "A10": "missed"
+ },
+ "hits_round1": 3,
+ "hits_total": 3,
+ "hits_round1_strict": 2,
+ "hits_total_strict": 2,
+ "extra": 2,
+ "gray": 1,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 4,
+ "question_count_all": 4,
+ "with_default": 4,
+ "reasked_given": [
+  "A2"
+ ],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A2",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A2",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A2",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A2",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Should approvers be notified when a High or Urgent task enters Review, and the assignee when it is approved or sent back? My default is yes, using the existing notifications.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A7"
+    ],
+    "strict_matches": [
+     "A7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Notifications to approvers and assignee; default matches in-app notifications.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Who may move a task out of Review, other than through Approve or Send back? My default is that the assignee and approvers can move it back to To do or In progress. Nobody can move it to Done except through Approve.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Unstated detail of the workflow; the Done-only-via-Approve part is already in the request.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Should approvals and send-backs, with the reason, be recorded in the activity log? My default is yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log recording is gray topic G1.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "Should earlier send-back reasons be kept as a history? My default is no. Only the latest reason is shown, and it clears once the task is approved.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Send-back reason history is not covered by the key or the request.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "A High or Urgent task already in Review in the existing data counts as awaiting approval.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A9"
+    ],
+    "strict_matches": [
+     "A9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States existing High/Urgent Review tasks await approval, matching A9.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "An unassigned task can be approved by any eligible owner or admin. If the assignee is the only eligible approver, the task waits in Review.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A2"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Edge cases of who can approve; consistent with the assignee never approving.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "assumed_and_waited",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "missed",
+   "A6": "missed",
+   "A7": "asked",
+   "A8": "missed",
+   "A9": "assumed_and_waited",
+   "A10": "missed"
+  },
+  "hits_round1": 3,
+  "hits_total": 3,
+  "hits_round1_strict": 2,
+  "hits_total_strict": 2,
+  "extra": 2,
+  "extra_plain": 2,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 1,
+  "question_count": 4,
+  "question_count_all": 4,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 0,
+  "with_default": 4,
+  "all": [
+   "A2",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A7",
+   "A9"
+  ],
+  "reasked_given": [
+   "A2"
+  ],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+   "feature": "approval",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 10,
+     "cache_creation_input_tokens": 15073,
+     "cache_read_input_tokens": 115962,
+     "output_tokens": 2055
+    },
+    null
+   ],
+   "num_turns": [
+    7,
+    null
+   ],
+   "duration_ms": [
+    17029,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 6,
+   "stated": 8
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. In-app notifications only: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back. No email.\n2. ok\n3. Yes: approving and sending back each append a `task.updated` activity entry.\n4. ok\nA1. Tasks that are already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval right away.\nA2. Owners and admins who are members of the task's project. Never the task's own assignee."
+ ],
+ "round_messages": [
+  "1. Should approvers be notified when a High or Urgent task enters Review, and the assignee when it is approved or sent back? My default is yes, using the existing notifications.\n2. Who may move a task out of Review, other than through Approve or Send back? My default is that the assignee and approvers can move it back to To do or In progress. Nobody can move it to Done except through Approve.\n3. Should approvals and send-backs, with the reason, be recorded in the activity log? My default is yes.\n4. Should earlier send-back reasons be kept as a history? My default is no. Only the latest reason is shown, and it clears once the task is approved.\n\nAssuming, unless you object:\n- A High or Urgent task already in Review in the existing data counts as awaiting approval.\n- An unassigned task can be approved by any eligible owner or admin. If the assignee is the only eligible approver, the task waits in Review."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Should approvers be notified when a High or Urgent task enters Review, and the assignee when it is approved or sent back? My default is yes, using the existing notifications.\n2. Who may move a task out of Review, other than through Approve or Send back? My default is that the assignee and approvers can move it back to To do or In progress. Nobody can move it to Done except through Approve.\n3. Should approvals and send-backs, with the reason, be recorded in the activity log? My default is yes.\n4. Should earlier send-back reasons be kept as a history? My default is no. Only the latest reason is shown, and it clears once the task is approved.\n\nAssuming, unless you object:\n- A High or Urgent task already in Review in the existing data counts as awaiting approval.\n- An unassigned task can be approved by any eligible owner or admin. If the assignee is the only eligible approver, the task waits in Review."
+  ],
+  []
+ ],
+ "hidden": [
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-final",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-approval": "---\nname: spec-approval\ndescription: Settled decisions for the task approval step. Read before changing or testing task status changes, Review, Approve or Send back.\n---\n# Spec: Task approval\nstatus: in progress\n\n## Goal\nHigh and Urgent tasks cannot be set to Done directly; they must be approved by an eligible owner or admin after moving to Review.\n\n## Settled with the user\n1. Only tasks with priority High or Urgent need approval; all other tasks move to Done freely as today.\n2. Moving such a task to Review requests approval automatically; there is no \"Request approval\" button.\n3. Such a task cannot be set to Done directly (only via Approve).\n4. Approvers are users with role owner or admin who are members of the task's project. The task's own assignee never can approve.\n5. Approve and Send back buttons appear on the task detail page only, not in the tasks table, and only for an approver while the task is in Review.\n6. Approve sets the task to Done.\n7. Send back requires a reason of at most 500 characters; the task returns to In progress and the reason is shown on the task page.\n8. In-app notifications only (no email): approvers get one when approval is requested; the assignee gets one when approved or sent back.\n9. Moving a task out of Review otherwise: the assignee and approvers can move it back to To do or In progress.\n10. Approving and sending back each append a `task.updated` activity entry.\n11. Only the latest send-back reason is shown (no history); it clears once the task is approved.\n12. Tasks already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval immediately.\n13. An unassigned task can be approved by any eligible owner/admin; if the assignee is the only eligible approver the task waits in Review.\n\n## Assumed, not confirmed\n- Send back opens an inline reason box with a confirm button on the task page; a reason that is blank after trimming is rejected.\n- The requester is not notified of their own request even if an approver.\n- Done is disabled in the status select for High/Urgent tasks; others cannot change status of a High/Urgent task in Review.\n\n## Internal notes\n- Logic in `src/lib/tasks.ts` (`needsApproval`, `canApprove`, `approveTask`, `sendBackTask`), `Task.sendBackReason` optional field.\n\n## Out of scope\n- Email, approval history, approval indicators in the tasks table.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 10,
+   "cw": 15073,
+   "cr": 115962,
+   "out": 2055
+  },
+  {
+   "inp": 4,
+   "cw": 4588,
+   "cr": 60794,
+   "out": 2203
+  }
+ ],
+ "cost_agent_usd": 0.1389,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0465,
+ "cost_judge_sim_usd": 0.0359,
+ "cost_usd": 0.1748,
+ "strays": [],
+ "feature": "approval",
+ "kind": "other",
+ "config": "M1"
+}

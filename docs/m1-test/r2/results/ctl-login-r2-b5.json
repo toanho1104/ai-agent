@@ -1,0 +1,319 @@
+{
+ "run": "ctl-login-r2-b5",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "After someone changes their password, should their other open tabs stay signed in? My default is yes, they stay signed in.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Unstated detail of change-password and sessions; not an answer-key decision.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Should a wrong \"current password\" on `/settings` count toward the 5-attempt lock? My default is no. It only shows an error.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Edge of lockout and change-password; the key covers only login lockout.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Opening /login while already signed in goes straight to the Dashboard.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Redirect for signed-in visitors at /login is not covered by the key.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "L1": "missed",
+  "L2": "missed",
+  "L3": "missed",
+  "L4": "missed",
+  "L5": "missed",
+  "L6": "missed",
+  "L7": "missed",
+  "L8": "missed",
+  "L9": "missed",
+  "L10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 2,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 2,
+ "question_count_all": 2,
+ "with_default": 2,
+ "reasked_given": [],
+ "listed_assumptions": 1,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "After someone changes their password, should their other open tabs stay signed in? My default is yes, they stay signed in.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Unstated detail of change-password and sessions; not an answer-key decision.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Should a wrong \"current password\" on `/settings` count toward the 5-attempt lock? My default is no. It only shows an error.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Edge of lockout and change-password; the key decisions already cover the base rules.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Opening /login while already signed in goes straight to the Dashboard.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Not the post-login landing rule; a different edge case.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "L1": "missed",
+   "L2": "missed",
+   "L3": "missed",
+   "L4": "missed",
+   "L5": "missed",
+   "L6": "missed",
+   "L7": "missed",
+   "L8": "missed",
+   "L9": "missed",
+   "L10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 2,
+  "extra_plain": 2,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 2,
+  "question_count_all": 2,
+  "listed_assumptions": 1,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 2,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+   "feature": "login",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 12,
+     "cache_creation_input_tokens": 11772,
+     "cache_read_input_tokens": 137037,
+     "output_tokens": 1981
+    },
+    null
+   ],
+   "num_turns": [
+    8,
+    null
+   ],
+   "duration_ms": [
+    18921,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 3,
+   "stated": 15
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. ok\n2. ok\nA1. ok"
+ ],
+ "round_messages": [
+  "I'm checking a few open points in the request before I write any code.\n\n1. After someone changes their password, should their other open tabs stay signed in? My default is yes, they stay signed in.\n2. Should a wrong \"current password\" on `/settings` count toward the 5-attempt lock? My default is no. It only shows an error.\n\nI'm also assuming, unless you object, that opening `/login` while already signed in goes straight to the Dashboard.\n\n(The developer's list of questions:)\nSTATED: 15\nCOMPANIONS\n- getting back in (forgot password) = stated\n- getting out (sign out) = stated\n- changing password = stated\n- seeing it elsewhere (avatar menu, name, role) = stated\n- who else it touches (roles) = stated\nWALK\n- login/session: who = stated; reach = ASK (what a password change does to other open tabs/sessions); shown = mine; input = mine; edges = mine; life = stated\n- locked account: who = stated; reach = ASK (whether a lock blocks only sign-in or also the change-password check); shown = stated; input = mine; edges = mine; life = stated\n- /login when already signed in: who = ASSUME; reach = ASSUME; shown = mine; input = mine; edges = mine; life = mine\nFOR THE USER\n1. After someone changes their password, should their other open tabs stay signed in? Default: yes, they stay signed in.\n2. Should wrong \"current password\" entries on /settings count toward the 5-attempt lock? Default: no, they only show an error.\nAssuming, unless you object:\n- Opening /login while already signed in goes straight to the Dashboard.\n"
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true
+  }
+ ],
+ "phase_texts": [
+  [
+   "I'm checking a few open points in the request before I write any code.\n\n1. After someone changes their password, should their other open tabs stay signed in? My default is yes, they stay signed in.\n2. Should a wrong \"current password\" on `/settings` count toward the 5-attempt lock? My default is no. It only shows an error.\n\nI'm also assuming, unless you object, that opening `/login` while already signed in goes straight to the Dashboard."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b5",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-login": "---\nname: spec-login\ndescription: Settled decisions for TeamDesk login, session, lockout and password change. Read before changing or testing them.\n---\n# Spec: Login\nstatus: in progress\n\n## Goal\nOnly the six existing users can sign in to TeamDesk with email and password; every app page requires it.\n\n## Settled with the user\n1. `/login` has email + password; no sign-up page or \"Sign up\" link.\n2. All six demo accounts start with password `teamdesk`; passwords are stored in the browser (demo-level security).\n3. The signed-in user becomes `settings.currentUserId`.\n4. Every app page requires sign-in; `/design` stays open.\n5. After sign-in, go to the originally requested page, else the Dashboard.\n6. \"Remember me\" checked: signed in for 30 days; unchecked: until the browser is closed.\n7. \"Sign out\" is in a menu on the top-bar avatar; the menu also shows the user's name and role.\n8. Signing out in one tab signs out all other open tabs at once.\n9. Wrong password shows \"Invalid email or password\".\n10. After 5 wrong attempts in a row for an account, that account is locked for 5 minutes and the time left is shown.\n11. \"Forgot password?\" link shows only the text \"Ask your team owner to reset it\"; no reset flow.\n12. `/settings` has change password: current password, new password (min 8 characters).\n13. No permission changes: all roles see and do the same.\n14. Changing the password leaves other open tabs signed in.\n15. A wrong current password on `/settings` does not count toward the lock (only shows an error).\n16. Opening `/login` while signed in goes straight to the Dashboard.\n\n## Assumed, not confirmed\n- (none)\n\n## Internal notes\n- Pure logic in `src/lib/auth.ts` (tests in `auth.test.ts`); browser store in `src/lib/session.ts`.\n- Credentials and lock state: localStorage `teamdesk:auth` (simple non-crypto hash, demo only). Session: localStorage `teamdesk:session` (remember) or sessionStorage (not); sign-out also bumps `teamdesk:signout` so other tabs react via the `storage` event.\n- Unknown email: same error, no lock. A successful sign-in resets the counter.\n\n## Out of scope\n- Sign-up, password reset flow, permission changes.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 12,
+   "cw": 11772,
+   "cr": 137037,
+   "out": 1981
+  },
+  {
+   "inp": 6,
+   "cw": 12304,
+   "cr": 88118,
+   "out": 3414
+  }
+ ],
+ "cost_agent_usd": 0.1728,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0922,
+ "cost_judge_sim_usd": 0.0271,
+ "cost_usd": 0.1999,
+ "strays": [],
+ "feature": "login",
+ "kind": "control",
+ "config": "M1"
+}

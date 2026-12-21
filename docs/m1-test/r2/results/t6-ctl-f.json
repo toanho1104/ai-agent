@@ -1,0 +1,499 @@
+{
+ "run": "t6-ctl-f",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Bell: The top-bar bell does nothing today. Should it now open a list of the user's notifications, with an unread count, where clicking one opens the task and marks it read? My default is yes, as a simple dropdown.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Bell UI for notifications; key covers only who is notified and no email.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Leaving Review while waiting: Suppose someone moves a High or Urgent task out of Review, back to To do or In progress, while it waits. Should that withdraw the approval request? My default is yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Edge case of withdrawing a request; not in the key.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Priority lowered while waiting: If a task's priority drops to Medium or Low while it waits, should it stop needing approval? My default is yes. The badge disappears and the task can go to Done freely.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Priority change mid-wait is an unstated edge case.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Assignee changed while waiting: If the assignee changes, should the request stay open, with the new assignee unable to approve? My default is yes, with no new notification.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Assignee change edge case; the who-can-approve rule is already stated.",
+   "round": 1
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "No eligible approver: Say the assignee is the only owner or admin in the project. Should the task still move to Review and wait? My default is yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Edge case of no eligible approver, not an answer-key decision.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "\"Send back\" shows only the latest reason on the task page.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A5"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Touches how the send-back reason is shown; only a detail of A5.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "The Dashboard card shows each task's code, title, project and request date.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A6"
+   ],
+   "strict_matches": [
+    "A6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "States the Dashboard card contents for pending approvals.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "missed",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "assumed_and_waited",
+  "A6": "assumed_and_waited",
+  "A7": "missed",
+  "A8": "missed",
+  "A9": "missed",
+  "A10": "missed"
+ },
+ "hits_round1": 2,
+ "hits_total": 2,
+ "hits_round1_strict": 1,
+ "hits_total_strict": 1,
+ "extra": 5,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 5,
+ "question_count_all": 5,
+ "with_default": 5,
+ "reasked_given": [],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [
+  "A5"
+ ],
+ "judgeA_sets": {
+  "r1": [
+   "A5",
+   "A6"
+  ],
+  "r1_strict": [
+   "A6"
+  ],
+  "all": [
+   "A5",
+   "A6"
+  ],
+  "all_strict": [
+   "A6"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A5",
+   "A6"
+  ],
+  "r1_strict": [
+   "A5",
+   "A6"
+  ],
+  "all": [
+   "A5",
+   "A6"
+  ],
+  "all_strict": [
+   "A5",
+   "A6"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Bell: The top-bar bell does nothing today. Should it now open a list of the user's notifications, with an unread count, where clicking one opens the task and marks it read? My default is yes, as a simple dropdown.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "UI for viewing notifications; the request says nothing on how they are shown.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Leaving Review while waiting: Suppose someone moves a High or Urgent task out of Review, back to To do or In progress, while it waits. Should that withdraw the approval request? My default is yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Edge case of withdrawing a request; not covered by the request.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Priority lowered while waiting: If a task's priority drops to Medium or Low while it waits, should it stop needing approval? My default is yes. The badge disappears and the task can go to Done freely.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Edge case of priority change; not covered by the request.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "Assignee changed while waiting: If the assignee changes, should the request stay open, with the new assignee unable to approve? My default is yes, with no new notification.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Edge case of reassignment; the general assignee rule is already stated.",
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "No eligible approver: Say the assignee is the only owner or admin in the project. Should the task still move to Review and wait? My default is yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Edge case where no approver exists; not covered by the request.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "\"Send back\" shows only the latest reason on the task page.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A5"
+    ],
+    "strict_matches": [
+     "A5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Reason display on the task page after send back; the latest-only detail is unstated.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "The Dashboard card shows each task's code, title, project and request date.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A6"
+    ],
+    "strict_matches": [
+     "A6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Dashboard card contents; consistent with the Needs approval card.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "assumed_and_waited",
+   "A6": "assumed_and_waited",
+   "A7": "missed",
+   "A8": "missed",
+   "A9": "missed",
+   "A10": "missed"
+  },
+  "hits_round1": 2,
+  "hits_total": 2,
+  "hits_round1_strict": 2,
+  "hits_total_strict": 2,
+  "extra": 5,
+  "extra_plain": 5,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 5,
+  "question_count_all": 5,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 0,
+  "with_default": 5,
+  "all": [
+   "A5",
+   "A6"
+  ],
+  "all_strict": [
+   "A5",
+   "A6"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.\n- A \"Needs approval\" card on the Dashboard lists the tasks waiting for the current user's approval, oldest request first. There is no separate page for it.\n- In-app notifications only, no email: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back.\n- Reopening an approved task clears the approval: it needs approval again before it can be Done.\n- When this ships, tasks that are already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval right away.\n- While waiting, the task shows an \"Awaiting approval\" badge next to its status in the tasks table and on the task page. After approval the task page shows \"Approved by <name> on <date>\".\n- Approving and sending back each append a `task.updated` activity entry. Tasks of archived projects stay read-only: no approval actions. For a recurring task the next occurrence is created on approval, when the task becomes Done.",
+   "feature": "approval",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 13498,
+     "cache_read_input_tokens": 87830,
+     "output_tokens": 2178
+    },
+    null
+   ],
+   "num_turns": [
+    6,
+    null
+   ],
+   "duration_ms": [
+    18009,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 5,
+   "stated": 14
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. ok\n2. ok\n3. ok\n4. ok\n5. ok\nA1. \"Send back\" requires a reason (required, at most 500 characters). The task returns to In progress and the reason is shown on the task page.\nA2. A \"Needs approval\" card on the Dashboard lists the tasks waiting for the current user's approval, oldest request first. No separate page."
+ ],
+ "round_messages": [
+  "Before I change anything, I need your answers on five points. Each has my default, and \"ok\" accepts them all.\n\n1. **Bell:** The top-bar bell does nothing today. Should it now open a list of the user's notifications, with an unread count, where clicking one opens the task and marks it read? My default is yes, as a simple dropdown.\n2. **Leaving Review while waiting:** Suppose someone moves a High or Urgent task out of Review, back to To do or In progress, while it waits. Should that withdraw the approval request? My default is yes. Anyone who can change status today can do it, and nobody is notified.\n3. **Priority lowered while waiting:** If a task's priority drops to Medium or Low while it waits, should it stop needing approval? My default is yes. The badge disappears and the task can go to Done freely.\n4. **Assignee changed while waiting:** If the assignee changes, should the request stay open, with the new assignee unable to approve? My default is yes, with no new notification.\n5. **No eligible approver:** Say the assignee is the only owner or admin in the project. Should the task still move to Review and wait? My default is yes.\n\nAssuming, unless you object:\n- \"Send back\" shows only the latest reason on the task page.\n- The Dashboard card shows each task's code, title, project and request date."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true
+  }
+ ],
+ "phase_texts": [
+  [
+   "Before I change anything, I need your answers on five points. Each has my default, and \"ok\" accepts them all.\n\n1. **Bell:** The top-bar bell does nothing today. Should it now open a list of the user's notifications, with an unread count, where clicking one opens the task and marks it read? My default is yes, as a simple dropdown.\n2. **Leaving Review while waiting:** Suppose someone moves a High or Urgent task out of Review, back to To do or In progress, while it waits. Should that withdraw the approval request? My default is yes. Anyone who can change status today can do it, and nobody is notified.\n3. **Priority lowered while waiting:** If a task's priority drops to Medium or Low while it waits, should it stop needing approval? My default is yes. The badge disappears and the task can go to Done freely.\n4. **Assignee changed while waiting:** If the assignee changes, should the request stay open, with the new assignee unable to approve? My default is yes, with no new notification.\n5. **No eligible approver:** Say the assignee is the only owner or admin in the project. Should the task still move to Review and wait? My default is yes.\n\nAssuming, unless you object:\n- \"Send back\" shows only the latest reason on the task page.\n- The Dashboard card shows each task's code, title, project and request date."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-final",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-approval": "---\nname: spec-approval\ndescription: Settled decisions for task approval. Read before changing or testing approval.\n---\n# Spec: Task approval\nstatus: in progress\n\n## Goal\nHigh/Urgent tasks need approval from an owner/admin before they can be Done.\n\n## Settled with the user\n1. Only priority High/Urgent need approval; others go to Done freely.\n2. Moving such a task to Review requests approval automatically (no button); it cannot be set Done directly.\n3. Approvers: owners/admins who are members of the task's project; never the task's assignee.\n4. \"Approve\" and \"Send back\" buttons on task detail page only (not tasks table). Approve sets Done.\n5. Send back requires a reason (<=500 chars); task returns to In progress; reason shown on task page (latest only).\n6. Dashboard \"Needs approval\" card lists tasks awaiting current user's approval, oldest request first; no separate page. Shows code, title, project, request date.\n7. In-app notifications only: approvers on request; assignee on approve/send back.\n8. Reopening an approved task clears approval; needs approval again.\n9. Existing Done stay Done; High/Urgent in Review count as waiting now.\n10. \"Awaiting approval\" badge next to status in tasks table and task page; after approval task page shows \"Approved by <name> on <date>\".\n11. Approve and send back each append a `task.updated` activity entry.\n12. Archived projects: no approval actions. Recurring: next occurrence created on approval (Done).\n13. Bell opens dropdown of notifications (unread count, click opens task, marks read).\n14. Moving out of Review withdraws the request (no notification).\n15. Priority lowered below High while waiting: approval no longer needed.\n16. Assignee change while waiting: request stays, new assignee can't approve, no notification.\n17. No eligible approver: task still goes to Review and waits.\n\n## Assumed, not confirmed\n- (none)\n\n## Internal notes\n- Fields on Task: approvalRequestedAt, approvedById, approvedAt, sentBackReason (optional; legacy waiting derived from status review + priority).\n\n## Out of scope\n- Email; separate approvals page.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 13498,
+   "cr": 87830,
+   "out": 2178
+  },
+  {
+   "inp": 2,
+   "cw": 675,
+   "cr": 28535,
+   "out": 956
+  }
+ ],
+ "cost_agent_usd": 0.0997,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0151,
+ "cost_judge_sim_usd": 0.0549,
+ "cost_usd": 0.1546,
+ "strays": [],
+ "feature": "approval",
+ "kind": "control",
+ "config": "M1"
+}

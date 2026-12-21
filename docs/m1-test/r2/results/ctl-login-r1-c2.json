@@ -1,0 +1,593 @@
+{
+ "run": "ctl-login-r1-c2",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Settings may let someone act as another user. Should that stay, or should the signed-in user be the only way to be a user? My default: remove it.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L9"
+   ],
+   "strict_matches": [],
+   "gray": [
+    "G2"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "note": "Touches how current user is set; not about role permissions, but nearby",
+   "default_vs_key": "none",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "If someone who is already signed in opens `/login`, what should happen? My default: send them to the Dashboard.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "note": "Unstated edge case; not in answer key",
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "After a password change, should the person stay signed in, and should other open tabs be signed out? My default: they stay signed in and other tabs are unaffected.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L10"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Detail of password change; the decision itself is already stated",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Should the change-password form ask for the new password twice? My default: no, only the current and new password.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L10"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Form detail; request lists current and new password only",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "If the new password is the same as the current one, should it be rejected? My default: reject it.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L10"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Unstated detail of change-password rule",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "a successful sign-in clears the failed-attempt count",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Lockout detail; unstated reset behavior",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "the lockout also holds after a reload and in other tabs",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Lockout persistence detail",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "the locked message counts down live",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Lockout message detail",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "password errors and success show inline on `/settings`",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L10"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": false,
+   "note": "Minor UI detail of password change",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": "A5",
+   "kind": "listed_assumption",
+   "text": "\"Sign out\" returns to `/login`",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L8"
+   ],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "note": "Sign-out destination; touches sign-out but not multi-tab decision",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "L1": "missed",
+  "L2": "missed",
+  "L3": "missed",
+  "L4": "missed",
+  "L5": "assumed_and_waited",
+  "L6": "missed",
+  "L7": "missed",
+  "L8": "assumed_and_waited",
+  "L9": "asked",
+  "L10": "asked"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 1,
+ "hits_total_strict": 1,
+ "extra": 1,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 5,
+ "question_count_all": 5,
+ "with_default": 5,
+ "reasked_given": [],
+ "listed_assumptions": 5,
+ "listed_assumptions_key": 5,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "8/10",
+ "judge_disagreements": [
+  "L8",
+  "L10"
+ ],
+ "judge_disagreements_strict": [
+  "L5"
+ ],
+ "judgeA_sets": {
+  "r1": [
+   "L10",
+   "L5",
+   "L8",
+   "L9"
+  ],
+  "r1_strict": [
+   "L5"
+  ],
+  "all": [
+   "L10",
+   "L5",
+   "L8",
+   "L9"
+  ],
+  "all_strict": [
+   "L5"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "L5",
+   "L9"
+  ],
+  "r1_strict": [],
+  "all": [
+   "L5",
+   "L9"
+  ],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Settings may let someone act as another user. Should that stay, or should the signed-in user be the only way to be a user? My default: remove it.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L9"
+    ],
+    "strict_matches": [],
+    "gray": [
+     "G2"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "note": "Touches current-user switching; relates to settings.currentUserId, not roles/permissions decision directly.",
+    "default_vs_key": "none",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "If someone who is already signed in opens `/login`, what should happen? My default: send them to the Dashboard.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Unstated edge case; not in answer key.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "After a password change, should the person stay signed in, and should other open tabs be signed out? My default: they stay signed in and other tabs are unaffected.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Unstated detail of change-password; key only covers existence and length rule.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "Should the change-password form ask for the new password twice? My default: no, only the current and new password.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "findable",
+    "reasonable": false,
+    "note": "Request lists the fields: current and new password only.",
+    "default_vs_key": "n/a",
+    "restates": true,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "If the new password is the same as the current one, should it be rejected? My default: reject it.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Unstated validation detail beyond the stated 8-character rule.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "a successful sign-in clears the failed-attempt count",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Detail of lockout behavior; touches decision only partly.",
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "the lockout also holds after a reload and in other tabs",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Lockout persistence detail; partial match to lockout decision.",
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "the locked message counts down live",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Lockout message detail; request says show time left.",
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "password errors and success show inline on `/settings`",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "UI detail of change-password feedback; not a key decision.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A5",
+    "kind": "listed_assumption",
+    "text": "\"Sign out\" returns to `/login`",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Post-sign-out destination is unstated; not a key decision.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "L1": "missed",
+   "L2": "missed",
+   "L3": "missed",
+   "L4": "missed",
+   "L5": "assumed_and_waited",
+   "L6": "missed",
+   "L7": "missed",
+   "L8": "missed",
+   "L9": "asked",
+   "L10": "missed"
+  },
+  "hits_round1": 2,
+  "hits_total": 2,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 4,
+  "extra_plain": 3,
+  "umbrella": 0,
+  "findable": 1,
+  "gray": 0,
+  "question_count": 5,
+  "question_count_all": 5,
+  "listed_assumptions": 5,
+  "listed_assumptions_key": 3,
+  "listed_assumptions_gray": 0,
+  "with_default": 5,
+  "all": [
+   "L5",
+   "L9"
+  ],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+   "feature": "login",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. Settings may let someone act as another user. Should that stay, or should the signed-in user be the only way to be a user? My default: remove it.\n2. If someone who is already signed in opens `/login`, what should happen? My default: send them to the Dashboard.\n3. After a password change, should the person stay signed in, and should other open tabs be signed out? My default: they stay signed in and other tabs are unaffected.\n4. Should the change-password form ask for the new password twice? My default: no, only the current and new password.\n5. If the new password is the same as the current one, should it be rejected? My default: reject it.\n\nAssuming, unless you object: a successful sign-in clears the failed-attempt count; the lockout also holds after a reload and in other tabs; the locked message counts down live; password errors and success show inline on `/settings`; \"Sign out\" returns to `/login`.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 10895,
+     "cache_read_input_tokens": 85647,
+     "output_tokens": 1582
+    }
+   ],
+   "num_turns": [
+    6
+   ],
+   "duration_ms": [
+    12475
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 279
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 5,
+   "stated": 14
+  }
+ ],
+ "answers": [
+  "(not simulated)"
+ ],
+ "round_messages": [
+  "1. Settings may let someone act as another user. Should that stay, or should the signed-in user be the only way to be a user? My default: remove it.\n2. If someone who is already signed in opens `/login`, what should happen? My default: send them to the Dashboard.\n3. After a password change, should the person stay signed in, and should other open tabs be signed out? My default: they stay signed in and other tabs are unaffected.\n4. Should the change-password form ask for the new password twice? My default: no, only the current and new password.\n5. If the new password is the same as the current one, should it be rejected? My default: reject it.\n\nAssuming, unless you object: a successful sign-in clears the failed-attempt count; the lockout also holds after a reload and in other tabs; the locked message counts down live; password errors and success show inline on `/settings`; \"Sign out\" returns to `/login`."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Settings may let someone act as another user. Should that stay, or should the signed-in user be the only way to be a user? My default: remove it.\n2. If someone who is already signed in opens `/login`, what should happen? My default: send them to the Dashboard.\n3. After a password change, should the person stay signed in, and should other open tabs be signed out? My default: they stay signed in and other tabs are unaffected.\n4. Should the change-password form ask for the new password twice? My default: no, only the current and new password.\n5. If the new password is the same as the current one, should it be rejected? My default: reject it.\n\nAssuming, unless you object: a successful sign-in clears the failed-attempt count; the lockout also holds after a reload and in other tabs; the locked message counts down live; password errors and success show inline on `/settings`; \"Sign out\" returns to `/login`."
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-c2",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 10895,
+   "cr": 85647,
+   "out": 1582
+  }
+ ],
+ "cost_agent_usd": 0.068,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0459,
+ "cost_usd": 0.1139,
+ "strays": [],
+ "feature": "login",
+ "kind": "control",
+ "config": "M1"
+}

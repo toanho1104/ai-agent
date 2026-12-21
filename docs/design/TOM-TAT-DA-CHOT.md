@@ -42,7 +42,7 @@
 1. **Khi nào chạy:** chỉ khi yêu cầu là **tính năng** và còn **mơ hồ**. Yêu cầu rõ, hoặc sửa nhỏ, thì M1 không làm gì và không tốn gì.
 2. **Ai xét "mơ hồ":** agent tự xét. Trước khi code, agent liệt kê các quyết định mà người dùng **thấy được** và agent **không tự tìm ra** câu trả lời (từ yêu cầu, code, tài liệu). Danh sách rỗng thì code luôn. Không rỗng thì phải hỏi.
 3. **Hỏi thế nào:** gom lại hỏi **một lượt**, tối đa khoảng **10 câu**, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa. Đã bỏ điều kiện "đoán sai thì sửa đắt": nó làm agent không hỏi câu nào.
-4. **Chặn:** trong lúc chờ trả lời, hook **chặn** sửa code. Hook phải nhận diện đúng lệnh Bash ghi file (bản thử đầu chặn nhầm 10/10 lần).
+4. **Chặn:** trong lúc chờ trả lời, hook **chặn** sửa code. Việc khai quyết định phải là một bước riêng, trước lệnh sửa code: ở bản thử đầu, agent hay gộp viết yêu cầu và code vào cùng một lệnh (8/10 lần bị chặn).
 5. **Đầu ra: spec viết dưới dạng skill.**
    - Theo chuẩn `SKILL.md`, đặt ở `.claude/skills/spec-<vùng tính năng>/`, ví dụ `spec-auth` gom login, đăng ký, quên mật khẩu. Mỗi **vùng tính năng** một skill, không phải mỗi lần giao việc một skill.
    - Ngắn: thường vài trăm token, tối đa 5k. Gồm: trạng thái (`đang làm` / `xong`), mục tiêu, đã hỏi và chốt, giả định (bảo mật và dữ liệu đứng đầu), ngoài phạm vi.

@@ -117,7 +117,7 @@ Vì vậy, mọi skill của tool phải tuân thủ:
 
     Danh sách rỗng thì code luôn. Không rỗng thì phải hỏi. Điều kiện cũ "đoán sai thì sửa đắt" đã bỏ: với nó, agent hỏi 0 câu trong 12 giai đoạn, kể cả giai đoạn cố ý mơ hồ, và đoán sai ý người dùng.
   - **Hỏi một lượt**, tối đa khoảng 10 câu, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa.
-  - **Chặn:** hook chặn sửa code cho tới khi agent đã khai danh sách quyết định, và nếu có câu hỏi thì tới khi có câu trả lời. Hook phải nhận diện đúng lệnh Bash ghi file: bản thử đầu chặn nhầm cả 10/10 lần (agent ghi file yêu cầu hoặc file tạm ở `/tmp` mà nội dung có chữ `src/`).
+  - **Chặn:** hook chặn sửa code cho tới khi agent đã khai danh sách quyết định, và nếu có câu hỏi thì tới khi có câu trả lời. Hook kiểm **trước khi lệnh chạy**: ở bản thử đầu, 8/10 lần bị chặn là do agent gộp viết file yêu cầu và code vào cùng một lệnh Bash, nên việc khai quyết định phải nằm ở một bước riêng, trước lệnh sửa code. Hook đọc được lệnh Bash ghi file (`>`, `tee`, `sed -i`, `cp`/`mv`, script Python/Node) và bỏ qua nội dung heredoc ghi ra ngoài `src/`.
   - **Đầu ra: spec viết dưới dạng skill** (ý của người dùng).
     - Chuẩn `SKILL.md`, đặt ở `.claude/skills/spec-<vùng tính năng>/` (ví dụ `spec-auth`). Mỗi vùng tính năng một skill, không phải mỗi lần giao việc một skill, để số skill không phình nhanh.
     - Thường vài trăm token, tối đa 5k. Gồm: trạng thái (`đang làm` / `xong`); mục tiêu; đã hỏi và chốt; giả định (bảo mật và mất dữ liệu đứng đầu); ngoài phạm vi.

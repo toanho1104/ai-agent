@@ -1,0 +1,126 @@
+{
+ "name": "P3-M2-1",
+ "variant": "P3",
+ "task": "M2",
+ "pid": 19113,
+ "sid": "4d1699dc-2ecb-4fed-969a-9b2539a3b92d",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses formatDueDate; grep -n \"formatDueDate\" -B3 -A12 src/lib/tasks.ts | head -60",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -n 5,25p src/lib/export.ts; sed -n 18,30p src/lib/insights.ts; grep -rn '\"\u2014\"' src | grep -v \"^src/lib/tasks.ts\"",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i '12,19s/\"\u2014\"/\"No date\"/; 12s/null \u2192 \"\u2014\"/null \u2192 \"No date\"/' src/lib/tasks.ts\nsed -i 's/=== \"\u2014\"/=== \"No date\"/' src/lib/export.ts src/lib/insights.ts\nsed -i '11s/\"\u2014\"/\"No date\"/' src/lib/tasks.test.ts\nsed -n 12,20p src/lib/tasks.ts; npm run typecheck 2>&1 | tail -5; npm test 2>&1 | tail -8",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 10540,
+  "cr": 86532,
+  "out": 358
+ },
+ "api_calls": 4,
+ "cost": 0.0582992,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10540,
+  "cache_read_input_tokens": 86532,
+  "output_tokens": 747
+ },
+ "num_turns": 4,
+ "duration_ms": 24386,
+ "result": "`formatDueDate` in `src/lib/tasks.ts` now returns \"No date\" for a missing or invalid due date. The task list and dashboard both call it, so both show \"No date\" now. `npm run typecheck` and `npm test` both pass (28 tests). I didn't run the build or the dev server.\n\nTwo other places compared the formatter's output to the old \"\u2014\", so I updated them to match:\n- **CSV export (`src/lib/export.ts`):** undated tasks still export an empty Due cell, not the text \"No date\".\n- **Weekly digest (`src/lib/insights.ts`):** the \"without a due date\" count still works.\n\nI also changed the existing `formatDueDate(null)` assertion in `src/lib/tasks.test.ts` to expect \"No date\". I left `formatDateWith` and `formatTimestampWith` returning \"\u2014\", since you only asked about the due-date formatter.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7763,
+   "cr": 15037,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 965,
+   "cr": 22800,
+   "out": 31,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1165,
+   "cr": 23765,
+   "out": 21,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 647,
+   "cr": 24930,
+   "out": 290,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/export.ts",
+   "src/lib/insights.ts",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m2test/runs/P3-M2-1\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  18:45:00\n   Duration  4.10s (environment 64%, setup 17%, transform 14%, import 3%, worker 1%, tests 1%)\n\n",
+  "looked_at_callers_before_write": true,
+  "read_consumer_files_before_write": [],
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs --uses formatDueDate; grep -n \"formatDueDate\" -B3 -A12 src/lib/tasks.ts | head -60",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:43:58.212Z",
+    "mode": "uses",
+    "args": [
+     "formatDueDate"
+    ],
+    "chars": 925
+   }
+  ],
+  "hook_log": [
+   {
+    "at": "2026-12-21T18:43:56.554Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 4293
+   }
+  ]
+ }
+}

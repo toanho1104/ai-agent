@@ -1,0 +1,100 @@
+{
+ "name": "P0-R1-1",
+ "variant": "P0",
+ "task": "R1",
+ "pid": 1542,
+ "sid": "8c1a99f4-eef7-4159-97aa-3627e6d64a9d",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git ls-files | grep -v node_modules | head -50 && grep -rn \"estimate\" --include=*.ts --include=*.tsx . -il --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\"; grep -n -i \"estimate\" src/lib/*.ts | head -20",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat >> src/lib/workload.ts <<'EOF'\n\n/** Formats an hours estimate as e.g. \"1h 30m\"; empty string when there is no estimate. */\nexport function formatEstimate(hours: number | null): string {\n  if (hours === null) return \"\";\n  const total = Math.round(hours * 60);\n  return `${Math.floor(total / 60)}h ${total % 60}m`;\n}\nEOF\npython3 - <<'EOF'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 10681,
+  "cr": 80408,
+  "out": 361
+ },
+ "api_calls": 4,
+ "cost": 0.06308079999999999,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10681,
+  "cache_read_input_tokens": 80408,
+  "output_tokens": 1230
+ },
+ "num_turns": 4,
+ "duration_ms": 27626,
+ "result": "Each task row on the project detail page now shows its estimate right after the status badge, formatted as hours and minutes. An estimate of 1.5 hours shows as \"1h 30m\". Tasks with no estimate show nothing. `npm run typecheck` is clean and `npm test` passes (28 tests). I didn't add a test for the new formatter, and I didn't run the build or dev server, so the page itself hasn't been viewed.\n\nI added a `formatEstimate` helper to `src/lib/workload.ts` and used it in `src/app/(app)/projects/[id]/page.tsx`. The estimate is a small muted span with `data-testid=\"task-estimate\"`.\n\nThe format always shows both parts, so 2 hours reads \"2h 0m\" and 0.5 hours reads \"0h 30m\". You didn't say how to handle whole hours or under an hour, so I kept one consistent pattern. If you'd prefer \"2h\" or \"30m\", it's a small change in `formatEstimate`.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7005,
+   "cr": 13939,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 840,
+   "cr": 20944,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1957,
+   "cr": 21784,
+   "out": 6,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 879,
+   "cr": 23741,
+   "out": 323,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 9,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx",
+   "src/lib/workload.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "rewrote",
+  "rewrite_hint": true,
+  "find_calls": [],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [],
+  "hook_log": []
+ }
+}

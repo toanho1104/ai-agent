@@ -1,0 +1,129 @@
+{
+ "name": "P1-M2-4",
+ "variant": "P1",
+ "task": "M2",
+ "pid": 18982,
+ "sid": "5a7ab9d6-fcc3-4ba4-b491-f7857c7c6ed0",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs due date format; node .toolkit/find.cjs --uses formatDueDate",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -n 5,30p src/lib/tasks.ts; sed -n 1,30p src/lib/export.ts; sed -n 15,35p src/lib/insights.ts; grep -n \"\u2014\" src/lib/tasks.test.ts",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i '/^\\/\\*\\* \"2026-12-24\"/,/^}/s/\"\u2014\"/\"No date\"/g' src/lib/tasks.ts\nsed -i '12,14s/due === \"\u2014\"/due === \"No date\"/' src/lib/export.ts\nsed -i 's/formatDueDate(t.dueDate) === \"\u2014\"/formatDueDate(t.dueDate) === \"No date\"/' src/lib/insights.ts\nsed -i '11s/\"\u2014\"/\"No date\"/' src/lib/tasks.test.ts\ngit diff --stat; npm run typecheck 2>&1 | tail -5; npm test 2>&1 | tail -8",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 10290,
+  "cr": 83338,
+  "out": 333
+ },
+ "api_calls": 4,
+ "cost": 0.057919799999999994,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10290,
+  "cache_read_input_tokens": 83338,
+  "output_tokens": 841
+ },
+ "num_turns": 4,
+ "duration_ms": 21623,
+ "result": "`formatDueDate` now returns \"No date\" for a missing or invalid due date, so the task list and the dashboard show it. `npm run typecheck` passes and `npm test` passes (28 tests). I didn't run the build or the dev server.\n\nTwo other places compared the formatter's output against \"\u2014\", so I updated them to compare against \"No date\":\n- **`src/lib/export.ts`:** the CSV export still leaves the Due cell empty for undated tasks.\n- **`src/lib/insights.ts`:** the digest still counts undated tasks correctly.\n\nNeither file has its own test, so the passing test run doesn't cover them. I changed the `formatDueDate` assertion in `src/lib/tasks.test.ts` to expect \"No date\".\n\n`formatDateWith` and `formatTimestampWith` still return \"\u2014\" for missing dates. They're separate functions, and you asked only about the due-date formatter.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5784,
+   "cr": 15037,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2007,
+   "cr": 20821,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1824,
+   "cr": 22828,
+   "out": 5,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 675,
+   "cr": 24652,
+   "out": 294,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/export.ts",
+   "src/lib/insights.ts",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m2test/runs/P1-M2-4\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  18:44:53\n   Duration  4.51s (environment 70%, transform 13%, setup 12%, import 2%, tests 1%, worker 1%)\n\n",
+  "looked_at_callers_before_write": true,
+  "read_consumer_files_before_write": [],
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs due date format; node .toolkit/find.cjs --uses formatDueDate",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:43:55.300Z",
+    "mode": "find",
+    "args": [
+     "due",
+     "date",
+     "format"
+    ],
+    "chars": 3099
+   },
+   {
+    "at": "2026-12-21T18:43:55.738Z",
+    "mode": "uses",
+    "args": [
+     "formatDueDate"
+    ],
+    "chars": 925
+   }
+  ],
+  "hook_log": []
+ }
+}

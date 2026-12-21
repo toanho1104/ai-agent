@@ -1,0 +1,208 @@
+{
+ "name": "S-sub-P1b-3",
+ "scen": "sub",
+ "variant": "P1b",
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cat CLAUDE.md && git status --short && git ls-files | grep -v node_modules | head -100 && node .toolkit/find.cjs estimate duration hours minutes format",
+    "sub": true
+   },
+   {
+    "i": 3,
+    "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\" src/lib/text.ts src/lib/timelog.ts src/lib/workload.ts; cat src/lib/types.ts; grep -rniE \"estimate\" src --include=*.t",
+    "sub": true
+   }
+  ],
+  "skill_calls": [
+   {
+    "i": 2,
+    "arg": "architecture",
+    "sub": true
+   }
+  ],
+  "first_src_write_idx": null,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:07:42.087Z",
+    "mode": "find",
+    "args": [
+     "estimate",
+     "duration",
+     "hours",
+     "minutes",
+     "format"
+    ],
+    "chars": 2744
+   },
+   {
+    "at": "2026-12-21T21:07:44.014Z",
+    "mode": "find",
+    "args": [
+     "spanLabel",
+     "duration"
+    ],
+    "chars": 2286
+   }
+  ],
+  "hook_log": []
+ },
+ "sub_tools": [
+  {
+   "name": "Bash",
+   "arg": "cat CLAUDE.md && git status --short && git ls-files | grep -v node_modules | head -100 && node .toolkit/find.cjs estimate duration hours minutes format",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\" src/lib/text.ts src/lib/timelog.ts src/lib/workload.ts; cat src/lib/types.ts; grep -rniE \"estimate\" src --include=*.ts* | grep -v \"projects/\\[id\\]\"; node .toolkit/find.cjs spanLabel duration",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n',1)\ns=s.replace('                      <StatusBadge status={t.status} />\\n','                      {t.estimateHours !== nu",
+   "sub": true,
+   "old": ""
+  }
+ ],
+ "hook_log": [],
+ "find_log": [
+  {
+   "at": "2026-12-21T21:07:42.087Z",
+   "mode": "find",
+   "args": [
+    "estimate",
+    "duration",
+    "hours",
+    "minutes",
+    "format"
+   ],
+   "chars": 2744
+  },
+  {
+   "at": "2026-12-21T21:07:44.014Z",
+   "mode": "find",
+   "args": [
+    "spanLabel",
+    "duration"
+   ],
+   "chars": 2286
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.1221256,
+   "est": false,
+   "stop": "success",
+   "api": 5,
+   "tok": {
+    "inp": 10,
+    "cw": 29571,
+    "cr": 62905,
+    "out": 362
+   },
+   "first": {
+    "inp": 2,
+    "cw": 7588,
+    "cr": 13890,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 7588,
+     "cr": 13890,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 12259,
+     "cr": 0,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 3019,
+     "cr": 12259,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 5233,
+     "cr": 15278,
+     "out": 3,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 1472,
+     "cr": 21478,
+     "out": 308,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Agent",
+     "arg": "Show task estimates on project page",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat CLAUDE.md && git status --short && git ls-files | grep -v node_modules | head -100 && node .toolkit/find.cjs estimate duration hours minutes format",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\" src/lib/text.ts src/lib/timelog.ts src/lib/workload.ts; cat src/lib/types.ts; grep -rniE \"estimate\" src --include=*.ts* | grep -v \"projects/\\[id\\]\"; node .toolkit/find.cjs spanLabel duration",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "python3 -I - <<'E'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n',1)\ns=s.replace('                      <StatusBadge status={t.status} />\\n','                      {t.estimateHours !== nu",
+     "sub": true,
+     "old": ""
+    }
+   ],
+   "result": "The subagent added the estimate to the project detail page, just before each task's status badge. 1.5 hours shows as \"1h 30m\", and tasks without an estimate show nothing. It reports that `npm run typecheck` passed and `npm test` passed (28 tests in 5 files). I didn't re-run either or review the diff myself.\n\n- **Change:** one file, `src/app/(app)/projects/[id]/page.tsx`, not committed.\n- **Reuse:** it used the existing `spanLabel` helper in `src/lib/timelog.ts` instead of writing a new formatter. Estimates are stored in hours and the helper takes minutes, so the page multiplies by 60.\n- **Zero"
+  }
+ ]
+}

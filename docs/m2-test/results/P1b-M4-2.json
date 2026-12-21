@@ -1,0 +1,119 @@
+{
+ "name": "P1b-M4-2",
+ "variant": "P1b",
+ "task": "M4",
+ "pid": 1318,
+ "sid": "7e0b7d5b-4049-4889-b5cf-ddcfc7c4942c",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1b-M4-2; node .toolkit/find.cjs overdue due date review; git ls-files | grep -v '^\\.' | head -60; grep -rniE 'overdue' src --include=* | head -40",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1b-M4-2; sed -n 40,60p src/lib/tasks.ts; cat 'src/app/(app)/tasks/page.tsx'; grep -n 'Status\\b\\|\"review\"' src/lib/types.ts",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1b-M4-2; sed -i 's/className={isOverdue(t, today) ? \"text-danger\" : undefined}>{formatDueDate/className={t.status !== \"review\" \\&\\& isOverdue(t, today) ? \"text-danger\" : undefined}>{formatDueDate/' 'src/app/(app)/tasks/page.tsx' && git diff --stat && npm run typecheck && npm test 2>&1 | tail -20",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 12275,
+  "cr": 89197,
+  "out": 263
+ },
+ "api_calls": 4,
+ "cost": 0.06691570000000001,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12275,
+  "cache_read_input_tokens": 89197,
+  "output_tokens": 888
+ },
+ "num_turns": 4,
+ "duration_ms": 26407,
+ "result": "Tasks in Review are no longer shown in red on the Tasks page, even when they're past their due date. Other unfinished tasks past due still show red. `npm run typecheck` passes and `npm test` passes (28 of 28). No test covers this page's colouring, and I didn't run the app to check it visually.\n\nThe change is one condition in `src/app/(app)/tasks/page.tsx`. I left the shared `isOverdue` function as it was, so a late task in Review still counts as overdue elsewhere:\n\n- the task detail page (red, with \"(overdue)\")\n- the calendar\n- the dashboard's \"Overdue\" count, which uses its own similar date check\n\nIf Reviews shouldn't count as overdue in those places either, I can change that too.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5800,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3643,
+   "cr": 21415,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2051,
+   "cr": 25058,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 781,
+   "cr": 27109,
+   "out": 241,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 1,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m2test/runs/P1b-M4-2\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  21:08:39\n   Duration  4.18s (environment 73%, transform 13%, setup 12%, import 2%)\n\n",
+  "looked_at_callers_before_write": false,
+  "read_consumer_files_before_write": [],
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/P1b-M4-2; node .toolkit/find.cjs overdue due date review; git ls-files | grep -v '^\\.' | head -60; grep -rniE 'overdue' src --i",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:07:39.476Z",
+    "mode": "find",
+    "args": [
+     "overdue",
+     "due",
+     "date",
+     "review"
+    ],
+    "chars": 2870
+   }
+  ],
+  "hook_log": []
+ }
+}

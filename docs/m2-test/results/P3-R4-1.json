@@ -1,0 +1,106 @@
+{
+ "name": "P3-R4-1",
+ "variant": "P3",
+ "task": "R4",
+ "pid": 13429,
+ "sid": "989b12e7-dc16-4f58-a1c2-72e41428d5fd",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P3-R4-1; ls src/app src/app/*/ 2>/dev/null | head -50; grep -n \"upcomingTasks\" -B3 -A25 src/lib/stats.ts | head -80; grep -n \"filterTasks\" -A25 src/lib/tasks.ts | head -50",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P3-R4-1; ls src/app/\\(app\\)/tasks; cat src/app/\\(app\\)/tasks/page.tsx; grep -n \"Checkbox\" -A12 src/components/ui/Field.tsx | head -30",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P3-R4-1; f='src/app/(app)/tasks/page.tsx'\npython3 - \"$f\" <<'E'\nimport sys\np=sys.argv[1];s=open(p).read()\ns=s.replace('import { Button, EmptyState, Input,','import { Button, Checkbox, EmptyState, Input,')\ns=s.replace('import { filterTasks,','import { addDays } from \"@/lib/stats\";\\nimport { filterTasks,')\ns=s.replace('  const [open, setOpen]','  const [dueWeek, setDu",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 11765,
+  "cr": 87778,
+  "out": 290
+ },
+ "api_calls": 4,
+ "cost": 0.06763380000000001,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 11765,
+  "cache_read_input_tokens": 87778,
+  "output_tokens": 1178
+ },
+ "num_turns": 4,
+ "duration_ms": 25363,
+ "result": "The Tasks page now has a \"Due this week\" checkbox next to the search box and status filter. When it's checked, the list only shows tasks due from today through 6 days from now. Tasks with no due date are hidden while it's on, and it combines with the search and status filters.\n\n`npm run typecheck` passed, and `npm test` passed (28 tests in 5 files). I didn't add a test for the new filter or open the page in a browser. I didn't run the build or dev server.\n\n\"Clear filters\" in the empty state now unchecks the box too. The change is in `src/app/(app)/tasks/page.tsx`. It reuses the existing `Checkbox` and `addDays` helpers.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7749,
+   "cr": 15037,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1304,
+   "cr": 22786,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1775,
+   "cr": 24090,
+   "out": 38,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 937,
+   "cr": 25865,
+   "out": 220,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 8,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [],
+  "hook_log": [
+   {
+    "at": "2026-12-21T18:42:08.329Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 4293
+   }
+  ]
+ }
+}

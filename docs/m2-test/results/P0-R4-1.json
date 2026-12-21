@@ -1,0 +1,127 @@
+{
+ "name": "P0-R4-1",
+ "variant": "P0",
+ "task": "R4",
+ "pid": 4753,
+ "sid": "9718504d-67d7-4d20-b10f-1110f87a3357",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git ls-files | grep -v node_modules | head -50 && ls node_modules/next/dist/docs 2>/dev/null | head",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/tasks/page.tsx\" src/lib/clock.ts; ls src/lib; grep -n \"dueDate\\|due\" src/lib/tasks.ts | head -20",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -n 1,60p src/lib/tasks.ts; grep -n \"addDays\\|advanceDate\" -r src/lib | head; grep -n \"Checkbox\" -r src/components/ui | head -3",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -n \"export function addDays\" -A8 src/lib/stats.ts; sed -n 40,60p src/components/ui/Field.tsx; grep -n \"filterTasks\" -B2 -A12 src/lib/tasks.ts | head -30",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\np='src/lib/tasks.ts'\ns=open(p).read()\ns=s.replace('''export function nextTaskNumber''','''/** True if the task has a due date from `today` through `end` inclusive (ISO strings compare chronologically). */\nexport function isDueWithin(task: Task, today: ISODate, end: ISODate): boolean {\n  return task.dueDate !== null && task.dueDate >= today && task.dueDate <= end;\n}\n\nexport function",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 13466,
+  "cr": 133952,
+  "out": 530
+ },
+ "api_calls": 6,
+ "cost": 0.0898232,
+ "est": false,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 13466,
+  "cache_read_input_tokens": 133952,
+  "output_tokens": 2254
+ },
+ "num_turns": 6,
+ "duration_ms": 30972,
+ "result": "The Tasks page now has a \"Due this week\" checkbox next to the status filter. When it's checked, only tasks due from today through 6 days from now (inclusive) are shown. `npm run typecheck` is clean and `npm test` passes (29 tests). I didn't run the build or dev server, and I haven't looked at the page in a browser.\n\n- **Filter logic:** I added `isDueWithin(task, today, end)` to `src/lib/tasks.ts`. Tasks with no due date are excluded. The page gets the end date from the existing `addDays(today, 6)` helper.\n- **Page:** The change is in `src/app/(app)/tasks/page.tsx`, using the existing `Checkbox` component with `data-testid=\"task-due-week-filter\"`. \"Clear filters\" now unchecks it as well.\n- **Tests:** I added a test for `isDueWithin` in `src/lib/tasks.test.ts`. It covers both ends of the range, a day outside each end, and a null due date.\n- **Done tasks and overdue:** Done tasks are not excluded, so a completed task due this week still appears. Overdue tasks (due before today) are hidden while the box is checked.\n\nI did not read the Next.js docs under `node_modules/next/dist/docs/` that `AGENTS.md` points to. The change is client-side React only and doesn't touch any Next.js APIs.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5894,
+   "cr": 15037,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 774,
+   "cr": 20931,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1943,
+   "cr": 21705,
+   "out": 20,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2141,
+   "cr": 23648,
+   "out": 20,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1053,
+   "cr": 25789,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1661,
+   "cr": 26842,
+   "out": 454,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 14,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [],
+  "hook_log": []
+ }
+}

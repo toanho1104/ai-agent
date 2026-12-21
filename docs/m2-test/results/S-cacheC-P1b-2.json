@@ -1,0 +1,167 @@
+{
+ "name": "S-cacheC-P1b-2",
+ "scen": "cacheC",
+ "variant": "P1b",
+ "hook_log": [],
+ "find_log": [
+  {
+   "at": "2026-12-21T21:07:43.844Z",
+   "mode": "find",
+   "args": [
+    "shorten",
+    "text"
+   ],
+   "chars": 2149
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0456146,
+   "est": false,
+   "stop": "success",
+   "api": 3,
+   "tok": {
+    "inp": 6,
+    "cw": 8894,
+    "cr": 59266,
+    "out": 36
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5746,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5746,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 929,
+     "cr": 21361,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2219,
+     "cr": 22290,
+     "out": 2,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "git ls-files | grep -v node_modules | head -80; grep -ril dashboard --exclude-dir=node_modules --exclude-dir=.git . | head -20",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Read",
+     "arg": "/home/user/bench2/m2test/runs/S-cacheC-P1b-2/src/app/(app)/page.tsx",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "The dashboard (`src/app/(app)/page.tsx`) shows four summary cards: open tasks, overdue tasks (highlighted red when above zero), tasks done in the last 7 days, and active projects. Below them are a list of your open tasks due in the next 7 days, each linking to its detail page, and a bar chart of tasks completed per day over the last 14 days, captioned with the current streak and weekly trend."
+  },
+  {
+   "tag": "1b",
+   "cost": 0.0576178,
+   "est": false,
+   "stop": "success",
+   "api": 2,
+   "tok": {
+    "inp": 4,
+    "cw": 1387,
+    "cr": 49272,
+    "out": 75
+   },
+   "first": {
+    "inp": 2,
+    "cw": 254,
+    "cr": 24509,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 254,
+     "cr": 24509,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1133,
+     "cr": 24763,
+     "out": 58,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "node .toolkit/find.cjs shorten text",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "It suggests `clip(text: string, max: number): string` in `src/lib/text.ts:4`, which shortens text to at most `max` characters and ends cut text with \"\u2026\"."
+  },
+  {
+   "tag": "2",
+   "cost": 0.0692575,
+   "est": false,
+   "stop": "success",
+   "api": 2,
+   "tok": {
+    "inp": 4,
+    "cw": 1193,
+    "cr": 51897,
+    "out": 92
+   },
+   "first": {
+    "inp": 2,
+    "cw": 105,
+    "cr": 25896,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 105,
+     "cr": 25896,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1088,
+     "cr": 26001,
+     "out": 75,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Read",
+     "arg": "/home/user/bench2/m2test/runs/S-cacheC-P1b-2/src/app/(app)/projects/page.tsx",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "The projects page shows a card for each project with its color, name, key and open task count, each linking to the project's detail page, with active projects in a grid (or a \"No active projects\" message) and archived ones, badged \"Archived\", in a separate section below."
+  }
+ ]
+}

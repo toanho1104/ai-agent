@@ -1,0 +1,282 @@
+{
+ "name": "S-compact-P1b-2",
+ "scen": "compact",
+ "variant": "P1b",
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; node .toolkit/find.cjs format hours minutes estimate duration; ls 'src/app/(app)/projects/[id]'; cat 'src/app/",
+    "sub": false
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; cat src/lib/timelog.ts src/lib/text.ts; node .toolkit/find.cjs spanLabel time label; ls src/lib",
+    "sub": false
+   }
+  ],
+  "skill_calls": [
+   {
+    "i": 2,
+    "arg": "architecture",
+    "sub": false
+   }
+  ],
+  "first_src_write_idx": null,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:07:57.982Z",
+    "mode": "find",
+    "args": [
+     "plural",
+     "count",
+     "tasks",
+     "label"
+    ],
+    "chars": 2539
+   },
+   {
+    "at": "2026-12-21T21:08:25.604Z",
+    "mode": "find",
+    "args": [
+     "format",
+     "hours",
+     "minutes",
+     "estimate",
+     "duration"
+    ],
+    "chars": 2744
+   },
+   {
+    "at": "2026-12-21T21:08:27.398Z",
+    "mode": "find",
+    "args": [
+     "spanLabel",
+     "time",
+     "label"
+    ],
+    "chars": 2559
+   }
+  ],
+  "hook_log": []
+ },
+ "hook_log": [],
+ "find_log": [
+  {
+   "at": "2026-12-21T21:07:57.982Z",
+   "mode": "find",
+   "args": [
+    "plural",
+    "count",
+    "tasks",
+    "label"
+   ],
+   "chars": 2539
+  },
+  {
+   "at": "2026-12-21T21:08:25.604Z",
+   "mode": "find",
+   "args": [
+    "format",
+    "hours",
+    "minutes",
+    "estimate",
+    "duration"
+   ],
+   "chars": 2744
+  },
+  {
+   "at": "2026-12-21T21:08:27.398Z",
+   "mode": "find",
+   "args": [
+    "spanLabel",
+    "time",
+    "label"
+   ],
+   "chars": 2559
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0553982,
+   "est": false,
+   "stop": "success",
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 10003,
+    "cr": 84702,
+    "out": 232
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5810,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5810,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1401,
+     "cr": 21425,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2010,
+     "cr": 22826,
+     "out": 3,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 782,
+     "cr": 24836,
+     "out": 195,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; git status --short; grep -rn \"Due in the next 7 days\\|Your open tasks\" src; node .toolkit/find.cjs plural count tasks label",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; cat \"src/app/(app)/page.tsx\"",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; f=\"src/app/(app)/page.tsx\"; sed -i 's|description=\"Your open tasks\"|description={countNoun(upcoming.length, \"task\")}|; s|^import { formatDueDate, taskCode } from \"@/lib/tasks\";|&\\nimport { countNoun } from \"@/lib/text\";|' \"$f\"; git diff --stat; grep -rn \"Your open tasks\" src tests e2e 2>/dev/null; npm run typecheck && npm test 2>&1 | tail -30",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "The \"Due in the next 7 days\" card on the dashboard now shows the number of tasks listed (such as \"1 task\" or \"4 tasks\") in place of \"Your open tasks\". `npm run typecheck` passes and `npm test` passes (28 of 28). As you asked, I didn't run the build or dev server, so I haven't seen it on screen.\n\nThe change is in `src/app/(app)/page.tsx` and reuses the existing `countNoun` helper from `src/lib/text.ts`. When nothing is due, the description reads \"0 tasks\", above the existing \"Nothing due this week\" message."
+  },
+  {
+   "tag": "compact",
+   "cost": 0.0747678,
+   "est": false,
+   "stop": "success",
+   "api": 0,
+   "tok": {
+    "inp": 0,
+    "cw": 0,
+    "cr": 0,
+    "out": 0
+   },
+   "first": null,
+   "msgs": [],
+   "tools": [],
+   "result": ""
+  },
+  {
+   "tag": "3",
+   "cost": 0.15320509999999998,
+   "est": false,
+   "stop": "success",
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 14586,
+    "cr": 94873,
+    "out": 239
+   },
+   "first": {
+    "inp": 2,
+    "cw": 7617,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 7617,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 3439,
+     "cr": 23232,
+     "out": 2,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2684,
+     "cr": 26671,
+     "out": 2,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 846,
+     "cr": 29355,
+     "out": 218,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; node .toolkit/find.cjs format hours minutes estimate duration; ls 'src/app/(app)/projects/[id]'; cat 'src/app/(app)/projects/[id]/page.tsx'; grep -rniE \"estimate\" src tests | head -30",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; cat src/lib/timelog.ts src/lib/text.ts; node .toolkit/find.cjs spanLabel time label; ls src/lib",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P1b-2; python3 - <<'E'\np='src/app/(app)/projects/[id]/page.tsx'\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n')\ns=s.replace('                      <StatusBadge status={t.status} />\\n','",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "Each task on the project detail page now shows its estimate next to its status, so 1.5 hours reads as \"1h 30m\". Tasks without an estimate show nothing. `npm run typecheck` passes and `npm test` passes (28 of 28). As you asked, I didn't run the build or dev server, so I haven't seen it on screen.\n\nThe change is in `src/app/(app)/projects/[id]/page.tsx` and reuses the existing `spanLabel` helper from `src/lib/timelog.ts`. Whole hours show without minutes (\"2h\"), under an hour shows as minutes only (\"45m\"), and an estimate of exactly zero would show \"0m\"."
+  }
+ ]
+}

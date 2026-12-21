@@ -1,0 +1,124 @@
+{
+ "name": "P1-R6-1",
+ "variant": "P1",
+ "task": "R6",
+ "pid": 29948,
+ "sid": "c1f52301-971e-4894-a3cd-a2e4820836c1",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R6-1; node .toolkit/find.cjs task estimate over; node .toolkit/find.cjs plural; git ls-files | grep -v node_modules | head -50",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R6-1; cat \"src/app/(app)/projects/[id]/page.tsx\"; cat src/lib/workload.ts; grep -n \"countNoun\" -A6 src/lib/text.ts",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R6-1; f=\"src/app/(app)/projects/[id]/page.tsx\"\npython3 - \"$f\" <<'E'\nimport sys\np=sys.argv[1];s=open(p).read()\ns=s.replace('import { setProjectStatus','import { countNoun } from \"@/lib/text\";\\nimport { setProjectStatus')\ns=s.replace('        return (\\n          <div className=\"space-y-6\">','        const overCount = tasks.filter(isOverEstimate).length;\\n        r",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 12427,
+  "cr": 87245,
+  "out": 264
+ },
+ "api_calls": 4,
+ "cost": 0.0682485,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12427,
+  "cache_read_input_tokens": 87245,
+  "output_tokens": 980
+ },
+ "num_turns": 4,
+ "duration_ms": 15360,
+ "result": "The Tasks card on the project detail page now shows how many of the project's tasks are over their estimate. The count appears in the card description after the logged hours, for example \"12h logged \u00b7 3 tasks over estimate\". `npm run typecheck` and `npm test` both pass (28 tests); I didn't add a test for the new line, and I didn't look at the page in a browser.\n\nIf no tasks are over estimate, the line is left out instead of showing \"0 tasks over estimate\". If you'd rather always see the count, it's a small change.\n\nI reused `isOverEstimate` and `countNoun`, so a count of 1 reads \"1 task\". The change is in `src/app/(app)/projects/[id]/page.tsx`.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5774,
+   "cr": 15037,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3854,
+   "cr": 20811,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2067,
+   "cr": 24665,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 732,
+   "cr": 26732,
+   "out": 229,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/P1-R6-1; node .toolkit/find.cjs task estimate over; node .toolkit/find.cjs plural; git ls-files | grep -v node_modules | head -",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:47:04.832Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "estimate",
+     "over"
+    ],
+    "chars": 2987
+   },
+   {
+    "at": "2026-12-21T18:47:05.138Z",
+    "mode": "find",
+    "args": [
+     "plural"
+    ],
+    "chars": 4015
+   }
+  ],
+  "hook_log": []
+ }
+}

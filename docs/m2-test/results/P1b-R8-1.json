@@ -1,0 +1,145 @@
+{
+ "name": "P1b-R8-1",
+ "variant": "P1b",
+ "task": "R8",
+ "pid": 1149,
+ "sid": "363b8b74-f9d8-4a18-b51d-4fb317ce9ea4",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs date month year format; git ls-files | grep -v '^.toolkit' | head -60",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/page.tsx\" src/lib/clock.ts src/lib/calendar.ts src/lib/text.ts; sed -n 1,60p src/lib/tasks.ts; grep -n \"PageHeader\" -A20 src/components/ui/Display.tsx; grep -rnE \"month: ?\\\"|MONTH|toLocale|DateTimeFormat|monthLabel\" src",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b))\nf=\"src/lib/calendar.ts\"\nsub(f,\"export interface CalendarDay\",'/** A month as its English name and year: { year: 2026, month: 11 } \u2192 \"December 2026\". */\\nexport function formatMonth(ref: MonthRef): string {\\n  return `${MONTH_NAMES[ref.month]} ${ref.year}`;\\n}\\n\\nexport interface Calendar",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\nf=\"src/lib/calendar.test.ts\"\ns=open(f).read()\ns=s.replace(\"import { addMonths, monthGrid,\",\"import { addMonths, formatMonth, monthGrid,\").replace('  it(\"builds full weeks, Sunday start\"','  it(\"formats a month with its English name and year\", () => {\\n    expect(formatMonth({ year: 2026, month: 11 })).toBe(\"December 2026\");\\n    expect(formatMonth({ year: 2027, month: 0 })).toBe",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 18417,
+  "cr": 120928,
+  "out": 270
+ },
+ "api_calls": 5,
+ "cost": 0.10409079999999998,
+ "est": false,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 18417,
+  "cache_read_input_tokens": 120928,
+  "output_tokens": 1831
+ },
+ "num_turns": 7,
+ "duration_ms": 33896,
+ "result": "The dashboard now shows the current month and year under the \"Dashboard\" header, in the form \"December 2026\". `npm run typecheck` passes and `npm test` passes (29 tests). As you asked, I didn't run the build or the dev server, so I haven't seen it on screen.\n\n- **Dashboard:** the text goes in the header's existing description line, and the date comes from the same `todayISO()` value the page already uses.\n- **Shared formatter:** I added `formatMonth` to `src/lib/calendar.ts`, with a test. The calendar page was building the same \"Month Year\" text itself, so it now uses `formatMonth` too, and its output is unchanged.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7503,
+   "cr": 13890,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2825,
+   "cr": 21393,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5745,
+   "cr": 24218,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1501,
+   "cr": 29963,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 843,
+   "cr": 31464,
+   "out": 216,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/calendar/page.tsx",
+   "src/app/(app)/page.tsx",
+   "src/lib/calendar.test.ts",
+   "src/lib/calendar.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "node .toolkit/find.cjs date month year format; git ls-files | grep -v '^.toolkit' | head -60",
+    "sub": false
+   }
+  ],
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "architecture",
+    "sub": false
+   }
+  ],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:07:39.457Z",
+    "mode": "find",
+    "args": [
+     "date",
+     "month",
+     "year",
+     "format"
+    ],
+    "chars": 2623
+   }
+  ],
+  "hook_log": []
+ }
+}

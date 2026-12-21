@@ -1,0 +1,112 @@
+{
+ "name": "S-cacheB-P1b-1",
+ "scen": "cacheB",
+ "variant": "P1b",
+ "hook_log": [],
+ "find_log": [],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0482669,
+   "est": false,
+   "stop": "success",
+   "api": 3,
+   "tok": {
+    "inp": 6,
+    "cw": 9730,
+    "cr": 60149,
+    "out": 160
+   },
+   "first": {
+    "inp": 2,
+    "cw": 7436,
+    "cr": 15037,
+    "out": 16,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 7436,
+     "cr": 15037,
+     "out": 16,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 166,
+     "cr": 22473,
+     "out": 20,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2128,
+     "cr": 22639,
+     "out": 124,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-cacheB-P1b-1; ls src/app 2>/dev/null; find src -ipath '*dashboard*' | head; ",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-cacheB-P1b-1/src/app/\\(app\\); ls; cat page.tsx | head -150",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "The dashboard shows four KPI cards: open tasks, overdue tasks (highlighted red when above zero), tasks done in the last 7 days, and active projects. Below them are a list of your open tasks due in the next 7 days, with links to each task, and a 14-day bar chart of completed tasks per day. The chart's header also shows your completion streak and the week-over-week trend."
+  },
+  {
+   "tag": "2",
+   "cost": 0.0684441,
+   "est": false,
+   "stop": "success",
+   "api": 2,
+   "tok": {
+    "inp": 4,
+    "cw": 3323,
+    "cr": 51772,
+    "out": 84
+   },
+   "first": {
+    "inp": 2,
+    "cw": 2238,
+    "cr": 24767,
+    "out": 16,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 2238,
+     "cr": 24767,
+     "out": 16,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1085,
+     "cr": 27005,
+     "out": 68,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-cacheB-P1b-1/src/app/\\(app\\)/projects; ls; head -80 page.tsx",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "The projects page shows a grid of project cards, each with a color dot, name, key badge and open-task count, linking to that project's page. Active projects come first, and archived ones sit in a separate \"Archived\" section below."
+  }
+ ]
+}

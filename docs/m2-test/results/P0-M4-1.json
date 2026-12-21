@@ -1,0 +1,101 @@
+{
+ "name": "P0-M4-1",
+ "variant": "P0",
+ "task": "M4",
+ "pid": 21524,
+ "sid": "10c5444a-5f44-498f-9816-ba0b16030613",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "grep -rniE \"overdue\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next | head -30",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -n 45,56p src/lib/tasks.ts; grep -n \"review\" src/lib/tasks.ts | head -5",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/className={isOverdue(t, today) ? \"text-danger\"/className={t.status !== \"review\" \\&\\& isOverdue(t, today) ? \"text-danger\"/' \"src/app/(app)/tasks/page.tsx\" && grep -n \"task-due\" \"src/app/(app)/tasks/page.tsx\" && npm run typecheck 2>&1 | tail -5 && npm test 2>&1 | tail -8",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 8486,
+  "cr": 81515,
+  "out": 297
+ },
+ "api_calls": 4,
+ "cost": 0.0491115,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8486,
+  "cache_read_input_tokens": 81515,
+  "output_tokens": 700
+ },
+ "num_turns": 4,
+ "duration_ms": 13446,
+ "result": "On the Tasks page, past-due tasks in Review no longer show their due date in red. The change is one condition in `src/app/(app)/tasks/page.tsx:47`. `npm run typecheck` passes, and `npm test` passes all 28 tests. I didn't add a test for this change.\n\nI left the shared `isOverdue` helper alone, so Review tasks are still treated as overdue elsewhere. That covers the dashboard Overdue count, the calendar, the task detail page and the per-project overdue counts. If you want Review exempted in those places too, `isOverdue` in `src/lib/tasks.ts` is the one place to change.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5897,
+   "cr": 15037,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1614,
+   "cr": 20934,
+   "out": 51,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 448,
+   "cr": 22548,
+   "out": 20,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 527,
+   "cr": 22996,
+   "out": 210,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 1,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m2test/runs/P0-M4-1\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  18:45:22\n   Duration  6.50s (environment 82%, transform 9%, setup 8%, import 1%)\n\n",
+  "looked_at_callers_before_write": false,
+  "read_consumer_files_before_write": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [],
+  "hook_log": []
+ }
+}

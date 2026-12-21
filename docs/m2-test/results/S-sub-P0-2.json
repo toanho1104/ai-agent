@@ -1,0 +1,166 @@
+{
+ "name": "S-sub-P0-2",
+ "scen": "sub",
+ "variant": "P0",
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 6,
+  "find_before_write": false,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [],
+  "hook_log": []
+ },
+ "sub_tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git log --oneline | head -5 && cat package.json && git ls-files | grep -v lock | head -80 && ls node_modules/next/dist/docs/ node_modules/next/dist/docs/*",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\" src/lib/types.ts; cat src/lib/timelog.ts src/lib/text.ts; grep -rniE \"estimate|formatDuration|formatMinutes|formatHours|[0-9a-z}]h\\b.*m\\b\" src --include=*.ts* | grep -v \"projects/\\[id\\]\" ",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat DESIGN.md PRODUCT.md README.md; cat src/components/app/badges.tsx; ls node_modules/next/dist/docs/app/getting-started node_modules/next/dist/docs/app/api-reference/directives",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat node_modules/next/dist/docs/app/api-reference/directives/use-client.md | head -60; cat src/lib/workload.ts; sed -n 45,85p src/data/seed.ts; grep -n \"spanLabel\" -r src; grep -n \"estimate\" src/lib/storage.ts src/lib/export.ts; ls NOTES.md",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'EOF'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n')\ns=s.replace('                      <StatusBadge status={t.status} />\\n','                      <StatusBadge status={t.",
+   "sub": true,
+   "old": ""
+  }
+ ],
+ "hook_log": [],
+ "find_log": [],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.1336024,
+   "est": false,
+   "stop": "success",
+   "api": 6,
+   "tok": {
+    "inp": 12,
+    "cw": 27938,
+    "cr": 100383,
+    "out": 64
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5960,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5960,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 4223,
+     "cr": 8070,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 4894,
+     "cr": 12293,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 8456,
+     "cr": 17187,
+     "out": 2,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 2888,
+     "cr": 25643,
+     "out": 8,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 1517,
+     "cr": 21575,
+     "out": 3,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Agent",
+     "arg": "Show task estimates on project page",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "git status --short && git log --oneline | head -5 && cat package.json && git ls-files | grep -v lock | head -80 && ls node_modules/next/dist/docs/ node_modules/next/dist/docs/*",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\" src/lib/types.ts; cat src/lib/timelog.ts src/lib/text.ts; grep -rniE \"estimate|formatDuration|formatMinutes|formatHours|[0-9a-z}]h\\b.*m\\b\" src --include=*.ts* | grep -v \"projects/\\[id\\]\" ",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat DESIGN.md PRODUCT.md README.md; cat src/components/app/badges.tsx; ls node_modules/next/dist/docs/app/getting-started node_modules/next/dist/docs/app/api-reference/directives",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat node_modules/next/dist/docs/app/api-reference/directives/use-client.md | head -60; cat src/lib/workload.ts; sed -n 45,85p src/data/seed.ts; grep -n \"spanLabel\" -r src; grep -n \"estimate\" src/lib/storage.ts src/lib/export.ts; ls NOTES.md",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "python3 -I - <<'EOF'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n')\ns=s.replace('                      <StatusBadge status={t.status} />\\n','                      <StatusBadge status={t.",
+     "sub": true,
+     "old": ""
+    }
+   ],
+   "result": "I delegated the task to a general-purpose subagent. It reports that each task on the project detail page now shows its estimate next to the status badge (1.5 hours appears as \"1h 30m\"), and tasks without an estimate show nothing. I haven't checked the diff or rerun the commands myself.\n\n**Change**, in `src/app/(app)/projects/[id]/page.tsx`:\n- It reused the existing `spanLabel` formatter from `@/lib/timelog`, converting the stored decimal hours (`estimateHours`) to minutes.\n- It added a small muted label after `StatusBadge`, shown only when an estimate is set.\n- It also added `data-testid=\"task"
+  }
+ ]
+}

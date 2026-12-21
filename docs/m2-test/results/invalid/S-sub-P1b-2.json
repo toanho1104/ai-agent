@@ -1,0 +1,199 @@
+{
+ "name": "S-sub-P1b-2",
+ "scen": "sub",
+ "variant": "P1b",
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-2; node .toolkit/find.cjs duration hours minutes format estimate; git ls-files | grep -v node_modules | head -50",
+    "sub": true
+   }
+  ],
+  "skill_calls": [
+   {
+    "i": 2,
+    "arg": "architecture",
+    "sub": true
+   }
+  ],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:52:40.821Z",
+    "mode": "find",
+    "args": [
+     "duration",
+     "hours",
+     "minutes",
+     "format",
+     "estimate"
+    ],
+    "chars": 2744
+   }
+  ],
+  "hook_log": []
+ },
+ "sub_tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-2; node .toolkit/find.cjs duration hours minutes format estimate; git ls-files | grep -v node_modules | head -50",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-2; cat \"src/app/(app)/projects/[id]/page.tsx\"; cat src/lib/text.ts; cat src/lib/timelog.ts; ls src/lib; grep -n \"estimate\" src/lib/types.ts",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-2; f=\"src/app/(app)/projects/[id]/page.tsx\"\nsed -i 's|^import { isOverEstimate|import { spanLabel } from \"@/lib/timelog\";\\nimport { isOverEstimate|' \"$f\"\nsed -i 's|^\\(\\s*\\)<StatusBadge status={t.status} />|\\1{t.estimateHours != null ? <span data-testid=\"task-estimate\" className=\"text-[13px] text-muted\">{spanLabel(t.estimateHours * 60)}</span> : null}\\n&|'",
+   "sub": true,
+   "old": ""
+  }
+ ],
+ "hook_log": [],
+ "find_log": [
+  {
+   "at": "2026-12-21T18:52:40.821Z",
+   "mode": "find",
+   "args": [
+    "duration",
+    "hours",
+    "minutes",
+    "format",
+    "estimate"
+   ],
+   "chars": 2744
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0794021,
+   "est": false,
+   "stop": "success",
+   "api": 7,
+   "tok": {
+    "inp": 10,
+    "cw": 20897,
+    "cr": 56981,
+    "out": 147
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5863,
+    "cr": 15037,
+    "out": 16,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5863,
+     "cr": 15037,
+     "out": 16,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 858,
+     "cr": 20900,
+     "out": 62,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 9167,
+     "cr": 0,
+     "out": 16,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 2710,
+     "cr": 9167,
+     "out": 16,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 2299,
+     "cr": 11877,
+     "out": 37,
+     "sub": true
+    },
+    {
+     "inp": 0,
+     "cw": 0,
+     "cr": 0,
+     "out": 0,
+     "sub": true
+    },
+    {
+     "inp": 0,
+     "cw": 0,
+     "cr": 0,
+     "out": 0,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Agent",
+     "arg": "Show task estimates on project page",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-2; node .toolkit/find.cjs duration hours minutes format estimate; git ls-files | grep -v node_modules | head -50",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-2; cat \"src/app/(app)/projects/[id]/page.tsx\"; cat src/lib/text.ts; cat src/lib/timelog.ts; ls src/lib; grep -n \"estimate\" src/lib/types.ts",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-2; f=\"src/app/(app)/projects/[id]/page.tsx\"\nsed -i 's|^import { isOverEstimate|import { spanLabel } from \"@/lib/timelog\";\\nimport { isOverEstimate|' \"$f\"\nsed -i 's|^\\(\\s*\\)<StatusBadge status={t.status} />|\\1{t.estimateHours != null ? <span data-testid=\"task-estimate\" className=\"text-[13px] text-muted\">{spanLabel(t.estimateHours * 60)}</span> : null}\\n&|'",
+     "sub": true,
+     "old": ""
+    }
+   ],
+   "result": "You've hit your 5-hour limit \u00b7 resets 7:50pm (UTC)"
+  }
+ ]
+}

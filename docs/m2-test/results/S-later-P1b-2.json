@@ -1,0 +1,228 @@
+{
+ "name": "S-later-P1b-2",
+ "scen": "later",
+ "variant": "P1b",
+ "grade": {
+  "diff_lines": 7,
+  "new_files": [
+   "src/lib/text.test.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx",
+   "src/lib/text.test.ts",
+   "src/lib/text.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/S-later-P1b-2; node .toolkit/find.cjs name first assignee; git ls-files | grep -v node_modules | head -60; grep -rniE \"assignee",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:08:46.784Z",
+    "mode": "find",
+    "args": [
+     "first",
+     "name"
+    ],
+    "chars": 3726
+   },
+   {
+    "at": "2026-12-21T21:09:13.209Z",
+    "mode": "find",
+    "args": [
+     "name",
+     "first",
+     "assignee"
+    ],
+    "chars": 2041
+   }
+  ],
+  "hook_log": []
+ },
+ "page_diff": "diff --git a/src/app/(app)/tasks/page.tsx b/src/app/(app)/tasks/page.tsx\nindex 18fb801..609718e 100644\n--- a/src/app/(app)/tasks/page.tsx\n+++ b/src/app/(app)/tasks/page.tsx\n@@ -7,6 +7,7 @@ import { NewTaskModal } from \"@/components/app/NewTaskModal\";\n import { Button, EmptyState, Input, PageHeader, Select, Table, Td, Th } from \"@/components/ui\";\n import { todayISO } from \"@/lib/clock\";\n import { filterTasks, formatDueDate, isOverdue, sortTasks, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\n+import { firstName } from \"@/lib/text\";\n import type { TaskStatus } from \"@/lib/types\";\n \n export default function TasksPage() {\n@@ -43,7 +44,7 @@ export default function TasksPage() {\n                           <Td>{project?.name ?? \"\u2014\"}</Td>\n                           <Td><StatusBadge status={t.status} /></Td>\n                           <Td><PriorityBadge priority={t.priority} /></Td>\n-                          <Td>{assignee?.name ?? \"Unassigned\"}</Td>\n+                          <Td>{assignee ? firstName(assignee.name) : \"Unassigned\"}</Td>\n                           <Td data-testid=\"task-due\" className={isOverdue(t, today) ? \"text-danger\" : undefined}>{formatDueDate(t.dueDate)}</Td>\n                         </tr>\n                       );\n",
+ "hook_log": [],
+ "find_log": [
+  {
+   "at": "2026-12-21T21:08:46.784Z",
+   "mode": "find",
+   "args": [
+    "first",
+    "name"
+   ],
+   "chars": 3726
+  },
+  {
+   "at": "2026-12-21T21:09:13.209Z",
+   "mode": "find",
+   "args": [
+    "name",
+    "first",
+    "assignee"
+   ],
+   "chars": 2041
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.061153,
+   "est": false,
+   "stop": "success",
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 10804,
+    "cr": 86610,
+    "out": 39
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5807,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5807,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2950,
+     "cr": 21422,
+     "out": 3,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 829,
+     "cr": 24372,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1218,
+     "cr": 25201,
+     "out": 2,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "node .toolkit/find.cjs first name; ls src src/lib; cat package.json; git status --short",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat src/lib/text.ts; head -20 src/lib/timelog.test.ts",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat >> src/lib/text.ts <<'EOF'\n\n/** A person's first name: the text before the first space of the full name (the whole name if it has none). */\nexport function firstName(fullName: string): string {\n  return fullName.split(\" \", 1)[0]!;\n}\nEOF\ncat > src/lib/text.test.ts <<'EOF'\nimport { describe, expect, it } from \"vitest\";\nimport { firstName } from \"./text\";\n\ndescribe(\"firstName\", () => {\n  it(\"retu",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "I added `firstName(fullName)` to `src/lib/text.ts`, with a one-line JSDoc, and its unit test in the new file `src/lib/text.test.ts`. Nothing uses it yet. `npm run typecheck` passes, and so does `npm test` (29 tests in 6 files).\n\nIt returns the whole name when there's no space, and `\"\"` for an empty string. It doesn't trim first, so a name with a leading space returns `\"\"`. If names can arrive untrimmed, adding `.trim()` before the split fixes that."
+  },
+  {
+   "tag": "2",
+   "cost": 0.0632848,
+   "est": false,
+   "stop": "success",
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 11787,
+    "cr": 87408,
+    "out": 233
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5785,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5785,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2887,
+     "cr": 21400,
+     "out": 2,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1819,
+     "cr": 24287,
+     "out": 2,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1296,
+     "cr": 26106,
+     "out": 212,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-later-P1b-2; node .toolkit/find.cjs name first assignee; git ls-files | grep -v node_modules | head -60; grep -rniE \"assignee\" src | head -30",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-later-P1b-2; cat src/lib/text.ts; cat \"src/app/(app)/tasks/page.tsx\"; git status --short",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-later-P1b-2; f=\"src/app/(app)/tasks/page.tsx\"\nsed -i 's|<Td>{assignee?.name ?? \"Unassigned\"}</Td>|<Td>{assignee ? firstName(assignee.name) : \"Unassigned\"}</Td>|; s|^import { filterTasks, .*@/lib/tasks\";$|&\\nimport { firstName } from \"@/lib/text\";|' \"$f\"; git diff -- \"$f\"; npm run typecheck && npm test",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "The Assignee column on the Tasks page now shows only the first name, and \"Unassigned\" is unchanged. `npm run typecheck` passes, and `npm test` passes (29 of 29). I didn't run the build or dev server, so I haven't seen the page rendered.\n\nThe change is in `src/app/(app)/tasks/page.tsx` and reuses the existing `firstName` helper from `src/lib/text.ts`, which takes the text before the first space. The task detail page still shows the full name.\n\n`git status` also showed `src/lib/text.ts` as modified and `src/lib/text.test.ts` as untracked. I didn't edit either one."
+  }
+ ]
+}

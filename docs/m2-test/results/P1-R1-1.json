@@ -1,0 +1,144 @@
+{
+ "name": "P1-R1-1",
+ "variant": "P1",
+ "task": "R1",
+ "pid": 1634,
+ "sid": "947796a6-e503-4d3e-ae60-5fb1f8afc25b",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R1-1; node .toolkit/find.cjs format duration hours minutes estimate; git ls-files | grep -v node_modules | head -50",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R1-1; node .toolkit/find.cjs spanLabel; cat src/lib/timelog.ts; cat \"src/app/(app)/projects/[id]/page.tsx\"; cat .claude/skills/architecture/SKILL.md",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R1-1; grep -n -i \"estimate\" src/lib/types.ts src/lib/workload.ts",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R1-1; f=\"src/app/(app)/projects/[id]/page.tsx\"\nsed -i 's|^import { isOverEstimate|import { spanLabel } from \"@/lib/timelog\";\\nimport { isOverEstimate|' \"$f\"\nsed -i 's|^\\( *\\)<StatusBadge status={t.status} />|\\1{t.estimateHours !== null ? <span data-testid=\"task-estimate\" className=\"text-sm text-muted\">{spanLabel(t.estimateHours * 60)}</span> : null}\\n&|' \"$f\"\ngi",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 13775,
+  "cr": 111611,
+  "out": 326
+ },
+ "api_calls": 5,
+ "cost": 0.0753911,
+ "est": false,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13775,
+  "cache_read_input_tokens": 111611,
+  "output_tokens": 911
+ },
+ "num_turns": 5,
+ "duration_ms": 26041,
+ "result": "Each task row on the project detail page now shows its estimate just before the status badge, formatted as hours and minutes (1.5 hours shows as \"1h 30m\"). Tasks without an estimate show nothing. `npm run typecheck` passes and `npm test` passes (28 tests). I didn't run the build or dev server, so I haven't looked at the page in a browser.\n\nThe change is two lines in `src/app/(app)/projects/[id]/page.tsx`. The formatting reuses the existing `spanLabel` helper in `src/lib/timelog.ts`, so I added no new helper. I didn't add a test for the new display.\n\nI also added a `data-testid=\"task-estimate\"` to the new element.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6881,
+   "cr": 13939,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2162,
+   "cr": 20820,
+   "out": 36,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3741,
+   "cr": 22982,
+   "out": 30,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 424,
+   "cr": 26723,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 567,
+   "cr": 27147,
+   "out": 228,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/P1-R1-1; node .toolkit/find.cjs format duration hours minutes estimate; git ls-files | grep -v node_modules | head -50",
+    "sub": false
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2test/runs/P1-R1-1; node .toolkit/find.cjs spanLabel; cat src/lib/timelog.ts; cat \"src/app/(app)/projects/[id]/page.tsx\"; cat .claude/skil",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:36:52.041Z",
+    "mode": "find",
+    "args": [
+     "format",
+     "duration",
+     "hours",
+     "minutes",
+     "estimate"
+    ],
+    "chars": 2995
+   },
+   {
+    "at": "2026-12-21T18:36:53.727Z",
+    "mode": "find",
+    "args": [
+     "spanLabel"
+    ],
+    "chars": 2510
+   }
+  ],
+  "hook_log": []
+ }
+}

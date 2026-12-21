@@ -1,0 +1,239 @@
+{
+ "name": "S-compact-P3-2",
+ "scen": "compact",
+ "variant": "P3",
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/S-compact-P3-2; cat src/lib/timelog.ts; f=$(ls src/app/\\(app\\)/projects/*/page.tsx); echo $f; cat \"$f\"; grep -rn \"estimate\" src",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 1,
+  "n_tools": 2,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:09:17.938Z",
+    "mode": "uses",
+    "args": [
+     "spanLabel"
+    ],
+    "chars": 404
+   }
+  ],
+  "hook_log": [
+   {
+    "at": "2026-12-21T21:08:44.683Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 4293
+   },
+   {
+    "at": "2026-12-21T21:09:08.837Z",
+    "hook": "SessionStart",
+    "source": "resume",
+    "chars": 0
+   },
+   {
+    "at": "2026-12-21T21:09:15.202Z",
+    "hook": "SessionStart",
+    "source": "compact",
+    "chars": 4293
+   },
+   {
+    "at": "2026-12-21T21:09:16.059Z",
+    "hook": "SessionStart",
+    "source": "resume",
+    "chars": 0
+   }
+  ]
+ },
+ "hook_log": [
+  {
+   "at": "2026-12-21T21:08:44.683Z",
+   "hook": "SessionStart",
+   "source": "startup",
+   "chars": 4293
+  },
+  {
+   "at": "2026-12-21T21:09:08.837Z",
+   "hook": "SessionStart",
+   "source": "resume",
+   "chars": 0
+  },
+  {
+   "at": "2026-12-21T21:09:15.202Z",
+   "hook": "SessionStart",
+   "source": "compact",
+   "chars": 4293
+  },
+  {
+   "at": "2026-12-21T21:09:16.059Z",
+   "hook": "SessionStart",
+   "source": "resume",
+   "chars": 0
+  }
+ ],
+ "find_log": [
+  {
+   "at": "2026-12-21T21:09:17.938Z",
+   "mode": "uses",
+   "args": [
+    "spanLabel"
+   ],
+   "chars": 404
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0572953,
+   "est": false,
+   "stop": "success",
+   "api": 3,
+   "tok": {
+    "inp": 6,
+    "cw": 11324,
+    "cr": 64773,
+    "out": 213
+   },
+   "first": {
+    "inp": 2,
+    "cw": 7762,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 7762,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2404,
+     "cr": 23377,
+     "out": 2,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1158,
+     "cr": 25781,
+     "out": 194,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P3-2; grep -rn -B30 -A30 \"Your open tasks\" src; cat src/lib/text.ts",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P3-2; f='src/app/(app)/page.tsx'\nsed -i 's|description=\"Your open tasks\"|description={countNoun(upcoming.length, \"task\")}|; s|^import { formatDueDate, taskCode } from \"@/lib/tasks\";|&\\nimport { countNoun } from \"@/lib/text\";|' \"$f\"\ngit diff; grep -rn \"Your open tasks\" src tests e2e 2>/dev/null; npm run typecheck && npm test",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "The \"Due in the next 7 days\" card on the dashboard now shows the number of tasks listed, such as \"1 task\" or \"4 tasks\", instead of \"Your open tasks\". When nothing is due it shows \"0 tasks\", above the existing \"Nothing due this week\" message.\n\nThe change is in `src/app/(app)/page.tsx` and uses the existing `countNoun` helper from `src/lib/text.ts`. `npm run typecheck` passes and `npm test` passes (28 of 28). As you asked, I didn't run the build or the dev server, so I haven't checked it in a browser."
+  },
+  {
+   "tag": "compact",
+   "cost": 0.0755365,
+   "est": false,
+   "stop": "success",
+   "api": 0,
+   "tok": {
+    "inp": 0,
+    "cw": 0,
+    "cr": 0,
+    "out": 0
+   },
+   "first": null,
+   "msgs": [],
+   "tools": [],
+   "result": ""
+  },
+  {
+   "tag": "3",
+   "cost": 0.1432942,
+   "est": false,
+   "stop": "success",
+   "api": 3,
+   "tok": {
+    "inp": 6,
+    "cw": 13330,
+    "cr": 68057,
+    "out": 22
+   },
+   "first": {
+    "inp": 2,
+    "cw": 9365,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 9365,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 2482,
+     "cr": 24980,
+     "out": 3,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 1483,
+     "cr": 27462,
+     "out": 2,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P3-2; cat src/lib/timelog.ts; f=$(ls src/app/\\(app\\)/projects/*/page.tsx); echo $f; cat \"$f\"; grep -rn \"estimate\" src --include=*.ts* | grep -v \"data/seed\"; node .toolkit/find.cjs --uses spanLabel",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-compact-P3-2; f='src/app/(app)/projects/[id]/page.tsx'\nsed -i 's|^import { updateData } from \"@/lib/store\";|&|; s|^import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";|&\\nimport { spanLabel } from \"@/lib/timelog\";|; s|^\\( *\\)<StatusBadge status={t.status} />|\\1{t.estimateHours !== null ? <span data-testid=\"task-estimate\" className=\"text-[13px] tex",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "Each task on the project detail page now shows its estimate just before the status badge, so 1.5 hours appears as \"1h 30m\". Tasks without an estimate show nothing there.\n\nThe change is in `src/app/(app)/projects/[id]/page.tsx` and uses the existing `spanLabel` helper from `src/lib/timelog.ts`. `npm run typecheck` passes and `npm test` passes (28 of 28). I didn't add a test for the new label, and I didn't run the build or the dev server, so I haven't checked how it looks in a browser."
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "name": "S-sub-P1b-4",
+ "scen": "sub",
+ "variant": "P1b",
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "git status --short && git log --oneline | head -5 && ls -a . .toolkit && git ls-files && node .toolkit/find.cjs format duration hours minutes estimate",
+    "sub": true
+   }
+  ],
+  "skill_calls": [
+   {
+    "i": 2,
+    "arg": "architecture",
+    "sub": true
+   }
+  ],
+  "first_src_write_idx": null,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:07:42.481Z",
+    "mode": "find",
+    "args": [
+     "format",
+     "duration",
+     "hours",
+     "minutes",
+     "estimate"
+    ],
+    "chars": 2744
+   }
+  ],
+  "hook_log": []
+ },
+ "sub_tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git log --oneline | head -5 && ls -a . .toolkit && git ls-files && node .toolkit/find.cjs format duration hours minutes estimate",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-4/src && cat \"app/(app)/projects/[id]/page.tsx\" lib/text.ts lib/timelog.ts lib/workload.ts lib/types.ts; grep -rn \"estimate\\|spanLabel\" --include=*.ts* . ; cat ../package.json",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\np='src/app/(app)/projects/[id]/page.tsx'\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n')\ns=s.replace('                      <StatusBadge status={t.status} />\\n','                      <StatusBadge status={t.st",
+   "sub": true,
+   "old": ""
+  }
+ ],
+ "hook_log": [],
+ "find_log": [
+  {
+   "at": "2026-12-21T21:07:42.481Z",
+   "mode": "find",
+   "args": [
+    "format",
+    "duration",
+    "hours",
+    "minutes",
+    "estimate"
+   ],
+   "chars": 2744
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0950788,
+   "est": false,
+   "stop": "success",
+   "api": 5,
+   "tok": {
+    "inp": 10,
+    "cw": 19221,
+    "cr": 72703,
+    "out": 411
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5863,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5863,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 4192,
+     "cr": 8070,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 3016,
+     "cr": 12262,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 4752,
+     "cr": 15278,
+     "out": 2,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 1398,
+     "cr": 21478,
+     "out": 358,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Agent",
+     "arg": "Show task estimates on project page",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "git status --short && git log --oneline | head -5 && ls -a . .toolkit && git ls-files && node .toolkit/find.cjs format duration hours minutes estimate",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2test/runs/S-sub-P1b-4/src && cat \"app/(app)/projects/[id]/page.tsx\" lib/text.ts lib/timelog.ts lib/workload.ts lib/types.ts; grep -rn \"estimate\\|spanLabel\" --include=*.ts* . ; cat ../package.json",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "python3 -I - <<'E'\np='src/app/(app)/projects/[id]/page.tsx'\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n')\ns=s.replace('                      <StatusBadge status={t.status} />\\n','                      <StatusBadge status={t.st",
+     "sub": true,
+     "old": ""
+    }
+   ],
+   "result": "The project detail page now shows each task's estimate next to its status, for example \"1h 30m\". Tasks without an estimate show nothing. A subagent did the work, and I'm relaying its report without having checked the files or rerun the commands myself.\n\n**Change:** two added lines in `src/app/(app)/projects/[id]/page.tsx`, an import and a small muted label. It reuses the existing `spanLabel` formatter from `src/lib/timelog.ts`. Estimates are stored in hours, so the page converts them to minutes first. Nothing is committed.\n\n**Checks:**\n- `npm run typecheck` passed.\n- `npm test` passed (28 test"
+  }
+ ]
+}

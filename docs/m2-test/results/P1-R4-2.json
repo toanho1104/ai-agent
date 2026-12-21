@@ -1,0 +1,126 @@
+{
+ "name": "P1-R4-2",
+ "variant": "P1",
+ "task": "R4",
+ "pid": 7765,
+ "sid": "794c9139-468e-4ac1-953f-a76faa26bf56",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R4-2; node .toolkit/find.cjs due date week filter; node .toolkit/find.cjs tasks page; git ls-files | grep -v node_modules | head -50",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R4-2; cat \"src/app/(app)/tasks/page.tsx\"; sed -n 25,50p src/lib/stats.ts; sed -n 60,90p src/lib/tasks.ts; grep -n \"Checkbox\" -A15 src/components/ui/Field.tsx | head -30",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1-R4-2; python3 - <<'E'\np=\"src/app/(app)/tasks/page.tsx\"\ns=open(p).read()\ns=s.replace(\"Button, EmptyState, Input,\",\"Button, Checkbox, EmptyState, Input,\")\ns=s.replace('import { filterTasks','import { addDays } from \"@/lib/stats\";\\nimport { filterTasks')\ns=s.replace('  const [open, setOpen]','  const [dueThisWeek, setDueThisWeek] = useState(false);\\n  const [open, ",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 13222,
+  "cr": 87547,
+  "out": 352
+ },
+ "api_calls": 4,
+ "cost": 0.07470869999999999,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 13222,
+  "cache_read_input_tokens": 87547,
+  "output_tokens": 1305
+ },
+ "num_turns": 4,
+ "duration_ms": 19302,
+ "result": "The Tasks page now has a \"Due this week\" checkbox next to the search and status filters. When it's checked, the list only shows tasks due from today through 6 days from now. Tasks with no due date are hidden while it's on. `npm run typecheck` and `npm test` both pass (28 tests). I didn't try it in a browser, and I didn't add a test for the new filter.\n\n- **How it combines:** the checkbox works together with the search and status filters, and \"Clear filters\" in the empty state also unchecks it.\n- **Where the change is:** all in `src/app/(app)/tasks/page.tsx`. It uses the existing `addDays` helper, so no shared function changed.\n- **Not the same as the dashboard list:** the existing `upcomingTasks` list is limited to your own open tasks in active projects, so I didn't reuse it here. The new filter doesn't apply those limits, so it can show done tasks and other people's tasks if their due date falls in the window.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5770,
+   "cr": 15037,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3615,
+   "cr": 20807,
+   "out": 21,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2859,
+   "cr": 24422,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 978,
+   "cr": 27281,
+   "out": 313,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 9,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/P1-R4-2; node .toolkit/find.cjs due date week filter; node .toolkit/find.cjs tasks page; git ls-files | grep -v node_modules | ",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:38:48.705Z",
+    "mode": "find",
+    "args": [
+     "due",
+     "date",
+     "week",
+     "filter"
+    ],
+    "chars": 3093
+   },
+   {
+    "at": "2026-12-21T18:38:49.403Z",
+    "mode": "find",
+    "args": [
+     "tasks",
+     "page"
+    ],
+    "chars": 2875
+   }
+  ],
+  "hook_log": []
+ }
+}

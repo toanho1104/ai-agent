@@ -1,0 +1,191 @@
+{
+ "name": "S-sub-P3-2",
+ "scen": "sub",
+ "variant": "P3",
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 3,
+    "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\"; node .toolkit/find.cjs --uses spanLabel; ls node_modules/next/dist/docs/ node_modules/next/dist/docs/01-app/01-getti",
+    "sub": true
+   }
+  ],
+  "skill_calls": [
+   {
+    "i": 1,
+    "arg": "architecture",
+    "sub": true
+   }
+  ],
+  "first_src_write_idx": null,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": true,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:07:59.532Z",
+    "mode": "uses",
+    "args": [
+     "spanLabel"
+    ],
+    "chars": 404
+   }
+  ],
+  "hook_log": [
+   {
+    "at": "2026-12-21T21:07:51.100Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 4293
+   }
+  ]
+ },
+ "sub_tools": [
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "git status --short && git ls-files | grep -v '^node_modules' | head -150 && cat src/lib/timelog.ts && cat src/components/app/badges.tsx && cat package.json && grep -rniE 'estimate' src prisma drizzle tests *.ts 2>/dev/null | head -80",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\"; node .toolkit/find.cjs --uses spanLabel; ls node_modules/next/dist/docs/ node_modules/next/dist/docs/01-app/01-getting-started; grep -n -i estimate \"src/app/(app)/tasks/[id]/page.tsx\" src/components/app/*.tsx",
+   "sub": true,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "f=$(find node_modules/next/dist/docs/app -name '*use-client*' | head -1); echo $f; head -60 \"$f\"\npython3 -I - <<'E'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n')\ns=s.replace('          ",
+   "sub": true,
+   "old": ""
+  }
+ ],
+ "hook_log": [
+  {
+   "at": "2026-12-21T21:07:51.100Z",
+   "hook": "SessionStart",
+   "source": "startup",
+   "chars": 4293
+  }
+ ],
+ "find_log": [
+  {
+   "at": "2026-12-21T21:07:59.532Z",
+   "mode": "uses",
+   "args": [
+    "spanLabel"
+   ],
+   "chars": 404
+  }
+ ],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.10096420000000002,
+   "est": false,
+   "stop": "success",
+   "api": 5,
+   "tok": {
+    "inp": 10,
+    "cw": 18660,
+    "cr": 75111,
+    "out": 61
+   },
+   "first": {
+    "inp": 2,
+    "cw": 7815,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 7815,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 4363,
+     "cr": 8070,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 3130,
+     "cr": 12433,
+     "out": 17,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 1968,
+     "cr": 15563,
+     "out": 7,
+     "sub": true
+    },
+    {
+     "inp": 2,
+     "cw": 1384,
+     "cr": 23430,
+     "out": 3,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Agent",
+     "arg": "Show task estimates on project page",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "git status --short && git ls-files | grep -v '^node_modules' | head -150 && cat src/lib/timelog.ts && cat src/components/app/badges.tsx && cat package.json && grep -rniE 'estimate' src prisma drizzle tests *.ts 2>/dev/null | head -80",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "cat \"src/app/(app)/projects/[id]/page.tsx\"; node .toolkit/find.cjs --uses spanLabel; ls node_modules/next/dist/docs/ node_modules/next/dist/docs/01-app/01-getting-started; grep -n -i estimate \"src/app/(app)/tasks/[id]/page.tsx\" src/components/app/*.tsx",
+     "sub": true,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "f=$(find node_modules/next/dist/docs/app -name '*use-client*' | head -1); echo $f; head -60 \"$f\"\npython3 -I - <<'E'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns=s.replace('import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\n','import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\\nimport { spanLabel } from \"@/lib/timelog\";\\n')\ns=s.replace('          ",
+     "sub": true,
+     "old": ""
+    }
+   ],
+   "result": "The subagent added the estimate next to each task's status badge on the project detail page, so 1.5 hours shows as \"1h 30m\". I'm relaying its report and haven't checked the diff or rerun the checks myself.\n\n**Change:** only `src/app/(app)/projects/[id]/page.tsx` was edited. It reuses the existing `spanLabel` formatter, passing `estimateHours * 60` because that function takes minutes.\n\n**Behaviour to know about:**\n- A task with no estimate shows nothing.\n- An estimate of 0 shows \"0m\", since it counts as an estimate.\n- Fractions round to the nearest minute.\n\n**Checks:**\n- `npm run typecheck` pas"
+  }
+ ]
+}

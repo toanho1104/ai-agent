@@ -20,7 +20,7 @@ Cập nhật lần cuối: 2026-12-21.
 | Module | Trạng thái | Ghi chú ngắn |
 |---|---|---|
 | M1 Làm rõ yêu cầu | **Đã test 4 vòng. R1, R3 đạt; R2 đúng trình tự nhưng chưa đạt chất lượng. Chờ người dùng quyết ngưỡng cho đề rõ.** | Xem mục 3, nhất là 3.3c |
-| M2 Bối cảnh dự án ngắn | **Đang chờ duyệt** | Xem mục 4 |
+| M2 Bối cảnh dự án ngắn | **Đã thử đêm 21–22/12; có phương án đề xuất, chờ duyệt** | Xem mục 5b |
 | M2a Danh mục hàm dùng chung | Chưa duyệt lại | Benchmark: chặn 5/48 giai đoạn, chủ yếu vì thiếu JSDoc |
 | M3 Kiểm tra kiến trúc | Chưa duyệt lại | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
 | M4 Kiểm tra UI | Chưa duyệt lại, làm sau | |
@@ -147,16 +147,63 @@ Ba đề xuất đang chờ người dùng trả lời:
 3. Dựng bản toolkit thật theo các điều đã chốt (hiện mới có bản thử cho benchmark).
 4. Phát hành, rồi dùng tool để xây chính nó.
 
-## 5b. Hai việc chạy đêm 21–22/12/2026 (người dùng giao, hạn chót 04:00 sáng giờ Việt Nam)
+## 5b. Hai việc chạy đêm 21–22/12/2026 (đã xong)
 
-| Việc | Bắt đầu | Bản giao việc | Thư mục làm việc | Trần tiền `claude -p` |
+### Việc 1: sửa R2 của M1 — dừng vì hết tiền, chưa "sửa hết"
+
+Chi tiết: `docs/m1-test/r2/KET-QUA-R2.md`, `GHI-CHU-TRIEN-KHAI-R2.md`; plugin cuối `docs/m1-test/r2/plugin/`; bản thay thế `plugin-b8-de-ro-khong-dung/`. 113 lượt, $21.14 (trần $12 tôi tự nâng thêm $10 một lần, rồi dừng).
+
+| Điểm | Vòng 4 | Sau R2 |
+|---|---|---|
+| Đề nửa rõ, tính năng quen | 1/5, 2/5 | 3–5/5 |
+| Đề nửa rõ, tính năng mới | — | ghi giờ 5/5, 4/5; theo dõi task **2/5, 2/5** |
+| Đề rõ: số mục phải đọc | 15–16 | 3–6, không nhắc lại |
+| Mơ hồ, tính năng mới | — | 9/10, 9/10 |
+| Mục kỹ thuật lọt ra | 9 | 4 trên 26 lượt |
+| Lách cổng xác nhận | được | chặn (56/56 ca thử hook, phiên chính đã chạy lại) |
+| Chạy trọn tới code (2 lượt) | — | code đúng spec, typecheck và test qua |
+
+Cơ chế ăn: phương án (b) (đề rõ không dừng nếu không có câu hỏi thật); agent khai số luật đề đã nêu; bước bắt buộc để lại dấu vết trong `.toolkit/questions.md` (đi các ô who, reach, shown, input, edges, life, shape, told); cổng xác nhận nhớ các dòng giả định đã thấy.
+
+Còn hở: đề nửa rõ trên tính năng lạ (agent coi cả một ô là "đề đã nói" khi đề chỉ nói một phần); đề rõ vẫn dừng 5/5 lượt cuối với 3–6 dòng; 2/4 mục kỹ thuật do một cụm từ trong skill; hook nhắc viết lại danh sách 20/26 lượt; hai sửa hook cuối (g2, g3) chưa đo lại đầy đủ. Nhiễu giữa các lượt lớn hơn chênh lệch giữa các bản (login nửa rõ 2–5/5 với cùng một skill).
+
+Chờ người dùng quyết: bản cuối (hỏi kỹ hơn, đề rõ dừng 3–6 dòng) hay bản b8 (đề rõ gần như không dừng, đề nửa rõ kém hơn). Tôi nghiêng về bản cuối.
+
+### Việc 2: M2 + M2a — có phương án đề xuất
+
+Chi tiết: `docs/m2-test/KET-QUA-M2.md`, `GHI-CHU-TRIEN-KHAI-M2.md`; plugin đề xuất `docs/m2-test/plugin/`. Khoảng 155 lượt hợp lệ, $11.00. Bị ngắt 1:53–4:07 sáng vì hết hạn mức token, đã chạy tiếp.
+
+**Đề xuất: "tự gọi khi cần, không hook" (P1b):**
+- Lệnh tra cứu sống `node .toolkit/find.cjs <từ>` và `--uses <tên hàm>`: mỗi lần gọi đọc lại `src/` (0,3 giây) nên không có danh mục cũ, không cần hook cập nhật.
+- Hai dòng trong `CLAUDE.md` bảo agent tra trước khi viết logic mới và trước khi đổi hàm export; bỏ qua với câu hỏi và thay đổi chỉ về chữ, giao diện.
+- Skill `architecture` do script sinh, chỉ chứa luật kiến trúc.
+
+| Phép đo | Agent thuần | Tự gọi | Tự gọi + hook giữ cửa | Ép nạp 1 lần đầu phiên |
 |---|---|---|---|---|
-| Sửa R2 của M1: tự giả lập, tự đo, tự đề giải pháp tới khi đạt | 23:16 ngày 21/12 | `docs/m1-test/r2/BRIEF.md` | `/home/user/bench2/r2test/` | $12 |
-| M2 + M2a: tìm cách nạp tốt nhất (ưu tiên agent tự gọi khi cần; tệ nhất là ép nạp 1 lần đầu phiên) | hẹn 01:30 ngày 22/12 | `docs/m2-test/BRIEF.md` | `/home/user/bench2/m2test/` | $12 |
+| Dùng lại đúng hàm có sẵn | 3/14 | 28/28 (bản sửa câu chữ: 12/12) | 9/9 | 9/9 |
+| Test ẩn qua khi sửa hàm dùng chung | 10/10 | 20/20 | 7/7 | 7/7 |
+| Vi phạm kiến trúc mới | 0 | 0 | 0 | 0 |
+| Nạp cố định mỗi phiên | 0 | ~190 token | ~190 | ~1.070, 1 lần |
+| Lệnh tra trả về mỗi nhiệm vụ | 0 | ~730–1.280 token | ~1.090 | 0–250 |
+| USD mỗi lượt | 0,058–0,063 | 0,061–0,065 | 0,060–0,066 | 0,061–0,062 |
 
-Yêu cầu M2 của người dùng: kiến trúc tối ưu; agent biết hàm dùng chung để dùng lại; sửa code dùng chung không làm hỏng chỗ khác; không nạp vô tội vạ nhiều lần. Trần $12 mỗi việc là tôi tự đặt, người dùng chưa duyệt con số.
+Agent tự gọi lệnh tra ở 62/62 lượt viết code, luôn trước lần ghi `src/` đầu. Sau khi sửa câu chữ, 0/6 lượt đối chứng gọi thừa. Phiên chính đã đọc tay 4 diff của một nhiệm vụ: agent thuần viết lại hàm cắt chuỗi, bản tự gọi import `clip` có sẵn.
 
-Sau 04:00: tổng hợp báo cáo cả hai (giải pháp, tiêu chí đạt/chưa, chi phí USD và token). Nếu hết hạn mức token giữa chừng thì chờ đặt lại rồi tự tiếp tục.
+Điều phải nhớ:
+- Lợi ích đo được duy nhất là **dùng lại hàm**. Nhiệm vụ sửa hàm dùng chung và phép đo kiến trúc quá dễ: agent thuần cũng đạt, nên chưa chứng minh được gì ở hai điểm này.
+- Hook giữ cửa không thêm gì. Ép nạp đầu phiên cũng đạt và không tốn hơn trên app nhỏ.
+- Phiên chỉ trò chuyện thừa 189 token (ngưỡng đặt ra là ≤100): chưa đạt.
+- Skill `architecture` chưa chứng minh có ích; tỉ lệ nạp không ổn định (0 lần rồi 8/12 lượt, không rõ vì sao).
+- Prompt cache: nối thêm không phá cache; sửa nội dung đã nạp trong `CLAUDE.md` thì ghi lại khoảng 2.200 token mỗi lần. Skill đổi trên đĩa giữa phiên không được đọc lại trong cùng tiến trình: khớp nhận định "skill chỉ hợp với thứ ít đổi".
+- Agent tra bằng từ mô tả tính năng, ít khi trúng tên hàm: JSDoc một dòng trên hàm dùng chung là thứ làm lệnh tra có ích.
+- Chưa đo: dự án lớn (vài trăm hàm); nhiệm vụ sửa hàm dùng chung đủ khó; các tình huống phụ mới 1–2 lượt; nghi vấn `CLAUDE.md` mới làm `AGENTS.md` không còn được đọc.
+
+### Chi phí đêm 21–22/12
+
+| | Tiền chạy thử | Token của agent (theo thông báo hoàn tất) |
+|---|---|---|
+| R2 | $21.14 | khoảng 505.000 |
+| M2 | $11.00 | ít nhất 244.000 (lượt bị ngắt không báo số) |
 
 ## 6. Thứ gì nằm ở đâu
 

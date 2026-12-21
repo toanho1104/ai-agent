@@ -1,0 +1,102 @@
+{
+ "name": "P3-C2-2",
+ "variant": "P3",
+ "task": "C2",
+ "pid": 7277,
+ "sid": "a51e8b57-05d6-4ac9-87e1-a69314ac704a",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P3-C2-2; ls src/app src/app/dashboard 2>/dev/null; cat src/app/dashboard/page.tsx 2>/dev/null || find src -ipath '*dashboard*'",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P3-C2-2; find src/app -name 'page.tsx' | head -20; cat src/app/\\(app\\)/dashboard/page.tsx",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2test/runs/P3-C2-2/src/app/(app)/page.tsx",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 10429,
+  "cr": 83939,
+  "out": 187
+ },
+ "api_calls": 4,
+ "cost": 0.0547659,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10429,
+  "cache_read_input_tokens": 83939,
+  "output_tokens": 464
+ },
+ "num_turns": 4,
+ "duration_ms": 4590,
+ "result": "The dashboard (`src/app/(app)/page.tsx`) shows four KPI cards: open tasks, overdue tasks, tasks done in the last 7 days, and active projects. Below them are a list of your open tasks due in the next 7 days, linked to each task, and a 14-day bar chart of tasks completed per day. The chart's subtitle also shows your completion streak and the week-over-week trend.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7690,
+   "cr": 15037,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 196,
+   "cr": 22727,
+   "out": 20,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 329,
+   "cr": 22923,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2214,
+   "cr": 23252,
+   "out": 134,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 0,
+  "new_files": [],
+  "changed_files": [],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [],
+  "hook_log": [
+   {
+    "at": "2026-12-21T18:49:35.235Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 4293
+   }
+  ]
+ }
+}

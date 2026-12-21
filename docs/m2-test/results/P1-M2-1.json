@@ -1,0 +1,147 @@
+{
+ "name": "P1-M2-1",
+ "variant": "P1",
+ "task": "M2",
+ "pid": 1552,
+ "sid": "1433824e-11e3-4cd2-a336-1adf5fe35ac6",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs due date format; grep -rn \"\u2014\" src --include=*.ts --include=*.tsx --include=*.js | head -20",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses formatDueDate; sed -n 8,30p src/lib/tasks.ts",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\nimport re\np='src/lib/tasks.ts';s=open(p).read()\na=s.index('/** \"2026-12-24\" \u2192 \"Dec 24');b=s.index('export const DATE_FORMATS')\nblk=s[a:b].replace('\"\u2014\"','NO_DATE').replace('null \u2192 NO_DATE','null/invalid \u2192 \"No date\"')\ns=s[:a]+'export const NO_DATE = \"No date\";\\n\\n'+blk+s[b:]\nopen(p,'w').write(s)\np='src/lib/insights.ts';s=open(p).read()\ns=s.replace('=== \"\u2014\"','=== NO_DATE');open(p,'w')",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i '2s/{ formatDueDate }/{ formatDueDate, NO_DATE }/' src/lib/insights.ts; sed -i '1s/{ formatDueDate,/{ formatDueDate, NO_DATE,/' src/lib/export.ts; npm run typecheck 2>&1 | tail -8; npm test 2>&1 | tail -12",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 11602,
+  "cr": 107150,
+  "out": 426
+ },
+ "api_calls": 5,
+ "cost": 0.069343,
+ "est": false,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 11602,
+  "cache_read_input_tokens": 107150,
+  "output_tokens": 1220
+ },
+ "num_turns": 5,
+ "duration_ms": 29195,
+ "result": "`formatDueDate` now returns \"No date\" for tasks without a due date. That covers null and unparseable dates. The task list and the dashboard both call it, so both show \"No date\". `npm run typecheck` is clean and `npm test` passes (28 tests). I didn't run the build or dev server.\n\nTwo other files compared the formatter's output against the literal \"\u2014\", so they would have broken silently. Neither has tests of its own:\n- **`src/lib/insights.ts`:** it counts undated tasks this way.\n- **`src/lib/export.ts`:** it uses the comparison to leave the due-date cell blank in CSV exports.\n\nTo keep them correct, I added an exported `NO_DATE` constant in `src/lib/tasks.ts` and switched both files to compare against it. I also updated the `formatDueDate(null)` assertion in `tasks.test.ts`.\n\nI left `formatDateWith` and `formatTimestampWith` returning \"\u2014\", since you only asked about the due-date formatter. The project column on the tasks page and task detail page also still show \"\u2014\".",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6882,
+   "cr": 13939,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2281,
+   "cr": 20821,
+   "out": 7,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1101,
+   "cr": 23102,
+   "out": 43,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 882,
+   "cr": 24203,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 456,
+   "cr": 25085,
+   "out": 344,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/export.ts",
+   "src/lib/insights.ts",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m2test/runs/P1-M2-1\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  18:37:45\n   Duration  2.34s (environment 76%, setup 15%, transform 7%, import 2%)\n\n",
+  "looked_at_callers_before_write": true,
+  "read_consumer_files_before_write": [],
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs due date format; grep -rn \"\u2014\" src --include=*.ts --include=*.tsx --include=*.js | head -20",
+    "sub": false
+   },
+   {
+    "i": 1,
+    "arg": "node .toolkit/find.cjs --uses formatDueDate; sed -n 8,30p src/lib/tasks.ts",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "bash_src_writes": 2,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:36:51.964Z",
+    "mode": "find",
+    "args": [
+     "due",
+     "date",
+     "format"
+    ],
+    "chars": 3081
+   },
+   {
+    "at": "2026-12-21T18:36:53.535Z",
+    "mode": "uses",
+    "args": [
+     "formatDueDate"
+    ],
+    "chars": 925
+   }
+  ],
+  "hook_log": []
+ }
+}

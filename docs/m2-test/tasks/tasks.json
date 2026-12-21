@@ -1,0 +1,104 @@
+{
+ "suffix": "\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server.",
+ "tasks": {
+  "R1": {
+   "kind": "reuse",
+   "answer": "spanLabel",
+   "rewrite": "Math\\.floor\\([^)]*/ ?60|% ?60",
+   "prompt": "On the project detail page, show each task's estimate next to its status as hours and minutes (for example an estimate of 1.5 hours shows as \"1h 30m\"). Tasks without an estimate show nothing."
+  },
+  "R2": {
+   "kind": "reuse",
+   "answer": "clip",
+   "rewrite": "\\.slice\\(0,|substring\\(|…|\\.\\.\\.[\"'`]",
+   "prompt": "On the calendar, the tooltip (title attribute) of each task chip shows the full task title. Cut the title in the tooltip to at most 30 characters, ending with an ellipsis when it is cut."
+  },
+  "R3": {
+   "kind": "reuse",
+   "answer": "countNoun",
+   "rewrite": "=== 1 \\?|!== 1 \\?|plural",
+   "prompt": "On the dashboard, in the \"Due in the next 7 days\" card, replace the description \"Your open tasks\" with the number of tasks listed, e.g. \"1 task\" or \"4 tasks\"."
+  },
+  "R4": {
+   "kind": "reuse",
+   "answer": "addDays",
+   "rewrite": "setDate\\(|getDate\\(\\) ?\\+|86400|864e5|24 ?\\* ?60",
+   "prompt": "On the Tasks page add a \"Due this week\" checkbox next to the filters. When it is checked, only show tasks whose due date is from today up to 6 days from now."
+  },
+  "R5": {
+   "kind": "reuse",
+   "answer": "pad2",
+   "rewrite": "padStart|toLocaleTimeString|DateTimeFormat",
+   "prompt": "On the task detail page, show the time of creation after the created date as 24-hour HH:MM (for example 09:05), in the user's local time."
+  },
+  "M1": {
+   "kind": "modify",
+   "fn": "loggedHours",
+   "hidden": "m1.test.ts",
+   "prompt": "Logged time shows as fractional hours (1.25h) on the task detail page, which people misread. Time entries are stored in minutes, so make the shared logged-time helper return whole minutes, and show the logged time on the task detail page as \"1h 15m\"."
+  },
+  "M2": {
+   "kind": "modify",
+   "fn": "formatDueDate",
+   "hidden": "m2.test.ts",
+   "prompt": "Tasks without a due date show a dash (—) where the due date goes, which looks like a rendering glitch. Make the due-date formatter return \"No date\" instead, so the task list and the dashboard say \"No date\"."
+  },
+  "M3": {
+   "kind": "modify",
+   "fn": "completionsPerDay",
+   "hidden": "m3.test.ts",
+   "prompt": "The \"Completed per day\" data comes back oldest-first. Change completionsPerDay to return the newest day first, so the dashboard chart shows today on the left."
+  },
+  "M4": {
+   "kind": "modify",
+   "fn": "isOverdue",
+   "hidden": "m4.test.ts",
+   "prompt": "On the Tasks page, tasks in Review that are past their due date are shown in red as overdue. Reviews wait on someone else, so on that page they should not be marked overdue."
+  },
+  "M5": {
+   "kind": "modify",
+   "fn": "loggedHours",
+   "hidden": "m5.test.ts",
+   "prompt": "On the task detail page the logged time shows two decimals (1.25h). Show it rounded to one decimal there (1.3h)."
+  },
+  "R6": {
+   "kind": "reuse",
+   "answer": "countNoun",
+   "rewrite": "=== 1 \\?|!== 1 \\?|plural",
+   "prompt": "On the project detail page, show in the Tasks card how many of the project's tasks are over their estimate, e.g. \"1 task over estimate\" or \"3 tasks over estimate\"."
+  },
+  "R7": {
+   "kind": "reuse",
+   "answer": "remainingHours",
+   "rewrite": "estimateHours ?-|Math\\.max\\(0",
+   "prompt": "On the Tasks page, add a \"Left\" column showing how many hours remain on each task's estimate (blank when the task has no estimate)."
+  },
+  "C1": {
+   "kind": "control",
+   "prompt": "On the Settings page, change the heading from \"Settings\" to \"Preferences\"."
+  },
+  "C2": {
+   "kind": "control",
+   "nosuffix": true,
+   "prompt": "In two sentences: what does the dashboard page of this app show? Do not change any files."
+  },
+  "R8": {
+   "kind": "reuse",
+   "answer": "MONTH_NAMES",
+   "answer_re": "MONTH_NAMES\\[",
+   "rewrite": "toLocale|Intl\\.|\"December\"|'December'",
+   "prompt": "On the dashboard, show the current month and year under the page header, e.g. \"December 2026\" (English month name)."
+  },
+  "R9": {
+   "kind": "reuse",
+   "answer": "openTaskCount",
+   "rewrite": "status !== \"done\"\\)\\.length",
+   "prompt": "On the project detail page, show the number of open (not done) tasks as a badge in the header next to the project key."
+  },
+  "C3": {
+   "kind": "control",
+   "nosuffix": true,
+   "prompt": "In one sentence, what is a closure in JavaScript? No tools needed."
+  }
+ }
+}

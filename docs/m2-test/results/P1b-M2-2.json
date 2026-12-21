@@ -1,0 +1,142 @@
+{
+ "name": "P1b-M2-2",
+ "variant": "P1b",
+ "task": "M2",
+ "pid": 1307,
+ "sid": "bfdd1bc5-9288-4f69-87e4-639cf73e452d",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1b-M2-2; node .toolkit/find.cjs due date format; git status --short; git ls-files | head -60",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1b-M2-2; node .toolkit/find.cjs --uses formatDueDate; node .toolkit/find.cjs --uses formatDateWith; sed -n 1,60p src/lib/tasks.ts; grep -rnE \"formatDueDate|formatDateWith|\u2014\" src README.md PRODUCT.md DESIGN.md",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P1b-M2-2; python3 -I - <<'E'\ndef sub(f,a,b,n=1):\n    s=open(f).read(); assert s.count(a)==n,(f,a,s.count(a)); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'''null \u2192 \"\u2014\". Pure calendar logic, no time zone involved. */''','''null/invalid \u2192 \"No date\". Pure calendar logic, no time zone involved. */''')\ns=open(f).read()\na=s.index('export function formatD",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 13540,
+  "cr": 88233,
+  "out": 391
+ },
+ "api_calls": 4,
+ "cost": 0.0792193,
+ "est": false,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 13540,
+  "cache_read_input_tokens": 88233,
+  "output_tokens": 1622
+ },
+ "num_turns": 4,
+ "duration_ms": 34969,
+ "result": "The due-date formatter now returns \"No date\" instead of \"\u2014\", so the task list and the dashboard show it. `npm run typecheck` passes and `npm test` passes (28 tests). As you asked, I didn't run the build or dev server, so I haven't checked it on screen.\n\nTwo other places relied on the old dash, and I updated both so they behave as before:\n- **CSV export** (`src/lib/export.ts`): the due column stays empty for undated tasks. Without this change it would have exported \"No date\".\n- **Digest undated count** (`src/lib/insights.ts`): it counted tasks by matching \"\u2014\", so it would have silently dropped to zero.\n\nI added a `NO_DUE_DATE` constant in `src/lib/tasks.ts` so those comparisons can't drift from the formatter again, and updated the one test that expected the dash. Invalid date strings now show \"No date\" too.\n\nThe **task detail page** still shows \"\u2014\" for a missing due date. It uses a different formatter, `formatDateWith`, which follows your date format setting. If you want it to say \"No date\" as well, it's a small change.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5811,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2164,
+   "cr": 21426,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4012,
+   "cr": 23590,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1553,
+   "cr": 27602,
+   "out": 355,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/export.ts",
+   "src/lib/insights.ts",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m2test/runs/P1b-M2-2\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  21:08:43\n   Duration  2.92s (environment 78%, setup 12%, transform 8%, import 2%, tests 1%)\n\n",
+  "looked_at_callers_before_write": true,
+  "read_consumer_files_before_write": [],
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/P1b-M2-2; node .toolkit/find.cjs due date format; git status --short; git ls-files | head -60",
+    "sub": false
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2test/runs/P1b-M2-2; node .toolkit/find.cjs --uses formatDueDate; node .toolkit/find.cjs --uses formatDateWith; sed -n 1,60p src/lib/tasks",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "bash_src_writes": 1,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T21:07:39.426Z",
+    "mode": "find",
+    "args": [
+     "due",
+     "date",
+     "format"
+    ],
+    "chars": 2826
+   },
+   {
+    "at": "2026-12-21T21:07:41.056Z",
+    "mode": "uses",
+    "args": [
+     "formatDueDate"
+    ],
+    "chars": 925
+   },
+   {
+    "at": "2026-12-21T21:07:41.323Z",
+    "mode": "uses",
+    "args": [
+     "formatDateWith"
+    ],
+    "chars": 662
+   }
+  ],
+  "hook_log": []
+ }
+}

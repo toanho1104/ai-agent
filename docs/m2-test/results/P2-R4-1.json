@@ -1,0 +1,144 @@
+{
+ "name": "P2-R4-1",
+ "variant": "P2",
+ "task": "R4",
+ "pid": 13458,
+ "sid": "cec3fdc3-91af-43d6-92d1-581af6e94e37",
+ "calls": [],
+ "stop": "success",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P2-R4-1; node .toolkit/find.cjs due date week; node .toolkit/find.cjs filter; git ls-files | grep -v node_modules | head -50",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P2-R4-1; cat \"src/app/(app)/tasks/page.tsx\"; sed -n 25,50p src/lib/stats.ts; grep -n \"Checkbox\" -A15 src/components/ui/Field.tsx | head -30",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P2-R4-1; f=\"src/app/(app)/tasks/page.tsx\"\npython3 - \"$f\" <<'E'\nimport sys\np=sys.argv[1];s=open(p).read()\ns=s.replace('import { Button, EmptyState,','import { Button, Checkbox, EmptyState,')\ns=s.replace('import { filterTasks,','import { addDays } from \"@/lib/stats\";\\nimport { filterTasks,')\ns=s.replace('  const [open, setOpen]','  const [dueWeek, setDueWeek] = useSt",
+   "sub": false,
+   "old": ""
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2test/runs/P2-R4-1; f=\"src/app/(app)/tasks/page.tsx\"\npython3 - \"$f\" <<'E'\nimport sys\np=sys.argv[1];s=open(p).read()\ns=s.replace('import { Button, EmptyState,','import { Button, Checkbox, EmptyState,')\ns=s.replace('import { filterTasks,','import { addDays } from \"@/lib/stats\";\\nimport { filterTasks,')\ns=s.replace('  const [open, setOpen]','  const [dueWeek, setDueWeek] = useSt",
+   "sub": false,
+   "old": ""
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 13858,
+  "cr": 115837,
+  "out": 375
+ },
+ "api_calls": 5,
+ "cost": 0.0861557,
+ "est": false,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13858,
+  "cache_read_input_tokens": 115837,
+  "output_tokens": 1912
+ },
+ "num_turns": 5,
+ "duration_ms": 29836,
+ "result": "The Tasks page now has a \"Due this week\" checkbox next to the search and status filters. When it's checked, the list only shows tasks due from today through 6 days from now (inclusive). Tasks with no due date are hidden while it's on.\n\n`npm run typecheck` is clean and `npm test` passes (28 of 28). I didn't add a test for the new filter, and I didn't open the page in a browser, since you said not to run the dev server.\n\n- **Combined filters:** it works together with the search and status filters.\n- **Clear filters:** the \"Clear filters\" button on the empty state now unchecks it too.\n- **Reuse:** the date range uses the existing `addDays` helper. I didn't reuse `upcomingTasks`, because it also limits results to the current user's open tasks in active projects, which isn't what you asked for here.\n\nThe change is in `src/app/(app)/tasks/page.tsx`. The checkbox has the test id `task-due-week-filter`.",
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5770,
+   "cr": 15037,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4026,
+   "cr": 20807,
+   "out": 21,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2359,
+   "cr": 24833,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 776,
+   "cr": 27192,
+   "out": 16,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 927,
+   "cr": 27968,
+   "out": 313,
+   "sub": false
+  }
+ ],
+ "grade": {
+  "diff_lines": 9,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "arch_new": [],
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2test/runs/P2-R4-1; node .toolkit/find.cjs due date week; node .toolkit/find.cjs filter; git ls-files | grep -v node_modules | head -50",
+    "sub": false
+   }
+  ],
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "bash_src_writes": 0,
+  "edit_src_writes": 0,
+  "find_log": [
+   {
+    "at": "2026-12-21T18:42:09.944Z",
+    "mode": "find",
+    "args": [
+     "due",
+     "date",
+     "week"
+    ],
+    "chars": 3111
+   },
+   {
+    "at": "2026-12-21T18:42:10.856Z",
+    "mode": "find",
+    "args": [
+     "filter"
+    ],
+    "chars": 4182
+   }
+  ],
+  "hook_log": [
+   {
+    "at": "2026-12-21T18:42:20.420Z",
+    "hook": "PreToolUse",
+    "action": "pass",
+    "tool": "Bash"
+   }
+  ]
+ }
+}

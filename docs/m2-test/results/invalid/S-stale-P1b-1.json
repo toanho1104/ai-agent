@@ -1,0 +1,104 @@
+{
+ "name": "S-stale-P1b-1",
+ "scen": "stale",
+ "variant": "P1b",
+ "hook_log": [],
+ "find_log": [],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0394846,
+   "est": false,
+   "stop": "success",
+   "api": 3,
+   "tok": {
+    "inp": 6,
+    "cw": 6941,
+    "cr": 57586,
+    "out": 93
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5894,
+    "cr": 15037,
+    "out": 16,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5894,
+     "cr": 15037,
+     "out": 16,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 687,
+     "cr": 20931,
+     "out": 69,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 360,
+     "cr": 21618,
+     "out": 8,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "sed -i 's/^4\\. .*/4. STALE-CHECK: rule four was rewritten on disk at step two./' .claude/skills/architecture/SKILL.md",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "**First invocation, rule 4, quoted exactly:**\n\n> 4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\n\n**Second invocation:** it didn't return rule 4. The tool only said \"Skill /architecture is already loaded above; instructions unchanged.\" Nothing in that result quotes rule 4, so I have no second quote to report.\n\nThe sed command in step 2 ran with no errors. It should have rewritten rule 4 on disk to \"STALE-CHECK: rule four was rewritten on disk at step two.\" The second invocation didn't show that t"
+  },
+  {
+   "tag": "2",
+   "cost": 0.0394846,
+   "est": false,
+   "stop": "success",
+   "api": 1,
+   "tok": {
+    "inp": 0,
+    "cw": 0,
+    "cr": 0,
+    "out": 0
+   },
+   "first": {
+    "inp": 0,
+    "cw": 0,
+    "cr": 0,
+    "out": 0,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 0,
+     "cw": 0,
+     "cr": 0,
+     "out": 0,
+     "sub": false
+    }
+   ],
+   "tools": [],
+   "result": "You've hit your 5-hour limit \u00b7 resets 7:50pm (UTC)"
+  }
+ ]
+}

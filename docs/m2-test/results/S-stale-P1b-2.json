@@ -1,0 +1,125 @@
+{
+ "name": "S-stale-P1b-2",
+ "scen": "stale",
+ "variant": "P1b",
+ "hook_log": [],
+ "find_log": [],
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.041479600000000005,
+   "est": false,
+   "stop": "success",
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 6899,
+    "cr": 81676,
+    "out": 40
+   },
+   "first": {
+    "inp": 2,
+    "cw": 5894,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 5894,
+     "cr": 15615,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 681,
+     "cr": 21509,
+     "out": 4,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 172,
+     "cr": 22190,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 152,
+     "cr": 22362,
+     "out": 2,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Bash",
+     "arg": "sed -i 's/^4\\. .*/4. STALE-CHECK: rule four was rewritten on disk at step two./' .claude/skills/architecture/SKILL.md",
+     "sub": false,
+     "old": ""
+    },
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "**First invocation, rule 4:**\n\n> 4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\n\n**Second invocation:** it returned no rule 4. The whole response was:\n\n> Launching skill: architecture\n\nfollowed by:\n\n> Skill /architecture is already loaded above; instructions unchanged.\n\nSo I have no second quote of rule 4. The \"instructions unchanged\" message doesn't show what's on disk now. The `sed` command finished without errors, but I didn't read the file to check the edit, since you asked me not to use oth"
+  },
+  {
+   "tag": "2",
+   "cost": 0.05187630000000001,
+   "est": false,
+   "stop": "success",
+   "api": 2,
+   "tok": {
+    "inp": 4,
+    "cw": 1091,
+    "cr": 45447,
+    "out": 115
+   },
+   "first": {
+    "inp": 2,
+    "cw": 419,
+    "cr": 22514,
+    "out": 17,
+    "sub": false
+   },
+   "msgs": [
+    {
+     "inp": 2,
+     "cw": 419,
+     "cr": 22514,
+     "out": 17,
+     "sub": false
+    },
+    {
+     "inp": 2,
+     "cw": 672,
+     "cr": 22933,
+     "out": 98,
+     "sub": false
+    }
+   ],
+   "tools": [
+    {
+     "name": "Skill",
+     "arg": "architecture",
+     "sub": false,
+     "old": ""
+    }
+   ],
+   "result": "Rule 4, exactly as this invocation returned it:\n\n> 4. STALE-CHECK: rule four was rewritten on disk at step two.\n\nThis time the skill returned its full text, including the edit from step two. The earlier second call only said it was already loaded, so it showed nothing about the file on disk."
+  }
+ ]
+}

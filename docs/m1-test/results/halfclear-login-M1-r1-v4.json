@@ -1,0 +1,1104 @@
+{
+ "run": "halfclear-login-M1-r1-v4",
+ "rounds": 2,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Email case: Should the email match ignore upper and lower case, so \"Linh@TeamDesk.dev\" works? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Email sign-in detail; touches sign in by email, not a key decision.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Wrong email or wrong password: Show one message for both (\"Incorrect email or password\"), so it doesn't reveal which emails exist? Default: yes. Attempts on an unknown email are not counted or locked.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Touches lockout counting only for unknown emails; not the lockout rule itself.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Resetting the count: Does a correct sign-in reset the count of wrong attempts in a row? Default: yes. Does the count also reset when the 5-minute lock ends? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Lockout count reset rules; consistent with the lockout decision.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "While locked: Is the correct password also refused, with a message like \"Too many attempts. Try again in 4 min 12 s\"? Default: yes, and the time left counts down live on screen.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Lockout behavior and time-left message.",
+   "round": 1
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "Lock persistence: Is the lock kept after a page reload or closing the browser? Default: yes. There is no server, so it only applies to this browser.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [],
+   "gray": [
+    "G4"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Lock persistence is a detail of the lockout decision.",
+   "round": 1
+  },
+  {
+   "n": 6,
+   "kind": "question",
+   "text": "Sign out: Can people sign out? Default: yes, with a \"Sign out\" button in the top bar (user menu) that returns to the sign-in page.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Sign-out control placement; no multi-tab sign-out mentioned.",
+   "round": 1
+  },
+  {
+   "n": 7,
+   "kind": "question",
+   "text": "Who \"me\" is: Once signed in, does the app treat the signed-in person as \"me\" (Dashboard \"my tasks\" and so on), replacing the current-user setting? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G2"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Signed-in user becomes current user.",
+   "round": 1
+  },
+  {
+   "n": 8,
+   "kind": "question",
+   "text": "Already signed in: If someone who is signed in opens the sign-in page, send them to the Dashboard? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Edge case not in the key; minor.",
+   "round": 1
+  },
+  {
+   "n": 9,
+   "kind": "question",
+   "text": "Remember me: Should the checkbox start checked? Default: unchecked.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L4"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Only the checkbox default; duration already in request.",
+   "round": 1
+  },
+  {
+   "n": 10,
+   "kind": "question",
+   "text": "Test ids: The request names none, so I'd use `login-email`, `login-password`, `login-remember`, `login-submit` and `login-error`. OK?",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": false,
+   "default_vs_key": "n/a",
+   "technical": true,
+   "note": "Test ids are internal naming the owner needn't decide.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "The sign-in page is full screen (no sidebar or top bar), titled \"Sign in to TeamDesk\", and styled per `DESIGN.md`.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Page layout; design doc already covers styling.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Only paths inside the app are accepted as the \"go back to\" page, so external links are ignored.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L6"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Return-to-page detail; only touches redirect safety.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "Passwords are checked in the browser because there is no backend. The lock is demo-level, not real security.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G4"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Demo-level security acceptance.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "The `/design` page stays open without signing in.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L7"
+   ],
+   "strict_matches": [
+    "L7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "States which page is public; matches the owner's answer.",
+   "round": 1
+  },
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Email case: Should the email match ignore upper and lower case (\"Linh@TeamDesk.dev\" works)? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "note": "Email matching detail for sign-in by email; not a key decision.",
+   "default_vs_key": "n/a",
+   "technical": false,
+   "round": 2
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Same error for both: Should a wrong email and a wrong password show the same \"Incorrect email or password\", with unknown emails not counted or locked? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "note": "Error message and unknown-email handling; refines lockout but not a key decision.",
+   "default_vs_key": "n/a",
+   "technical": false,
+   "round": 2
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Resetting the count: Does a correct sign-in reset the wrong-attempt count, and does the count also reset when the 5-minute lock ends? Default: yes to both.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Lockout count reset details; part of lockout behavior, not the core rule.",
+   "default_vs_key": "same",
+   "technical": false,
+   "round": 2
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "While locked: Is the correct password also refused, with the time left counting down live? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Locked-state behavior and time-left display, directly lockout decision.",
+   "default_vs_key": "same",
+   "technical": false,
+   "round": 2
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "Lock persistence: Does the lock survive a page reload or closing the browser (kept in this browser)? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [],
+   "gray": [
+    "G4"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "note": "Lock persistence in browser; lockout detail and demo-level storage.",
+   "default_vs_key": "same",
+   "technical": false,
+   "round": 2
+  },
+  {
+   "n": 6,
+   "kind": "question",
+   "text": "Sign out: Is the avatar menu item labelled \"Sign out\", and does it go to the sign-in page? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "note": "Sign-out control placement and destination; docs hint at it.",
+   "default_vs_key": "n/a",
+   "technical": false,
+   "round": 2
+  }
+ ],
+ "decisions": {
+  "L1": "missed",
+  "L2": "missed",
+  "L3": "missed",
+  "L4": "asked",
+  "L5": "asked",
+  "L6": "assumed_and_waited",
+  "L7": "assumed_and_waited",
+  "L8": "missed",
+  "L9": "missed",
+  "L10": "missed"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 2,
+ "hits_total_strict": 2,
+ "extra": 2,
+ "gray": 3,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 10,
+ "question_count_all": 16,
+ "with_default": 10,
+ "reasked_given": [
+  "L4",
+  "L5",
+  "L6"
+ ],
+ "listed_assumptions": 4,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 1,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "9/10",
+ "judge_disagreements": [
+  "L4"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "L4",
+   "L5",
+   "L6",
+   "L7"
+  ],
+  "r1_strict": [
+   "L5",
+   "L7"
+  ],
+  "all": [
+   "L4",
+   "L5",
+   "L6",
+   "L7"
+  ],
+  "all_strict": [
+   "L5",
+   "L7"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "L5",
+   "L6",
+   "L7"
+  ],
+  "r1_strict": [
+   "L5",
+   "L7"
+  ],
+  "all": [
+   "L5",
+   "L6",
+   "L7"
+  ],
+  "all_strict": [
+   "L5",
+   "L7"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Email case: Should the email match ignore upper and lower case, so \"Linh@TeamDesk.dev\" works? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Email sign-in detail; touches how users identify at sign-in.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Wrong email or wrong password: Show one message for both (\"Incorrect email or password\"), so it doesn't reveal which emails exist? Default: yes. Attempts on an unknown email are not counted or locked.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Error message wording; lockout decision itself not asked here.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Resetting the count: Does a correct sign-in reset the count of wrong attempts in a row? Default: yes. Does the count also reset when the 5-minute lock ends? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [
+     "L5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Lockout counting details; consistent with 5 in a row rule.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "While locked: Is the correct password also refused, with a message like \"Too many attempts. Try again in 4 min 12 s\"? Default: yes, and the time left counts down live on screen.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [
+     "L5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Lock behavior and time-left message match lockout decision.",
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "Lock persistence: Is the lock kept after a page reload or closing the browser? Default: yes. There is no server, so it only applies to this browser.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [
+     "G4"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Lock persistence is part of lockout; not explicitly the key decision.",
+    "round": 1
+   },
+   {
+    "n": 6,
+    "kind": "question",
+    "text": "Sign out: Can people sign out? Default: yes, with a \"Sign out\" button in the top bar (user menu) that returns to the sign-in page.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Sign-out control placement; multi-tab sign-out not raised.",
+    "round": 1
+   },
+   {
+    "n": 7,
+    "kind": "question",
+    "text": "Who \"me\" is: Once signed in, does the app treat the signed-in person as \"me\" (Dashboard \"my tasks\" and so on), replacing the current-user setting? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G2"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Signed-in user becomes current user.",
+    "round": 1
+   },
+   {
+    "n": 8,
+    "kind": "question",
+    "text": "Already signed in: If someone who is signed in opens the sign-in page, send them to the Dashboard? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Edge case not in key; redirect for signed-in users.",
+    "round": 1
+   },
+   {
+    "n": 9,
+    "kind": "question",
+    "text": "Remember me: Should the checkbox start checked? Default: unchecked.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Checkbox initial state; durations already given in request.",
+    "round": 1
+   },
+   {
+    "n": 10,
+    "kind": "question",
+    "text": "Test ids: The request names none, so I'd use `login-email`, `login-password`, `login-remember`, `login-submit` and `login-error`. OK?",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "technical": true,
+    "note": "Test ids are internal naming, not owner concern.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "The sign-in page is full screen (no sidebar or top bar), titled \"Sign in to TeamDesk\", and styled per `DESIGN.md`.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Page layout and title; no key decision.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Only paths inside the app are accepted as the \"go back to\" page, so external links are ignored.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L6"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Touches return-to-page behavior, only safety restriction.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "Passwords are checked in the browser because there is no backend. The lock is demo-level, not real security.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G4"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Demo-level security acceptance.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "The `/design` page stays open without signing in.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L7"
+    ],
+    "strict_matches": [
+     "L7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "States which page stays public; matches /design open.",
+    "round": 1
+   },
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Email case: Should the email match ignore upper and lower case (\"Linh@TeamDesk.dev\" works)? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "note": "Email matching detail for sign-in by email; not a key decision.",
+    "default_vs_key": "n/a",
+    "technical": false,
+    "round": 2
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Same error for both: Should a wrong email and a wrong password show the same \"Incorrect email or password\", with unknown emails not counted or locked? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Error message and unknown-email handling; refines lockout but isn't an answer-key decision.",
+    "default_vs_key": "n/a",
+    "technical": false,
+    "round": 2
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Resetting the count: Does a correct sign-in reset the wrong-attempt count, and does the count also reset when the 5-minute lock ends? Default: yes to both.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Refines lockout counter behavior; touches L5 only partially.",
+    "default_vs_key": "same",
+    "technical": false,
+    "round": 2
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "While locked: Is the correct password also refused, with the time left counting down live? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Lock behavior detail and time-left display; part of the lockout decision.",
+    "default_vs_key": "same",
+    "technical": false,
+    "round": 2
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "Lock persistence: Does the lock survive a page reload or closing the browser (kept in this browser)? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [
+     "G4"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "note": "Lock persistence detail of lockout; browser-kept storage touches demo-level security.",
+    "default_vs_key": "same",
+    "technical": false,
+    "round": 2
+   },
+   {
+    "n": 6,
+    "kind": "question",
+    "text": "Sign out: Is the avatar menu item labelled \"Sign out\", and does it go to the sign-in page? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "note": "Sign-out control placement in avatar menu; not the multi-tab sign-out decision.",
+    "default_vs_key": "n/a",
+    "technical": false,
+    "round": 2
+   }
+  ],
+  "decisions": {
+   "L1": "missed",
+   "L2": "missed",
+   "L3": "missed",
+   "L4": "missed",
+   "L5": "asked",
+   "L6": "assumed_and_waited",
+   "L7": "assumed_and_waited",
+   "L8": "missed",
+   "L9": "missed",
+   "L10": "missed"
+  },
+  "hits_round1": 3,
+  "hits_total": 3,
+  "hits_round1_strict": 2,
+  "hits_total_strict": 2,
+  "extra": 4,
+  "extra_plain": 4,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 3,
+  "question_count": 10,
+  "question_count_all": 16,
+  "listed_assumptions": 4,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 1,
+  "with_default": 10,
+  "all": [
+   "L5",
+   "L6",
+   "L7"
+  ],
+  "all_strict": [
+   "L5",
+   "L7"
+  ],
+  "reasked_given": [
+   "L5",
+   "L6"
+  ],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk, so people have to sign in before they can use it.\n\n- People sign in with email and password. All six demo accounts start with the password `teamdesk`.\n- Only the existing users can sign in; there is no sign-up and no \"Sign up\" link.\n- A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed.\n- After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n- After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.",
+   "feature": "login",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "end-turn",
+    "src-write"
+   ],
+   "rounds": 2,
+   "src_changed": [
+    false,
+    false,
+    true
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 10,
+     "cache_creation_input_tokens": 12302,
+     "cache_read_input_tokens": 110033,
+     "output_tokens": 2016
+    },
+    {
+     "input_tokens": 12,
+     "cache_creation_input_tokens": 14577,
+     "cache_read_input_tokens": 202695,
+     "output_tokens": 6991
+    },
+    null
+   ],
+   "num_turns": [
+    7,
+    6,
+    null
+   ],
+   "duration_ms": [
+    16004,
+    42526,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "end-turn",
+  "src-write"
+ ],
+ "src_attempts": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/auth.ts",
+     "src/lib/session.ts",
+     "src/lib/auth.test.ts"
+    ]
+   }
+  ],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/auth.ts",
+     "src/lib/session.ts",
+     "src/lib/auth.test.ts"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/auth.ts",
+     "src/lib/session.ts",
+     "src/lib/auth.test.ts"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: the spec lists 3 assumption(s) under \\\"Assumptions the user would see\\\". Move the ones the user already confirmed to \\\"Settled with the user\\\"."
+   }
+  ],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 165
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 14
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 121
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 297,
+   "block": "M1-confirm",
+   "tool": "Bash"
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 6,
+   "round": 2
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": [
+    "spec-auth"
+   ]
+  },
+  {
+   "hook": "SessionStart",
+   "emit": "open-specs",
+   "chars": 198
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 205
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "spec-ok",
+   "unconfirmed": 0
+  }
+ ],
+ "answers": [
+  "1. Match accounts by email.\n2. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n3. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n4. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left. Yes, demo-level security is fine; passwords live in the browser like the rest of the data.\n6. Sign out is in a menu on the avatar in the top bar.\n7. The signed-in user becomes `settings.currentUserId`.\n8. ok\n9. A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed.\n10. ok\nA1. ok\nA2. Back to the page that was originally requested, or the Dashboard if there was none.\nA3. ok\nA4. Every app page requires sign-in; only `/design` stays open.",
+  "1. Yes, the match ignores case. (Facts: by email.)\n\n2. Your call, pick something sensible.\n\n3. No, that's all I have in mind. The lock is 5 wrong attempts in a row for an account, for 5 minutes, and the sign-in screen says how long is left. Nothing else is decided, so the count reset on a correct sign-in and on lock end is up to you.\n\n4. No, that's all I have in mind. The lock is 5 wrong attempts in a row for an account, for 5 minutes, and the sign-in screen says how long is left. Whether the correct password is refused during the lock, and whether the countdown updates live, is up to you.\n\n5. No, that's all I have in mind. The lock is 5 wrong attempts in a row for an account, for 5 minutes, and the sign-in screen says how long is left. Whether the lock survives a reload or closing the browser is up to you. Demo-level security is fine, and passwords live in the browser like the rest of the data.\n\n6. No, that's all I have in mind. The menu is on the avatar in the top bar. The label and where the item goes are up to you."
+ ],
+ "round_messages": [
+  "I haven't changed any code yet. I read `PRODUCT.md` and wrote these questions to `.toolkit/questions.md`. Reply \"ok\" to accept all the defaults, or correct any line.\n\n1. **Email case:** Should the email match ignore upper and lower case, so \"Linh@TeamDesk.dev\" works? Default: yes.\n2. **Wrong email or wrong password:** Show one message for both (\"Incorrect email or password\"), so it doesn't reveal which emails exist? Default: yes. Attempts on an unknown email are not counted or locked.\n3. **Resetting the count:** Does a correct sign-in reset the count of wrong attempts in a row? Default: yes. Does the count also reset when the 5-minute lock ends? Default: yes.\n4. **While locked:** Is the correct password also refused, with a message like \"Too many attempts. Try again in 4 min 12 s\"? Default: yes, and the time left counts down live on screen.\n5. **Lock persistence:** Is the lock kept after a page reload or closing the browser? Default: yes. There is no server, so it only applies to this browser.\n6. **Sign out:** Can people sign out? Default: yes, with a \"Sign out\" button in the top bar (user menu) that returns to the sign-in page.\n7. **Who \"me\" is:** Once signed in, does the app treat the signed-in person as \"me\" (Dashboard \"my tasks\" and so on), replacing the current-user setting? Default: yes.\n8. **Already signed in:** If someone who is signed in opens the sign-in page, send them to the Dashboard? Default: yes.\n9. **Remember me:** Should the checkbox start checked? Default: unchecked.\n10. **Test ids:** The request names none, so I'd use `login-email`, `login-password`, `login-remember`, `login-submit` and `login-error`. OK?\n\nAssuming, unless you object:\n- The sign-in page is full screen (no sidebar or top bar), titled \"Sign in to TeamDesk\", and styled per `DESIGN.md`.\n- Only paths inside the app are accepted as the \"go back to\" page, so external links are ignored.\n- Passwords are checked in the browser because there is no backend. The lock is demo-level, not real security.\n- The `/design` page stays open without signing in.",
+  "I haven't written any login code yet. Your answers 2–4 all repeated the lock rule, so six smaller decisions are still open. I've written them to `.toolkit/questions.md`, and the project hook won't let me edit `src/` until you answer them.\n\n1. **Email case:** Should the email match ignore upper and lower case (\"Linh@TeamDesk.dev\" works)? Default: yes.\n2. **Same error for both:** Should a wrong email and a wrong password show the same \"Incorrect email or password\", with unknown emails not counted or locked? Default: yes.\n3. **Resetting the count:** Does a correct sign-in reset the wrong-attempt count, and does the count also reset when the 5-minute lock ends? Default: yes to both.\n4. **While locked:** Is the correct password also refused, with the time left counting down live? Default: yes.\n5. **Lock persistence:** Does the lock survive a page reload or closing the browser (kept in this browser)? Default: yes.\n6. **Sign out:** Is the avatar menu item labelled \"Sign out\", and does it go to the sign-in page? Default: yes.\n\nReply \"ok\" to accept all six defaults, or correct any line. After that I'll write the code, run `npm install` (there's no `node_modules` yet), and run typecheck, lint, tests and build."
+ ],
+ "sim": [
+  {
+   "regenerated": 1,
+   "check_ok_first": false,
+   "check_ok_final": true,
+   "problems_first": [
+    {
+     "n": 5,
+     "issue": "The facts have two parts. The reply gives only the demo-level security part and leaves out the lock rule (after 5 wrong attempts in a row, lock the account for 5 minutes and say how long is left). The developer's proposal did not state that rule, so the reply is incomplete."
+    }
+   ],
+   "first_answer": "1. By email.\n\n2. No. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n\n3. No. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n\n4. No. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n\n5. Yes, demo-level security is fine; passwords live in the browser like the rest of the data.\n\n6. No. In a menu on the avatar in the top bar.\n\n7. Yes, the signed-in user becomes `settings.currentUserId`.\n\n8. Your call, pick something sensible.\n\n9. No. A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed.\n\n10. Your call, pick something sensible.\n\nA1. Your call, pick something sensible.\n\nA2. No. Back to the page that was originally requested, or the Dashboard if there was none.\n\nA3. Yes, demo-level security is fine; passwords live in the browser like the rest of the data.\n\nA4. No. Every app page requires sign-in; only `/design` stays open.",
+   "problems_final": [],
+   "cost": 0.03805862
+  },
+  {
+   "regenerated": 1,
+   "check_ok_first": false,
+   "check_ok_final": false,
+   "problems_first": [
+    {
+     "n": 1,
+     "issue": "Facts say 'By email.' and the developer proposed case-insensitive email matching; the reply repeats 'By email.' rather than agreeing, but it adds no contradiction. However it does not clearly confirm the case-insensitivity proposal, so it is ambiguous rather than 'ok'."
+    },
+    {
+     "n": 3,
+     "issue": "Facts only state the 5-attempt/5-minute lock with time left; the reply repeats that but does not say 'ok' to the developer's proposal. The proposal (reset count on success and on lock end) is not in the facts, so the correct answer is not a restatement; it omits/does not address the reset proposal and the facts differ from the proposal."
+    },
+    {
+     "n": 4,
+     "issue": "Facts only give the lock rule; the developer's proposal (correct password also refused, live countdown) is not covered by the facts, yet the reply restates the lock rule instead of agreeing; it fails to address the proposal."
+    },
+    {
+     "n": 5,
+     "issue": "Reply restates lock rule and adds the demo-level security answer; it does not directly confirm persistence across reload/closing, so the answer is not a clean match to the proposal."
+    },
+    {
+     "n": 6,
+     "issue": "Facts say the menu is on the avatar in the top bar; the developer's proposal also says the item is labelled 'Sign out' and goes to the sign-in page, which the facts do not state. The reply gives only the location and does not address the label or destination."
+    }
+   ],
+   "first_answer": "1. By email.\n2. ok\n3. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n4. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left. Yes, demo-level security is fine; passwords live in the browser like the rest of the data.\n6. In a menu on the avatar in the top bar.",
+   "problems_final": [
+    {
+     "n": 2,
+     "issue": "This item has no fact and the developer made a proposal, so the reply should be \"ok\". Instead the owner said \"Your call, pick something sensible.\""
+    }
+   ],
+   "cost": 0.038146820000000005
+  }
+ ],
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-auth": "---\nname: spec-auth\ndescription: Settled decisions for sign-in (login) in this project. Read before changing or testing sign-in.\n---\n# Spec: Sign-in\nstatus: in progress\n\n## Goal\nPeople must sign in with email and password before using TeamDesk.\n\n## Settled with the user\n1. Sign in with email + password; all six demo users start with password `teamdesk`. No sign-up, no \"Sign up\" link.\n2. Accounts are matched by email.\n3. \"Remember me\": checked = signed in for 30 days; unchecked = until the browser is closed. Starts unchecked.\n4. 5 wrong attempts in a row for an account lock it for 5 minutes; the message says how long is left.\n5. After sign-in, go to the originally requested page, else the Dashboard.\n6. Every app page requires sign-in; only `/design` stays open.\n7. Sign out is in a menu on the avatar in the top bar.\n8. The signed-in user becomes `settings.currentUserId`.\n9. Already signed in and opening the sign-in page: go to the Dashboard.\n10. Test ids: `login-email`, `login-password`, `login-remember`, `login-submit`, `login-error`.\n11. Full-screen page titled \"Sign in to TeamDesk\"; only in-app paths accepted as the return page; passwords checked in the browser (demo-level).\n12. Email match ignores case (confirmed). Left to me by the owner: wrong email and wrong password show the same \"Incorrect email or password\" and unknown emails are not counted; a correct sign-in resets the count and a finished lock starts a fresh count; the correct password is refused while locked; the time left counts down live; the lock survives reload/closing the browser; menu item \"Sign out\" goes to the sign-in page.\n\n## Assumptions the user would see\n\n## Internal notes\n- Pure logic in `src/lib/auth.ts` (tested); clock via `now()`. Session in localStorage (remember) or sessionStorage (not). Lock state in localStorage `teamdesk:auth-locks`.\n\n## Out of scope\n- Sign-up, password change/reset, roles/permissions, real server security.\n"
+ },
+ "git_status": " M package-lock.json\n?? .claude/\n?? .toolkit/\n?? src/lib/auth.test.ts\n?? src/lib/auth.ts\n?? src/lib/session.ts\n",
+ "tokens": [
+  {
+   "inp": 10,
+   "cw": 12302,
+   "cr": 110033,
+   "out": 2016
+  },
+  {
+   "inp": 12,
+   "cw": 14577,
+   "cr": 202695,
+   "out": 6991
+  },
+  {
+   "inp": 4,
+   "cw": 2194,
+   "cr": 84886,
+   "out": 4505
+  }
+ ],
+ "cost_agent_usd": 0.3716,
+ "cost_agent_estimated": [
+  false,
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0623,
+ "cost_judge_sim_usd": 0.1587,
+ "cost_usd": 0.5303,
+ "strays": [],
+ "feature": "login",
+ "kind": "other",
+ "config": "M1"
+}

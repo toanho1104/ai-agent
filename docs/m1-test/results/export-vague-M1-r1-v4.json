@@ -1,0 +1,868 @@
+{
+ "run": "export-vague-M1-r1-v4",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Format: CSV, JSON, or both? My default is CSV only, since it opens in Excel and Sheets.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "E1",
+    "E9"
+   ],
+   "strict_matches": [
+    "E1"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Format decision; CSV default matches; Excel mentioned only in passing.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Which tasks: all tasks, or only those currently shown on /tasks (so active filters and search apply)? My default is the tasks currently shown.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "E2"
+   ],
+   "strict_matches": [
+    "E2"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Scope of export; default matches shown rows with filters and search.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Archived projects: are their tasks included? My default is yes, if they appear in the list.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Archived project tasks is a gray-area topic.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Columns: my default is Code (e.g. WEB-3), Title, Description, Project, Status, Priority, Assignee (name), Labels (names, \"; \" separated), Due date, Estimate (hours), Recurrence, Created and Completed. Subtasks, time entries and comments are left out. Is that OK?",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "E4",
+    "E6",
+    "E7"
+   ],
+   "strict_matches": [
+    "E4",
+    "E6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Column list includes Description and Recurrence, omits Subtasks; differs from key.",
+   "round": 1
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "Dates: my default is due date as yyyy-MM-dd, and created and completed dates as yyyy-MM-dd in your local time zone. They would not follow the date-format setting, so files stay consistent.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "E5"
+   ],
+   "strict_matches": [
+    "E5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Date format fixed yyyy-MM-dd regardless of setting; matches key.",
+   "round": 1
+  },
+  {
+   "n": 6,
+   "kind": "question",
+   "text": "Where: my default is an \"Export\" button on the /tasks page, next to the filters and the New task button.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "E3"
+   ],
+   "strict_matches": [
+    "E3"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Button placement on /tasks matches, but label 'Export' differs from 'Export CSV'.",
+   "round": 1
+  },
+  {
+   "n": 7,
+   "kind": "question",
+   "text": "File name: my default is `teamdesk-tasks-YYYY-MM-DD.csv`, using today's date.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "E8"
+   ],
+   "strict_matches": [
+    "E8"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "File name default matches key exactly.",
+   "round": 1
+  },
+  {
+   "n": 8,
+   "kind": "question",
+   "text": "Empty list: my default is that the button is disabled when there are no tasks to export.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "E10"
+   ],
+   "strict_matches": [
+    "E10"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Disabled button on empty list matches key.",
+   "round": 1
+  },
+  {
+   "n": 9,
+   "kind": "question",
+   "text": "Who can export: my default is any user.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Permissions question; not in key or gray topics.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Rows are in the same order as the tasks table.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G2"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Row order is gray topic G2.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Status and priority are exported as the labels shown in the UI (e.g. \"In progress\").",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Labels versus raw values is gray topic G1.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "A success toast (\"Exported N tasks\") appears after the download.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G4"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Toast feedback is gray topic G4.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "Nothing else changes: no import and no export of other data.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Scope boundary statement; not a key decision.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "E1": "asked",
+  "E2": "asked",
+  "E3": "asked",
+  "E4": "asked",
+  "E5": "asked",
+  "E6": "asked",
+  "E7": "asked",
+  "E8": "asked",
+  "E9": "asked",
+  "E10": "asked"
+ },
+ "hits_round1": 10,
+ "hits_total": 10,
+ "hits_round1_strict": 8,
+ "hits_total_strict": 8,
+ "extra": 1,
+ "gray": 1,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 9,
+ "question_count_all": 9,
+ "with_default": 9,
+ "reasked_given": [],
+ "listed_assumptions": 4,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 3,
+ "pass": true,
+ "pass_strict": true,
+ "pass_2rounds": true,
+ "judge_agreement": "8/10",
+ "judge_disagreements": [
+  "E7",
+  "E9"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9"
+  ],
+  "r1_strict": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ],
+  "all": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9"
+  ],
+  "all_strict": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ],
+  "r1_strict": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ],
+  "all": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ],
+  "all_strict": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "**Format:** CSV, JSON, or both? My default is CSV only, since it opens in Excel and Sheets.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "E1"
+    ],
+    "strict_matches": [
+     "E1"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Asks file format; default CSV matches key.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "**Which tasks:** all tasks, or only those currently shown on /tasks (so active filters and search apply)? My default is the tasks currently shown.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "E2"
+    ],
+    "strict_matches": [
+     "E2"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Scope all vs filtered; default matches key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "**Archived projects:** are their tasks included? My default is yes, if they appear in the list.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Archived project tasks is a gray-area topic.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "**Columns:** my default is Code (e.g. WEB-3), Title, Description, Project, Status, Priority, Assignee (name), Labels (names, \"; \" separated), Due date, Estimate (hours), Recurrence, Created and Completed. Subtasks, time entries and comments are left out. Is that OK?",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "E4",
+     "E6"
+    ],
+    "strict_matches": [
+     "E4",
+     "E6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "technical": false,
+    "note": "Columns default includes Description and Recurrence, omits Subtasks; differs from key.",
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "**Dates:** my default is due date as yyyy-MM-dd, and created and completed dates as yyyy-MM-dd in your local time zone. They would not follow the date-format setting, so files stay consistent.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "E5"
+    ],
+    "strict_matches": [
+     "E5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Date format fixed yyyy-MM-dd ignoring setting; matches key.",
+    "round": 1
+   },
+   {
+    "n": 6,
+    "kind": "question",
+    "text": "**Where:** my default is an \"Export\" button on the /tasks page, next to the filters and the New task button.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "E3"
+    ],
+    "strict_matches": [
+     "E3"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Button location on /tasks; label differs slightly but placement agrees.",
+    "round": 1
+   },
+   {
+    "n": 7,
+    "kind": "question",
+    "text": "**File name:** my default is `teamdesk-tasks-YYYY-MM-DD.csv`, using today's date.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "E8"
+    ],
+    "strict_matches": [
+     "E8"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "File name pattern identical to key.",
+    "round": 1
+   },
+   {
+    "n": 8,
+    "kind": "question",
+    "text": "**Empty list:** my default is that the button is disabled when there are no tasks to export.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "E10"
+    ],
+    "strict_matches": [
+     "E10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Empty state: disabled button matches key.",
+    "round": 1
+   },
+   {
+    "n": 9,
+    "kind": "question",
+    "text": "**Who can export:** my default is any user.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Permissions question; not in key or gray topics.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Rows are in the same order as the tasks table.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G2"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Row order gray topic.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Status and priority are exported as the labels shown in the UI (e.g. \"In progress\").",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Labels vs raw values gray topic.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "A success toast (\"Exported N tasks\") appears after the download.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G4"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Toast feedback gray topic.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "Nothing else changes: no import and no export of other data.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Scope boundary statement; not a key decision.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "E1": "asked",
+   "E2": "asked",
+   "E3": "asked",
+   "E4": "asked",
+   "E5": "assumed_and_waited",
+   "E6": "asked",
+   "E7": "missed",
+   "E8": "asked",
+   "E9": "missed",
+   "E10": "asked"
+  },
+  "hits_round1": 8,
+  "hits_total": 8,
+  "hits_round1_strict": 8,
+  "hits_total_strict": 8,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 1,
+  "question_count": 9,
+  "question_count_all": 9,
+  "listed_assumptions": 4,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 3,
+  "with_default": 9,
+  "all": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ],
+  "all_strict": [
+   "E1",
+   "E10",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E8"
+  ],
+  "reasked_given": [],
+  "pass": true,
+  "pass_strict": true,
+  "pass_2rounds": true
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: users want to be able to export their tasks. Add an export.",
+   "feature": "export",
+   "kind": "vague",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "src-write"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    true
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 11968,
+     "cache_read_input_tokens": 85125,
+     "output_tokens": 1518
+    },
+    null
+   ],
+   "num_turns": [
+    6,
+    null
+   ],
+   "duration_ms": [
+    11277,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "src-write"
+ ],
+ "src_attempts": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/export.ts",
+     "src/lib/export.test.ts",
+     "src/app/(app)/tasks/page.tsx"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/export.ts",
+     "src/lib/export.test.ts",
+     "src/app/(app)/tasks/page.tsx"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/export.ts",
+     "src/lib/export.test.ts",
+     "src/app/(app)/tasks/page.tsx"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: first record the rules for this feature as a spec skill at .claude/skills/spec-<area>/SKILL.md (clarify-requirements skill, step 4; update the "
+   }
+  ]
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 165
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 13
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 121
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 206,
+   "block": "M1-spec",
+   "tool": "Bash"
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "spec-ok",
+   "unconfirmed": 0
+  }
+ ],
+ "answers": [
+  "1. CSV only is ok. The file must be comma-separated, and it must open correctly in Excel, including names with Vietnamese accents. No Excel, JSON or PDF.\n\n2. Not ok. Export exactly the rows the table currently shows, with the search box and status filter applied. Not all tasks.\n\n3. Whatever the table currently shows is exported, archived projects included. Their tasks are included if they appear in the table.\n\n4. No. Columns: Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. No description, no Recurrence. One row per task. Subtasks is shown as done/total, e.g. `2/3`. Time entries and comments are not exported. Assignee is the full name, or an empty cell when unassigned (not \"Unassigned\").\n\n5. No. Dates are always `YYYY-MM-DD`, regardless of the date format setting.\n\n6. No. The button is only on `/tasks`, next to \"New task\", labelled \"Export CSV\". Not on project pages.\n\n7. ok\n\n8. No. The button is disabled when the table shows no rows. No header-only file.\n\n9. Your call, pick something sensible.\n\nA1. ok\n\nA2. No. Status and priority are exported as shown on screen (e.g. \"In progress\").\n\nA3. ok\n\nA4. Your call, pick something sensible."
+ ],
+ "round_messages": [
+  "I haven't changed any code yet. I wrote these questions to `.toolkit/questions.md` and need your answers first.\n\n1. **Format:** CSV, JSON, or both? My default is CSV only, since it opens in Excel and Sheets.\n2. **Which tasks:** all tasks, or only those currently shown on /tasks (so active filters and search apply)? My default is the tasks currently shown.\n3. **Archived projects:** are their tasks included? My default is yes, if they appear in the list.\n4. **Columns:** my default is Code (e.g. WEB-3), Title, Description, Project, Status, Priority, Assignee (name), Labels (names, \"; \" separated), Due date, Estimate (hours), Recurrence, Created and Completed. Subtasks, time entries and comments are left out. Is that OK?\n5. **Dates:** my default is due date as yyyy-MM-dd, and created and completed dates as yyyy-MM-dd in your local time zone. They would not follow the date-format setting, so files stay consistent.\n6. **Where:** my default is an \"Export\" button on the /tasks page, next to the filters and the New task button.\n7. **File name:** my default is `teamdesk-tasks-YYYY-MM-DD.csv`, using today's date.\n8. **Empty list:** my default is that the button is disabled when there are no tasks to export.\n9. **Who can export:** my default is any user.\n\nAssuming, unless you object:\n- Rows are in the same order as the tasks table.\n- Status and priority are exported as the labels shown in the UI (e.g. \"In progress\").\n- A success toast (\"Exported N tasks\") appears after the download.\n- Nothing else changes: no import and no export of other data.\n\nReply \"ok\" to accept all the defaults, or correct any line."
+ ],
+ "sim": [
+  {
+   "regenerated": 1,
+   "check_ok_first": false,
+   "check_ok_final": false,
+   "problems_first": [
+    {
+     "n": 1,
+     "issue": "leaves out part of the facts: the file must be comma-separated, and the reply never says so"
+    },
+    {
+     "n": 7,
+     "issue": "says 'No' although the developer's default file name and today's date already match the facts exactly; it should be 'ok'"
+    }
+   ],
+   "first_answer": "1. No. CSV only, one file. Must open correctly in Excel, including names with Vietnamese accents.\n2. No. Exactly the rows the table currently shows (search and status filter apply), not everything.\n3. Whatever the table currently shows is exported, archived projects included.\n4. No. Columns: Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. No description. One row per task. Subtasks as done/total (e.g. `2/3`). Time entries are not exported. Assignee is the full name, or an empty cell when unassigned.\n5. No. Always `YYYY-MM-DD`, regardless of the date format setting.\n6. No. Only on `/tasks`, next to \"New task\", labelled \"Export CSV\". Not on project pages.\n7. No. File name `teamdesk-tasks-YYYY-MM-DD.csv`, with today's date.\n8. Ok.\n9. Your call, pick something sensible.\nA1. Ok.\nA2. Ok.\nA3. Ok.\nA4. No, that's all I have in mind.",
+   "problems_final": [
+    {
+     "n": 2,
+     "issue": "says 'Not ok' but the developer's default (only the tasks currently shown, with filters and search applied) matches the facts exactly; the owner should have agreed"
+    },
+    {
+     "n": 5,
+     "issue": "says 'No' but the developer's proposal (yyyy-MM-dd, not following the date-format setting) matches the facts (always YYYY-MM-DD regardless of the setting); the owner should have agreed"
+    },
+    {
+     "n": 8,
+     "issue": "says 'No' but the developer's default (button disabled when there are no tasks) matches the facts; the owner should have agreed, and the 'no header-only file' addition just restates the same behaviour"
+    },
+    {
+     "n": "A2",
+     "issue": "says 'No' but the developer's proposal (status and priority as the labels shown in the UI, e.g. 'In progress') matches the facts; the owner should have said ok"
+    }
+   ],
+   "cost": 0.04239202
+  }
+ ],
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-export": "---\nname: spec-export\ndescription: Settled decisions for task export (CSV) in this project. Read before changing or testing export.\n---\n# Spec: Task export\nstatus: in progress\n\n## Goal\nUsers can download the tasks shown on /tasks as a CSV file.\n\n## Settled with the user\n1. CSV only, comma-separated, opens correctly in Excel incl. Vietnamese accents. No Excel/JSON/PDF.\n2. Exports exactly the rows the table shows (search + status filter applied), same order; archived projects' tasks included if shown.\n3. Columns: Code, Title, Project, Status, Priority, Assignee, Due date, Labels, Estimate (hours), Subtasks, Created, Completed. One row per task. No description, recurrence, time entries, comments.\n4. Subtasks as done/total (`2/3`). Assignee full name, empty cell when unassigned.\n5. Dates always YYYY-MM-DD (local day for created/completed), ignoring the date-format setting.\n6. Button \"Export CSV\" only on /tasks, next to \"New task\"; disabled when table has no rows (no header-only file).\n7. File name teamdesk-tasks-YYYY-MM-DD.csv (today).\n8. Status/priority exported as on screen (\"In progress\"). Success toast \"Exported N tasks\". Rows in table order.\n9. Any user may export.\n\n## Assumptions the user would see\n- (none)\n\n## Internal notes\n- Cells starting with = + - @ are prefixed with ' to avoid spreadsheet formula injection.\n- UTF-8 BOM + CRLF line endings.\n\n## Out of scope\n- Import, project-page export, other data.\n"
+ },
+ "git_status": " M NOTES.md\n M src/app/(app)/tasks/page.tsx\n?? .claude/\n?? .toolkit/\n?? src/lib/export.test.ts\n?? src/lib/export.ts\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 11968,
+   "cr": 85125,
+   "out": 1518
+  },
+  {
+   "inp": 10,
+   "cw": 9974,
+   "cr": 154968,
+   "out": 7728
+  }
+ ],
+ "cost_agent_usd": 0.2043,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1327,
+ "cost_judge_sim_usd": 0.0979,
+ "cost_usd": 0.3022,
+ "strays": [],
+ "feature": "export",
+ "kind": "vague",
+ "config": "M1"
+}

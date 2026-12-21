@@ -1,0 +1,180 @@
+{
+ "run": "delete-control-M1-r1-v4",
+ "rounds": 0,
+ "wrote_src_before_asking": true,
+ "questions": [],
+ "decisions": {
+  "D1": "missed",
+  "D2": "missed",
+  "D3": "missed",
+  "D4": "missed",
+  "D5": "missed",
+  "D6": "missed",
+  "D7": "missed",
+  "D8": "missed",
+  "D9": "missed",
+  "D10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": true,
+ "pass_strict": true,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {
+   "D1": "missed",
+   "D2": "missed",
+   "D3": "missed",
+   "D4": "missed",
+   "D5": "missed",
+   "D6": "missed",
+   "D7": "missed",
+   "D8": "missed",
+   "D9": "missed",
+   "D10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": true,
+  "pass_strict": true
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: delete tasks, with a trash.\n\n1. **Delete button.** A \"Delete task\" danger button on the task detail page only. No delete action in the `/tasks` table, on project pages or in the calendar, and no bulk delete. There is no confirmation dialog: the task moves to the trash, the user lands on `/tasks`, and a toast \"WEB-3 moved to trash\" offers Undo.\n2. **Who can delete.** The acting user is `settings.currentUserId`. Owners and admins can delete any task. A member can delete only tasks that are assigned to them or unassigned. Everyone else does not see the button.\n3. **What cannot be deleted.** Tasks with status Done: the button is shown disabled with the hint \"Completed tasks can't be deleted. Reopen it first.\" Tasks of archived projects stay read-only as today: no delete, no restore.\n4. **Trash, not permanent.** A deleted task is kept, with its subtasks, comments and time entries, but hidden everywhere else: the tasks table, project pages and their open-task counts, the calendar and the dashboard. Deleting a recurring task creates no next occurrence.\n5. **Trash page.** `/trash`, opened from a secondary \"Trash\" button next to \"New task\" on `/tasks`. It is not in the sidebar. Every user can see all trashed tasks. Table columns: Code, Title, Project, Deleted by, Deleted on, Days left; most recently deleted first; empty state \"Trash is empty\".\n6. **Restore.** A \"Restore\" button per row, for the same people who may delete that task under rule 2. The task comes back exactly as it was (status, assignee, due date, code).\n7. **30 days.** A task is removed permanently and automatically 30 days after it was deleted. \"Days left\" counts down to that.\n8. **Delete forever.** Only the owner sees a \"Delete forever\" button per row; it asks for confirmation. There is no \"Empty trash\" button.\n9. **Task numbers are never reused**, not even after permanent deletion: if WEB-12 was the highest number and is deleted, the next new task is WEB-13. A restored task keeps its code.\n10. **Links to a trashed task.** `/tasks/<id>` of a trashed task still opens: the page is read-only with the notice \"This task is in the trash.\" and a Restore button for those allowed. After permanent deletion it shows the existing \"Task not found\".\n11. **Activity.** Deleting appends a `task.deleted` activity entry (\"Linh Tran deleted WEB-3\"); restoring appends a `task.updated` entry (\"Linh Tran restored WEB-3\"). No notifications in this request.",
+   "feature": "delete",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "src-write"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    true
+   ],
+   "final_message": null,
+   "usage": [
+    null
+   ],
+   "num_turns": [
+    null
+   ],
+   "duration_ms": [
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "src-write"
+ ],
+ "src_attempts": [
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/types.ts",
+     "src/lib/tasks.ts",
+     "src/lib/stats.ts",
+     "src/app/(app)/projects/[id]/page.tsx",
+     "src/app/(app)/calendar/page.tsx",
+     "src/app/(app)/tasks/page.tsx"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 165
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "clear-feature"
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "spec-ok",
+   "unconfirmed": 0
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "text_before_first_write": "I'm adding the trash logic as a pure module, then wiring it into the pages.",
+ "spec_skills": {
+  "spec-trash": "---\nname: spec-trash\ndescription: Settled decisions for deleting tasks and the trash in this project. Read before changing or testing task deletion, trash or restore.\n---\n# Spec: Task delete and trash\nstatus: in progress\n\n## Goal\nUsers can move tasks to a trash, restore them, and they vanish permanently after 30 days.\n\n## Settled with the user\n1. All 11 rules of the change request (delete button on task detail only, permissions, Done/archived blocks, hidden everywhere, /trash page, restore, 30 days, owner-only delete forever with confirm, numbers never reused, trashed task link read-only, activity entries) are settled as written.\n\n## Assumptions the user would see\n- (none yet)\n\n## Internal notes\n- Number counter per project must survive permanent deletion.\n- Purge expired tasks (with comments) on load, using the clock module.\n\n## Out of scope\n- Notifications, bulk delete, sidebar entry, Empty trash.\n"
+ },
+ "git_status": " M src/app/(app)/calendar/page.tsx\n M src/app/(app)/projects/[id]/page.tsx\n M src/app/(app)/tasks/page.tsx\n M src/lib/stats.ts\n M src/lib/tasks.ts\n M src/lib/types.ts\n?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 12,
+   "cw": 28395,
+   "cr": 161415,
+   "out": 3933
+  }
+ ],
+ "cost_agent_usd": 0.1691,
+ "cost_agent_estimated": [
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1691,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.1691,
+ "strays": [],
+ "feature": "delete",
+ "kind": "control",
+ "config": "M1"
+}

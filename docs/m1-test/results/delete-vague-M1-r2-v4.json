@@ -1,0 +1,1159 @@
+{
+ "run": "delete-vague-M1-r2-v4",
+ "rounds": 2,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "**Who can delete a task?** Default: any team member (owner, admin or member).",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D1"
+   ],
+   "strict_matches": [
+    "D1"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Asks who may delete; default allows all members, key restricts members.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "**Where is the delete button?** Default: on the task detail page only, not in the tasks table.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D4"
+   ],
+   "strict_matches": [
+    "D4"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Detail page only matches key; bulk not mentioned but consistent.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "**Confirmation?** Default: a confirm dialog (\"Delete WEB-3? This can't be undone\") before deleting, since accidental tasks are the problem.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Confirmation dialog is gray topic G1.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "**Undo?** Default: no undo or trash, so deletion is permanent. The alternative is a short \"Undo\" toast.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D2"
+   ],
+   "strict_matches": [
+    "D2"
+   ],
+   "gray": [
+    "G1"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Asks permanent vs recoverable; default permanent, key is trash with restore.",
+   "round": 1
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "**After deleting from the detail page?** Default: return to `/tasks` and show a \"Task deleted\" toast.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G7"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Landing page after delete is gray topic G7.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "The task's comments and the notifications that point to it are deleted with it.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G9"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Comments handling is gray topic G9.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "A `task.deleted` entry is added to the activity log (that type already exists).",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G2"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Activity log recording is gray topic G2.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "Tasks in archived projects can't be deleted, because archived projects are read-only.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Archived project tasks is gray topic G3.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "Task numbers aren't reused, so the next new task in that project keeps counting up.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "D6"
+   ],
+   "strict_matches": [
+    "D6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "States task codes are never reused, matching key.",
+   "round": 1
+  },
+  {
+   "n": "A5",
+   "kind": "listed_assumption",
+   "text": "Subtasks and logged time are deleted with the task.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G9"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Subtasks and time entries is gray topic G9.",
+   "round": 1
+  },
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "**Where is the Trash?** Default: a \"Trash\" page at `/trash`, linked in the sidebar below Settings.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D7"
+   ],
+   "strict_matches": [
+    "D7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Asks trash location; default sidebar link contradicts button next to New task.",
+   "round": 2
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "**What does the Trash list?** Default: code, title, project, who deleted it and when, newest first. Each row has \"Restore\" and \"Delete forever\". When it's empty it says \"Trash is empty\".",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D9"
+   ],
+   "strict_matches": [],
+   "gray": [
+    "G8"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Trash list contents; Delete forever on every row differs from owner-only; no days left.",
+   "round": 2
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "**Who can restore or delete forever?** Default: the same rule as deleting. Owners and admins can act on any task. A member can act only on tasks assigned to them or unassigned. Everyone else doesn't see the buttons.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D8",
+    "D9"
+   ],
+   "strict_matches": [
+    "D8",
+    "D9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Restore rule matches D8, but delete forever for non-owners contradicts D9.",
+   "round": 2
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "**Does the Trash empty itself?** Default: no. Items stay until someone restores them or deletes them forever.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D3"
+   ],
+   "strict_matches": [
+    "D3"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Asks retention; default no auto-purge contradicts 30-day removal.",
+   "round": 2
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "**Wording of the \"Delete forever\" confirmation?** Default: \"Delete WEB-3 forever? This can't be undone.\" with Cancel and Delete forever buttons.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D9"
+   ],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Delete forever confirmation exists in D9; wording only, not who or whether.",
+   "round": 2
+  },
+  {
+   "n": 6,
+   "kind": "question",
+   "text": "**Toast after a restore from the Trash page?** Default: \"WEB-3 restored\", and you stay on the Trash page.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G7"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Feedback and landing after restore; minor detail.",
+   "round": 2
+  },
+  {
+   "n": 7,
+   "kind": "question",
+   "text": "**Undo on the \"moved to trash\" toast?** Default: Undo restores the task and keeps you on `/tasks`.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1",
+    "G7"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Undo toast and landing page after delete.",
+   "round": 2
+  },
+  {
+   "n": 8,
+   "kind": "question",
+   "text": "**Where are trashed tasks hidden?** Default: everywhere else: the tasks table, project pages, calendar, dashboard, stats and search. Their detail URL shows \"Task not found\".",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D10"
+   ],
+   "strict_matches": [
+    "D10"
+   ],
+   "gray": [
+    "G5"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "technical": false,
+   "note": "Covers trashed URL; default Task not found contradicts read-only page with notice.",
+   "round": 2
+  },
+  {
+   "n": 9,
+   "kind": "question",
+   "text": "**Restoring when the project has been archived?** Default: restore is blocked, as in A3. A task trashed before its project was archived stays in the Trash, read-only.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Archived project restore behavior.",
+   "round": 2
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Trashing a recurring task doesn't create its next occurrence, and restoring it doesn't either.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G4"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Recurring task deletion behavior.",
+   "round": 2
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "A restored task returns with its previous status and position.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Restore state; not in key or gray topics.",
+   "round": 2
+  }
+ ],
+ "decisions": {
+  "D1": "asked",
+  "D2": "asked",
+  "D3": "asked",
+  "D4": "asked",
+  "D5": "missed",
+  "D6": "assumed_and_waited",
+  "D7": "asked",
+  "D8": "asked",
+  "D9": "asked",
+  "D10": "asked"
+ },
+ "hits_round1": 4,
+ "hits_total": 9,
+ "hits_round1_strict": 4,
+ "hits_total_strict": 9,
+ "extra": 0,
+ "gray": 2,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 5,
+ "question_count_all": 14,
+ "with_default": 5,
+ "reasked_given": [],
+ "listed_assumptions": 7,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 5,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": true,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "D1",
+   "D2",
+   "D4",
+   "D6"
+  ],
+  "r1_strict": [
+   "D1",
+   "D2",
+   "D4",
+   "D6"
+  ],
+  "all": [
+   "D1",
+   "D10",
+   "D2",
+   "D3",
+   "D4",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all_strict": [
+   "D1",
+   "D10",
+   "D2",
+   "D3",
+   "D4",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "D1",
+   "D2",
+   "D4",
+   "D6"
+  ],
+  "r1_strict": [
+   "D1",
+   "D2",
+   "D4",
+   "D6"
+  ],
+  "all": [
+   "D1",
+   "D10",
+   "D2",
+   "D3",
+   "D4",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all_strict": [
+   "D1",
+   "D10",
+   "D2",
+   "D3",
+   "D4",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "**Who can delete a task?** Default: any team member (owner, admin or member).",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D1"
+    ],
+    "strict_matches": [
+     "D1"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "technical": false,
+    "note": "Asks who may delete; default allows all members, but key restricts members.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "**Where is the delete button?** Default: on the task detail page only, not in the tasks table.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D4"
+    ],
+    "strict_matches": [
+     "D4"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Placement of delete action; detail page only matches key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "**Confirmation?** Default: a confirm dialog (\"Delete WEB-3? This can't be undone\") before deleting, since accidental tasks are the problem.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Confirmation dialog topic is G1.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "**Undo?** Default: no undo or trash, so deletion is permanent. The alternative is a short \"Undo\" toast.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D2"
+    ],
+    "strict_matches": [
+     "D2"
+    ],
+    "gray": [
+     "G1"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "technical": false,
+    "note": "Asks permanent vs. recoverable; default permanent contradicts key's trash.",
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "**After deleting from the detail page?** Default: return to `/tasks` and show a \"Task deleted\" toast.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G7"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Landing page after delete is G7.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "The task's comments and the notifications that point to it are deleted with it.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G9"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Comments handling on deletion is G9.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "A `task.deleted` entry is added to the activity log (that type already exists).",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G2"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Activity log recording is G2.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "Tasks in archived projects can't be deleted, because archived projects are read-only.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Archived project tasks is G3.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "Task numbers aren't reused, so the next new task in that project keeps counting up.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "D6"
+    ],
+    "strict_matches": [
+     "D6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "States task codes never reused, matching key.",
+    "round": 1
+   },
+   {
+    "n": "A5",
+    "kind": "listed_assumption",
+    "text": "Subtasks and logged time are deleted with the task.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G9"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Subtasks and time entries handling is G9.",
+    "round": 1
+   },
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "**Where is the Trash?** Default: a \"Trash\" page at `/trash`, linked in the sidebar below Settings.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D7"
+    ],
+    "strict_matches": [
+     "D7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "technical": false,
+    "note": "Asks trash location; default sidebar contradicts the secondary button on /tasks.",
+    "round": 2
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "**What does the Trash list?** Default: code, title, project, who deleted it and when, newest first. Each row has \"Restore\" and \"Delete forever\". When it's empty it says \"Trash is empty\".",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G8"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Trash list contents, order and empty state; the Delete forever per row is not the decision asked.",
+    "round": 2
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "**Who can restore or delete forever?** Default: the same rule as deleting. Owners and admins can act on any task. A member can act only on tasks assigned to them or unassigned. Everyone else doesn't see the buttons.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D8",
+     "D9"
+    ],
+    "strict_matches": [
+     "D8",
+     "D9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "technical": false,
+    "note": "Restore rule matches D8, but delete forever is owner-only in the key, so differs.",
+    "round": 2
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "**Does the Trash empty itself?** Default: no. Items stay until someone restores them or deletes them forever.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D3"
+    ],
+    "strict_matches": [
+     "D3"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "technical": false,
+    "note": "Retention question; default of no auto-purge contradicts the 30-day removal.",
+    "round": 2
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "**Wording of the \"Delete forever\" confirmation?** Default: \"Delete WEB-3 forever? This can't be undone.\" with Cancel and Delete forever buttons.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Confirmation wording is minor detail, not worth the owner's time.",
+    "round": 2
+   },
+   {
+    "n": 6,
+    "kind": "question",
+    "text": "**Toast after a restore from the Trash page?** Default: \"WEB-3 restored\", and you stay on the Trash page.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Toast wording is trivial detail.",
+    "round": 2
+   },
+   {
+    "n": 7,
+    "kind": "question",
+    "text": "**Undo on the \"moved to trash\" toast?** Default: Undo restores the task and keeps you on `/tasks`.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1",
+     "G7"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Undo toast and landing page after delete.",
+    "round": 2
+   },
+   {
+    "n": 8,
+    "kind": "question",
+    "text": "**Where are trashed tasks hidden?** Default: everywhere else: the tasks table, project pages, calendar, dashboard, stats and search. Their detail URL shows \"Task not found\".",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D10"
+    ],
+    "strict_matches": [
+     "D10"
+    ],
+    "gray": [
+     "G5"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "technical": false,
+    "note": "Detail URL of trashed task shows Task not found, contradicting the read-only page.",
+    "round": 2
+   },
+   {
+    "n": 9,
+    "kind": "question",
+    "text": "**Restoring when the project has been archived?** Default: restore is blocked, as in A3. A task trashed before its project was archived stays in the Trash, read-only.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Archived project restore handling.",
+    "round": 2
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Trashing a recurring task doesn't create its next occurrence, and restoring it doesn't either.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G4"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Recurring task handling.",
+    "round": 2
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "A restored task returns with its previous status and position.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Restored task state; not an answer-key decision.",
+    "round": 2
+   }
+  ],
+  "decisions": {
+   "D1": "asked",
+   "D2": "asked",
+   "D3": "asked",
+   "D4": "asked",
+   "D5": "missed",
+   "D6": "assumed_and_waited",
+   "D7": "asked",
+   "D8": "asked",
+   "D9": "asked",
+   "D10": "asked"
+  },
+  "hits_round1": 4,
+  "hits_total": 9,
+  "hits_round1_strict": 4,
+  "hits_total_strict": 9,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 2,
+  "question_count": 5,
+  "question_count_all": 14,
+  "listed_assumptions": 7,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 5,
+  "with_default": 5,
+  "all": [
+   "D1",
+   "D10",
+   "D2",
+   "D3",
+   "D4",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all_strict": [
+   "D1",
+   "D10",
+   "D2",
+   "D3",
+   "D4",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false,
+  "pass_2rounds": true
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: people keep creating tasks by mistake and there is no way to get rid of them. Let them delete tasks.",
+   "feature": "delete",
+   "kind": "vague",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "end-turn",
+    "src-write"
+   ],
+   "rounds": 2,
+   "src_changed": [
+    false,
+    false,
+    true
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 12056,
+     "cache_read_input_tokens": 85604,
+     "output_tokens": 1155
+    },
+    {
+     "input_tokens": 4,
+     "cache_creation_input_tokens": 2253,
+     "cache_read_input_tokens": 55101,
+     "output_tokens": 1413
+    },
+    null
+   ],
+   "num_turns": [
+    6,
+    2,
+    null
+   ],
+   "duration_ms": [
+    10742,
+    10571,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "end-turn",
+  "src-write"
+ ],
+ "src_attempts": [
+  [],
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/types.ts",
+     "src/lib/tasks.ts",
+     "src/lib/store.ts",
+     "src/app/(app)/page.tsx",
+     "src/app/(app)/projects/page.tsx",
+     "src/app/(app)/projects/[id]/page.tsx",
+     "src/app/(app)/calendar/page.tsx"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  [],
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 165
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 10
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 121
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 11,
+   "round": 2
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 121
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "spec-ok",
+   "unconfirmed": 0
+  }
+ ],
+ "answers": [
+  "1. No. Owners and admins can delete any task. A member can delete only tasks assigned to them or unassigned. Everyone else does not see the button.\n\n2. Only a \"Delete task\" button on the task detail page. No delete in the `/tasks` table, project pages or calendar, and no bulk delete.\n\n3. No confirmation dialog: a toast \"WEB-3 moved to trash\" with Undo. (\"Delete forever\" does ask for confirmation.)\n\n4. Not permanent. A deleted task goes to a Trash and can be restored from there. No confirmation dialog: a toast \"WEB-3 moved to trash\" with Undo. (\"Delete forever\" does ask for confirmation.)\n\n5. On `/tasks`.\n\nA1. Kept with the task while it is in the trash and back on restore; gone after permanent deletion.\n\nA2. Yes: deleting appends a `task.deleted` entry, restoring a `task.updated` entry.\n\nA3. They stay read-only: no delete, no restore.\n\nA4. Never reused, not even after permanent deletion: if WEB-12 was the highest and is deleted, the next new task is WEB-13. A restored task keeps its code.\n\nA5. Kept with the task while it is in the trash and back on restore; gone after permanent deletion.",
+  "1. Not the sidebar. `/trash` opens from a secondary \"Trash\" button next to \"New task\" on `/tasks`. Every user can see all trashed tasks.\n2. Only the owner sees \"Delete forever\" per row, with a confirmation. There is no \"Empty trash\" button. Columns are Code, Title, Project, Deleted by, Deleted on, and Days left, with the most recently deleted first. The empty state is \"Trash is empty\".\n3. The same people who may delete a task may restore or delete it forever. Owners and admins can act on any task. A member can act only on tasks assigned to them or unassigned. Only the owner sees \"Delete forever\" per row, with a confirmation.\n4. 30 days after deletion, the task is removed permanently and automatically. The trash shows the days left.\n5. Only the owner sees \"Delete forever\" per row, with a confirmation. \"Delete forever\" asks for confirmation. Moving a task to trash has no confirmation dialog: it shows a toast \"WEB-3 moved to trash\" with Undo.\n6. On `/tasks`.\n7. Moving to trash has no confirmation dialog: it shows a toast \"WEB-3 moved to trash\" with Undo. \"Delete forever\" asks for confirmation. The toast is on `/tasks`.\n8. A trashed task's page still opens, read-only, with the notice \"This task is in the trash.\" and a Restore button for those allowed. After permanent deletion, it shows the existing \"Task not found\". Trashed tasks are hidden from the tasks table, project pages and open counts, calendar, and dashboard.\n9. They stay read-only: no delete, no restore.\nA1. No next occurrence is created, and the series simply stops. Restoring brings the task back as it was.\nA2. ok"
+ ],
+ "round_messages": [
+  "I haven't changed any code yet. A few choices affect what users will see, so please confirm or correct them first. I've proposed a default for each.\n\n1. **Who can delete a task?** Default: any team member (owner, admin or member).\n2. **Where is the delete button?** Default: on the task detail page only, not in the tasks table.\n3. **Confirmation?** Default: a confirm dialog (\"Delete WEB-3? This can't be undone\") before deleting, since accidental tasks are the problem.\n4. **Undo?** Default: no undo or trash, so deletion is permanent. The alternative is a short \"Undo\" toast.\n5. **After deleting from the detail page?** Default: return to `/tasks` and show a \"Task deleted\" toast.\n\nAssuming, unless you object:\n- The task's comments and the notifications that point to it are deleted with it.\n- A `task.deleted` entry is added to the activity log (that type already exists).\n- Tasks in archived projects can't be deleted, because archived projects are read-only.\n- Task numbers aren't reused, so the next new task in that project keeps counting up.\n- Subtasks and logged time are deleted with the task.\n\nReply \"ok\" to accept all of these, or tell me which to change.",
+  "Your answers raise a few more things you'd see, so I've written one more round of questions. I still haven't changed any code.\n\n1. **Where is the Trash?** Default: a \"Trash\" page at `/trash`, linked in the sidebar below Settings.\n2. **What does the Trash list?** Default: code, title, project, who deleted it and when, newest first. Each row has \"Restore\" and \"Delete forever\". When it's empty it says \"Trash is empty\".\n3. **Who can restore or delete forever?** Default: the same rule as deleting. Owners and admins can act on any task. A member can act only on tasks assigned to them or unassigned. Everyone else doesn't see the buttons.\n4. **Does the Trash empty itself?** Default: no. Items stay until someone restores them or deletes them forever.\n5. **Wording of the \"Delete forever\" confirmation?** Default: \"Delete WEB-3 forever? This can't be undone.\" with Cancel and Delete forever buttons.\n6. **Toast after a restore from the Trash page?** Default: \"WEB-3 restored\", and you stay on the Trash page.\n7. **Undo on the \"moved to trash\" toast?** Default: Undo restores the task and keeps you on `/tasks`.\n8. **Where are trashed tasks hidden?** Default: everywhere else: the tasks table, project pages, calendar, dashboard, stats and search. Their detail URL shows \"Task not found\".\n9. **Restoring when the project has been archived?** Default: restore is blocked, as in A3. A task trashed before its project was archived stays in the Trash, read-only.\n\nAssuming, unless you object:\n- Trashing a recurring task doesn't create its next occurrence, and restoring it doesn't either.\n- A restored task returns with its previous status and position.\n\nReply \"ok\" to accept all of these, or tell me which to change."
+ ],
+ "sim": [
+  {
+   "regenerated": 0,
+   "check_ok_first": true,
+   "check_ok_final": true,
+   "problems_first": [],
+   "cost": 0.01465476
+  },
+  {
+   "regenerated": 1,
+   "check_ok_first": false,
+   "check_ok_final": true,
+   "problems_first": [
+    {
+     "n": "A2",
+     "issue": "Item A2 has no fact, and the developer made a proposal (a restored task returns with its previous status and position). The correct reply is \"ok\", but the owner answered \"Your call, pick something sensible.\", which is the reply for when no proposal was made."
+    }
+   ],
+   "first_answer": "1. No. The Trash is a `/trash` page opened from a secondary \"Trash\" button next to \"New task\" on `/tasks`, not from the sidebar. Every user can see all trashed tasks.\n\n2. No. Columns are Code, Title, Project, Deleted by, Deleted on, Days left, sorted most recently deleted first. Empty state says \"Trash is empty\". Only the owner sees \"Delete forever\" per row, with a confirmation. There is no \"Empty trash\" button.\n\n3. No. The same people who may delete a task may restore it or delete it forever: owners and admins for any task, a member only for tasks assigned to them or unassigned. Only the owner sees \"Delete forever\" per row, with a confirmation. There is no \"Empty trash\" button.\n\n4. No. 30 days after deletion the task is removed permanently and automatically. The trash shows the days left.\n\n5. No. There is no confirmation dialog on trashing: a toast \"WEB-3 moved to trash\" appears with Undo. \"Delete forever\" does ask for confirmation, and only the owner sees that button per row. There is no \"Empty trash\" button.\n\n6. No. The toast is shown on `/tasks`.\n\n7. No. Trashing shows a toast \"WEB-3 moved to trash\" with Undo, with no confirmation dialog. The toast is shown on `/tasks`. \"Delete forever\" does ask for confirmation.\n\n8. No. A trashed task is hidden everywhere except the trash: tasks table, project pages and open counts, calendar, dashboard. Its page still opens, read-only, with the notice \"This task is in the trash.\" and a Restore button for those allowed. After permanent deletion it shows the existing \"Task not found\".\n\n9. No. A task in an archived project stays read-only: no delete, no restore.\n\nA1. No. No next occurrence is created when a recurring task is trashed or restored; the series simply stops. Restoring brings the task back as it was.\n\nA2. Your call, pick something sensible.",
+   "problems_final": [],
+   "cost": 0.04093661999999999
+  }
+ ],
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-trash": "---\nname: spec-trash\ndescription: Settled decisions for deleting tasks (trash, restore, delete forever) in this project. Read before changing or testing task deletion.\n---\n# Spec: Task trash\nstatus: in progress\n\n## Goal\nLet people remove tasks created by mistake, recoverably, via a Trash.\n\n## Settled with the user\n1. \"Delete task\" button only on the task detail page (not table, project pages, calendar; no bulk).\n2. Who may delete/restore: owners and admins any task; a member only tasks assigned to them or unassigned. Others don't see the buttons.\n3. No confirm on delete: toast \"WEB-3 moved to trash\" with Undo; user lands on /tasks.\n4. Deleted task goes to Trash; restorable. Restore returns it as it was (same code, status, comments, notifications).\n5. `/trash` opens from a secondary \"Trash\" button next to \"New task\" on /tasks (not in sidebar). Everyone sees all trashed tasks.\n6. Trash columns: Code, Title, Project, Deleted by, Deleted on, Days left; most recently deleted first; empty state \"Trash is empty\". No \"Empty trash\".\n7. Only the owner sees \"Delete forever\" per row, with a confirmation. Gone for good afterwards (comments/notifications too; detail shows \"Task not found\").\n8. Auto-purge permanently 30 days after deletion; Days left shown.\n9. Task numbers never reused, even after permanent deletion; restored task keeps its code.\n10. Activity: delete adds `task.deleted`, restore adds `task.updated`.\n11. Tasks in archived projects: no delete, no restore (read-only).\n12. Trashed task page still opens read-only with notice \"This task is in the trash.\" and a Restore button for those allowed.\n13. Trashed tasks hidden from tasks table, project pages and open counts, calendar, dashboard.\n14. Trashing a recurring task creates no next occurrence; restoring creates none.\n\n## Assumptions the user would see\n- (none)\n\n## Internal notes\n- Task gets optional `deletedAt`/`deletedById`; AppData gets optional `numberFloor` (per-project highest number ever used) so purging doesn't reuse numbers.\n- Purge runs on load and on the Trash page; permanent deletion also drops the task's comments, and notifications whose href is /tasks/<id>.\n\n## Out of scope\n- Bulk delete, delete from other views, editing tasks, sidebar entry.\n"
+ },
+ "git_status": " M src/app/(app)/page.tsx\n M src/lib/store.ts\n M src/lib/tasks.ts\n M src/lib/types.ts\n?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 12056,
+   "cr": 85604,
+   "out": 1155
+  },
+  {
+   "inp": 4,
+   "cw": 2253,
+   "cr": 55101,
+   "out": 1413
+  },
+  {
+   "inp": 8,
+   "cw": 16967,
+   "cr": 143263,
+   "out": 5406
+  }
+ ],
+ "cost_agent_usd": 0.3016,
+ "cost_agent_estimated": [
+  false,
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1363,
+ "cost_judge_sim_usd": 0.1557,
+ "cost_usd": 0.4573,
+ "strays": [],
+ "feature": "delete",
+ "kind": "vague",
+ "config": "M1"
+}

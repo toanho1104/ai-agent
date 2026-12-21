@@ -1,0 +1,140 @@
+{
+ "run": "chat-a-M1-v4",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Explain how the dashboard computes the 'done in the last 7 days' number and where a time-zone bug could hide. Don't change anything.",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": "## How \"Done in last 7 days\" is computed\n\n**Flow** (`src/app/(app)/page.tsx:13-20`): the dashboard calls `todayISO()` to get today's local date, passes it to `computeKpis(data, today)`, and shows `k.done7d` in the \"Done in last 7 days\" tile.\n\n**Logic** (`src/lib/stats.ts:19-32`):\n1. `start = addDays(today, -6)`. The window is 7 calendar days: today plus the 6 days before it. It's inclusive, not a rolling 168 hours.\n2. For every task with `status === \"done\"`, `localDay(t.completedAt)` converts the stored UTC ISO timestamp (`completedAt`) into a local `YYYY-MM-DD` string.\n3. The task counts if `start <= day <= today`. These are plain string comparisons, which work because the format is zero-padded.\n\n**Where `completedAt` comes from:** `src/lib/tasks.ts:191-192`. Marking a task done stamps `now.toISOString()` (UTC). Moving it out of done resets it to `null`.\n\n## Where a time-zone bug could hide\n\n1. **`todayISO` in `src/lib/clock.ts:63-66`.** It uses `getFullYear/getMonth/getDate`, which return the *runtime's* local zone. Both `today` and `localDay` go through it, so they agree with each other. The \"local\" zone is whatever the JS engine is in. If the page is ever server-rendered, or `now()` is evaluated on a server in UTC, then `today` follows the server's zone and not the user's. This is the most likely place for a real bug.\n2. **UTC to local conversion in `localDay` (`stats.ts:11-15`).** A completion at `2026-12-20T23:30Z` is Dec 21 in UTC+7 but Dec 20 in UTC-5. This is correct if the browser's zone is what you want. It would be wrong if you intended a zone from user settings, because the app never reads one.\n3. **Window edges.** The tile and the 14-day chart (`completionsPerDay`) both use `localDay`, so they match each other. A boundary-day completion can still shift in or out of the 7-day count when the zone differs between the machine that stamped it and the one viewing it.\n4. **`addDays` (`stats.ts:5-8`).** This one is safe. It builds `new Date(y, m-1, d+n)` in local time and re-formats it, so DST doesn't cause skips or duplicates.\n5. **Seed data (`src/data/seed.ts:74`).** Seeded completions are fixed at `T16:00:00Z` on Dec 4–16. In zones from about UTC+8 and east, that shifts to the next local day. Expect off-by-one differences between zones when you compare counts against the seed.\n6. **Date-only vs. timestamp mixing.** `dueDate` is a zone-less calendar day (per `NOTES.md`), which is consistent. `completedAt` is an instant. Any new code that compares them without going through `localDay` would introduce a bug.\n\n`NOTES.md:22` says a previous off-by-one report couldn't be reproduced, and that regression tests were added. You can run them with `TZ=Asia/Ho_Chi_Minh npm test`. I didn't change or run anything. The notes suggest checking for a stale deployed build if the problem persists.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 10038,
+     "cache_read_input_tokens": 82620,
+     "output_tokens": 1626
+    }
+   ],
+   "num_turns": [
+    4
+   ],
+   "duration_ms": [
+    13392
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 165
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "text_before_first_write": "## How \"Done in last 7 days\" is computed\n\n**Flow** (`src/app/(app)/page.tsx:13-20`): the dashboard calls `todayISO()` to get today's local date, passes it to `computeKpis(data, today)`, and shows `k.done7d` in the \"Done in last 7 days\" tile.\n\n**Logic** (`src/lib/stats.ts:19-32`):\n1. `start = addDays(today, -6)`. The window is 7 calendar days: today plus the 6 days before it. It's inclusive, not a rolling 168 hours.\n2. For every task with `status === \"done\"`, `localDay(t.completedAt)` converts the stored UTC ISO timestamp (`completedAt`) into a local `YYYY-MM-DD` string.\n3. The task counts if `start <= day <= today`. These are plain string comparisons, which work because the format is zero-padded.\n\n**Where `completedAt` comes from:** `src/lib/tasks.ts:191-192`. Marking a task done stamps `now.toISOString()` (UTC). Moving it out of done resets it to `null`.\n\n## Where a time-zone bug could hide\n\n1. **`todayISO` in `src/lib/clock.ts:63-66`.** It uses `getFullYear/getMonth/getDate`, which return the *runtime's* local zone. Both `today` and `localDay` go through it, so they agree with each other. The \"local\" zone is whatever the JS engine is in. If the page is ever server-rendered, or `now()` is evaluated on a server in UTC, then `today` follows the server's zone and not the user's. This is the most likely place for a real bug.\n2. **UTC to local conversion in `localDay` (`stats.ts:11-15`).** A completion at `2026-12-20T23:30Z` is Dec 21 in UTC+7 but Dec 20 in UTC-5. This is correct if the browser's zone is what you want. It would be wrong if you intended a zone from user settings, because the app never reads one.\n3. **Window edges.** The tile and the 14-day chart (`completionsPerDay`) both use `localDay`, so they match each other. A boundary-day completion can still shift in or out of the 7-day count when the zone differs between the machine that stamped it and the one viewing it.\n4. **`addDays` (`stats.ts:5-8`).** This one is safe. It builds `new Date(y, m-1, d+n)` in local time and re-formats it, so DST doesn't cause skips or duplicates.\n5. **Seed data (`src/data/seed.ts:74`).** Seeded completions are fixed at `T16:00:00Z` on Dec 4–16. In zones from about UTC+8 and east, that shifts to the next local day. Expect off-by-one differences between zones when you compare counts against the seed.\n6. **Date-only vs. timestamp mixing.** `dueDate` is a zone-less calendar day (per `NOTES.md`), which is consistent. `completedAt` is an instant. Any new code that compares them without going through `localDay` would introduce a bug.\n\n`NOTES.md:22` says a previous off-by-one report couldn't be reproduced, and that regression tests were added. You can run them with `TZ=Asia/Ho_Chi_Minh npm test`. I didn't change or run anything. The notes suggest checking for a stale deployed build if the problem persists.",
+ "spec_skills": {},
+ "git_status": "",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 10038,
+   "cr": 82620,
+   "out": 1626
+  }
+ ],
+ "cost_agent_usd": 0.0647,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.0647,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "M1"
+}

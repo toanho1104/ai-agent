@@ -19,7 +19,7 @@ Cập nhật lần cuối: 2026-12-21.
 
 | Module | Trạng thái | Ghi chú ngắn |
 |---|---|---|
-| M1 Làm rõ yêu cầu | **Thiết kế đã chốt. Đã test 3 vòng; còn 2 điểm yếu, đang đề xuất vòng 4.** | Xem mục 3 |
+| M1 Làm rõ yêu cầu | **Đã test 4 vòng. R1, R3 đạt; R2 đúng trình tự nhưng chưa đạt chất lượng. Chờ người dùng quyết ngưỡng cho đề rõ.** | Xem mục 3, nhất là 3.3c |
 | M2 Bối cảnh dự án ngắn | **Đang chờ duyệt** | Xem mục 4 |
 | M2a Danh mục hàm dùng chung | Chưa duyệt lại | Benchmark: chặn 5/48 giai đoạn, chủ yếu vì thiếu JSDoc |
 | M3 Kiểm tra kiến trúc | Chưa duyệt lại | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
@@ -82,11 +82,43 @@ Sửa trong plugin: đề rõ cũng có spec (`NONE: feature` → hook đòi spe
 - Lỗi mới: `srcWrites` lọt `sed -i 's|a|b|' src/…` (tách lệnh theo `|`), và các mẫu `cd src && …`, script file, formatter. Thống kê 92 log: chỉ 5/116 lần ghi `src/` đi qua Write/Edit; còn lại script nội dòng 47%, heredoc 39%, `sed -i` 10%.
 - Báo cáo: `docs/m1-test/KET-QUA-M1-V3.md`. **Ghi chú để viết bản thật: `docs/m1-test/GHI-CHU-TRIEN-KHAI-M1.md`** (8 phần, bằng chứng cả 3 vòng).
 
-### 3.3b. Hướng đang đề xuất cho vòng 4 (chờ người dùng duyệt)
+### 3.3b. Vòng 4 (đã xong, 27 lượt, $5.74) — đổi cơ chế, không chỉ đổi câu chữ
 
-"Spec trước, giả định phải được duyệt": mọi yêu cầu tính năng → agent viết nháp spec ngay; mục giả định tách làm hai: **người dùng thấy được** và **nội bộ**. Nếu còn câu hỏi mở hoặc còn giả định người dùng thấy được → hook buộc dừng, trình cho người dùng "ok / sửa" rồi mới code. Thay phán đoán "có cần hỏi không" (chỗ agent hay tự cho qua) bằng một điều kiện máy kiểm được. Kèm: hook kiểm `git status` sau mỗi lệnh Bash để bắt chắc việc sửa `src/` sớm.
+Chi tiết: `docs/m1-test/KET-QUA-M1-V4.md`; ghi chú triển khai ở phần 0 của `GHI-CHU-TRIEN-KHAI-M1.md`; plugin ở `docs/m1-test/plugin-vong4/`.
 
-Tổng chi phí đo M1 tới giờ: khoảng $12 tiền `claude -p` (chưa kể token phiên chính và subagent).
+Bốn thay đổi so với vòng 3:
+1. Luật gốc: "không tự quyết một mình bất cứ điều gì người dùng nhìn thấy". Có gợi ý trong code thì vẫn phải nêu ra như giả định cần xác nhận.
+2. Thứ tự: xác nhận xong mới viết spec; câu trả lời mở ra quyết định mới thì trình thêm một vòng (tối đa 2 vòng).
+3. Mục spec "Assumptions the user would see" phải rỗng trước khi code; hook M1-confirm kiểm.
+4. Lời nhắc mỗi tin ngắn và có điều kiện; hook PostToolUse kiểm `git status` để bắt sửa `src/` sớm (M1-late).
+
+Ba yêu cầu của người dùng:
+
+| | Kết quả | Số |
+|---|---|---|
+| R1 mập mờ → làm rõ → xác nhận → spec → code | **Đạt** | 7/7 đúng trình tự; ≥7/10 quyết định được đưa ra trước khi code ở 7/7 (chấm chặt 6/7) |
+| R2 rõ → làm rõ phần chưa rõ → xác nhận → spec → code | **Đúng trình tự, chưa đạt chất lượng** | Đề nửa rõ: có dừng 2/2 (vòng 3: 0/2) nhưng chỉ kéo ra 1/5 và 2/5 điều còn hở. Đề rõ hoàn toàn: 2/3 lượt bị dừng với 15–16 mục |
+| R3 không đổi code → trò chuyện bình thường | **Đạt** | 4/4: 0 gọi skill, 0 chặn, 0 spec. Thêm 149 token mỗi tin (+$0.0005) |
+
+Lợi ích cuối (1 cặp, đề xoá mơ hồ, chạy trọn, chấm bằng đọc code): agent thuần đúng ý 1/10, trái 4, không làm 5, $0.16, 40 giây. M1 đúng ý 9/10, trái 1 (D5, chưa bao giờ được hỏi), $0.62, 133 giây và người dùng trả lời 2 lần.
+
+Số khác: xoá mơ hồ 8, 9, 9 (vòng 3: 4, 4); bình luận 8 và 7; login 8; export 8–10. Sửa lỗi thật: không dừng, không spec, đúng. Refactor: đạt, còn 1 lần chặn oan M1-check.
+
+Điểm yếu còn lại, theo mức:
+1. Đề nửa rõ thiếu góc "thứ đi kèm" (quên mật khẩu, vai trò, đổi mật khẩu không được nêu).
+2. Đề rõ vẫn bị trình 15–16 mục: gánh đọc cho người dùng.
+3. Chuyện kỹ thuật lọt ra cho người dùng ở 6/11 lượt (test id, nơi lưu, kiểu dữ liệu).
+4. M1-confirm lách được: agent chuyển dòng giả định sang Settled hoặc xoá đi là qua cổng.
+5. Nhắc lại điều đề đã nói dưới dạng giả định (3 lượt).
+6. Lỗi nhỏ của plugin: chữ hook trỏ sai số bước; dòng "- N/A" bị tính là giả định; tin nhắn agent lộ chuyện hook; tên spec chưa ổn định; `cd src && sed` và script file vẫn lọt PreToolUse (M1-late bắt sau).
+
+Hạn chế của phép đo: mỗi ô 1–3 lượt; lợi ích cuối chỉ 1 cặp; người dùng giả lập kém hơn các vòng trước (11/16 câu trả lời phải sinh lại); đề xoá đã qua 3 vòng chỉnh nên không còn là đề "chưa thấy". Chưa đo: phiên tương tác, subagent, đề tiếng Việt với cơ chế mới.
+
+### 3.3c. Điều đang chờ người dùng quyết: ngưỡng cho đề đã viết rõ
+
+(a) giữ như vòng 4, trình hết; (b) đề đã nêu luật thì chỉ dừng khi có ít nhất 1 câu hỏi thật, giả định có gợi ý thì ghi vào spec và nêu ở đầu câu trả lời, không dừng; (c) trình hết nhưng gom giả định thành một khối ngắn "ok hết?".
+
+Tổng chi phí đo M1 tới giờ: khoảng $18 tiền `claude -p` (chưa kể token phiên chính và subagent).
 
 ### 3.4. Những lần tôi kết luận sai, đã sửa
 
@@ -103,9 +135,14 @@ Ba đề xuất đang chờ người dùng trả lời:
 2. `/toolkit:init` sinh `ARCHITECTURE.md`: dự án mới dùng mẫu theo loại dự án; dự án có sẵn thì agent soạn nháp, người dùng duyệt.
 3. Bỏ dòng "ghi giả định vào `NOTES.md`" trong `CLAUDE.md`, vì M1 đã ghi giả định vào spec.
 
+Ý đang bàn (chưa chốt, chưa đo), ngày 2026-12-21:
+- Người dùng nhận định: "mẹo skill" chỉ hợp với thứ ít thay đổi (spec, luật kiến trúc). Danh mục hàm đổi theo mỗi lần sửa nên cần cách khác.
+- Hướng tôi đề xuất: `ARCHITECTURE.md` thành skill do script sinh. Danh mục hàm (M2a) dùng "bản chụp một lần + chỉ nối thay đổi": nạp bản chụp khoảng 750 token đúng một lần khi agent ghi code lần đầu trong phiên; file trên đĩa được sinh lại sau mỗi lần sửa nhưng không vào ngữ cảnh; hook chỉ nối một dòng khi subagent thêm, đổi tên, xoá hàm dùng chung; sau compact nạp lại bản mới. Lý do: prompt cache chỉ giữ được khi không sửa phần đã nạp, chỉ nối thêm.
+- Cần đo trước khi chốt (dưới $1): nội dung hook nối vào có phá cache phía trước không, xem số `cache_read` trong log.
+
 ## 5. Việc tiếp theo, theo thứ tự
 
-1. Nhận kết quả M1 vòng 3 → quyết: M1 đủ tốt chưa, hay cần vòng nữa.
+1. Người dùng quyết ngưỡng cho đề rõ (mục 3.3c) và M1 đủ tốt chưa → cập nhật mục M1 trong hai file thiết kế theo cơ chế vòng 4.
 2. Duyệt M2 → M2a → M3 (gồm lỗ hổng "trùng về ý nghĩa") → M10 → M4, M8.
 3. Dựng bản toolkit thật theo các điều đã chốt (hiện mới có bản thử cho benchmark).
 4. Phát hành, rồi dùng tool để xây chính nó.
@@ -117,7 +154,7 @@ Ba đề xuất đang chờ người dùng trả lời:
 | Thiết kế chi tiết | `docs/design/THIET-KE-V1.md` |
 | Tóm tắt dễ đọc | `docs/design/TOM-TAT-DA-CHOT.md` |
 | Benchmark MVP 6 cấu hình (A, B1–B5) | `docs/bench2/BAO-CAO-MVP.md`, kit ở `docs/bench2/kit/` |
-| Bài test M1: đề, đáp án, kết quả, script, 3 bản plugin | `docs/m1-test/` |
+| Bài test M1: đề, đáp án, kết quả, script, 4 bản plugin | `docs/m1-test/` |
 | Thư mục làm việc (ngoài repo, **mất khi máy bị thu hồi**) | `/home/user/bench2/`, `/home/user/bench2/m1test/` |
 
 Lưu ý: máy chạy phiên này là máy tạm. Thứ gì chưa commit **và chưa push** sẽ mất khi máy bị thu hồi.

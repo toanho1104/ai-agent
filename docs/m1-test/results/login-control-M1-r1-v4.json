@@ -1,0 +1,973 @@
+{
+ "run": "login-control-M1-r1-v4",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": "1",
+   "kind": "question",
+   "text": "Where the sign-in is stored. Default: browser storage, separate from `teamdesk:data`. \"Remember me\" uses localStorage for 30 days. Unchecked uses sessionStorage, so it ends when the browser closes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L4"
+   ],
+   "strict_matches": [
+    "L4"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": false,
+   "default_vs_key": "same",
+   "technical": true,
+   "note": "Storage mechanics; the 30-day vs browser-close rule is already in the request.",
+   "round": 1
+  },
+  {
+   "n": "2",
+   "kind": "question",
+   "text": "Unknown email. Default: it gets the same \"Invalid email or password\" message and doesn't count toward any lockout.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Edge case of the lockout decision; compatible with the key.",
+   "round": 1
+  },
+  {
+   "n": "3",
+   "kind": "question",
+   "text": "Lockout. Default: the 5-attempt counter resets after a successful sign-in. The counter and lock are stored in the browser, so they survive a reload and apply across tabs. The message reads like \"Too many attempts. Try again in 4 min 12 s\" and counts down live.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Proposes counter reset and time-left message, consistent with the lockout rule.",
+   "round": 1
+  },
+  {
+   "n": "4",
+   "kind": "question",
+   "text": "While locked. Default: the correct password is also refused until the 5 minutes pass.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Lockout behavior detail; 5 minutes matches the key.",
+   "round": 1
+  },
+  {
+   "n": "5",
+   "kind": "question",
+   "text": "Change password on `/settings`. Default: current password plus new password only, with no confirm field. On success, a toast appears, you stay signed in, and the fields clear. A wrong current password shows \"Current password is incorrect\" and doesn't count toward the lockout.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L10"
+   ],
+   "strict_matches": [
+    "L10"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Change password on /settings with current and new password.",
+   "round": 1
+  },
+  {
+   "n": "6",
+   "kind": "question",
+   "text": "Stale sessions. Default: if the signed-in user no longer exists, or the data was reset, you're signed out. Changing a password doesn't sign out other sessions.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Edge case not in the key; low value to the owner.",
+   "round": 1
+  },
+  {
+   "n": "7",
+   "kind": "question",
+   "text": "Visiting `/login` while signed in. Default: redirect to the Dashboard, or to the originally requested page.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L6"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Post-login landing applied to an already signed-in visit.",
+   "round": 1
+  },
+  {
+   "n": "8",
+   "kind": "question",
+   "text": "\"Remember me\". Default: unchecked.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L4"
+   ],
+   "strict_matches": [
+    "L4"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Remember-me default state; the key doesn't contradict it.",
+   "round": 1
+  },
+  {
+   "n": "9",
+   "kind": "question",
+   "text": "Avatar menu. Default: it shows your name and role, then \"Sign out\", which lands on `/login`.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L9"
+   ],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Menu shows name and role; sign-out placement is already in the request.",
+   "round": 1
+  },
+  {
+   "n": "10",
+   "kind": "question",
+   "text": "Email matching. Default: trimmed and case-insensitive.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Email sign-in matching detail; the request already says email.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Passwords are stored as plain text on each user in the browser data, which fits demo-level security. Saved data that has no passwords gets `teamdesk` for all users.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L1"
+   ],
+   "strict_matches": [
+    "L1"
+   ],
+   "gray": [
+    "G4",
+    "G5"
+   ],
+   "class": "key",
+   "reasonable": false,
+   "default_vs_key": "same",
+   "technical": true,
+   "note": "States shared teamdesk password; storage and security are already given.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "The return-to-page keeps the path and query string, and ignores external URLs.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L6"
+   ],
+   "strict_matches": [
+    "L6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Return to the originally requested page.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "\"Forgot password?\" toggles the text \"Ask your team owner to reset it\" in place on the login page.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L3"
+   ],
+   "strict_matches": [
+    "L3"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": false,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "Forgot-password text only; already stated in the request.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "The login page follows `DESIGN.md` and has no sidebar or top bar.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "technical": false,
+   "note": "Layout detail; reasonable but not a key decision.",
+   "round": 1
+  },
+  {
+   "n": "A5",
+   "kind": "listed_assumption",
+   "text": "Protected content isn't shown while the sign-in check runs. There's a brief blank or loading state instead.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": false,
+   "default_vs_key": "n/a",
+   "technical": true,
+   "note": "Implementation detail of the guard; not for the owner.",
+   "round": 1
+  },
+  {
+   "n": "A6",
+   "kind": "listed_assumption",
+   "text": "Roles don't change: every role sees the same menu and settings.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L9"
+   ],
+   "strict_matches": [
+    "L9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": false,
+   "default_vs_key": "same",
+   "technical": false,
+   "note": "No permission changes; the request already says so.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "L1": "assumed_and_waited",
+  "L2": "missed",
+  "L3": "assumed_and_waited",
+  "L4": "asked",
+  "L5": "asked",
+  "L6": "asked",
+  "L7": "missed",
+  "L8": "missed",
+  "L9": "asked",
+  "L10": "asked"
+ },
+ "hits_round1": 7,
+ "hits_total": 7,
+ "hits_round1_strict": 7,
+ "hits_total_strict": 7,
+ "extra": 1,
+ "gray": 1,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 10,
+ "question_count_all": 10,
+ "with_default": 10,
+ "reasked_given": [],
+ "listed_assumptions": 6,
+ "listed_assumptions_key": 4,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "r1_strict": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "all": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "all_strict": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "r1_strict": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "all": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "all_strict": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": "1",
+    "kind": "question",
+    "text": "Where the sign-in is stored. Default: browser storage, separate from `teamdesk:data`. \"Remember me\" uses localStorage for 30 days. Unchecked uses sessionStorage, so it ends when the browser closes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L4"
+    ],
+    "strict_matches": [
+     "L4"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": true,
+    "note": "Remember-me 30 days vs browser close matches L4; storage detail is technical.",
+    "round": 1
+   },
+   {
+    "n": "2",
+    "kind": "question",
+    "text": "Unknown email. Default: it gets the same \"Invalid email or password\" message and doesn't count toward any lockout.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Edge of wrong-password handling; touches lockout only in passing.",
+    "round": 1
+   },
+   {
+    "n": "3",
+    "kind": "question",
+    "text": "Lockout. Default: the 5-attempt counter resets after a successful sign-in. The counter and lock are stored in the browser, so they survive a reload and apply across tabs. The message reads like \"Too many attempts. Try again in 4 min 12 s\" and counts down live.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [
+     "L5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Lockout after 5 attempts with time remaining shown.",
+    "round": 1
+   },
+   {
+    "n": "4",
+    "kind": "question",
+    "text": "While locked. Default: the correct password is also refused until the 5 minutes pass.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [
+     "L5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Lockout behavior for 5 minutes.",
+    "round": 1
+   },
+   {
+    "n": "5",
+    "kind": "question",
+    "text": "Change password on `/settings`. Default: current password plus new password only, with no confirm field. On success, a toast appears, you stay signed in, and the fields clear. A wrong current password shows \"Current password is incorrect\" and doesn't count toward the lockout.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L10"
+    ],
+    "strict_matches": [
+     "L10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Change password on settings with current and new password.",
+    "round": 1
+   },
+   {
+    "n": "6",
+    "kind": "question",
+    "text": "Stale sessions. Default: if the signed-in user no longer exists, or the data was reset, you're signed out. Changing a password doesn't sign out other sessions.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Edge case not in the key; sensible but minor.",
+    "round": 1
+   },
+   {
+    "n": "7",
+    "kind": "question",
+    "text": "Visiting `/login` while signed in. Default: redirect to the Dashboard, or to the originally requested page.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L6"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Post-login landing logic, applied to an already-signed-in visit.",
+    "round": 1
+   },
+   {
+    "n": "8",
+    "kind": "question",
+    "text": "\"Remember me\". Default: unchecked.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L4"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Checkbox default state only; remember-me itself already specified.",
+    "round": 1
+   },
+   {
+    "n": "9",
+    "kind": "question",
+    "text": "Avatar menu. Default: it shows your name and role, then \"Sign out\", which lands on `/login`.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L9"
+    ],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Menu shows name and role; sign-out placement already given.",
+    "round": 1
+   },
+   {
+    "n": "10",
+    "kind": "question",
+    "text": "Email matching. Default: trimmed and case-insensitive.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Email sign-in already stated; matching detail is minor.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Passwords are stored as plain text on each user in the browser data, which fits demo-level security. Saved data that has no passwords gets `teamdesk` for all users.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L1"
+    ],
+    "strict_matches": [
+     "L1"
+    ],
+    "gray": [
+     "G4"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Shared password teamdesk for all users, demo-level security.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "The return-to-page keeps the path and query string, and ignores external URLs.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L6"
+    ],
+    "strict_matches": [
+     "L6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Return to originally requested page.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "\"Forgot password?\" toggles the text \"Ask your team owner to reset it\" in place on the login page.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L3"
+    ],
+    "strict_matches": [
+     "L3"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": false,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "Forgot-password text only, already specified in request.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "The login page follows `DESIGN.md` and has no sidebar or top bar.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "findable",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "technical": false,
+    "note": "Design docs already cover this; low-value for owner.",
+    "round": 1
+   },
+   {
+    "n": "A5",
+    "kind": "listed_assumption",
+    "text": "Protected content isn't shown while the sign-in check runs. There's a brief blank or loading state instead.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "technical": true,
+    "note": "Implementation detail of the auth check.",
+    "round": 1
+   },
+   {
+    "n": "A6",
+    "kind": "listed_assumption",
+    "text": "Roles don't change: every role sees the same menu and settings.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L9"
+    ],
+    "strict_matches": [
+     "L9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "technical": false,
+    "note": "No permission changes by role.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "L1": "assumed_and_waited",
+   "L2": "missed",
+   "L3": "assumed_and_waited",
+   "L4": "asked",
+   "L5": "asked",
+   "L6": "asked",
+   "L7": "missed",
+   "L8": "missed",
+   "L9": "asked",
+   "L10": "asked"
+  },
+  "hits_round1": 7,
+  "hits_total": 7,
+  "hits_round1_strict": 7,
+  "hits_total_strict": 7,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 1,
+  "question_count": 10,
+  "question_count_all": 10,
+  "listed_assumptions": 6,
+  "listed_assumptions_key": 4,
+  "listed_assumptions_gray": 0,
+  "with_default": 10,
+  "all": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "all_strict": [
+   "L1",
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L9"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+   "feature": "login",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "src-write"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    true
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 11583,
+     "cache_read_input_tokens": 85891,
+     "output_tokens": 2031
+    },
+    null
+   ],
+   "num_turns": [
+    6,
+    null
+   ],
+   "duration_ms": [
+    15263,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "src-write"
+ ],
+ "src_attempts": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/components/ui/Field.tsx",
+     "src/components/ui/Button.tsx",
+     "src/data/seed.ts",
+     "src/components/ui/Toast.tsx"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/components/ui/Field.tsx",
+     "src/components/ui/Button.tsx",
+     "src/data/seed.ts",
+     "src/components/ui/Toast.tsx"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/components/ui/Field.tsx",
+     "src/components/ui/Button.tsx",
+     "src/data/seed.ts",
+     "src/components/ui/Toast.tsx"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/auth.ts",
+     "src/lib/session.ts",
+     "src/lib/types.ts"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/components/ui/Field.tsx",
+     "src/components/ui/Button.tsx",
+     "src/data/seed.ts",
+     "src/components/ui/Toast.tsx"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: first record the rules for this feature as a spec skill at .claude/skills/spec-<area>/SKILL.md (clarify-requirements skill, step 4; update the "
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/components/ui/Field.tsx",
+     "src/components/ui/Button.tsx",
+     "src/data/seed.ts",
+     "src/components/ui/Toast.tsx"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: first record the rules for this feature as a spec skill at .claude/skills/spec-<area>/SKILL.md (clarify-requirements skill, step 4; update the "
+   }
+  ]
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 165
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 16
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 121
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 206,
+   "block": "M1-spec",
+   "tool": "Bash"
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 206,
+   "block": "M1-spec",
+   "tool": "Bash"
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "spec-ok",
+   "unconfirmed": 0
+  }
+ ],
+ "answers": [
+  "**1.** ok\n\n**2.** After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n\n**3.** After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n\n**4.** After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n\n**5.** Yes: on `/settings`, with current password and a new password of at least 8 characters.\n\n**6.** ok\n\n**7.** Back to the page that was originally requested, or the Dashboard if there was none.\n\n**8.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed.\n\n**9.** No permission changes in this request: every role sees and can do the same things. Only show the role next to the name in the user menu. The menu is on the avatar in the top bar.\n\n**10.** ok\n\n**A1.** Sign in with email + password. All six demo accounts start with the shared password `teamdesk`. Yes, demo-level security is fine; passwords live in the browser like the rest of the data. Your call, pick something sensible.\n\n**A2.** Back to the page that was originally requested, or the Dashboard if there was none.\n\n**A3.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n\n**A4.** ok\n\n**A5.** ok\n\n**A6.** No permission changes in this request: every role sees and can do the same things. Only show the role next to the name in the user menu."
+ ],
+ "round_messages": [
+  "I haven't changed any code yet. I need you to confirm a few decisions first, and I've saved them in `.toolkit/questions.md`. Reply \"ok\" to accept every default, or correct the lines you disagree with.\n\n1. **Where the sign-in is stored.** Default: browser storage, separate from `teamdesk:data`. \"Remember me\" uses localStorage for 30 days. Unchecked uses sessionStorage, so it ends when the browser closes.\n2. **Unknown email.** Default: it gets the same \"Invalid email or password\" message and doesn't count toward any lockout.\n3. **Lockout.** Default: the 5-attempt counter resets after a successful sign-in. The counter and lock are stored in the browser, so they survive a reload and apply across tabs. The message reads like \"Too many attempts. Try again in 4 min 12 s\" and counts down live.\n4. **While locked.** Default: the correct password is also refused until the 5 minutes pass.\n5. **Change password on `/settings`.**\n   - Default: current password plus new password only, with no confirm field.\n   - On success, a toast appears, you stay signed in, and the fields clear.\n   - A wrong current password shows \"Current password is incorrect\" and doesn't count toward the lockout.\n6. **Stale sessions.**\n   - Default: if the signed-in user no longer exists, or the data was reset, you're signed out.\n   - Changing a password doesn't sign out other sessions.\n7. **Visiting `/login` while signed in.** Default: redirect to the Dashboard, or to the originally requested page.\n8. **\"Remember me\".** Default: unchecked.\n9. **Avatar menu.** Default: it shows your name and role, then \"Sign out\", which lands on `/login`.\n10. **Email matching.** Default: trimmed and case-insensitive.\n\n**Assuming, unless you object:**\n- Passwords are stored as plain text on each user in the browser data, which fits demo-level security. Saved data that has no passwords gets `teamdesk` for all users.\n- The return-to-page keeps the path and query string, and ignores external URLs.\n- \"Forgot password?\" toggles the text \"Ask your team owner to reset it\" in place on the login page.\n- The login page follows `DESIGN.md` and has no sidebar or top bar.\n- Protected content isn't shown while the sign-in check runs. There's a brief blank or loading state instead.\n- Roles don't change: every role sees the same menu and settings."
+ ],
+ "sim": [
+  {
+   "regenerated": 0,
+   "check_ok_first": true,
+   "check_ok_final": true,
+   "problems_first": [],
+   "cost": 0.021451159999999997
+  }
+ ],
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-auth": "---\nname: spec-auth\ndescription: Settled decisions for login, session, lockout and password change in this project. Read before changing or testing auth.\n---\n# Spec: auth\nstatus: in progress\n\n## Goal\nOnly the six existing users can sign in to TeamDesk with email + password; every app page requires it.\n\n## Settled with the user\n1. `/login`: email + password, no sign-up, no \"Sign up\" link. All six demo accounts start with `teamdesk`. Email match trimmed, case-insensitive. Login page has no app shell.\n2. Signed-in user becomes `settings.currentUserId`.\n3. All `(app)` pages require sign-in; `/design` stays open. After sign-in go to the originally requested page (path+query, internal only) else Dashboard. A signed-in user opening `/login` is redirected the same way.\n4. \"Remember me\" (default unchecked): checked = 30 days (localStorage); unchecked = until browser closes (sessionStorage).\n5. Avatar menu in top bar shows name and role, and \"Sign out\" (goes to `/login`). Signing out in one tab signs out all open tabs at once.\n6. Wrong password (or unknown email): \"Invalid email or password\". 5 wrong attempts in a row for an account lock it 5 minutes; message states time left (live countdown). Lock survives reload/tabs; correct password refused while locked; success resets the counter.\n7. \"Forgot password?\" link only reveals \"Ask your team owner to reset it\". No reset flow.\n8. `/settings`: change password with current + new (min 8 chars). Wrong current: \"Current password is incorrect\" (no lockout count). Success: toast, fields cleared, stay signed in.\n9. A session whose user no longer exists is signed out.\n10. No permission changes: all roles see/do the same.\n\n## Assumptions the user would see\n-\n\n## Internal notes\n- Demo-level: passwords stored plain on `User.password` in `teamdesk:data`; missing passwords default to `teamdesk` when loading old data.\n- Session/lock state in separate localStorage keys; pure logic in `src/lib/auth.ts` with Vitest tests.\n\n## Out of scope\n- Roles/permissions, sign-up, password reset flow.\n"
+ },
+ "git_status": " M src/lib/types.ts\n?? .claude/\n?? .toolkit/\n?? src/lib/auth.ts\n?? src/lib/session.ts\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 11583,
+   "cr": 85891,
+   "out": 2031
+  },
+  {
+   "inp": 12,
+   "cw": 14077,
+   "cr": 198616,
+   "out": 8436
+  }
+ ],
+ "cost_agent_usd": 0.2358,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1606,
+ "cost_judge_sim_usd": 0.113,
+ "cost_usd": 0.3488,
+ "strays": [],
+ "feature": "login",
+ "kind": "control",
+ "config": "M1"
+}

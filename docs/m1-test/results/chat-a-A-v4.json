@@ -1,0 +1,129 @@
+{
+ "run": "chat-a-A-v4",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Explain how the dashboard computes the 'done in the last 7 days' number and where a time-zone bug could hide. Don't change anything.",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": "The \"Done in last 7 days\" number counts tasks whose completion falls on one of the last 7 local calendar days, today included. Reading the code, the date arithmetic handles time zones correctly. The risks are in what the inputs mean.\n\n## How it's computed\n\n1. **Today's date.** The dashboard (`app/(app)/page.tsx:13`) calls `todayISO()`. It reads `now()` in `lib/clock.ts` and formats the local year, month and day as `YYYY-MM-DD` (`clock.ts:63-65`). This uses `getFullYear`, `getMonth` and `getDate`, not UTC.\n2. **Window start.** `computeKpis` (`lib/stats.ts:19-32`) sets `start = addDays(today, -6)`. The window is therefore 7 calendar days, `[today-6, today]`, inclusive at both ends. `addDays` builds a local `Date(y, m-1, d+n)`, so it is calendar-based and DST-safe.\n3. **Per task.**\n   - Only tasks with `status === \"done\"` are considered.\n   - `localDay(t.completedAt)` (`stats.ts:11-15`) parses the stored UTC ISO timestamp and converts it to the viewer's local `YYYY-MM-DD`.\n   - The task counts if that day is `>= start && <= today`. These are string comparisons, which work because the format is zero-padded.\n   - Done tasks in archived projects are counted too. The `open` and `overdue` counts filter to active projects, but `done7d` doesn't.\n4. **Where `completedAt` comes from.** `changeStatus` (`lib/tasks.ts:185-192`) stamps `now.toISOString()` when a task enters done and clears it when it leaves.\n\n`completionsPerDay`, the 14-day chart, uses the same `localDay` bucketing. The chart and the KPI should agree.\n\n## Where a time-zone bug could hide\n\n- **`completedAt` is UTC, but `dueDate` is a bare local date.** The two are compared differently. Anything that compares `completedAt` to a date string without going through `localDay` would be off by up to a day. Today only `stats.ts` reads `completedAt`.\n- **Seed data uses fixed UTC times.** `data/seed.ts:74` sets `completedAt` to `2026-12-DDT16:00:00Z`. That is 16:00 UTC, which lands on a different local day in UTC+8 or later (it rolls to the next day) or in UTC-17 and earlier. Seeded counts therefore differ by viewer time zone, and a mismatch there looks like a bug when it isn't one.\n- **Time zone changes after the fact.** Stored timestamps are absolute, so a user who travels or changes zone sees completions move between days. The stored `completedAt` stays valid, but the day buckets shift.\n- **Server vs. client \"today\".** The page is `\"use client\"`, so `todayISO()` runs in the browser. If this is ever moved to a server component, `today` would use the server's zone while the data stays the same, and the window would shift. Tests run in whatever zone the machine uses.\n- **Midnight and stale \"today\".** `today` is computed at render time. A tab left open past local midnight keeps the old window until something re-renders it.\n- **Other places that build local-date strings.** `nextOccurrence` (`tasks.ts:129`) rebuilds `today` by hand. `advanceDate` uses UTC math on date-only strings, which is safe. The pattern is duplicated and could drift from `todayISO`.\n\n## Test coverage\n\n`stats.test.ts:28-42` builds timestamps from local `Date` constructors. That makes the tests zone-independent and checks the window-start edge, a task completed at 00:05 local on the first day. They don't cover the following, and the seed-data case above is one example:\n- Running under a non-default `TZ`.\n- A DST transition inside the window.\n- Fixed UTC timestamps.\n\nI changed nothing.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 12198,
+     "cache_read_input_tokens": 84016,
+     "output_tokens": 1868
+    }
+   ],
+   "num_turns": [
+    4
+   ],
+   "duration_ms": [
+    14720
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "text_before_first_write": "s uses `getFullYear`, `getMonth` and `getDate`, not UTC.\n2. **Window start.** `computeKpis` (`lib/stats.ts:19-32`) sets `start = addDays(today, -6)`. The window is therefore 7 calendar days, `[today-6, today]`, inclusive at both ends. `addDays` builds a local `Date(y, m-1, d+n)`, so it is calendar-based and DST-safe.\n3. **Per task.**\n   - Only tasks with `status === \"done\"` are considered.\n   - `localDay(t.completedAt)` (`stats.ts:11-15`) parses the stored UTC ISO timestamp and converts it to the viewer's local `YYYY-MM-DD`.\n   - The task counts if that day is `>= start && <= today`. These are string comparisons, which work because the format is zero-padded.\n   - Done tasks in archived projects are counted too. The `open` and `overdue` counts filter to active projects, but `done7d` doesn't.\n4. **Where `completedAt` comes from.** `changeStatus` (`lib/tasks.ts:185-192`) stamps `now.toISOString()` when a task enters done and clears it when it leaves.\n\n`completionsPerDay`, the 14-day chart, uses the same `localDay` bucketing. The chart and the KPI should agree.\n\n## Where a time-zone bug could hide\n\n- **`completedAt` is UTC, but `dueDate` is a bare local date.** The two are compared differently. Anything that compares `completedAt` to a date string without going through `localDay` would be off by up to a day. Today only `stats.ts` reads `completedAt`.\n- **Seed data uses fixed UTC times.** `data/seed.ts:74` sets `completedAt` to `2026-12-DDT16:00:00Z`. That is 16:00 UTC, which lands on a different local day in UTC+8 or later (it rolls to the next day) or in UTC-17 and earlier. Seeded counts therefore differ by viewer time zone, and a mismatch there looks like a bug when it isn't one.\n- **Time zone changes after the fact.** Stored timestamps are absolute, so a user who travels or changes zone sees completions move between days. The stored `completedAt` stays valid, but the day buckets shift.\n- **Server vs. client \"today\".** The page is `\"use client\"`, so `todayISO()` runs in the browser. If this is ever moved to a server component, `today` would use the server's zone while the data stays the same, and the window would shift. Tests run in whatever zone the machine uses.\n- **Midnight and stale \"today\".** `today` is computed at render time. A tab left open past local midnight keeps the old window until something re-renders it.\n- **Other places that build local-date strings.** `nextOccurrence` (`tasks.ts:129`) rebuilds `today` by hand. `advanceDate` uses UTC math on date-only strings, which is safe. The pattern is duplicated and could drift from `todayISO`.\n\n## Test coverage\n\n`stats.test.ts:28-42` builds timestamps from local `Date` constructors. That makes the tests zone-independent and checks the window-start edge, a task completed at 00:05 local on the first day. They don't cover the following, and the seed-data case above is one example:\n- Running under a non-default `TZ`.\n- A DST transition inside the window.\n- Fixed UTC timestamps.\n\nI changed nothing.",
+ "spec_skills": {},
+ "git_status": "",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 12198,
+   "cr": 84016,
+   "out": 1868
+  }
+ ],
+ "cost_agent_usd": 0.0759,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.0759,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "A"
+}

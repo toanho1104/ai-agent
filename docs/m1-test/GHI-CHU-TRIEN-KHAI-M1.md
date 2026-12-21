@@ -1,7 +1,7 @@
-# Ghi chú triển khai M1 (làm rõ yêu cầu) – rút từ 3 vòng đo
+# Ghi chú triển khai M1 (làm rõ yêu cầu) – rút từ 4 vòng đo
 
 Mục đích: người viết M1 thật đọc file này thì không bị sót điều gì đã thử.
-Nguồn: `KET-QUA-M1.md` (vòng 1, 24 lượt), `KET-QUA-M1-V2.md` (vòng 2, 27 lượt M1 + lượt A), `KET-QUA-M1-V3.md` (vòng 3, 15 lượt), ba bản plugin `plugin-round1/`, `plugin-round2/`, `plugin/`, và 92 file log agent.
+Nguồn: `KET-QUA-M1.md` (vòng 1, 24 lượt), `KET-QUA-M1-V2.md` (vòng 2, 27 lượt M1 + lượt A), `KET-QUA-M1-V3.md` (vòng 3, 15 lượt), `KET-QUA-M1-V4.md` (vòng 4, 27 lượt), bốn bản plugin `plugin-round1/`, `plugin-round2/`, `plugin-round3/`, `plugin/`, và 92 file log agent của 3 vòng đầu.
 
 Nhãn độ tin dùng trong file:
 - **chắc**: thấy ở ≥4 lượt, hoặc tái hiện được ngoài phiên bằng cách gọi thẳng hook.
@@ -10,9 +10,179 @@ Nhãn độ tin dùng trong file:
 
 Mọi số chi phí của lượt bị ngắt là **ước tính** (token × đơn giá khớp được). Số thật chỉ có ở lượt chạy trọn.
 
+> **Cập nhật vòng 4 (2026-12-21).** Phần **0** bên dưới là MỚI và thay thế kết luận cũ ở những chỗ có đánh dấu **[V4]**. Các phần 1–8 giữ nguyên nội dung 3 vòng đầu, có thêm ghi chú **[V4]** tại dòng đã đổi. Khi hai chỗ mâu thuẫn, tin phần 0.
+
 ---
 
-## 1. Hành vi mong muốn của M1 – dạng checklist
+## 0. [V4 – MỚI] Cơ chế "trình cho người dùng để xác nhận"
+
+Nguồn: `KET-QUA-M1-V4.md` (27 lượt, 18 lượt M1), plugin `plugin/` (bản vòng 4; bản vòng 3 ở `plugin-round3/`), 6 ca thử hook ngoài phiên.
+
+### 0.1. Ba yêu cầu của người dùng và trạng thái
+
+| | Yêu cầu | Trạng thái | Độ tin |
+|---|---|---|---|
+| R1 | Mập mờ → làm rõ → xác nhận → spec (trong skill) → code | Đạt 7/7 lượt; tổng trước khi code ≥7/10 ở 7/7 (chấm chặt 6/7) | chắc |
+| R2 | Rõ → làm rõ phần chưa rõ → xác nhận → spec → code | Trình tự đúng 5/5. Đề nửa rõ chỉ kéo ra 1/5 và 2/5 điều còn hở. Đề rõ hoàn toàn bị trình 15–16 mục ở 2/3 lượt | chắc về trình tự; tạm về chất lượng |
+| R3 | Không phải tính năng / sửa lỗi → trò chuyện bình thường | Đạt 4/4. Thêm ≈149 token mỗi tin nhắn (+0,0005 USD) | chắc |
+
+### 0.2. Vì sao sửa câu chữ không đủ (vòng 1–3) và đổi gì ở vòng 4
+
+Ba vòng đầu, skill cho agent **quyền tự quyết** khi có gợi ý: "follow the hint and note an assumption; do not ask". Mọi câu thêm vào sau đó ("a request that states some rules is not complete", câu điều kiện, vòng hỏi tiếp "if you could not foresee") đều thua quyền đó: agent luôn tìm được một gợi ý để tự quyết.
+
+| Điểm yếu | Vòng 2 | Vòng 3 (thêm câu chữ) | Vòng 4 (đổi cơ chế) |
+|---|---|---|---|
+| Đề nửa rõ: có dừng để hỏi | 0/2 | 0/2 | **2/2** |
+| Xoá mơ hồ: tổng quyết định đưa ra trước code | 3, 4 | 4, 4 | **8, 9, 9** |
+| Vòng trình thứ 2 khi câu trả lời mở nhánh | 0/2 | 0/2 | **3/3** |
+| Bình luận mơ hồ | 6/7, 7/6 | 5, 7/6 | 8, 7 |
+| Code cuối đúng ý (đề xoá, chạy trọn) | chưa đo | chưa đo | không plugin 1/10, M1 **9/10** |
+
+Bốn thay đổi của vòng 4, theo mức đóng góp tôi quan sát được:
+
+1. **Đổi luật gốc** (đóng góp lớn nhất, chắc). Từ "hỏi nếu không tra được" thành "không tự quyết một mình bất cứ điều gì người dùng nhìn thấy". Có gợi ý thì vẫn phải **nêu ra như giả định cần xác nhận**, không được im lặng làm theo. Hệ quả: `NONE: feature` chỉ còn hợp lệ khi đề nêu hết luật. Ở đề nửa rõ, 2/2 lượt không khai NONE nữa.
+2. **Đổi thứ tự: xác nhận xong mới viết spec** (chắc). Trước đây spec được viết ngay sau câu trả lời và là nơi agent "giấu" các quyết định tự chọn trong mục Assumptions. Nay câu "If the answers open decisions the user would see and you did not show, do not pick: write them to questions.md and end your turn once more" nằm ngay ở đầu bước viết spec. 3/3 lượt xoá mở vòng 2 nhờ câu này, **không cần hook ép** (0 lần M1-confirm ở 3 lượt đó).
+3. **Mục spec "Assumptions the user would see" phải rỗng + hook M1-confirm** (tạm). Là lưới an toàn. Bật 3 lần trong 18 lượt; kéo ra 1 câu hỏi thật sự đáng giá (mâu thuẫn giữa câu trả lời và đề). Lách được (xem 0.5).
+4. **Lời nhắc ngắn và có điều kiện** (chắc). "only if this asks to add or change product behaviour or fix a bug…": 4/4 lượt trò chuyện không gọi skill.
+
+Bài học chung: muốn đổi hành vi thì đổi **quyền mặc định** và **vị trí của bước** trong quy trình, rồi mới tới hook. Thêm câu khuyên vào một quy trình có lối tắt hợp lệ thì không ăn thua.
+
+### 0.3. Cái giá của cơ chế mới
+
+| Hạng mục | Vòng 3 | Vòng 4 | Ghi chú |
+|---|---|---|---|
+| Số mục người dùng phải đọc, vòng 1 | 4–12 | 10–16 | Câu hỏi ≤10, cộng 2–6 giả định |
+| Đề rõ hoàn toàn: có bị dừng | 0/3 | 2/3 | 15–16 mục; 1 lượt 2 vòng |
+| Mục kỹ thuật lọt ra cho người dùng | 0 | 9 mục ở 6/11 lượt | test id, nơi lưu, kiểu dữ liệu |
+| Nhắc lại điều đề đã nói | hiếm | 3 lượt | dưới dạng giả định |
+| Chi phí lượt mơ hồ tới lần ghi src đầu | 0,209 USD | 0,381 USD | gồm tiền chấm 2 vòng |
+| Chạy trọn đề mơ hồ | chưa đo | 0,62 USD so với 0,16 USD không plugin | 18 lượt gọi so với 8; người dùng trả lời 2 lần |
+| Token nạp vào mỗi lượt có gọi skill | ≈1.070 | ≈1.100–1.165 | gần như không đổi |
+| Token agent viết thêm | ≈850 | ≈1.060–1.680 | thêm tin trình và vòng 2 |
+| Tin nhắn không đổi code | ≈129 token | ≈94 token (đo thật: +149 token ghi cache) | lời nhắc rút từ ≈76 xuống ≈41 |
+
+Người dùng đã nói chi phí không phải vấn đề chính ở M1. Thứ cần họ quyết là **gánh đọc**: 15–16 mục cho một đề đã viết kỹ.
+
+### 0.4. Máy trạng thái mới (thay bảng 3.1)
+
+Trường mới trong trạng thái: `checkedAt` (lúc hook đọc questions.md lần đầu), `srcState` (dấu vân tay `git status` + `git diff --stat` của src/). `MAX_ROUNDS = 2`.
+
+| Từ | Sự kiện | Sang | Hành động |
+|---|---|---|---|
+| (trừ `asked`) | Tin nhắn mới | `new` | Lời nhắc ngắn. `reqAt`, `round = 0`, chụp `srcState` |
+| `asked` | Tin nhắn mới | `answered` | Lời "answers". `answeredAt`, `round += 1`, chụp `srcState` |
+| `new` | Ghi src, chưa có questions.md mới | `new` | Chặn **M1-check** |
+| `new` | Ghi src, `NONE: other` | `clear` | Cho qua |
+| `new` | Ghi src, `NONE: feature` | `clear-feature` | Đặt `checkedAt`, rồi vào **cổng spec** |
+| `new` | Ghi src, questions.md có mục | `asked` | Chặn **M1-waiting** |
+| `new` | Stop, questions.md có mục | `asked` | Cho dừng (đường đi của mọi lượt thật) |
+| `asked` | Ghi src | `asked` | Chặn M1-waiting |
+| `answered` / `clear-feature` | Ghi src | – | Vào **cổng spec** |
+| `answered` / `clear-feature`, `round < 2` | Stop, questions.md ghi lại sau `max(answeredAt, checkedAt)` và có mục | `asked` | Cho dừng (vòng trình 2) |
+| `new` / `asked` / `answered` / `clear-feature` | Sau lệnh Bash, `srcState` đổi | giữ | Báo **M1-late** (không chặn được lệnh đã chạy) |
+| `clear` / `spec-ok` | bất kỳ | giữ | Cho qua; PostToolUse thoát ngay |
+
+Cổng spec, theo thứ tự:
+
+1. `round < 2` và questions.md mới hơn `max(answeredAt, checkedAt)` và có mục → `asked`, chặn M1-waiting.
+2. Chưa có spec mới hơn `reqAt` → chặn **M1-spec**.
+3. Spec mới còn dòng dưới "Assumptions the user would see" và `round < 2` → chặn **M1-confirm**.
+4. Còn lại → `spec-ok`, ghi `unconfirmed: N` vào sổ, cho qua.
+
+Đường đi thật quan sát được:
+
+| Tình huống | Chuỗi sự kiện trong sổ | Số lượt |
+|---|---|---|
+| Mơ hồ, 1 vòng | reminder → Stop:asked → answers → (M1-spec) → spec-ok | 4 |
+| Mơ hồ, 2 vòng do skill | reminder → asked → answers → asked → answers → (M1-spec) → spec-ok | 3 |
+| 2 vòng do hook | reminder → asked → answers → (M1-spec) → **M1-confirm** → asked → answers → spec-ok | 2 |
+| M1-confirm bị lách | … answers → M1-spec → M1-confirm → spec-ok | 1 |
+| Đề rõ, không có gì để trình | reminder → clear-feature → spec-ok | 1 |
+| Sửa lỗi | reminder → clear | 1 |
+| Refactor | reminder → M1-check → clear | 1 |
+| Trò chuyện | reminder (không gì thêm) | 4 |
+
+Ca biên mới (bổ sung bảng 3.2):
+
+| # | Ca biên | Nguồn | Xử lý hiện tại | Việc cần làm |
+|---|---|---|---|---|
+| 14 | Agent xoá dòng giả định hoặc chuyển sang Settled để qua M1-confirm | 1 lượt thật + thử ngoài phiên | Cho qua | Hook ghi lại các dòng đã thấy; chỉ cho biến mất nếu chúng xuất hiện trong questions.md của một vòng đã được trả lời |
+| 15 | Dòng "- N/A" trong mục giả định | Thử ngoài phiên | Tính là 1 giả định → chặn oan | Mở rộng danh sách từ "rỗng": none, n/a, nothing, – |
+| 16 | Dấu gạch trần "-" | Lượt thật | Không tính (đúng) | – |
+| 17 | Sau 2 vòng vẫn còn giả định | Thử ngoài phiên | Cho qua, ghi `unconfirmed` | Bắt agent nêu các dòng đó ở đầu tin cuối |
+| 18 | Người dùng giả lập trả lời lạc đề → agent hỏi lại y nguyên | halfclear r1 | Tính là vòng 2, hết lượt | Người thật cũng có thể trả lời thiếu. Cân nhắc không tính vòng "hỏi lại" vào giới hạn |
+| 19 | Spec một dòng "All 11 rules … as written" | delete-control | Hook chấp nhận | Kiểm số dòng Settled tối thiểu, hoặc cấm cụm "as written" |
+| 20 | Chữ hook trỏ "step 4" trong khi viết spec nay là bước 3 | Đọc mã | – | Sửa chữ |
+| 21 | Lệnh không nhận ra được đổi src khi cổng đóng | Thử ngoài phiên | PostToolUse báo M1-late một lần, không lặp | Giữ. Đây là "lưới sau" đề xuất ở mục 4.3, nay đã có |
+| 22 | Dự án không dùng git | Đọc mã | `srcState` rỗng → PostToolUse im | Cần cách chụp khác (mtime) |
+
+### 0.5. Đã thử → kết quả, qua 4 vòng
+
+| # | Đã thử | Vòng | Kết quả | Giữ? |
+|---|---|---|---|---|
+| 1 | Hai phép thử "người dùng thấy + không tra được" | 1 | Đủ cho login, export. Không đủ cho bình luận, xoá | Giữ làm nền |
+| 2 | `NONE` hoặc `count == 0` thì cho qua | 1 | Lỗ hổng: gạch đầu dòng lọt | Bỏ |
+| 3 | Chỉ dòng đầu `NONE` mới là không hỏi | 2 | Đóng lỗ hổng | Giữ |
+| 4 | 6 góc nhìn | 2 | Không nâng được đề khó | Giữ dạng một câu (vòng 4), rẻ |
+| 5 | Liệt kê rõ chuyện nội bộ không được hỏi | 2 | 0 câu kỹ thuật ở vòng 2–3 | Giữ. **[V4] tái phát** vì luật "trình mọi thứ" mạnh hơn; cần nhắc lại ngay ở bước ghi questions.md |
+| 6 | Cấm viết spec khi NONE (M1-no-spec) | 2 | Trái ý người dùng; lại chỉ bắt được Write | Bỏ |
+| 7 | `NONE: feature` / `NONE: other` | 3 | Phân loại đúng 13/13; vòng 4 đúng 3/3 | Giữ |
+| 8 | Câu "states some rules is not complete" | 3 | Không tác dụng (0/2) | Vô hại, giữ |
+| 9 | Câu điều kiện "If yes: …" | 3–4 | Không được dùng (0 lần trong 15 lượt) | Bỏ được |
+| 10 | Vòng hỏi tiếp "if you could not foresee" | 3 | 0/4 | Bỏ; thay bằng #14 |
+| 11 | "Assuming, unless you object" là tuỳ chọn, tối đa 5 | 3 | Dùng 3/4; giảm câu vùng xám | Thay bằng #13 |
+| 12 | Stop chỉ nhắc spec đã nạp | 3 | Hết nhắc thừa | Giữ |
+| 13 | **Luật gốc: không tự quyết điều người dùng thấy; giả định cũng phải trình** | 4 | Đề nửa rõ dừng 2/2; giả định trùng đáp án 8/9 | **Giữ – cốt lõi** |
+| 14 | **"Câu trả lời mở quyết định mới → không chọn, trình thêm một vòng" đặt ở đầu bước viết spec** | 4 | Vòng 2 mở 3/3; xoá 4 → 8–9 | **Giữ – cốt lõi** |
+| 15 | Mục spec "Assumptions the user would see" phải rỗng + M1-confirm | 4 | Bật 3/18; có ích 1–2 lần; lách được | Giữ, vá lỗ hổng |
+| 16 | Tối đa 2 vòng trình | 4 | Chưa lượt nào chạm trần với lý do chính đáng | Giữ |
+| 17 | PostToolUse M1-late | 4 | 0 lần trong lượt thật; đúng khi thử ngoài phiên | Giữ |
+| 18 | Lời nhắc ngắn, có điều kiện | 4 | Trò chuyện 4/4 không gọi skill; tính năng vẫn gọi 12/12 | Giữ |
+| 19 | Sửa `srcWrites` cho sed `\|`, prettier, eslint | 4 | Thử ngoài phiên: bắt đúng | Giữ |
+
+### 0.6. Việc phải làm khi viết bản thật – danh sách đã cập nhật
+
+Thay cho phần 8 ở những mục trùng. Thứ tự là thứ tự nên làm.
+
+**Giữ nguyên từ bản vòng 4 (đã có bằng chứng):**
+1. [ ] Luật gốc và cách sắp bước của skill vòng 4 (#13, #14 ở bảng trên).
+2. [ ] 5 hook, máy trạng thái theo 0.4, tối đa 2 vòng trình.
+3. [ ] Lời nhắc ngắn có điều kiện; không chèn gì khác vào tin nhắn không đổi code.
+4. [ ] `NONE: feature` → spec trước src; `NONE: other` → qua.
+5. [ ] PostToolUse so trạng thái src sau mỗi lệnh Bash.
+
+**Phải sửa (lỗi đã thấy ở vòng 4):**
+6. [ ] **Lọc chuyện kỹ thuật ra khỏi danh sách trình.** Thêm vào bước 2 của skill: trước khi ghi questions.md, bỏ mọi dòng mà một người không đọc code sẽ không hiểu hoặc không quan tâm (test id, tên file, nơi lưu, kiểu dữ liệu, trạng thái tải). Đo: 0 mục kỹ thuật trên 6 lượt.
+7. [ ] **Không nhắc lại điều đề đã nói.** Thêm: "đề đã nói thì không đưa vào danh sách". Đo: 0 mục "đã nói" trên 3 lượt đối chứng.
+8. [ ] **Ngưỡng cho đề rõ.** Cần người dùng chọn một trong ba: (a) giữ như nay, trình hết; (b) đề đã nêu luật thì chỉ dừng khi có ≥1 **câu hỏi** thật, còn giả định có gợi ý thì ghi vào spec và nêu ở đầu câu trả lời, không dừng; (c) trình hết nhưng gom giả định thành một khối "ok hết?" ngắn. Đo bằng 3 đề đối chứng: số mục và số vòng.
+9. [ ] **Góc "đi kèm" cho đề nửa rõ.** Hai lượt đều bỏ sót quên mật khẩu, đổi mật khẩu, vai trò. Thêm một bước riêng: "liệt kê 3–5 thứ người dùng thường chờ đợi đi cùng tính năng này mà đề không nhắc; mỗi thứ là một dòng: làm / không làm". Đo: đề login nửa rõ ×4, đạt ≥3/5.
+10. [ ] **Vá M1-confirm** theo ca biên 14.
+11. [ ] **Chất lượng spec tối thiểu** theo ca biên 19: mỗi luật một dòng kiểm được.
+12. [ ] Sửa chữ "step 4" → "step 3" trong hook; "- N/A" là rỗng.
+13. [ ] Chặn oan M1-check khi gộp lệnh (còn từ vòng 2).
+14. [ ] Tin nhắn cho người dùng không nhắc tới hook ("the project hook won't let me…").
+15. [ ] Luật gộp tên spec (xoá: `spec-trash` ×3, `spec-task-trash` ×1).
+
+**Phải đo trước khi tin (chưa đo ở vòng nào):**
+16. [ ] Lợi ích cuối trên ≥3 cặp chạy trọn, ít nhất 1 đề chưa từng dùng để chỉnh skill. Hiện chỉ có 1 cặp (1/10 so với 9/10).
+17. [ ] Yêu cầu thứ hai trên vùng đã có spec, với cơ chế mới: có trình lại điều đã Settled không.
+18. [ ] Người dùng trả lời thiếu, trả lời "tuỳ bạn", hoặc đổi chủ đề giữa chừng.
+19. [ ] Phiên tương tác (công cụ hỏi có sẵn), subagent, đề tiếng Việt, dự án không dùng git, Windows – như phần 8.D.
+
+### 0.7. Bài học đo lường thêm ở vòng 4
+
+| # | Bài học | Bằng chứng |
+|---|---|---|
+| 17 | Khi số mục mỗi vòng tăng, người dùng giả lập sai nhiều hơn hẳn. 16 vòng trả lời: 11 sinh lại, 6 vẫn bị đánh dấu. Cần giả lập mạnh hơn hoặc trả lời theo bảng (ghép mã → câu trả lời bằng máy, không qua model) | Vòng 2: 4/11 sinh lại, 0 sai. Vòng 4: 11/16, 6 sai |
+| 18 | Đổi luật cho giả lập giữa chừng (mục không có dữ kiện → "ok") sinh ra lỗi hình thức mới. Mỗi lần đổi prompt giả lập phải thử riêng trước | 3/6 lỗi là loại này |
+| 19 | Tiêu chí chấm phải đổi theo cơ chế: "được đưa ra trước khi code" (câu hỏi hoặc giả định) thay cho "được hỏi ở vòng 1". Và phải báo thêm gánh đọc, nếu không cơ chế "trình hết" luôn thắng | Vòng 4 |
+| 20 | Đo lợi ích cuối bằng đọc code theo bảng quyết định là làm được và rẻ (0 USD ngoài 2 lượt chạy). Nên làm từ vòng đầu | Mục 8 báo cáo vòng 4 |
+| 21 | Dự toán theo vòng trước sai khi số bước tăng: dự 0,25 USD/lượt, thật 0,30–0,53. Chạy 2 lượt thử trước khi chạy cả lô | 8 lượt đầu tốn 3,17 USD |
+| 22 | Chênh lệch chi phí giữa hai lượt cùng đề do agent đọc nhiều hay ít file lớn hơn chi phí cố định của M1 (−15% đến +28% so với +1,7%). Muốn đo chi phí cố định phải dùng câu không cần công cụ | 4 cặp trò chuyện |
+
+---
+
+## 1. Hành vi mong muốn của M1 – dạng checklist (số của 3 vòng đầu; dòng 8, 9 đã đổi ở vòng 4)
 
 | # | Hành vi | Trạng thái sau 3 vòng | Độ tin |
 |---|---|---|---|
@@ -23,8 +193,8 @@ Mọi số chi phí của lượt bị ngắt là **ước tính** (token × đ�
 | 5 | Đề rõ: 0 câu hỏi | 17/17 lượt đối chứng qua 3 vòng | chắc |
 | 6 | Đề rõ là tính năng: vẫn viết spec, trước khi sửa `src/` | Vòng 3: 3/3 đối chứng + 1 lượt chạy trọn | tạm (4 lượt) |
 | 7 | Sửa lỗi, refactor, câu hỏi: không hỏi, không sinh spec mới | Vòng 2 B1, B2; vòng 3 B1, B3 | tạm (4 lượt) |
-| 8 | Đề rõ một nửa: hỏi phần còn thiếu, không hỏi lại phần đã cho | **Chưa đạt 0/4** | chắc |
-| 9 | Quyết định phụ thuộc (ví dụ "nếu có thùng rác thì…"): hỏi bằng câu điều kiện hoặc vòng hỏi 2 | **Chưa đạt 0/4** | chắc |
+| 8 | Đề rõ một nửa: hỏi phần còn thiếu, không hỏi lại phần đã cho | Vòng 2–3: chưa đạt 0/4. **[V4]** dừng và trình 2/2, nhưng chỉ kéo ra 1/5 và 2/5 điều còn hở | chắc |
+| 9 | Quyết định phụ thuộc (ví dụ "nếu có thùng rác thì…"): hỏi bằng câu điều kiện hoặc vòng hỏi 2 | Vòng 2–3: chưa đạt 0/4. **[V4] đạt 3/3** bằng vòng trình 2 | chắc |
 | 10 | Sau câu trả lời: ghi spec, rồi mới code | Đạt. Hook M1-spec chặn khi agent quên | chắc |
 | 11 | Spec ngắn (vài trăm token), có Settled / Assumptions / Out of scope | 270–514 token. Đủ 3 phần | chắc |
 | 12 | Một vùng tính năng = một spec, tên ổn định | auth, comments, export ổn định. Xoá chưa | tạm |
@@ -106,6 +276,8 @@ Lưu ý:
 
 ### 2.5. Skill `clarify-requirements`
 
+**[V4]** Bảng dưới là 3 bản đầu. Bản vòng 4 (3.878 ký tự, thân ≈904–927 token) đổi luật gốc và thứ tự bước; xem 0.2 và 0.5.
+
 Ba bản:
 
 | | Vòng 1 | Vòng 2 | Vòng 3 |
@@ -183,7 +355,7 @@ Lưu ý:
 
 Trạng thái lưu theo phiên ở `.toolkit/state/<session_id>.json`: `phase`, `reqAt`, `answeredAt`, `round`, `questions`, `loadedSpecs`, `nudgedFor`.
 
-### 3.1. Bảng chuyển trạng thái (bản vòng 3)
+### 3.1. Bảng chuyển trạng thái (bản vòng 3) – **[V4] đã được thay bằng bảng ở 0.4**
 
 | Từ | Sự kiện | Sang | Hành động |
 |---|---|---|---|
@@ -268,6 +440,8 @@ Kết quả thật: 68 lệnh Bash ghi `src/` trong log, bắt 67, **lọt 1**.
 
 ### 4.3. Khuyến nghị cho bản thật
 
+**[V4]** Khuyến nghị 1 (sed có `|`) và 3 (lưới sau bằng git) đã có trong bản vòng 4 và chạy đúng khi thử ngoài phiên. Khuyến nghị 2 (`cd src && …`) và script trong file vẫn lọt ở PreToolUse, nay được M1-late bắt sau.
+
 1. Tách lệnh có tính tới dấu nháy. Không tách `|`, `;`, `&&` nằm trong chuỗi nháy. Sửa được ca sed. **chắc**.
 2. Theo dõi thư mục làm việc: dùng trường `cwd` trong đầu vào hook nếu có, và xử lý `cd X &&` ở đầu lệnh. **chắc** về lỗi, **chưa đo** về trường `cwd`.
 3. Thêm lưới sau: hook PostToolUse (hoặc Stop) chạy `git status --porcelain -- src`. Nếu `src/` đổi mà trạng thái chưa cho phép thì báo ngay và yêu cầu hoàn lại. Lưới này bắt mọi mẫu lọt, kể cả `python3 gen.py`. Chi phí: một lần gọi git ≈ vài ms. **chưa đo**.
@@ -326,6 +500,8 @@ Kết luận về chi phí: M1 đã rẻ. Việc đáng làm là tăng chất l�
 ---
 
 ## 6. Điều M1 còn chưa làm được – xếp theo mức nghiêm trọng
+
+**[V4]** Điểm 1 đã giải quyết một phần (dừng 2/2, còn thiếu góc "đi kèm"). Điểm 2 đã giải quyết (3/3). Điểm 8 đã giải quyết (giả định nay được trình trước). Danh sách việc còn lại mới nhất ở 0.6.
 
 ### Điểm 1. Đề rõ một nửa → ghi NONE, tự quyết phần còn lại (cao, chắc: 0/4)
 
@@ -401,6 +577,8 @@ Kết luận về chi phí: M1 đã rẻ. Việc đáng làm là tăng chất l�
 ---
 
 ## 8. Checklist cho bản thật – theo thứ tự làm
+
+**[V4]** Mục 11 (lưới sau) đã có. Mục 15, 16, 17, 19 đã được thay bằng cơ chế vòng 4. Đọc 0.6 trước; phần D bên dưới vẫn nguyên giá trị.
 
 ### A. Lõi (làm trước, đã có bằng chứng)
 

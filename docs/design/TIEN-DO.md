@@ -147,6 +147,17 @@ Ba đề xuất đang chờ người dùng trả lời:
 3. Dựng bản toolkit thật theo các điều đã chốt (hiện mới có bản thử cho benchmark).
 4. Phát hành, rồi dùng tool để xây chính nó.
 
+## 5b. Hai việc chạy đêm 21–22/12/2026 (người dùng giao, hạn chót 04:00 sáng giờ Việt Nam)
+
+| Việc | Bắt đầu | Bản giao việc | Thư mục làm việc | Trần tiền `claude -p` |
+|---|---|---|---|---|
+| Sửa R2 của M1: tự giả lập, tự đo, tự đề giải pháp tới khi đạt | 23:16 ngày 21/12 | `docs/m1-test/r2/BRIEF.md` | `/home/user/bench2/r2test/` | $12 |
+| M2 + M2a: tìm cách nạp tốt nhất (ưu tiên agent tự gọi khi cần; tệ nhất là ép nạp 1 lần đầu phiên) | hẹn 01:30 ngày 22/12 | `docs/m2-test/BRIEF.md` | `/home/user/bench2/m2test/` | $12 |
+
+Yêu cầu M2 của người dùng: kiến trúc tối ưu; agent biết hàm dùng chung để dùng lại; sửa code dùng chung không làm hỏng chỗ khác; không nạp vô tội vạ nhiều lần. Trần $12 mỗi việc là tôi tự đặt, người dùng chưa duyệt con số.
+
+Sau 04:00: tổng hợp báo cáo cả hai (giải pháp, tiêu chí đạt/chưa, chi phí USD và token). Nếu hết hạn mức token giữa chừng thì chờ đặt lại rồi tự tiếp tục.
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

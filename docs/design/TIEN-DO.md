@@ -205,6 +205,17 @@ Agent tự gọi lệnh tra ở 62/62 lượt viết code, luôn trước lần 
 | R2 | $21.14 | khoảng 505.000 |
 | M2 | $11.00 | ít nhất 244.000 (lượt bị ngắt không báo số) |
 
+## 5c. Hai việc đang chạy từ 06:30 sáng 22/12/2026 (giờ Việt Nam)
+
+Người dùng giao: hai agent chạy song song, tăng quy mô bài test, mỗi việc 3 vòng lặp (đo chuẩn → sửa → kiểm trên bộ chưa dùng để chỉnh), xong thì báo cáo.
+
+| Việc | Bản giao việc | Thư mục làm việc | Trần tiền (tôi tự đặt) |
+|---|---|---|---|
+| M1 vòng 5 | `docs/m1-test/v5/BRIEF.md` | `/home/user/bench2/m1v5/` | $25 |
+| M2 đợt 2 (app lớn ≥150 hàm, nhiệm vụ sửa hàm dùng chung và kiến trúc đủ khó) | `docs/m2-test/v2/BRIEF.md` | `/home/user/bench2/m2v2/` | $20 |
+
+Hạn chót cả hai: 13:00 ngày 22/12 giờ Việt Nam (06:00 UTC).
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

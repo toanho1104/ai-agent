@@ -100,14 +100,9 @@ Có lỗi thì báo kèm cách sửa.
 - Chụp màn hình bằng một lệnh, dùng dữ liệu và giờ cố định.
 - Một subagent soi ảnh theo checklist.
 
-### M5. Tester độc lập — **chốt, thuộc MVP**
+### M5. Tester độc lập — **đã bỏ khỏi MVP**
 
-**Bù điểm yếu:** người tự làm thì không tự thấy lỗi của mình.
-
-**Cách làm:**
-- Subagent dùng **cùng model** nhưng chạy **phiên sạch**: chỉ nhận yêu cầu, code hoặc diff, và rubric. Không đọc lời giải thích của agent đã viết code.
-- Chạy ở cuối task.
-- Rubric gồm cả những gì máy không đo được: trùng về ý nghĩa, đặt tên, trừu tượng hóa quá sớm, tính nhất quán.
+Benchmark cho thấy agent thường vẫn tự viết và chạy test (25–29 test mỗi run). Bật thêm tester thì số test tăng nhưng không bắt thêm lỗi nào, còn chi phí tăng khoảng 70%. Nên bỏ.
 
 ### M6. Hàng rào an toàn — **chốt, thuộc MVP**
 
@@ -115,13 +110,9 @@ Có lỗi thì báo kèm cách sửa.
 - Chặn `pkill` / `killall`, `rm -rf` ngoài thư mục dự án, push ép.
 - Mỗi dự án dùng cổng riêng.
 
-### M7. Bài học từ lỗi — **chốt, thuộc MVP**
+### M7. Bài học từ lỗi — **đã bỏ khỏi MVP**
 
-**Ý tưởng của bạn:** mặc định không có skill nào. Skill chỉ hình thành khi agent vấp ngã.
-1. Tester (M5) tìm lỗi rồi ghi mỗi lỗi một dòng vào `.toolkit/loi-da-gap.md`.
-2. Lần test sau, nếu gặp lỗi tương tự thì tester **đề xuất** một skill. **Người dùng xác nhận** rồi mới ghi, theo chuẩn `SKILL.md`.
-3. Skill ngắn gọn: triệu chứng, nguyên nhân, cách kiểm. Lưu riêng trong từng repo.
-4. Khi có model mới, tắt skill rồi đo lại. Lỗi không quay lại thì gỡ.
+M7 dựa vào tester của M5 để tìm lỗi, nên bỏ M5 thì bỏ luôn M7. Muốn làm lại sau này thì phải có nguồn lỗi khác (lần typecheck/test fail, hoặc chỗ người dùng sửa) và đo riêng.
 
 ### M8. Bàn giao tiến độ — **chốt, làm sau**
 
@@ -149,5 +140,6 @@ File `PROGRESS.md` ghi: đã xong gì, đang làm gì, còn lại gì, các quy�
 - Engine code graph riêng.
 - Bộ skill chung chung lấy từ internet.
 - Quy trình nặng bắt buộc cho mọi việc.
+- **M5 Tester độc lập** và **M7 Bài học từ lỗi** trong MVP: đo thấy tốn thêm khoảng 70% chi phí mà không bắt thêm lỗi (xem mục M5, M7).
 - Nén code thành một dòng để tiết kiệm token.
 - Hỗ trợ agent khác hay ngôn ngữ khác trong v1.

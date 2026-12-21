@@ -180,7 +180,7 @@ Bằng chứng từ benchmark:
 **Kiểm tra:**
 - Khi tạo export mới trong thư mục dùng chung: nhắc các hàm có tên gần giống (~40 token).
 - `Stop`: so các export mới với danh mục, theo tên gần giống và theo dấu vân tay thân hàm. Nghi trùng thì báo.
-- Phần trùng về ý nghĩa giao cho tester.
+- Phần trùng về ý nghĩa (hai hàm khác tên, khác thân nhưng cùng việc): MVP chưa có bên nào kiểm, vì đã bỏ tester (M5).
 
 **Quy tắc lưu:**
 - Thứ tự cố định để kết quả sinh ra luôn giống nhau.
@@ -207,10 +207,13 @@ Bằng chứng từ benchmark:
 - Một subagent riêng soi ảnh theo checklist.
 - **Đo bằng:** điểm mục "UI/UX" trong rubric, và số lỗi hiển thị (ví dụ lỗi seed dồn mọi task vào một cột).
 
-### M5. Review độc lập cuối task (loại 2)
+### M5. Review độc lập cuối task — **đã bỏ khỏi MVP**
 
-- Một lượt review theo rubric cố định, có thể dùng model khác. Reviewer chỉ đọc diff và yêu cầu, không đọc lời giải thích của agent.
-- **Đo bằng:** số lỗi tìm thêm được, so với chi phí bỏ ra.
+- Ý tưởng cũ: một subagent tester chạy phiên sạch ở cuối task, đọc diff và yêu cầu, chấm theo rubric và viết thêm test.
+- **Lý do bỏ (benchmark bench2, 2026-12):**
+  - Agent thuần không có toolkit vẫn tự viết và chạy test (25–29 test mỗi run).
+  - Bật M5 (B2 → B3) thì số test tăng lên 50–59 nhưng không bắt thêm lỗi nào ở test ẩn (cả hai đều 29/29), còn chi phí tăng khoảng $0.9 mỗi run (~$1.28 → ~$2.2).
+  - Gọi tester bắt buộc ở mọi phase là thừa với việc nhỏ.
 
 ### M6. Hàng rào an toàn (loại 2)
 
@@ -218,30 +221,11 @@ Bằng chứng từ benchmark:
 - Mỗi dự án dùng cổng riêng.
 - **Đo bằng:** số sự cố. Mục tiêu là 0.
 
-### M7. Bài học từ lỗi (loại 1, tự sinh và tự hết hạn)
+### M7. Bài học từ lỗi — **đã bỏ khỏi MVP**
 
-Ý tưởng của người dùng: **mặc định không có skill nào.** Skill chỉ hình thành khi agent vấp ngã. Không ai cần được dạy "1+1=2"; điều đáng nói trước là lỗi mà chính mình hay mắc.
-
-Một người không tự thấy lỗi của mình, vì chẳng ai biết là sai mà vẫn cố làm. Vì vậy **việc tìm lỗi do một agent tester độc lập đảm nhận**, chính là reviewer ở M5. Agent viết code không tự ghi nhận lỗi của mình.
-
-Quy trình gồm 3 bước, chỉ chạy **một lần ở cuối mỗi quy trình**:
-
-1. **Tester chạy xong thì ghi lỗi tìm được vào `.toolkit/loi-da-gap.md`.** Mỗi lỗi chỉ một dòng ngắn: mô tả và ngày.
-2. **Ở lần test sau, tester đọc lại file đó.** Nếu thấy một lỗi tương tự lỗi đã ghi, tức là mắc lần thứ 2, tester **chuyển lỗi đó thành skill** và xóa dòng tương ứng khỏi file.
-3. **Skill viết thật ngắn**, gồm 3 phần:
-   - triệu chứng;
-   - nguyên nhân;
-   - cách kiểm.
-
-   Ví dụ: "Done in last 7 days" ra 6 thay vì 3 → khoảng ngày tính cả hai đầu và cắt ngày theo UTC → viết test cho mốc biên, cố định múi giờ.
-
-**Chi phí:** chỉ một lượt ghi và so ở cuối quy trình, dựa trên kết quả tester đã có. So với $1–12 cho một lần build thì không đáng kể.
-
-**Phạm vi:** skill lưu riêng trong repo có cài tool, không dùng chung giữa các dự án.
-
-**Gỡ bỏ:** skill cũng tuân theo nguyên tắc 3.2. Khi có model mới, tắt skill đó rồi chạy lại benchmark. Lỗi không quay lại thì gỡ.
-
-**Đo bằng:** chạy cùng một bộ việc nhiều vòng, so tỷ lệ tái phát lỗi khi bật và tắt M7.
+- Ý tưởng cũ: mặc định không có skill nào; tester (M5) ghi lỗi vào `.toolkit/loi-da-gap.md`, lỗi lặp lần 2 thì đề xuất thành skill ngắn (triệu chứng, nguyên nhân, cách kiểm), người dùng xác nhận rồi mới ghi.
+- **Lý do bỏ:** M7 dựa vào tester của M5 để tìm lỗi, bỏ M5 thì M7 mất nguồn lỗi. Benchmark cũng chưa cho thấy M7 giảm lỗi tái phát.
+- Nếu sau này muốn làm lại, cần thiết kế nguồn lỗi khác (ví dụ lần typecheck/test fail, hoặc chỗ người dùng sửa lại) và đo riêng.
 
 ### M8. Bàn giao tiến độ (loại 2)
 
@@ -254,11 +238,9 @@ Quy trình gồm 3 bước, chỉ chạy **một lần ở cuối mỗi quy trì
 
 1. **M1** Hợp đồng yêu cầu, cùng **M6** Hàng rào an toàn (rẻ, làm kèm).
 2. **M3** Kiểm tra kiến trúc, cùng **M2** Bối cảnh ngắn (gồm danh mục export để tái sử dụng).
-3. **M5** Review cuối task.
-4. **M7** Bài học từ lỗi. Cần có tester ở M5 trước.
-5. **M4** Kiểm tra UI.
-6. **M8** Bàn giao tiến độ.
-7. *(Tùy chọn, sau MVP)* Cây quan hệ: xem mục 9, quyết định 6.
+3. **M4** Kiểm tra UI.
+4. **M8** Bàn giao tiến độ.
+5. *(Tùy chọn, sau MVP)* Cây quan hệ: xem mục 9, quyết định 6.
 
 Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc bỏ.**
 
@@ -288,7 +270,6 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
 2. **Đóng gói và phát hành:**
    - Tool là **plugin Claude Code**. Plugin gồm:
      - hooks;
-     - agent tester;
      - các lệnh `/toolkit:...`;
      - script của lõi.
    - **Lõi viết bằng Node.** Dự án JS luôn có sẵn Node. Mỗi lần chạy hook mất khoảng 28 ms (đã đo), đủ nhanh.
@@ -306,13 +287,9 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
    - xóa dữ liệu hoặc file;
    - **thêm skill**.
 
-   Chi tiết bên trong (đặt tên, chia hàm) thì agent tự quyết; các kiểm tra máy canh chừng phần này. Câu hỏi được gom lại, hỏi một lần ở mục "Câu hỏi / giả định" của M1 trước khi code. Skill mới phải viết theo chuẩn `SKILL.md` của Claude Code: thư mục `.claude/skills/<ten>/`, frontmatter có `name` và `description`. Tester soạn nháp, người dùng xác nhận rồi mới ghi.
-4. **Tester (M5, M7):**
-   - Dùng cùng model, chạy **phiên sạch**: chỉ nhận yêu cầu, code hoặc diff, và rubric; không đọc lời giải thích của agent đã viết code.
-   - Muốn đổi sang model khác thì phải đo lại bằng benchmark trước.
-5. **Skill học từ lỗi:**
-   - Lưu riêng trong từng repo có cài tool.
-   - Hướng tương lai, khi có kinh phí và server: thu lỗi từ nhiều người dùng (có đồng ý) để sinh skill chung cho từng model và từng ngôn ngữ.
+   Chi tiết bên trong (đặt tên, chia hàm) thì agent tự quyết; các kiểm tra máy canh chừng phần này. Câu hỏi được gom lại, hỏi một lần ở mục "Câu hỏi / giả định" của M1 trước khi code. Skill mới phải viết theo chuẩn `SKILL.md` của Claude Code: thư mục `.claude/skills/<ten>/`, frontmatter có `name` và `description`. Agent soạn nháp, người dùng xác nhận rồi mới ghi.
+4. **Tester (M5) và skill học từ lỗi (M7): đã bỏ khỏi MVP.** Lý do xem mục 5, phần M5 và M7.
+5. *(Bỏ trống, trước là quyết định về nơi lưu skill học từ lỗi, nay không còn áp dụng.)*
 6. **Cây quan hệ (sơ đồ quan hệ file và hàm): tùy chọn, làm sau MVP.**
    - **Điểm yếu nó bù:** agent chỉ thấy những gì mình chủ động tìm. Agent lần theo import để đi *xuống* thì dễ, nhưng không thấy chiều *lên* (ai đang gọi hàm mình sửa). Hậu quả là "sửa một chỗ hỏng chỗ khác".
    - **Định vị:** công cụ giúp **đúng**, không phải công cụ **tiết kiệm token**.
@@ -323,7 +300,7 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
      - Sơ đồ lưu ở `.toolkit/graph.json` trên đĩa, **không bao giờ nạp nguyên** vào ngữ cảnh.
      - Hook SessionStart (chạy khi mở phiên mới, resume, `/clear`, compact) kiểm tra sơ đồ còn mới không và cập nhật phần code đã đổi.
      - PreToolUse: khi agent sắp sửa một file dùng chung, báo "file được N file import". **Mỗi file chỉ báo một lần trong một task.**
-     - Stop: từ `git diff`, gom **một** thông báo liệt kê các hàm dùng chung đã đổi và chỗ gọi của chúng. Thông báo này đưa cho agent và cho tester.
+     - Stop: từ `git diff`, gom **một** thông báo liệt kê các hàm dùng chung đã đổi và chỗ gọi của chúng. Thông báo này đưa cho agent.
      - Chi phí: hook chạy trên máy (khoảng 30 ms, 0 token). Chỉ thông báo ngắn được nạp vào ngữ cảnh, khoảng 60–150 token mỗi lần.
      - Công cụ: ts-morph cho mức hàm, dependency-cruiser hoặc madge cho mức file.
    - **Điều kiện để đưa vào:** đo trên bài test thực tế thấy (a) chi phí token mỗi phiên không đáng kể, và (b) bắt được nhiều lỗi "sửa lan".
@@ -336,7 +313,7 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
      | Hàm | Dòng nào gọi `formatDate` (10 chỗ) | 5,6 s lần đầu, 32 ms các lần sau nếu có tiến trình chạy nền | 376 MB | Nạp 759 file, gồm cả khai báo kiểu của thư viện |
 
      Token đưa vào ngữ cảnh ở hai mức gần như bằng nhau (khoảng 100). "Nặng" ở đây là tốn máy, không phải tốn token.
-   - **Bước bổ sung đầu tiên, sau MVP:** lưu thêm bản đồ import ngược (mức file) vào tầng 0 của danh mục (M2a). Dùng để cảnh báo "file dùng chung được N file import" khi sắp sửa file đó, và để liệt kê các file bị ảnh hưởng ở cuối task cho tester.
+   - **Bước bổ sung đầu tiên, sau MVP:** lưu thêm bản đồ import ngược (mức file) vào tầng 0 của danh mục (M2a). Dùng để cảnh báo "file dùng chung được N file import" khi sắp sửa file đó, và để liệt kê các file bị ảnh hưởng ở cuối task.
    - **Mức hàm làm sau nữa**, có thể chỉ chạy một lần ở hook `Stop` để khỏi phải duy trì tiến trình chạy nền.
 
 ## Phụ lục A. Ghi chú tạm: chi phí token và cách giảm số lượt

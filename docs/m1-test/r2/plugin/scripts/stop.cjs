@@ -29,7 +29,7 @@ if (st.phase === "new") { // questions written but no src write attempted: they 
 if (st.phase === "asked") { const q = L.readQuestions(dir); if (q && !q.none && q.count > 0) asked(q); L.log(dir, { hook: "Stop", m1: "asked", questions: st.questions }); process.exit(0); }
 if ((st.phase === "answered" || st.phase === "clear-feature") && (st.round || 0) < 2 && L.mtime(qfile) > Math.max(st.answeredAt || 0, st.checkedAt || 0)) {
   const f = L.readQuestions(dir);
-  if (f && !f.none && f.count > 0) asked(f, { round: 2 });
+  if (f && !f.none && f.count > 0 && L.unseenLines(f, st.shown).length) asked(f, { round: 2 });
 }
 if (st.nudgedFor === st.reqAt) process.exit(0);
 let changed = ""; try { changed = execFileSync("git", ["status", "--porcelain", "--", "src"], { cwd: dir, encoding: "utf8" }); } catch {}

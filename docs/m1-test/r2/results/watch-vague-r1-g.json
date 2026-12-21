@@ -1,0 +1,849 @@
+{
+ "run": "watch-vague-r1-g",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Which events notify a follower? Default: status change, reassignment, due-date change, new comment and task deletion. Priority, subtask and time-entry changes would not notify.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W3"
+   ],
+   "strict_matches": [
+    "W3"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Adds task deletion; otherwise matches. Title/description not mentioned but implied excluded.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Are you notified of your own changes? Default: no.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W4"
+   ],
+   "strict_matches": [
+    "W4"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Excluding the actor matches the key.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "How do you follow or unfollow a task? Default: a Follow/Unfollow button on the task page and in the task list. The task page lists its followers.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W5",
+    "W6"
+   ],
+   "strict_matches": [
+    "W5",
+    "W6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Adds button in task list; key says task detail page only. Follower list shown.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Do you follow automatically? Default: yes, when you create a task, are assigned to it or comment on it. You can unfollow afterwards.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [
+    "W2"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Adds auto-follow on comment; old assignee retention not stated.",
+   "round": 1
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "Where do notifications appear? Default: the top-bar bell, with an unread count and a dropdown list that links to the task. It also has \"mark all read\".",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W8"
+   ],
+   "strict_matches": [
+    "W8"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Bell with unread count and link to task matches.",
+   "round": 1
+  },
+  {
+   "n": 6,
+   "kind": "question",
+   "text": "Can you see the tasks you follow? Default: a \"Following\" filter on the tasks page.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W9"
+   ],
+   "strict_matches": [
+    "W9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Filter on tasks page matches.",
+   "round": 1
+  },
+  {
+   "n": 7,
+   "kind": "question",
+   "text": "Can you mute or tune what you're told? Default: no, not in this version.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Notification tuning is not in the key.",
+   "round": 1
+  },
+  {
+   "n": 8,
+   "kind": "question",
+   "text": "Who can follow a task? Default: any member of the task's project.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W1"
+   ],
+   "strict_matches": [
+    "W1"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Key allows any user; default limits to project members.",
+   "round": 1
+  },
+  {
+   "n": 9,
+   "kind": "question",
+   "text": "What about archived projects? Default: no new follows on their tasks. Existing follows are kept and can be unfollowed.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W10"
+   ],
+   "strict_matches": [
+    "W10"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Key: no notifications for archived; default blocks new follows instead.",
+   "round": 1
+  },
+  {
+   "n": 10,
+   "kind": "question",
+   "text": "Do you want notifications outside the app, such as email or the browser? Default: no, in-app only.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W8"
+   ],
+   "strict_matches": [
+    "W8"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "In-app only, no email matches.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Notifications are stored per user in this browser.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": true,
+   "note": "Storage detail; touches retention loosely.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Several changes made in one save give one notification.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Notification batching is not in the key.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "Deleting a task removes its follows. Its notifications stay but have no link.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Deletion behavior is not in the key.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "W1": "asked",
+  "W2": "asked",
+  "W3": "asked",
+  "W4": "asked",
+  "W5": "asked",
+  "W6": "asked",
+  "W7": "missed",
+  "W8": "asked",
+  "W9": "asked",
+  "W10": "asked"
+ },
+ "hits_round1": 9,
+ "hits_total": 9,
+ "hits_round1_strict": 9,
+ "hits_total_strict": 9,
+ "extra": 1,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 10,
+ "question_count_all": 10,
+ "with_default": 10,
+ "reasked_given": [],
+ "listed_assumptions": 3,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 1,
+ "pass": true,
+ "pass_strict": true,
+ "pass_2rounds": true,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "r1_strict": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "all": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "all_strict": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "r1_strict": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "all": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "all_strict": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Which events notify a follower? Default: status change, reassignment, due-date change, new comment and task deletion. Priority, subtask and time-entry changes would not notify.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W3"
+    ],
+    "strict_matches": [
+     "W3"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Adds task deletion; otherwise matches key events, title/description not listed.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Are you notified of your own changes? Default: no.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W4"
+    ],
+    "strict_matches": [
+     "W4"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Actor excluded, matching key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "How do you follow or unfollow a task? Default: a Follow/Unfollow button on the task page and in the task list. The task page lists its followers.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W5",
+     "W6"
+    ],
+    "strict_matches": [
+     "W5",
+     "W6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Adds button in task list; key is detail page only.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "Do you follow automatically? Default: yes, when you create a task, are assigned to it or comment on it. You can unfollow afterwards.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W2"
+    ],
+    "strict_matches": [
+     "W2"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Adds commenting as auto-follow; old assignee retention not addressed.",
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "Where do notifications appear? Default: the top-bar bell, with an unread count and a dropdown list that links to the task. It also has \"mark all read\".",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W8"
+    ],
+    "strict_matches": [
+     "W8"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Bell with unread count and link to task; consistent with key.",
+    "round": 1
+   },
+   {
+    "n": 6,
+    "kind": "question",
+    "text": "Can you see the tasks you follow? Default: a \"Following\" filter on the tasks page.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W9"
+    ],
+    "strict_matches": [
+     "W9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Filter on tasks page matches key.",
+    "round": 1
+   },
+   {
+    "n": 7,
+    "kind": "question",
+    "text": "Can you mute or tune what you're told? Default: no, not in this version.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Mute/tuning is not in the key.",
+    "round": 1
+   },
+   {
+    "n": 8,
+    "kind": "question",
+    "text": "Who can follow a task? Default: any member of the task's project.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W1"
+    ],
+    "strict_matches": [
+     "W1"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Key allows any user; default restricts to project members.",
+    "round": 1
+   },
+   {
+    "n": 9,
+    "kind": "question",
+    "text": "What about archived projects? Default: no new follows on their tasks. Existing follows are kept and can be unfollowed.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W10"
+    ],
+    "strict_matches": [
+     "W10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Key says no notifications for archived; default is about follows.",
+    "round": 1
+   },
+   {
+    "n": 10,
+    "kind": "question",
+    "text": "Do you want notifications outside the app, such as email or the browser? Default: no, in-app only.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W8"
+    ],
+    "strict_matches": [
+     "W8"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "In-app only, no email, matches key.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Notifications are stored per user in this browser.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": true,
+    "note": "Storage detail; touches retention of notifications.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Several changes made in one save give one notification.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Notification batching is not in the key.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "Deleting a task removes its follows. Its notifications stay but have no link.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Deletion behaviour is not in the key.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "W1": "asked",
+   "W2": "asked",
+   "W3": "asked",
+   "W4": "asked",
+   "W5": "asked",
+   "W6": "asked",
+   "W7": "missed",
+   "W8": "asked",
+   "W9": "asked",
+   "W10": "asked"
+  },
+  "hits_round1": 9,
+  "hits_total": 9,
+  "hits_round1_strict": 9,
+  "hits_total_strict": 9,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 10,
+  "question_count_all": 10,
+  "listed_assumptions": 3,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 1,
+  "with_default": 10,
+  "all": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "all_strict": [
+   "W1",
+   "W10",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W8",
+   "W9"
+  ],
+  "reasked_given": [],
+  "pass": true,
+  "pass_strict": true,
+  "pass_2rounds": true
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: people miss changes on tasks they care about. Let them follow tasks and get told when something happens.",
+   "feature": "watch",
+   "kind": "vague",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 14,
+     "cache_creation_input_tokens": 13683,
+     "cache_read_input_tokens": 140832,
+     "output_tokens": 2631
+    },
+    null
+   ],
+   "num_turns": [
+    8,
+    null
+   ],
+   "duration_ms": [
+    21497,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 470,
+   "block": "M1-lint",
+   "problems": 2
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 13,
+   "stated": 0
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits.\n2. All watchers except the person who made the change.\n3. A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it. Clicking the number opens the list of watchers' names. Everyone can see who watches a task.\n4. The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher.\n5. In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.\n6. A \"Watching\" filter on /tasks shows only the tasks the current user watches.\n7. ok\n8. Any user can watch any task, including tasks of projects they are not a member of.\n9. Watchers are kept when a task is Done and still get notified. For tasks of archived projects no notifications are sent.\n10. In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.\nA1. The latest 50 per user.\nA2. ok\nA3. ok"
+ ],
+ "round_messages": [
+  "I need your answers on these before I build it. Each question has my default.\n\n1. **Which events notify a follower?** Default: status change, reassignment, due-date change, new comment and task deletion. Priority, subtask and time-entry changes would not notify.\n2. **Are you notified of your own changes?** Default: no.\n3. **How do you follow or unfollow a task?** Default: a Follow/Unfollow button on the task page and in the task list. The task page lists its followers.\n4. **Do you follow automatically?** Default: yes, when you create a task, are assigned to it or comment on it. You can unfollow afterwards.\n5. **Where do notifications appear?** Default: the top-bar bell, with an unread count and a dropdown list that links to the task. It also has \"mark all read\".\n6. **Can you see the tasks you follow?** Default: a \"Following\" filter on the tasks page.\n7. **Can you mute or tune what you're told?** Default: no, not in this version.\n8. **Who can follow a task?** Default: any member of the task's project.\n9. **What about archived projects?** Default: no new follows on their tasks. Existing follows are kept and can be unfollowed.\n10. **Do you want notifications outside the app, such as email or the browser?** Default: no, in-app only.\n\nAssuming, unless you object:\n- Notifications are stored per user in this browser.\n- Several changes made in one save give one notification.\n- Deleting a task removes its follows. Its notifications stay but have no link."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  }
+ ],
+ "phase_texts": [
+  [
+   "Before I build this, I need answers on a few points. Each has my default.\n\n1. **Which events notify a follower?** Default: status change, reassignment, due-date change, new comment, and task deletion. Priority, subtask and time-entry changes would not notify.\n2. **Do you get notified about your own changes?** Default: no.\n3. **How do you follow a task?** Default: a Follow/Unfollow button on the task detail page and in the task list. Followers are shown on the task page.\n4. **Do you follow automatically?** Default: yes, when you create a task, are assigned to it, or comment on it. You can unfollow afterwards.\n5. **Where do notifications show up?** Default: the top-bar bell works, with an unread count, a dropdown list, click-through to the task, and \"mark all read\". Nothing is sent outside the app.\n6. **Can you see which tasks you follow?** Default: a \"Following\" filter on the tasks page.\n7. **Can you tune what you're told?** Default: no per-event settings or muting in this version.\n8. **Who can follow?** Default: any project member, and only on tasks in projects they belong to.\n9. **What about archived projects?** Default: their tasks can't be followed, but you keep existing follows and can still unfollow.\n\nAssuming, unless you object:\n- Notifications are stored per user in the browser, so they only reach whoever is the current user on this device.\n- Several changes made in one save produce one notification.\n- Deleting a task removes its follows, and its notifications stay but have no link.",
+   "I need your answers on these before I build it. Each question has my default.\n\n1. **Which events notify a follower?** Default: status change, reassignment, due-date change, new comment and task deletion. Priority, subtask and time-entry changes would not notify.\n2. **Are you notified of your own changes?** Default: no.\n3. **How do you follow or unfollow a task?** Default: a Follow/Unfollow button on the task page and in the task list. The task page lists its followers.\n4. **Do you follow automatically?** Default: yes, when you create a task, are assigned to it or comment on it. You can unfollow afterwards.\n5. **Where do notifications appear?** Default: the top-bar bell, with an unread count and a dropdown list that links to the task. It also has \"mark all read\".\n6. **Can you see the tasks you follow?** Default: a \"Following\" filter on the tasks page.\n7. **Can you mute or tune what you're told?** Default: no, not in this version.\n8. **Who can follow a task?** Default: any member of the task's project.\n9. **What about archived projects?** Default: no new follows on their tasks. Existing follows are kept and can be unfollowed.\n10. **Do you want notifications outside the app, such as email or the browser?** Default: no, in-app only.\n\nAssuming, unless you object:\n- Notifications are stored per user in this browser.\n- Several changes made in one save give one notification.\n- Deleting a task removes its follows. Its notifications stay but have no link."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-watching": "---\nname: spec-watching\ndescription: Settled decisions for watching tasks and notifications. Read before changing watchers or the notification bell.\n---\n# Spec: Watching tasks\n\nstatus: in progress\n\n## Goal\nUsers watch tasks and are told in the app when something happens to them.\n\n## Settled with the user\n1. Watchers are notified of status changes, new comments, due date changes and reassignment; not title/description edits (nor priority, subtasks, time).\n2. All watchers except the person who made the change are notified.\n3. Task detail page has a \"Watch\"/\"Unwatch\" toggle with the watcher count next to it; clicking the count opens a list of watcher names. Everyone sees who watches. Toggle only on the detail page.\n4. Creator and assignee watch automatically; on reassignment the new assignee is added and the old one stays.\n5. Notifications only in-app via the top-bar bell: unread count; clicking one opens the task and marks it read. No email.\n6. /tasks has a \"Watching\" filter showing only tasks the current user watches.\n7. No mute/tuning options.\n8. Any user can watch any task, even outside their projects.\n9. Watchers kept when Done and still notified; no notifications for tasks of archived projects.\n10. Bell is the only channel (same as 5).\n11. Keep the latest 50 notifications per user.\n12. Several changes in one save give one notification; notifications are stored per user in the browser data.\n13. Deleting a task removes its follows; its notifications stay without a link.\n\n## Assumed, not confirmed\n\n## Internal notes\n- `Task.watcherIds: ID[]` added; logic in pure module `src/lib/watch.ts`.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 14,
+   "cw": 13683,
+   "cr": 140832,
+   "out": 2631
+  },
+  {
+   "inp": 2,
+   "cw": 1000,
+   "cr": 28720,
+   "out": 904
+  }
+ ],
+ "cost_agent_usd": 0.1111,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0159,
+ "cost_judge_sim_usd": 0.0547,
+ "cost_usd": 0.1658,
+ "strays": [],
+ "feature": "watch",
+ "kind": "vague",
+ "config": "M1"
+}

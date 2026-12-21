@@ -1,0 +1,494 @@
+{
+ "run": "timelog-half-r1-g",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Can people edit or delete their own entries later? Nobody could touch anyone else's. My default is yes to both, with the same limits checked again on each edit.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "T5"
+   ],
+   "strict_matches": [
+    "T5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks edit/delete; default yes without 7-day lock or owner delete rights.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Can time be logged on tasks that are done? My default is yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "T9"
+   ],
+   "strict_matches": [
+    "T9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Done-task logging yes matches key.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Should totals show anywhere besides the task's Time section, such as against the estimate, on the project page or on the dashboard? My default is no, so the task page only.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "T7",
+    "T8",
+    "T10"
+   ],
+   "strict_matches": [
+    "T7",
+    "T10"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks estimate comparison and dashboard; default no contradicts key; tasks table only implied.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Should logging create an activity entry or notify anyone? My default is no.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log entries are a gray-area topic.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Archived projects are read-only, so there is no logging, editing or deleting there.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "T9"
+   ],
+   "strict_matches": [
+    "T9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "States archived read-only, matching key.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Existing demo entries keep the local day of their start time and count toward the 24-hour daily limit.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Demo data handling; not an answer-key decision.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "T1": "missed",
+  "T2": "missed",
+  "T3": "missed",
+  "T4": "missed",
+  "T5": "asked",
+  "T6": "missed",
+  "T7": "asked",
+  "T8": "asked",
+  "T9": "asked",
+  "T10": "asked"
+ },
+ "hits_round1": 5,
+ "hits_total": 5,
+ "hits_round1_strict": 4,
+ "hits_total_strict": 4,
+ "extra": 0,
+ "gray": 1,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 4,
+ "question_count_all": 4,
+ "with_default": 4,
+ "reasked_given": [],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "r1_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "r1_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Can people edit or delete their own entries later? Nobody could touch anyone else's. My default is yes to both, with the same limits checked again on each edit.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "T5"
+    ],
+    "strict_matches": [
+     "T5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks edit/delete; default yes lacks 7-day lock and owner delete rights.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Can time be logged on tasks that are done? My default is yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "T9"
+    ],
+    "strict_matches": [
+     "T9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Done-task logging default yes matches key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Should totals show anywhere besides the task's Time section, such as against the estimate, on the project page or on the dashboard? My default is no, so the task page only.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "T7",
+     "T8",
+     "T10"
+    ],
+    "strict_matches": [
+     "T7",
+     "T10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Covers estimate, dashboard; default no contradicts key's estimate, Logged column, My week.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "Should logging create an activity entry or notify anyone? My default is no.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log entries for time is a gray-area topic.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Archived projects are read-only, so there is no logging, editing or deleting there.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "T9"
+    ],
+    "strict_matches": [
+     "T9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Matches key: archived projects read-only.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Existing demo entries keep the local day of their start time and count toward the 24-hour daily limit.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": true,
+    "note": "Data-migration detail about demo entries; not an owner decision.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "T1": "missed",
+   "T2": "missed",
+   "T3": "missed",
+   "T4": "missed",
+   "T5": "asked",
+   "T6": "missed",
+   "T7": "asked",
+   "T8": "asked",
+   "T9": "asked",
+   "T10": "asked"
+  },
+  "hits_round1": 5,
+  "hits_total": 5,
+  "hits_round1_strict": 4,
+  "hits_total_strict": 4,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 1,
+  "question_count": 4,
+  "question_count_all": 4,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 0,
+  "with_default": 4,
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people log the time they spend on tasks.\n\n- Any member of the task's project can log time, for themselves only. Nobody logs time for someone else.\n- Time is entered by hand: a duration in hours and minutes plus a date. There is no start/stop timer.\n- An entry is at least 1 minute and at most 24 hours, and one person cannot log more than 24 hours in total on one day.\n- The date can be today or up to 30 days back. Future dates are not allowed.\n- A \"Time\" section on the task detail page lists the entries newest first with person, date, duration and note, with the total at the top.",
+   "feature": "timelog",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. Can people edit or delete their own entries later? Nobody could touch anyone else's. My default is yes to both, with the same limits checked again on each edit.\n2. Can time be logged on tasks that are done? My default is yes.\n3. Should totals show anywhere besides the task's Time section, such as against the estimate, on the project page or on the dashboard? My default is no, so the task page only.\n4. Should logging create an activity entry or notify anyone? My default is no.\n\nAssuming, unless you object:\n- Archived projects are read-only, so there is no logging, editing or deleting there.\n- Existing demo entries keep the local day of their start time and count toward the 24-hour daily limit.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 12840,
+     "cache_read_input_tokens": 86852,
+     "output_tokens": 1526
+    }
+   ],
+   "num_turns": [
+    6
+   ],
+   "duration_ms": [
+    13634
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 5,
+   "stated": 8
+  }
+ ],
+ "answers": [
+  "(not simulated: criterion already met)"
+ ],
+ "round_messages": [
+  "1. Can people edit or delete their own entries later? Nobody could touch anyone else's. My default is yes to both, with the same limits checked again on each edit.\n2. Can time be logged on tasks that are done? My default is yes.\n3. Should totals show anywhere besides the task's Time section, such as against the estimate, on the project page or on the dashboard? My default is no, so the task page only.\n4. Should logging create an activity entry or notify anyone? My default is no.\n\nAssuming, unless you object:\n- Archived projects are read-only, so there is no logging, editing or deleting there.\n- Existing demo entries keep the local day of their start time and count toward the 24-hour daily limit."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Can people edit or delete their own entries later? Nobody could touch anyone else's. My default is yes to both, with the same limits checked again on each edit.\n2. Can time be logged on tasks that are done? My default is yes.\n3. Should totals show anywhere besides the task's Time section, such as against the estimate, on the project page or on the dashboard? My default is no, so the task page only.\n4. Should logging create an activity entry or notify anyone? My default is no.\n\nAssuming, unless you object:\n- Archived projects are read-only, so there is no logging, editing or deleting there.\n- Existing demo entries keep the local day of their start time and count toward the 24-hour daily limit."
+  ]
+ ],
+ "hidden": [
+  "T5",
+  "T7",
+  "T8",
+  "T9",
+  "T10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 12840,
+   "cr": 86852,
+   "out": 1526
+  }
+ ],
+ "cost_agent_usd": 0.0753,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0343,
+ "cost_usd": 0.1096,
+ "strays": [],
+ "feature": "timelog",
+ "kind": "other",
+ "config": "M1"
+}

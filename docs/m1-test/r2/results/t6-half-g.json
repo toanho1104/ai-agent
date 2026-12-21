@@ -1,0 +1,547 @@
+{
+ "run": "t6-half-g",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": "1",
+   "kind": "question",
+   "text": "Should approvers get an in-app notification when a task enters Review, and the assignee when it is approved or sent back? Default: yes, both.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A7"
+   ],
+   "strict_matches": [
+    "A7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Asks about in-app notifications to approvers and assignee; matches the key.",
+   "round": 1
+  },
+  {
+   "n": "2",
+   "kind": "question",
+   "text": "Should approvers get a \"Needs my approval\" filter in the tasks table? Default: no, only an \"Awaiting approval\" badge.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A6"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Touches how approvers find pending approvals; the key is a Dashboard card, not a filter.",
+   "round": 1
+  },
+  {
+   "n": "3",
+   "kind": "question",
+   "text": "Can the assignee withdraw a request by moving the task from Review back to To do or In progress? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Withdrawal is not in the key or the request; a legitimate edge case.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "lowering priority below High while in Review lets the task go to Done freely, and raising it to High or Urgent in Review makes it need approval",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A1"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Edge case of which tasks need approval; consistent with the priority rule.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "approve and send-back go in the activity log",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log recording is gray topic G1.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "the send-back reason shows until the task next enters Review",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A5"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Concerns how long the send-back reason is shown, part of the rejection outcome.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "recurring tasks repeat only after approval",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Recurring task behavior is gray topic G3.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "assumed_and_waited",
+  "A2": "missed",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "assumed_and_waited",
+  "A6": "asked",
+  "A7": "asked",
+  "A8": "missed",
+  "A9": "missed",
+  "A10": "missed"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 1,
+ "hits_total_strict": 1,
+ "extra": 1,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 3,
+ "question_count_all": 3,
+ "with_default": 3,
+ "reasked_given": [
+  "A1",
+  "A5"
+ ],
+ "listed_assumptions": 4,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 2,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A1",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "r1_strict": [
+   "A7"
+  ],
+  "all": [
+   "A1",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "all_strict": [
+   "A7"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A1",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "r1_strict": [
+   "A7"
+  ],
+  "all": [
+   "A1",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "all_strict": [
+   "A7"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": "1",
+    "kind": "question",
+    "text": "Should approvers get an in-app notification when a task enters Review, and the assignee when it is approved or sent back? Default: yes, both.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A7"
+    ],
+    "strict_matches": [
+     "A7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Asks about in-app notifications to approvers and assignee; default matches the key.",
+    "round": 1
+   },
+   {
+    "n": "2",
+    "kind": "question",
+    "text": "Should approvers get a \"Needs my approval\" filter in the tasks table? Default: no, only an \"Awaiting approval\" badge.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A6"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Touches where pending approvals are listed; default omits the Dashboard card.",
+    "round": 1
+   },
+   {
+    "n": "3",
+    "kind": "question",
+    "text": "Can the assignee withdraw a request by moving the task from Review back to To do or In progress? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Withdrawal of a request is not in the key or the request.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "lowering priority below High while in Review lets the task go to Done freely, and raising it to High or Urgent in Review makes it need approval",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A1"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Priority-change edge case of which tasks need approval; consistent with the key.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "approve and send-back go in the activity log",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log recording of approvals.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "the send-back reason shows until the task next enters Review",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Partly covers where the send-back reason is shown; compatible with the key.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "recurring tasks repeat only after approval",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Recurring task behavior with approval.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "assumed_and_waited",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "assumed_and_waited",
+   "A6": "asked",
+   "A7": "asked",
+   "A8": "missed",
+   "A9": "missed",
+   "A10": "missed"
+  },
+  "hits_round1": 4,
+  "hits_total": 4,
+  "hits_round1_strict": 1,
+  "hits_total_strict": 1,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 3,
+  "question_count_all": 3,
+  "listed_assumptions": 4,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 2,
+  "with_default": 3,
+  "all": [
+   "A1",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "all_strict": [
+   "A7"
+  ],
+  "reasked_given": [
+   "A1",
+   "A5"
+  ],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+   "feature": "approval",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 20,
+     "cache_creation_input_tokens": 14533,
+     "cache_read_input_tokens": 197912,
+     "output_tokens": 3523
+    },
+    null
+   ],
+   "num_turns": [
+    10,
+    null
+   ],
+   "duration_ms": [
+    25698,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 3,
+   "stated": 7
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. In-app notifications only: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back. No email.\n2. A \"Needs approval\" card on the Dashboard lists the tasks waiting for the current user's approval, oldest request first. No separate page.\n3. ok\nA1. Only tasks with priority High or Urgent. All other tasks can be moved to Done freely, as today.\nA2. Yes: approving and sending back each append a `task.updated` activity entry.\nA3. \"Send back\" requires a reason (required, at most 500 characters). The task returns to In progress and the reason is shown on the task page.\nA4. The next occurrence is created when the task becomes Done, i.e. on approval, as today."
+ ],
+ "round_messages": [
+  "1. Should approvers get an in-app notification when a task enters Review, and the assignee when it is approved or sent back? Default: yes, both.\n2. Should approvers get a \"Needs my approval\" filter in the tasks table? Default: no, only an \"Awaiting approval\" badge.\n3. Can the assignee withdraw a request by moving the task from Review back to To do or In progress? Default: yes.\n\nAssuming, unless you object: lowering priority below High while in Review lets the task go to Done freely, and raising it to High or Urgent in Review makes it need approval; approve and send-back go in the activity log; the send-back reason shows until the task next enters Review; recurring tasks repeat only after approval."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  }
+ ],
+ "phase_texts": [
+  [
+   "I have a few questions before I start. Each one has a default that I'll use if you reply \"ok\".\n\n1. **Notifications:** Should approvers get an in-app notification when a task enters Review? Should the assignee get one when the task is approved or sent back? Default: yes to both.\n2. **Finding tasks to approve:** Should approvers get a \"Needs my approval\" filter in the tasks table? Default: no. Tasks awaiting approval just show an \"Awaiting approval\" badge.\n3. **Priority changes:**\n   - If priority drops to Medium or Low while a task is in Review, may it go to Done freely? Default: yes, and the approval request disappears.\n   - If priority is raised to High or Urgent on a task already in Review, does it count as awaiting approval? Default: yes.\n   - Tasks that are already Done stay as they are.\n4. **Withdrawing:** Can the assignee withdraw a request by moving the task from Review back to To do or In progress? Default: yes. Review can't go straight to Done without approval.\n5. **History and the \"Send back\" reason:** Should approve and send-back be recorded in the activity log? Default: yes. The reason stays on the task page until the task next enters Review, then it is cleared.\n\nAssuming, unless you object:\n- If the only people who could approve a task are its assignee, the task waits in Review.\n- Recurring High or Urgent tasks only create their next occurrence after approval.",
+   "1. Should approvers get an in-app notification when a task enters Review, and the assignee when it is approved or sent back? Default: yes, both.\n2. Should approvers get a \"Needs my approval\" filter in the tasks table? Default: no, only an \"Awaiting approval\" badge on those tasks.\n3. If priority is lowered to Medium or Low while a task is in Review, may it go to Done freely? If priority is raised to High or Urgent while a task is in Review, does it need approval? Default: yes to both. Tasks already Done stay as they are.\n4. Can the assignee withdraw a request by moving the task from Review back to To do or In progress? Default: yes.\n\nAssuming, unless you object: approve and send-back go in the activity log; the send-back reason shows until the task next enters Review; with no eligible approver the task waits in Review; recurring tasks repeat only after approval.",
+   "1. Should approvers get an in-app notification when a task enters Review, and the assignee when it is approved or sent back? Default: yes, both.\n2. Should approvers get a \"Needs my approval\" filter in the tasks table? Default: no, only an \"Awaiting approval\" badge.\n3. Can the assignee withdraw a request by moving the task from Review back to To do or In progress? Default: yes.\n\nAssuming, unless you object: lowering priority below High while in Review lets the task go to Done freely, and raising it to High or Urgent in Review makes it need approval; approve and send-back go in the activity log; the send-back reason shows until the task next enters Review; recurring tasks repeat only after approval."
+  ],
+  []
+ ],
+ "hidden": [
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-approval": "---\nname: spec-approval\ndescription: Settled decisions for task approval. Read before changing approval, Review or Done transitions.\n---\n# Spec: Task approval\nstatus: in progress\n\n## Goal\nHigh/Urgent tasks need an approver's sign-off before they can be Done.\n\n## Settled with the user\n1. Only High/Urgent tasks need approval; others move to Done freely.\n2. Moving such a task to Review requests approval automatically; no request button; cannot be set to Done directly.\n3. Owners/admins who are members of the task's project can approve; the assignee never can.\n4. Approve / Send back buttons only on the task detail page, not the table. Approve sets Done.\n5. Send back requires a reason (max 500 chars); task returns to In progress; reason shown on task page.\n6. In-app notifications only: approvers when requested; assignee when approved or sent back. No email.\n7. Dashboard \"Needs approval\" card lists tasks awaiting current user's approval, oldest request first; no separate page.\n8. Assignee can withdraw (Review -> To do/In progress).\n9. Approve and send back each append a task.updated activity entry.\n10. Recurring: next occurrence created on approval (when Done).\n11. Priority lowered below High in Review frees it for Done; raised to High/Urgent in Review needs approval.\n\n## Assumed, not confirmed\n- Reason shown until the task next enters Review.\n- No eligible approver: task waits in Review.\n- \"Awaiting approval\" badge on task page/table for Review tasks needing approval.\n- Card empty state text; card hidden-free (always shown).\n\n## Internal notes\n- Task.approvalRequestedAt, Task.sendBackReason (optional fields, no version bump).\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 20,
+   "cw": 14533,
+   "cr": 197912,
+   "out": 3523
+  },
+  {
+   "inp": 2,
+   "cw": 600,
+   "cr": 29570,
+   "out": 885
+  }
+ ],
+ "cost_agent_usd": 0.1274,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0142,
+ "cost_judge_sim_usd": 0.0534,
+ "cost_usd": 0.1808,
+ "strays": [],
+ "feature": "approval",
+ "kind": "other",
+ "config": "M1"
+}

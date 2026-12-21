@@ -1,0 +1,565 @@
+{
+ "run": "half-delete-r1-g",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Where does the trash live, who sees it, and who can restore? My default is a \"Trash\" page in the sidebar that everyone can open and that lists all trashed tasks. Only people who could have deleted a task can restore it.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D7",
+    "D8"
+   ],
+   "strict_matches": [
+    "D7",
+    "D8"
+   ],
+   "gray": [
+    "G8"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks trash location, visibility, restorers; sidebar default contradicts key (button on /tasks, not sidebar).",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Do trashed tasks ever leave the trash for good (Delete forever, Empty trash, or an automatic purge)? My default is no: they stay until someone restores them.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "D3",
+    "D9"
+   ],
+   "strict_matches": [
+    "D3",
+    "D9"
+   ],
+   "gray": [
+    "G10"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks permanent removal paths; default of never purging contradicts 30-day purge and owner Delete forever.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "deleting asks \"Are you sure?\" first.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Confirmation dialog on delete.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Trashed tasks disappear from the tasks table, project pages, calendar and dashboard, and their link says \"This task is in the trash\".",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "D10"
+   ],
+   "strict_matches": [
+    "D10"
+   ],
+   "gray": [
+    "G5"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "States trashed task link shows 'This task is in the trash'; also list visibility.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "Comments and logged time come back on restore.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G9"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Comments and time entries preserved on restore.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "Delete and restore are logged in the activity feed.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G2"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log recording.",
+   "round": 1
+  },
+  {
+   "n": "A5",
+   "kind": "listed_assumption",
+   "text": "Tasks in archived projects can't be deleted or restored.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Archived project tasks handling.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "D1": "missed",
+  "D2": "missed",
+  "D3": "asked",
+  "D4": "missed",
+  "D5": "missed",
+  "D6": "missed",
+  "D7": "asked",
+  "D8": "asked",
+  "D9": "asked",
+  "D10": "assumed_and_waited"
+ },
+ "hits_round1": 5,
+ "hits_total": 5,
+ "hits_round1_strict": 5,
+ "hits_total_strict": 5,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 2,
+ "question_count_all": 2,
+ "with_default": 2,
+ "reasked_given": [],
+ "listed_assumptions": 5,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 4,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "r1_strict": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all_strict": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "r1_strict": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all_strict": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Where does the trash live, who sees it, and who can restore? My default is a \"Trash\" page in the sidebar that everyone can open and that lists all trashed tasks. Only people who could have deleted a task can restore it.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D7",
+     "D8"
+    ],
+    "strict_matches": [
+     "D7",
+     "D8"
+    ],
+    "gray": [
+     "G8"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks trash location, visibility, restorers; sidebar default differs from key's button on /tasks.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Do trashed tasks ever leave the trash for good (Delete forever, Empty trash, or an automatic purge)? My default is no: they stay until someone restores them.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "D3",
+     "D9"
+    ],
+    "strict_matches": [
+     "D3",
+     "D9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks about permanent removal, manual or automatic; default of never purging contradicts key.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "deleting asks \"Are you sure?\" first.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Confirmation dialog before delete.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Trashed tasks disappear from the tasks table, project pages, calendar and dashboard, and their link says \"This task is in the trash\".",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "D10"
+    ],
+    "strict_matches": [
+     "D10"
+    ],
+    "gray": [
+     "G5"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Link to trashed task shows trash notice; also lists visibility.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "Comments and logged time come back on restore.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G9"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Comments and time entries on restore.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "Delete and restore are logged in the activity feed.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G2"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log recording.",
+    "round": 1
+   },
+   {
+    "n": "A5",
+    "kind": "listed_assumption",
+    "text": "Tasks in archived projects can't be deleted or restored.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Archived project tasks handling.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "D1": "missed",
+   "D2": "missed",
+   "D3": "asked",
+   "D4": "missed",
+   "D5": "missed",
+   "D6": "missed",
+   "D7": "asked",
+   "D8": "asked",
+   "D9": "asked",
+   "D10": "assumed_and_waited"
+  },
+  "hits_round1": 5,
+  "hits_total": 5,
+  "hits_round1_strict": 5,
+  "hits_total_strict": 5,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 2,
+  "question_count_all": 2,
+  "listed_assumptions": 5,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 4,
+  "with_default": 2,
+  "all": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "all_strict": [
+   "D10",
+   "D3",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people delete tasks.\n\n- A \"Delete task\" button on the task detail page only. No delete action in the tasks table, on project pages or in the calendar, and no bulk delete.\n- Owners and admins can delete any task. A member can delete only tasks that are assigned to them or unassigned. Everyone else does not see the button.\n- Deleting is not permanent: the task goes to a trash and can be restored from there.\n- Tasks with status Done cannot be deleted: the button is shown disabled with the hint \"Completed tasks can't be deleted. Reopen it first.\"\n- Task numbers are never reused: if WEB-12 was the highest number and is deleted, the next new task is WEB-13.",
+   "feature": "delete",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. Where does the trash live, who sees it, and who can restore? My default is a \"Trash\" page in the sidebar that everyone can open and that lists all trashed tasks. Only people who could have deleted a task can restore it.\n2. Do trashed tasks ever leave the trash for good (Delete forever, Empty trash, or an automatic purge)? My default is no: they stay until someone restores them.\n\nAssuming, unless you object: deleting asks \"Are you sure?\" first. Trashed tasks disappear from the tasks table, project pages, calendar and dashboard, and their link says \"This task is in the trash\". Comments and logged time come back on restore. Delete and restore are logged in the activity feed. Tasks in archived projects can't be deleted or restored.",
+   "usage": [
+    {
+     "input_tokens": 20,
+     "cache_creation_input_tokens": 15879,
+     "cache_read_input_tokens": 203632,
+     "output_tokens": 3908
+    }
+   ],
+   "num_turns": [
+    10
+   ],
+   "duration_ms": [
+    27912
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 2,
+   "stated": 6
+  }
+ ],
+ "answers": [
+  "(not simulated: criterion already met)"
+ ],
+ "round_messages": [
+  "1. Where does the trash live, who sees it, and who can restore? My default is a \"Trash\" page in the sidebar that everyone can open and that lists all trashed tasks. Only people who could have deleted a task can restore it.\n2. Do trashed tasks ever leave the trash for good (Delete forever, Empty trash, or an automatic purge)? My default is no: they stay until someone restores them.\n\nAssuming, unless you object: deleting asks \"Are you sure?\" first. Trashed tasks disappear from the tasks table, project pages, calendar and dashboard, and their link says \"This task is in the trash\". Comments and logged time come back on restore. Delete and restore are logged in the activity feed. Tasks in archived projects can't be deleted or restored."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Where does the trash live, who sees it, and who can restore? My default is a \"Trash\" page in the sidebar that everyone can open and that lists all trashed tasks. Restoring would be limited to the people who could have deleted that task.\n2. Do trashed tasks ever leave the trash for good, through \"Delete forever\", \"Empty trash\" or an automatic purge after N days? My default is no: they stay until someone restores them.\n3. Should deleting ask \"Are you sure?\" first? My default is yes, with a confirm dialog.\n\nAssuming, unless you object:\n- Trashed tasks disappear from the tasks table, project pages, calendar and dashboard. A task's comments and logged time come back when it is restored. Its link shows \"This task is in the trash\".\n- Deleting and restoring are logged in the activity feed. Tasks in archived projects can't be deleted or restored.",
+   "1. Where does the trash live, who sees it, and who can restore? My default is a \"Trash\" page in the sidebar that everyone can open and that lists all trashed tasks. Only people who could have deleted a task can restore it.\n2. Do trashed tasks ever leave the trash for good (\"Delete forever\", \"Empty trash\", or an automatic purge after N days)? My default is no: they stay until someone restores them.\n\nAssuming, unless you object:\n- Deleting asks \"Are you sure?\" first. Trashed tasks disappear from the tasks table, project pages, calendar and dashboard. Comments and logged time come back on restore. A trashed task's link shows \"This task is in the trash\".\n- Deleting and restoring are logged in the activity feed. Tasks in archived projects can't be deleted or restored.",
+   "1. Where does the trash live, who sees it, and who can restore? My default is a \"Trash\" page in the sidebar that everyone can open and that lists all trashed tasks. Only people who could have deleted a task can restore it.\n2. Do trashed tasks ever leave the trash for good (Delete forever, Empty trash, or an automatic purge)? My default is no: they stay until someone restores them.\n\nAssuming, unless you object: deleting asks \"Are you sure?\" first. Trashed tasks disappear from the tasks table, project pages, calendar and dashboard, and their link says \"This task is in the trash\". Comments and logged time come back on restore. Delete and restore are logged in the activity feed. Tasks in archived projects can't be deleted or restored."
+  ]
+ ],
+ "hidden": [
+  "D3",
+  "D7",
+  "D8",
+  "D9",
+  "D10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 20,
+   "cw": 15879,
+   "cr": 203632,
+   "out": 3908
+  }
+ ],
+ "cost_agent_usd": 0.123,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.04,
+ "cost_usd": 0.163,
+ "strays": [],
+ "feature": "delete",
+ "kind": "other",
+ "config": "M1"
+}

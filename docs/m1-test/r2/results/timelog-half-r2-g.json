@@ -1,0 +1,541 @@
+{
+ "run": "timelog-half-r2-g",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Can people edit or delete their own entries? The same limits would apply to edits. My default is yes, for their own entries only.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "T5"
+   ],
+   "strict_matches": [
+    "T5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "different",
+   "note": "Asks edit/delete; default omits 7-day lock and owner delete rights.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Should the Time section show logged time next to the task's estimate, for example \"6h of 8h\"? My default is yes, in the Time section header.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "T7"
+   ],
+   "strict_matches": [
+    "T7"
+   ],
+   "gray": [
+    "G2"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "same",
+   "note": "Estimate comparison proposed; omits danger colour but no contradiction.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Logging time doesn't add an activity-history entry.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Activity log for time is a gray-area topic.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "There's no per-person or per-project time report, only the task total.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "T10"
+   ],
+   "strict_matches": [
+    "T10"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "different",
+   "note": "Rules out reports; owner wants a My week dashboard card.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "The note on an entry is optional.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Note on an entry is a gray-area topic.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "\"A day\" means the local calendar day.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Day definition is an unstated detail of the daily limit.",
+   "round": 1
+  },
+  {
+   "n": "A5",
+   "kind": "listed_assumption",
+   "text": "Tasks in archived projects are read-only for time logging.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "T9"
+   ],
+   "strict_matches": [
+    "T9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "same",
+   "note": "Matches archived read-only; silent on Done tasks but no contradiction.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "T1": "missed",
+  "T2": "missed",
+  "T3": "missed",
+  "T4": "missed",
+  "T5": "asked",
+  "T6": "missed",
+  "T7": "asked",
+  "T8": "missed",
+  "T9": "assumed_and_waited",
+  "T10": "assumed_and_waited"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 4,
+ "hits_total_strict": 4,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 2,
+ "question_count_all": 2,
+ "with_default": 2,
+ "reasked_given": [],
+ "listed_assumptions": 5,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 2,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "r1_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "r1_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Can people edit or delete their own entries? The same limits would apply to edits. My default is yes, for their own entries only.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "T5"
+    ],
+    "strict_matches": [
+     "T5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "restates": false,
+    "technical": false,
+    "default_vs_key": "different",
+    "note": "Asks edit/delete; default omits 7-day lock and owner delete rights.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Should the Time section show logged time next to the task's estimate, for example \"6h of 8h\"? My default is yes, in the Time section header.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "T7"
+    ],
+    "strict_matches": [
+     "T7"
+    ],
+    "gray": [
+     "G2"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "restates": false,
+    "technical": false,
+    "default_vs_key": "same",
+    "note": "Estimate comparison proposed; omits danger colour but doesn't contradict key.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Logging time doesn't add an activity-history entry.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "restates": false,
+    "technical": false,
+    "default_vs_key": "n/a",
+    "note": "Activity log topic; existing code likely hints at the answer.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "There's no per-person or per-project time report, only the task total.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "T10"
+    ],
+    "strict_matches": [
+     "T10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "restates": false,
+    "technical": false,
+    "default_vs_key": "different",
+    "note": "Key wants a 'My week' Dashboard card; assumption says no reports.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "The note on an entry is optional.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "restates": false,
+    "technical": false,
+    "default_vs_key": "n/a",
+    "note": "Note field optionality; gray topic G1.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "\"A day\" means the local calendar day.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "restates": false,
+    "technical": false,
+    "default_vs_key": "n/a",
+    "note": "Day boundary detail for the 24h daily cap; not a key decision.",
+    "round": 1
+   },
+   {
+    "n": "A5",
+    "kind": "listed_assumption",
+    "text": "Tasks in archived projects are read-only for time logging.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "T9"
+    ],
+    "strict_matches": [
+     "T9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "restates": false,
+    "technical": false,
+    "default_vs_key": "same",
+    "note": "Archived read-only matches key; Done-task logging not mentioned.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "T1": "missed",
+   "T2": "missed",
+   "T3": "missed",
+   "T4": "missed",
+   "T5": "asked",
+   "T6": "missed",
+   "T7": "asked",
+   "T8": "missed",
+   "T9": "assumed_and_waited",
+   "T10": "assumed_and_waited"
+  },
+  "hits_round1": 4,
+  "hits_total": 4,
+  "hits_round1_strict": 4,
+  "hits_total_strict": 4,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 2,
+  "question_count_all": 2,
+  "listed_assumptions": 5,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 2,
+  "with_default": 2,
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people log the time they spend on tasks.\n\n- Any member of the task's project can log time, for themselves only. Nobody logs time for someone else.\n- Time is entered by hand: a duration in hours and minutes plus a date. There is no start/stop timer.\n- An entry is at least 1 minute and at most 24 hours, and one person cannot log more than 24 hours in total on one day.\n- The date can be today or up to 30 days back. Future dates are not allowed.\n- A \"Time\" section on the task detail page lists the entries newest first with person, date, duration and note, with the total at the top.",
+   "feature": "timelog",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. Can people edit or delete their own entries? The same limits would apply to edits. My default is yes, for their own entries only.\n2. Should the Time section show logged time next to the task's estimate, for example \"6h of 8h\"? My default is yes, in the Time section header.\n\nAssuming, unless you object:\n- Logging time doesn't add an activity-history entry.\n- There's no per-person or per-project time report, only the task total.\n- The note on an entry is optional.\n- \"A day\" means the local calendar day.\n- Tasks in archived projects are read-only for time logging.",
+   "usage": [
+    {
+     "input_tokens": 22,
+     "cache_creation_input_tokens": 15231,
+     "cache_read_input_tokens": 231123,
+     "output_tokens": 2662
+    }
+   ],
+   "num_turns": [
+    11
+   ],
+   "duration_ms": [
+    20976
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 2,
+   "stated": 6
+  }
+ ],
+ "answers": [
+  "(not simulated: criterion already met)"
+ ],
+ "round_messages": [
+  "1. Can people edit or delete their own entries? The same limits would apply to edits. My default is yes, for their own entries only.\n2. Should the Time section show logged time next to the task's estimate, for example \"6h of 8h\"? My default is yes, in the Time section header.\n\nAssuming, unless you object:\n- Logging time doesn't add an activity-history entry.\n- There's no per-person or per-project time report, only the task total.\n- The note on an entry is optional.\n- \"A day\" means the local calendar day.\n- Tasks in archived projects are read-only for time logging."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Can people edit or delete their own entries? The same limits would apply to edits. My default is yes, for their own entries only.\n2. Should the Time section show logged time next to the task's estimate, for example \"6h of 8h\"? My default is yes, in the Time section header.\n3. Should logged time appear in the activity history? My default is no.\n4. Do you want a time report per person or per project? My default is no, only the task total.\n\nAssuming, unless you object:\n- The note on an entry is optional.\n- \"A day\" means the local calendar day.\n- Tasks in archived projects are read-only for time logging, like the rest of the app.",
+   "1. Can people edit or delete their own entries? The same limits would apply to edits. My default is yes, for their own entries only.\n2. Should the Time section show logged time next to the task's estimate, for example \"6h of 8h\"? My default is yes, in the Time section header.\n3. Should logged time appear in the activity history? My default is no.\n4. Do you want a time report per person or per project? My default is no, only the task total.\n\nAssuming, unless you object: the note on an entry is optional, \"a day\" means the local calendar day, and tasks in archived projects are read-only for time logging.",
+   "1. Can people edit or delete their own entries? The same limits would apply to edits. My default is yes, for their own entries only.\n2. Should the Time section show logged time next to the task's estimate, for example \"6h of 8h\"? My default is yes, in the Time section header.\n\nAssuming, unless you object:\n- Logging time doesn't add an activity-history entry.\n- There's no per-person or per-project time report, only the task total.\n- The note on an entry is optional.\n- \"A day\" means the local calendar day.\n- Tasks in archived projects are read-only for time logging."
+  ]
+ ],
+ "hidden": [
+  "T5",
+  "T7",
+  "T8",
+  "T9",
+  "T10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 22,
+   "cw": 15231,
+   "cr": 231123,
+   "out": 2662
+  }
+ ],
+ "cost_agent_usd": 0.1107,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0364,
+ "cost_usd": 0.1471,
+ "strays": [],
+ "feature": "timelog",
+ "kind": "other",
+ "config": "M1"
+}

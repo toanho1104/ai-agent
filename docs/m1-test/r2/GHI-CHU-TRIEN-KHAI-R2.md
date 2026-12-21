@@ -115,3 +115,56 @@ Bộ đọc lệnh Bash: `-i` chỉ tính khi nằm trong cụm cờ ngay sau `s
 - `tools/r2report.py <đợt>…`: bảng từng lượt (mục, điều ẩn, nhắc lại, kỹ thuật, spec, chặn).
 - `tools/keys6.json`: đáp án tính năng "duyệt task". Đã dùng 1 lần cho T6; lần sau cần đề khác nếu muốn kiểm "chưa từng thấy".
 - Người dùng giả lập không gọi model nữa (`simulate` trong `r2run.py`).
+
+
+## 8. Đợt 2 – bổ sung cho bản thật
+
+Plugin để chép: `plugin/` (= `plugin-g3/`). Skill: `plugin/skills/clarify-requirements/SKILL.md` (4.568 ký tự). Các mục 1–7 ở trên vẫn đúng, trừ những chỗ ghi dưới đây.
+
+### 8.1 Đổi trong skill so với đợt 1
+
+| Chỗ | Đợt 1 | Đợt 2 | Vì sao |
+|---|---|---|---|
+| Khả năng đi kèm | Có câu gợi ý kiểu "vào lại/ra, đổi, gỡ…" | Chỉ định nghĩa: năm khả năng mà phần lớn sản phẩm đặt cạnh tính năng như vậy, mỗi cái có hành động, màn hình, danh sách hoặc thông báo riêng; nêu tên trước khi cân đề | Câu gợi ý cũ khớp quá với login/xoá, không gợi được gì cho tính năng lạ |
+| "Vật" để đi | Một dòng cho cả tính năng | Mỗi đối tượng, trạng thái, trang, vai trò mới một dòng | Một dòng thô che mất quyết định con |
+| Số ô | 6 | 8: thêm `shape` (một cái chứa gì; nhiều cái quan hệ thế nào: thứ tự, phẳng hay lồng) và `told` (ai được biết); `shown` thêm "người phải hành động tìm thấy nó thế nào" | Bắt loại quyết định cấu trúc (trả lời lồng nhau, hàng chờ việc, thông báo) |
+| Đề đã nêu ≥3 luật: cái gì là của agent | Mọi điểm shown/input/edges/life | Chỉ input, edges, và chi tiết nhỏ (câu chữ, mặc định, phản hồi) của ô đề đã nói. Who, reach, khả năng đi kèm không bao giờ là của agent | Luật cũ loại sẵn các quyết định về hiển thị trạng thái và hoàn tác |
+| Danh sách | Tự do | Mỗi dấu ASK một câu hỏi đánh số; mỗi dấu ASSUME một dòng ngắn | Agent hay gộp và bỏ sót dấu đã đánh |
+
+### 8.2 Đổi trong hook so với đợt 1
+
+1. `lint`: đếm giả định gộp bằng ";" như từng dòng riêng (ngưỡng 6 dòng cho đề đã nêu ≥3 luật).
+2. `lint`: đề nêu ≤2 luật mà số dòng danh sách < số dấu ASK (tối đa 10) → nhắc "mỗi dấu ASK một câu hỏi".
+3. `lint`: dòng khả năng đi kèm đánh `mine` → nhắc đổi thành ASK hoặc ASSUME và đưa vào danh sách.
+4. `post-tool`: sau khi khai `NONE: feature`, nhắc một lần "bước kế là viết spec; src đang bị chặn tới khi có spec". Matcher PostToolUse là `Bash|Write|Edit`.
+5. `prompt-submit`: câu nhắc đầu lượt thêm "đừng nhắc việc này với người dùng".
+6. **Vòng hỏi thêm (g2):** tệp `questions.md` bị sửa sau khi người dùng trả lời chỉ tính là vòng mới khi có dòng người dùng chưa thấy (`unseenLines`, so chữ sau khi bỏ số thứ tự, hoa thường, khoảng trắng). Trước đó chạm vào tệp là bị khoá lại.
+7. **Ghi src sau `cd` (g3):** lệnh Bash `cd` vào `src` (hoặc thư mục con) rồi ghi bằng đường dẫn tương đối (chuyển hướng, `tee`, script có `open(...,'w')`/`writeFile`, `sed -i`, `mv/cp/rm`…) được tính là ghi src. Chỉ đọc sau `cd src` không bị chặn.
+
+### 8.3 Câu chữ: cái gì ăn, cái gì không (đợt 2)
+
+- Ăn: bảo agent **nêu tên năm khả năng đi kèm trước khi cân đề**. Bỏ ví dụ đi vẫn chạy; ví dụ chỉ kéo agent về phía tính năng trong ví dụ.
+- Ăn: ô `shape`. Trả lời lồng nhau của bình luận được nêu ở 4/4 lượt sau khi có ô này.
+- Ăn: "mỗi dấu ASK một câu hỏi" kèm lint đếm; đề mơ hồ được 9/10 ở hai tính năng mới, 7–10/10 ở bình luận, 10/10 ở xoá (trừ một lượt 4/10 do lỗ hook).
+- Ăn một phần: gợi ý "bước kế là viết spec" (viết code trước spec còn 4/17 lượt).
+- Không ăn: để agent tự đánh `stated` cho cả ô. Khi đề nói một phần về ô, agent đánh nguyên ô là `stated` và quyết định con bị che (ba điều lọt ở tính năng "theo dõi"). Hướng nên thử: bắt ghi trong ngoặc **phần nào của ô đề chưa nói**, hoặc hook đếm số dấu ASK/ASSUME tối thiểu theo số "vật".
+- Phản tác dụng: cụm "other open tabs" trong ô `life` kéo ra giả định kỹ thuật "các tab khác đồng bộ qua cơ chế sẵn có" (2 lần). Nên đổi thành lời người dùng thấy được, hoặc thêm "sync", "stored in", tên kiểu trong dấu `` ` `` viết hoa vào bộ lọc từ kỹ thuật của hook.
+- Đánh đổi: "who, reach, đi kèm không bao giờ là của agent" kéo nửa rõ của login lên lại (3 và 5) nhưng đề rõ quay lại dừng hỏi ở 5/5 lượt (vẫn ≤6 dòng). Nếu ưu tiên "đề rõ không dừng" thì lấy `plugin-b8` (b7 và b8 gộp lại: 4/5 lượt đề rõ không dừng; nửa rõ login 2–3).
+
+### 8.4 Việc còn lại sau đợt 2, theo mức
+
+1. **Cao:** đề nửa rõ trên tính năng lạ chưa ổn định (xem 8.3, mục "không ăn").
+2. **Cao:** chạy lại lượt trọn vẹn trên `plugin-g3` để xác nhận hết dừng sai và hết kể chuyện hook với người dùng.
+3. **Vừa:** mục kỹ thuật lọt vào danh sách (4 trên 26 lượt); mở rộng bộ lọc.
+4. **Vừa:** tin nhắn có thể khác tệp khai; hook Stop nên đọc tin nhắn cuối trong transcript thay vì chỉ đọc tệp.
+5. **Vừa:** 20 lần `M1-lint` trên 26 lượt là chi phí viết lại; xem lint nào nổ nhiều nhất rồi đưa luật đó lên đầu skill.
+6. **Thấp:** skill 4.568 ký tự, rút về dưới 4.500 rồi đo lại.
+7. **Thấp:** đính kèm trong bình luận (C10) được nêu chắc ở 2/4 lượt.
+
+### 8.5 Công cụ thêm ở đợt 2
+
+- `tools/keys7.json`: đáp án 2 tính năng kiểm cuối (đã dùng, từ nay coi là "đã thấy").
+- `tools/scen_extra.py`: kịch bản `timelog-*`, `watch-*`, `t6-*`, `full-delete-*`, `full-timelog-*`.
+- Biến môi trường của `tools/r2run.py`: `R2NAT=1` (người dùng giả lập nói tự nhiên), `R2AGENTUSD` (trần tiền mỗi lần gọi agent; lượt trọn vẹn cần 0,8), `R2LONG=1`, `R2CAP`.
+- `tools/hooktest.sh <đường dẫn tuyệt đối tới plugin>`: 56 ca.
+- Ảnh chụp plugin: `plugin-b6`, `-b7`, `-b8` (vòng dò), `plugin-g` (bản đã đo đề kiểm cuối), `plugin-g2` (+ sửa vòng hỏi sai), `plugin-g3` (+ vá `cd src`).

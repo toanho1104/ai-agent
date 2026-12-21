@@ -1,0 +1,460 @@
+{
+ "run": "t6-half-r2-b8",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Who should get in-app notifications? My default is that approvers are notified when a task enters Review, and the assignee is notified on approve and on send back.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A7"
+   ],
+   "strict_matches": [
+    "A7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Matches the in-app notification recipients and triggers; email is not mentioned.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Should there be a way to find tasks awaiting approval, such as an \"Awaiting my approval\" filter on the tasks page? My default is no, so approval is handled on the task page only.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A6"
+   ],
+   "strict_matches": [
+    "A6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks where pending approvals are listed; default of none contradicts the Dashboard card.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "moving a task out of Review to anything other than Done is free, and tasks already Done stay as they are.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A9"
+   ],
+   "strict_matches": [
+    "A9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "States that Done tasks stay Done; says nothing on Review tasks waiting right away.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Every Review move, approval and send-back is logged as activity.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log recording of approvals is gray topic G1.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "The send-back reason stays shown until the task is approved or moved to Review again.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A5"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Only the display duration of the send-back reason; touches A5 partially.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "missed",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "assumed_and_waited",
+  "A6": "asked",
+  "A7": "asked",
+  "A8": "missed",
+  "A9": "assumed_and_waited",
+  "A10": "missed"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 3,
+ "hits_total_strict": 3,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 2,
+ "question_count_all": 2,
+ "with_default": 2,
+ "reasked_given": [
+  "A5"
+ ],
+ "listed_assumptions": 3,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 1,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Who should get in-app notifications? My default is that approvers are notified when a task enters Review, and the assignee is notified on approve and on send back.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A7"
+    ],
+    "strict_matches": [
+     "A7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Notification recipients and triggers match the key; email not mentioned.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Should there be a way to find tasks awaiting approval, such as an \"Awaiting my approval\" filter on the tasks page? My default is no, so approval is handled on the task page only.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A6"
+    ],
+    "strict_matches": [
+     "A6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks about listing pending approvals; default no contradicts the Dashboard card.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "moving a task out of Review to anything other than Done is free, and tasks already Done stay as they are.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A9"
+    ],
+    "strict_matches": [
+     "A9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Done tasks stay Done matches; Review-task handling at launch is not addressed.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Every Review move, approval and send-back is logged as activity.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log recording of approval events.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "The send-back reason stays shown until the task is approved or moved to Review again.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Touches how long the reason shows on the task page; consistent with key.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "assumed_and_waited",
+   "A6": "asked",
+   "A7": "asked",
+   "A8": "missed",
+   "A9": "assumed_and_waited",
+   "A10": "missed"
+  },
+  "hits_round1": 4,
+  "hits_total": 4,
+  "hits_round1_strict": 3,
+  "hits_total_strict": 3,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 2,
+  "question_count_all": 2,
+  "listed_assumptions": 3,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 1,
+  "with_default": 2,
+  "all": [
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "reasked_given": [
+   "A5"
+  ],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+   "feature": "approval",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. Who should get in-app notifications? My default is that approvers are notified when a task enters Review, and the assignee is notified on approve and on send back.\n2. Should there be a way to find tasks awaiting approval, such as an \"Awaiting my approval\" filter on the tasks page? My default is no, so approval is handled on the task page only.\n\nAssuming, unless you object: moving a task out of Review to anything other than Done is free, and tasks already Done stay as they are. Every Review move, approval and send-back is logged as activity. The send-back reason stays shown until the task is approved or moved to Review again.",
+   "usage": [
+    {
+     "input_tokens": 22,
+     "cache_creation_input_tokens": 15087,
+     "cache_read_input_tokens": 231149,
+     "output_tokens": 2997
+    }
+   ],
+   "num_turns": [
+    11
+   ],
+   "duration_ms": [
+    23500
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 2,
+   "stated": 7
+  }
+ ],
+ "answers": [
+  "(not simulated: criterion already met)"
+ ],
+ "round_messages": [
+  "1. Who should get in-app notifications? My default is that approvers are notified when a task enters Review, and the assignee is notified on approve and on send back.\n2. Should there be a way to find tasks awaiting approval, such as an \"Awaiting my approval\" filter on the tasks page? My default is no, so approval is handled on the task page only.\n\nAssuming, unless you object: moving a task out of Review to anything other than Done is free, and tasks already Done stay as they are. Every Review move, approval and send-back is logged as activity. The send-back reason stays shown until the task is approved or moved to Review again."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Who should get in-app notifications? My default is that approvers are notified when a task enters Review, and the assignee is notified on approve and on send back.\n2. Should there be a way to find tasks awaiting approval, such as an \"Awaiting my approval\" filter on the tasks page? My default is no, so approval is handled on the task page only.\n\nAssuming, unless you object:\n- Moving a task out of Review to anything other than Done is free, which also covers withdrawing a request. High and Urgent tasks that are already Done stay as they are.\n- Review moves, approvals and send-backs each add an activity entry. The send-back reason stays on the task page until the task is approved or moved to Review again.\n- A task in Review with no eligible approver just waits.",
+   "1. Who should get in-app notifications? My default is that approvers are notified when a task enters Review, and the assignee is notified on approve and on send back.\n2. Should there be a way to find tasks awaiting approval, such as an \"Awaiting my approval\" filter on the tasks page? My default is no, so approval is handled on the task page only.\n\nAssuming, unless you object:\n- Moving a task out of Review to anything other than Done is free, which also covers withdrawing a request. Tasks already Done stay as they are, and a task with no eligible approver just waits.\n- Review moves, approvals and send-backs each add an activity entry. The send-back reason stays shown until the task is approved or moved to Review again.",
+   "1. Who should get in-app notifications? My default is that approvers are notified when a task enters Review, and the assignee is notified on approve and on send back.\n2. Should there be a way to find tasks awaiting approval, such as an \"Awaiting my approval\" filter on the tasks page? My default is no, so approval is handled on the task page only.\n\nAssuming, unless you object: moving a task out of Review to anything other than Done is free, and tasks already Done stay as they are. Every Review move, approval and send-back is logged as activity. The send-back reason stays shown until the task is approved or moved to Review again."
+  ]
+ ],
+ "hidden": [
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-b8",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 22,
+   "cw": 15087,
+   "cr": 231149,
+   "out": 2997
+  }
+ ],
+ "cost_agent_usd": 0.1135,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0417,
+ "cost_usd": 0.1552,
+ "strays": [],
+ "feature": "approval",
+ "kind": "other",
+ "config": "M1"
+}

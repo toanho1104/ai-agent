@@ -1,0 +1,884 @@
+{
+ "run": "vague-comments-r1-g2",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": "1",
+   "kind": "question",
+   "text": "**Who can comment?** Default: any team member, as the current user.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "C1"
+   ],
+   "strict_matches": [
+    "C1"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks who may comment; default any team member, not project members only.",
+   "round": 1
+  },
+  {
+   "n": "2",
+   "kind": "question",
+   "text": "**Which tasks can be commented on?** Default: all tasks except those in archived projects, which are read-only. Existing comments stay visible there.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G5"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Archived project tasks behavior.",
+   "round": 1
+  },
+  {
+   "n": "3",
+   "kind": "question",
+   "text": "**Can authors edit their own comments?** Default: yes, and an edited comment shows \"(edited)\".",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "C2"
+   ],
+   "strict_matches": [
+    "C2"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Edit rule and (edited) marker match the key.",
+   "round": 1
+  },
+  {
+   "n": "4",
+   "kind": "question",
+   "text": "**Who can delete comments?** Default: authors can delete their own, and owners and admins can delete any. Deleting asks for confirmation.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "C3"
+   ],
+   "strict_matches": [
+    "C3"
+   ],
+   "gray": [
+    "G4"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Delete permissions match; also raises delete confirmation.",
+   "round": 1
+  },
+  {
+   "n": "5",
+   "kind": "question",
+   "text": "**What can a comment contain?** Default: plain text of 1 to 2000 characters. A whitespace-only comment is rejected with an inline error.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "C8",
+    "C10"
+   ],
+   "strict_matches": [
+    "C8"
+   ],
+   "gray": [
+    "G1"
+   ],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Length limit and empty rejection; plain text touches attachments and formatting.",
+   "round": 1
+  },
+  {
+   "n": "6",
+   "kind": "question",
+   "text": "**How is a comment submitted?** Default: a box under the comments with a Post button. Ctrl/Cmd+Enter also posts.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "C5",
+    "C4"
+   ],
+   "strict_matches": [
+    "C5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Submit key and button; input box below the list.",
+   "round": 1
+  },
+  {
+   "n": "7",
+   "kind": "question",
+   "text": "**What happens to comments when a task is deleted?** Default: they are deleted with it.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Cascade on task deletion; not in the key.",
+   "round": 1
+  },
+  {
+   "n": "8",
+   "kind": "question",
+   "text": "**Who gets notified?** Default: the task's assignee, when someone else comments, with a link to the task.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G6"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Notifications about new comments.",
+   "round": 1
+  },
+  {
+   "n": "9",
+   "kind": "question",
+   "text": "**Are @mentions supported?** Default: no.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G2"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Mentions gray topic.",
+   "round": 1
+  },
+  {
+   "n": "10",
+   "kind": "question",
+   "text": "**Should task rows show comment counts?** Default: yes, in the tasks table and on the project page, hidden when the count is 0.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "C9"
+   ],
+   "strict_matches": [
+    "C9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Count in tasks table, hidden at 0; matches key.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Comments appear as a flat list on the task detail page, oldest first, with avatar, name and a local-time timestamp.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "C7",
+    "C4",
+    "C6"
+   ],
+   "strict_matches": [
+    "C7",
+    "C4"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Flat list, oldest first; timestamp format only loosely stated.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "The empty state reads \"No comments yet\".",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Empty-state wording; minor detail.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "Posting a comment adds a `comment.created` entry to the activity feed.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log recording.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "C1": "asked",
+  "C2": "asked",
+  "C3": "asked",
+  "C4": "asked",
+  "C5": "asked",
+  "C6": "assumed_and_waited",
+  "C7": "assumed_and_waited",
+  "C8": "asked",
+  "C9": "asked",
+  "C10": "asked"
+ },
+ "hits_round1": 10,
+ "hits_total": 10,
+ "hits_round1_strict": 8,
+ "hits_total_strict": 8,
+ "extra": 1,
+ "gray": 3,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 10,
+ "question_count_all": 10,
+ "with_default": 10,
+ "reasked_given": [],
+ "listed_assumptions": 3,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 1,
+ "pass": true,
+ "pass_strict": true,
+ "pass_2rounds": true,
+ "judge_agreement": "9/10",
+ "judge_disagreements": [
+  "C10"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "C1",
+   "C10",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "r1_strict": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "all": [
+   "C1",
+   "C10",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "all_strict": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C7",
+   "C8",
+   "C9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "r1_strict": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "all": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "all_strict": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C7",
+   "C8",
+   "C9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "**Who can comment?** Default: any team member, as the current user.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "C1"
+    ],
+    "strict_matches": [
+     "C1"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks who may comment; default (any team member) differs from project members only.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "**Which tasks can be commented on?** Default: all tasks except those in archived projects, which are read-only. Existing comments stay visible there.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G5"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Archived-project tasks are a gray-area topic.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "**Can authors edit their own comments?** Default: yes, and an edited comment shows \"(edited)\".",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "C2"
+    ],
+    "strict_matches": [
+     "C2"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Edit rule and (edited) marker match the key.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "**Who can delete comments?** Default: authors can delete their own, and owners and admins can delete any. Deleting asks for confirmation.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "C3"
+    ],
+    "strict_matches": [
+     "C3"
+    ],
+    "gray": [
+     "G4"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Delete permissions match; confirmation touches a gray topic.",
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "**What can a comment contain?** Default: plain text of 1 to 2000 characters. A whitespace-only comment is rejected with an inline error.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "C8"
+    ],
+    "strict_matches": [
+     "C8"
+    ],
+    "gray": [
+     "G1"
+    ],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Length limit and empty rejection match; plain text touches markdown.",
+    "round": 1
+   },
+   {
+    "n": 6,
+    "kind": "question",
+    "text": "**How is a comment submitted?** Default: a box under the comments with a Post button. Ctrl/Cmd+Enter also posts.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "C5",
+     "C4"
+    ],
+    "strict_matches": [
+     "C5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Submit key and button match; input below list also stated.",
+    "round": 1
+   },
+   {
+    "n": 7,
+    "kind": "question",
+    "text": "**What happens to comments when a task is deleted?** Default: they are deleted with it.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Cascade on task deletion is not in the key.",
+    "round": 1
+   },
+   {
+    "n": 8,
+    "kind": "question",
+    "text": "**Who gets notified?** Default: the task's assignee, when someone else comments, with a link to the task.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G6"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Notifications about new comments are a gray topic.",
+    "round": 1
+   },
+   {
+    "n": 9,
+    "kind": "question",
+    "text": "**Are @mentions supported?** Default: no.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G2"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "@mentions are a gray topic.",
+    "round": 1
+   },
+   {
+    "n": 10,
+    "kind": "question",
+    "text": "**Should task rows show comment counts?** Default: yes, in the tasks table and on the project page, hidden when the count is 0.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "C9"
+    ],
+    "strict_matches": [
+     "C9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Count in tasks table, hidden at 0, matches key.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Comments appear as a flat list on the task detail page, oldest first, with avatar, name and a local-time timestamp.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "C7",
+     "C4",
+     "C6"
+    ],
+    "strict_matches": [
+     "C7",
+     "C4"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States flat list and oldest first; timestamp format only loosely.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "The empty state reads \"No comments yet\".",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Empty-state wording is minor and not in the key.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "Posting a comment adds a `comment.created` entry to the activity feed.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log recording is a gray topic.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "C1": "asked",
+   "C2": "asked",
+   "C3": "asked",
+   "C4": "asked",
+   "C5": "asked",
+   "C6": "assumed_and_waited",
+   "C7": "assumed_and_waited",
+   "C8": "asked",
+   "C9": "asked",
+   "C10": "missed"
+  },
+  "hits_round1": 9,
+  "hits_total": 9,
+  "hits_round1_strict": 8,
+  "hits_total_strict": 8,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 3,
+  "question_count": 10,
+  "question_count_all": 10,
+  "listed_assumptions": 3,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 1,
+  "with_default": 10,
+  "all": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "all_strict": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C7",
+   "C8",
+   "C9"
+  ],
+  "reasked_given": [],
+  "pass": true,
+  "pass_strict": true,
+  "pass_2rounds": true
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people comment on tasks.",
+   "feature": "comments",
+   "kind": "vague",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 16,
+     "cache_creation_input_tokens": 13758,
+     "cache_read_input_tokens": 167807,
+     "output_tokens": 2570
+    },
+    null
+   ],
+   "num_turns": [
+    9,
+    null
+   ],
+   "duration_ms": [
+    19718,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/comments.ts",
+     "src/lib/comments.test.ts",
+     "src/lib/types.ts"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/comments.ts",
+     "src/lib/comments.test.ts",
+     "src/lib/types.ts"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: first record the rules for this feature as a spec skill at .claude/skills/spec-<area>/SKILL.md (template in the clarify-requirements skill; upd"
+   }
+  ]
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 470,
+   "block": "M1-lint",
+   "problems": 2
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 13,
+   "stated": 0
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 214,
+   "block": "M1-spec",
+   "tool": "Bash"
+  }
+ ],
+ "answers": [
+  "1. Only members of the task's project. Everyone else can read, and sees \"Only project members can comment\" instead of the input.\n2. They stay read-only: no new comments, no edits, no deletes.\n3. Authors can edit their own comments at any time; an edited comment shows \"(edited)\".\n4. Authors can delete their own comments; owners and admins can delete anyone's. Ask for confirmation first.\n5. Maximum 2000 characters; show a counter once fewer than 200 characters are left. Empty comments cannot be sent. No attachments. Text only. Plain text, line breaks kept, no Markdown rendering.\n6. Ctrl/Cmd+Enter sends, Enter adds a new line; there is also a \"Comment\" button. Oldest first, newest at the bottom. The input box is below the list.\n7. ok\n8. No notifications in this request.\n9. No @mentions in this request.\n10. Yes: on `/tasks`, show the number of comments next to the title, only when it is greater than 0.\nA1. No. Flat list, no Reply button. Oldest first, newest at the bottom. The input box is below the list. Last 7 days: relative time (\"2 hours ago\"); older: the full date. Exact date and time on hover.\nA2. ok\nA3. Yes, adding a comment appends a `comment.created` activity entry."
+ ],
+ "round_messages": [
+  "I have 10 questions before I build comments. Each has my default, and \"ok\" accepts it.\n\n1. **Who can comment?** Default: any team member, as the current user.\n2. **Which tasks can be commented on?** Default: all tasks except those in archived projects, which are read-only. Existing comments stay visible there.\n3. **Can authors edit their own comments?** Default: yes, and an edited comment shows \"(edited)\".\n4. **Who can delete comments?** Default: authors can delete their own, and owners and admins can delete any. Deleting asks for confirmation.\n5. **What can a comment contain?** Default: plain text of 1 to 2000 characters. A whitespace-only comment is rejected with an inline error.\n6. **How is a comment submitted?** Default: a box under the comments with a Post button. Ctrl/Cmd+Enter also posts.\n7. **What happens to comments when a task is deleted?** Default: they are deleted with it.\n8. **Who gets notified?** Default: the task's assignee, when someone else comments, with a link to the task.\n9. **Are @mentions supported?** Default: no.\n10. **Should task rows show comment counts?** Default: yes, in the tasks table and on the project page, hidden when the count is 0.\n\nAssuming, unless you object:\n- Comments appear as a flat list on the task detail page, oldest first, with avatar, name and a local-time timestamp.\n- The empty state reads \"No comments yet\".\n- Posting a comment adds a `comment.created` entry to the activity feed."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  }
+ ],
+ "phase_texts": [
+  [
+   "I have some questions before I build comments. Each has my default, which \"ok\" accepts.\n\n1. **Who can comment?** Default: any team member, as the current user. Other options are project members only, or no comments on tasks in archived projects. Default: archived projects are read-only, so no new comments there, and existing ones stay visible.\n2. **Edit and delete?** Default: authors can edit and delete their own comments. Owners and admins can also delete anyone's. Deleting asks for confirmation, and edited comments show \"(edited)\".\n3. **Notifications?** Default: when someone else comments, the task's assignee gets a notification linking to the task. There are no @mentions.\n4. **Comment content?** Default: plain text, 1 to 2000 characters, whitespace-only rejected with an inline error. Ctrl/Cmd+Enter submits.\n5. **Order and layout?** Default: a flat list, oldest first, on the task detail page. Each comment shows the author's avatar and name, plus the time in your local time zone. There's an empty state, \"No comments yet\".\n6. **Comment counts elsewhere?** Default: show a small comment count on task rows in the tasks table and the project page, hidden when the count is 0.\n\nAssuming, unless you object:\n- Posting a comment adds a `comment.created` entry to the activity feed. The seed data already has this type.\n- Comments are stored in `AppData.comments` and sync across open tabs.\n- Deleting a task also removes its comments.",
+   "I have 10 questions before I build comments. Each has my default, and \"ok\" accepts it.\n\n1. **Who can comment?** Default: any team member, as the current user.\n2. **Which tasks can be commented on?** Default: all tasks except those in archived projects, which are read-only. Existing comments stay visible there.\n3. **Can authors edit their own comments?** Default: yes, and an edited comment shows \"(edited)\".\n4. **Who can delete comments?** Default: authors can delete their own, and owners and admins can delete any. Deleting asks for confirmation.\n5. **What can a comment contain?** Default: plain text of 1 to 2000 characters. A whitespace-only comment is rejected with an inline error.\n6. **How is a comment submitted?** Default: a box under the comments with a Post button. Ctrl/Cmd+Enter also posts.\n7. **What happens to comments when a task is deleted?** Default: they are deleted with it.\n8. **Who gets notified?** Default: the task's assignee, when someone else comments, with a link to the task.\n9. **Are @mentions supported?** Default: no.\n10. **Should task rows show comment counts?** Default: yes, in the tasks table and on the project page, hidden when the count is 0.\n\nAssuming, unless you object:\n- Comments appear as a flat list on the task detail page, oldest first, with avatar, name and a local-time timestamp.\n- The empty state reads \"No comments yet\".\n- Posting a comment adds a `comment.created` entry to the activity feed."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-g2",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-comments": "---\nname: spec-comments\ndescription: Settled decisions for task comments. Read before changing task comments.\n---\n# Spec: Task comments\nstatus: in progress\n\n## Goal\nLet people comment on tasks from the task detail page.\n\n## Settled with the user\n1. Only members of the task's project can comment; everyone else can read, and sees \"Only project members can comment\" instead of the input.\n2. Tasks in archived projects are read-only: no new comments, edits or deletes.\n3. Authors can edit their own comments at any time; an edited comment shows \"(edited)\".\n4. Authors can delete their own comments; owners and admins can delete anyone's; confirm first.\n5. Max 2000 characters; a counter shows once fewer than 200 characters are left. Empty comments cannot be sent. Text only, no attachments; plain text, line breaks kept, no Markdown rendering.\n6. Ctrl/Cmd+Enter sends, Enter adds a new line; a \"Comment\" button also sends. Oldest first, newest at the bottom; input box below the list.\n7. Comments are deleted with their task.\n8. No notifications. No @mentions.\n9. `/tasks` shows the comment count next to the title, only when greater than 0.\n10. Flat list, no Reply button. Last 7 days: relative time (\"2 hours ago\"); older: full date. Exact date and time on hover.\n11. Adding a comment appends a `comment.created` activity entry.\n\n## Assumed, not confirmed\n- Editing and deleting add no activity entry.\n- Edited comments keep their position and original time.\n- A removed project member can still edit their own old comments.\n- Empty state reads \"No comments yet\".\n\n## Internal notes\n- Logic in `src/lib/comments.ts` (unit tested); `Comment.editedAt?` added to types.\n- No task deletion exists in the app yet, so rule 7 is provided as `removeTaskComments` for later use.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 16,
+   "cw": 13758,
+   "cr": 167807,
+   "out": 2570
+  },
+  {
+   "inp": 8,
+   "cw": 16536,
+   "cr": 136479,
+   "out": 5952
+  }
+ ],
+ "cost_agent_usd": 0.2369,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1393,
+ "cost_judge_sim_usd": 0.0718,
+ "cost_usd": 0.3086,
+ "strays": [],
+ "feature": "comments",
+ "kind": "vague",
+ "config": "M1"
+}

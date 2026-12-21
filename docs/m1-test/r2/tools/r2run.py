@@ -9,17 +9,18 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = "/home/user/bench2/r2test"
 T = f"{ROOT}/tools"
 KEYS = json.load(open(f"{T}/keys.json")); KEYS["delete"] = json.load(open(f"{T}/keys4.json"))
-if os.path.exists(f"{T}/keys6.json"): KEYS.update(json.load(open(f"{T}/keys6.json")))
+for _k in ("keys6.json", "keys7.json"):
+    if os.path.exists(f"{T}/{_k}"): KEYS.update(json.load(open(f"{T}/{_k}")))
 NOTES = {
     "login": "For L7, `strict_matches` may include it only when the item really asks which pages need sign-in (which pages are protected or public).",
     "delete": "D2 is matched only when the item asks whether deletion is permanent or the task can be got back later (trash / restore). "
               "Asking 'confirmation dialog or Undo toast' is gray topic G1, not D2.",
 }
 FLAGS = ["--setting-sources", "project", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
-AGENT = ["--model", "sonnet", "--output-format", "stream-json", "--verbose", "--dangerously-skip-permissions", *FLAGS, "--max-budget-usd", "0.3"]
+AGENT = ["--model", "sonnet", "--output-format", "stream-json", "--verbose", "--dangerously-skip-permissions", *FLAGS, "--max-budget-usd", os.environ.get("R2AGENTUSD", "0.3")]
 PLUGIN = f"{ROOT}/plugin"
 NM = "/home/user/bench/starter/node_modules"
-CAP = float(os.environ.get("R2CAP", "11.5"))                                          # stop launching scenarios at this tracked spend (hard ceiling 6)
+CAP = float(os.environ.get("R2CAP", "20.6"))                                          # stop launching scenarios at this tracked spend (hard ceiling 6)
 PRICE = dict(inp=2.0, cw=4.0, cr=0.1, out=10.0)     # USD/MTok, fitted in round 1
 RL = ("rate limit", "usage limit", "429", "overloaded", "529", "limit reached", "try again", "hit your limit")
 GIT = ["git", "-c", "user.name=bench", "-c", "user.email=bench@example.com"]
@@ -243,6 +244,11 @@ def judge(feature, request, message, path):
     raise RuntimeError(f"judge output not JSON: {path}")
 
 
+NAT = """Below are a product owner's answers to a developer's numbered questions. Rewrite them the way a busy owner would type them in a chat: informal, short, sometimes merging two answers into one sentence or answering slightly out of order, with the odd aside. Keep EVERY fact, number, name and quoted text exactly; keep it clear which item each answer belongs to; add no new requirement. Output only the rewritten reply.
+
+{ans}"""
+
+
 def simulate(feature, jq, prefix):
     """Mechanical product owner: states the hidden facts for every item that touches one; accepts proposals elsewhere. No model call."""
     if not feature:
@@ -256,7 +262,13 @@ def simulate(feature, jq, prefix):
         elif q.get("has_default") or q.get("kind") == "listed_assumption" or q.get("style") == "assumption": a = "ok"
         else: a = "Your call, pick something sensible."
         out.append(f"{q['n']}. {a}")
-    ans = "\n".join(out); open(f"{prefix}.txt", "w").write(ans)
+    ans = "\n".join(out); open(f"{prefix}.txt", "w").write(ans); cost = 0; nat = False
+    if os.environ.get("R2NAT"):
+        try:
+            txt, cost = llm(NAT.format(ans=ans), "haiku", f"{prefix}-nat.json")
+            if txt.strip(): open(f"{prefix}-mech.txt", "w").write(ans); ans = txt.strip(); nat = True; open(f"{prefix}.txt", "w").write(ans)
+        except Exception: pass
+    return dict(answer=ans, cost=cost, regenerated=0, check_ok_first=None, check_ok_final=None, mechanical=not nat, natural=nat)
     return dict(answer=ans, cost=0, regenerated=0, check_ok_first=None, check_ok_final=None, mechanical=True)
 
 
@@ -457,7 +469,7 @@ EXTRA = f"{T}/scen_extra.py"
 def scenarios():
     S = {}
     def add(name, cfg, steps, **kw): S[name] = dict(name=name, cfg=cfg, steps=steps, **kw)
-    for it, plug in (("b1", "plugin-b1"), ("c1", "plugin-c1"), ("b2", "plugin-b2"), ("b3", "plugin-b3"), ("b4", "plugin-b4"), ("b5", "plugin-b5"), ("c2", "plugin-c2"), ("f", "plugin-final")):
+    for it, plug in (("b1", "plugin-b1"), ("c1", "plugin-c1"), ("b2", "plugin-b2"), ("b3", "plugin-b3"), ("b4", "plugin-b4"), ("b5", "plugin-b5"), ("c2", "plugin-c2"), ("f", "plugin-final"), ("b6", "plugin-b6"), ("b7", "plugin-b7"), ("b8", "plugin-b8"), ("g", "plugin-g"), ("g2", "plugin-g2"), ("g3", "plugin-g3")):
         P = f"{ROOT}/{plug}"
         for r in (1, 2, 3, 4):
             add(f"half-login-r{r}-{it}", "M1", [dict(prompt=B4, feature="login", kind="other", given=GIVEN, hidden=HIDDEN["login"])], plugin=P)
@@ -468,7 +480,7 @@ def scenarios():
         for k in ("a", "d"): add(f"chat-{k}-{it}", "M1", [dict(prompt=CHAT[k], full=True, nojudge=True)], plugin=P)
         add(f"bugfix-{it}", "M1", [dict(prompt=BUG, full=True, nojudge=True)], prep=bug, nm=True, plugin=P)
         add(f"refactor-{it}", "M1", [dict(prompt=REF, full=True, nojudge=True)], nm=True, plugin=P)
-        if os.path.exists(EXTRA): exec(open(EXTRA).read(), dict(add=add, P=P, it=it, KEYS=KEYS))
+        if os.path.exists(EXTRA): exec(open(EXTRA).read(), dict(add=add, P=P, it=it, KEYS=KEYS, HD=HD))
     return S
 
 

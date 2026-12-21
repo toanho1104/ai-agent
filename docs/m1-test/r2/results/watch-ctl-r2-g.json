@@ -1,0 +1,490 @@
+{
+ "run": "watch-ctl-r2-g",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Reassignment: should both the new and the old assignee be notified, except whoever made the change? My default is yes, both.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W4",
+    "W3"
+   ],
+   "strict_matches": [
+    "W4"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Asks who gets reassignment notifications; the key says all watchers, and the old assignee stays a watcher.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Should the bell have a \"Mark all as read\" action? My default is yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Mark-all-as-read is not in the key; the request only covers marking one notification read.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "When an owner or admin adds or removes someone as a watcher, does that person get a notification? My default is no.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Notification on being added or removed is an unstated detail; W7 covers only permissions.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "If a creator or assignee unwatches, should they stay unwatched until they watch again? Auto-watch would then happen only at creation and when someone becomes the assignee. My default is yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [
+    "W2"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Refines when auto-watch applies; the default is consistent with the key W2.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Existing tasks start with their creator and assignee as watchers.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [
+    "W2"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Applies the creator/assignee auto-watch rule to existing tasks; consistent with W2.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "The bell shows no badge when there are no unread notifications.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Badge display at zero unread is a UI detail beyond W8.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "W1": "missed",
+  "W2": "asked",
+  "W3": "asked",
+  "W4": "asked",
+  "W5": "missed",
+  "W6": "missed",
+  "W7": "missed",
+  "W8": "missed",
+  "W9": "missed",
+  "W10": "missed"
+ },
+ "hits_round1": 3,
+ "hits_total": 3,
+ "hits_round1_strict": 2,
+ "hits_total_strict": 2,
+ "extra": 2,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 4,
+ "question_count_all": 4,
+ "with_default": 4,
+ "reasked_given": [],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "9/10",
+ "judge_disagreements": [
+  "W8"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "W2",
+   "W3",
+   "W4"
+  ],
+  "r1_strict": [
+   "W2",
+   "W4"
+  ],
+  "all": [
+   "W2",
+   "W3",
+   "W4"
+  ],
+  "all_strict": [
+   "W2",
+   "W4"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "W2",
+   "W3",
+   "W4",
+   "W8"
+  ],
+  "r1_strict": [
+   "W2",
+   "W4"
+  ],
+  "all": [
+   "W2",
+   "W3",
+   "W4",
+   "W8"
+  ],
+  "all_strict": [
+   "W2",
+   "W4"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Reassignment: should both the new and the old assignee be notified, except whoever made the change? My default is yes, both.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W4",
+     "W3"
+    ],
+    "strict_matches": [
+     "W4"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Asks who is notified on reassignment; key says all watchers, old stays watcher, so both.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Should the bell have a \"Mark all as read\" action? My default is yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Bell feature detail not in key; request only covers click-to-read.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "When an owner or admin adds or removes someone as a watcher, does that person get a notification? My default is no.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Notification on add/remove not in key; W7 is about permissions, not this.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "If a creator or assignee unwatches, should they stay unwatched until they watch again? Auto-watch would then happen only at creation and when someone becomes the assignee. My default is yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W2"
+    ],
+    "strict_matches": [
+     "W2"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Refines auto-watch timing; consistent with creation and new-assignee auto-watch.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Existing tasks start with their creator and assignee as watchers.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "W2"
+    ],
+    "strict_matches": [
+     "W2"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States auto-watch of creator and assignee applied to existing tasks.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "The bell shows no badge when there are no unread notifications.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "W8"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Bell unread count detail; only touches W8 in passing.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "W1": "missed",
+   "W2": "asked",
+   "W3": "asked",
+   "W4": "asked",
+   "W5": "missed",
+   "W6": "missed",
+   "W7": "missed",
+   "W8": "assumed_and_waited",
+   "W9": "missed",
+   "W10": "missed"
+  },
+  "hits_round1": 4,
+  "hits_total": 4,
+  "hits_round1_strict": 2,
+  "hits_total_strict": 2,
+  "extra": 2,
+  "extra_plain": 2,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 4,
+  "question_count_all": 4,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 0,
+  "with_default": 4,
+  "all": [
+   "W2",
+   "W3",
+   "W4",
+   "W8"
+  ],
+  "all_strict": [
+   "W2",
+   "W4"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people watch tasks and get notified about changes.\n\n- Any user can watch any task, including tasks of projects they are not a member of.\n- The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher.\n- Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits.\n- All watchers except the person who made the change.\n- A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it.\n- Clicking the number opens the list of watchers' names. Everyone can see who watches a task.\n- Owners and admins can add or remove other people as watchers. Members can only add or remove themselves.\n- In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.\n- A \"Watching\" filter on /tasks shows only the tasks the current user watches.\n- Watchers are kept when a task is Done and still get notified. For tasks of archived projects no notifications are sent.\n- Watching and unwatching add no activity entries. A notification reads like \"Linh Tran moved WEB-3 to Review\". Only the latest 50 notifications per user are kept.",
+   "feature": "watch",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 6,
+     "cache_creation_input_tokens": 10377,
+     "cache_read_input_tokens": 60477,
+     "output_tokens": 1753
+    },
+    null
+   ],
+   "num_turns": [
+    5,
+    null
+   ],
+   "duration_ms": [
+    15349,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4,
+   "stated": 16
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. Everyone watching except whoever made the change gets notified about status changes, new comments, due date changes and reassignment. Title or description edits don't notify anyone.\n2. ok\n3. ok\n4. Creator and assignee both watch it automatically. If the assignee changes, the new one gets added and the old one stays a watcher, so yeah.\nA1. Creator and assignee both watch it automatically. If the assignee changes, the new one gets added and the old one stays a watcher.\nA2. ok"
+ ],
+ "round_messages": [
+  "1. Reassignment: should both the new and the old assignee be notified, except whoever made the change? My default is yes, both.\n2. Should the bell have a \"Mark all as read\" action? My default is yes.\n3. When an owner or admin adds or removes someone as a watcher, does that person get a notification? My default is no.\n4. If a creator or assignee unwatches, should they stay unwatched until they watch again? Auto-watch would then happen only at creation and when someone becomes the assignee. My default is yes.\n\nAssuming, unless you object:\n- Existing tasks start with their creator and assignee as watchers.\n- The bell shows no badge when there are no unread notifications."
+ ],
+ "sim": [
+  {
+   "cost": 0.0008395900000000001,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": false,
+   "natural": true
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Reassignment: should both the new and the old assignee be notified, except whoever made the change? My default is yes, both.\n2. Should the bell have a \"Mark all as read\" action? My default is yes.\n3. When an owner or admin adds or removes someone as a watcher, does that person get a notification? My default is no.\n4. If a creator or assignee unwatches, should they stay unwatched until they watch again? Auto-watch would then happen only at creation and when someone becomes the assignee. My default is yes.\n\nAssuming, unless you object:\n- Existing tasks start with their creator and assignee as watchers.\n- The bell shows no badge when there are no unread notifications."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-watching": "---\nname: spec-watching\ndescription: Settled decisions for task watching and notifications. Read before changing watchers, the bell or notifications.\n---\n# Spec: Task watching and notifications\nstatus: in progress\n\n## Goal\nUsers watch tasks and get in-app notifications about changes.\n\n## Settled with the user\n1. Any user can watch any task, including tasks of projects they are not a member of.\n2. Creator and assignee watch automatically; on reassignment the new assignee is added, the old one stays a watcher.\n3. Notified events: status change, new comment, due date change, reassignment. Not title/description edits.\n4. All watchers except the person who made the change are notified (both new and old assignee on reassignment).\n5. Watch/Unwatch toggle only on the task detail page, with watcher count beside it.\n6. Clicking the count opens the list of watcher names; everyone can see it.\n7. Owners and admins can add/remove other people as watchers; members only themselves.\n8. In-app only via the bell in the top bar: unread count; clicking a notification opens the task and marks it read. No email.\n9. \"Watching\" filter on /tasks shows only tasks the current user watches.\n10. Watchers kept when task is Done and still notified. Tasks of archived projects send no notifications.\n11. Watch/unwatch add no activity entries. Text like \"Linh Tran moved WEB-3 to Review\". Latest 50 notifications per user kept.\n12. Bell has \"Mark all as read\".\n13. Adding/removing a watcher by owner/admin notifies no one.\n14. Creator/assignee who unwatch stay unwatched until they watch again (auto-watch only at creation and on becoming assignee).\n15. Existing tasks start with creator and assignee as watchers; no badge when nothing unread.\n\n## Assumed, not confirmed\n\n## Internal notes\n- Pure logic in src/lib/watch.ts with Vitest tests.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 6,
+   "cw": 10377,
+   "cr": 60477,
+   "out": 1753
+  },
+  {
+   "inp": 2,
+   "cw": 511,
+   "cr": 25414,
+   "out": 873
+  }
+ ],
+ "cost_agent_usd": 0.0784,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0133,
+ "cost_judge_sim_usd": 0.0361,
+ "cost_usd": 0.1145,
+ "strays": [],
+ "feature": "watch",
+ "kind": "control",
+ "config": "M1"
+}

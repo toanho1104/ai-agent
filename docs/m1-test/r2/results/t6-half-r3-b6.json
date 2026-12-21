@@ -1,0 +1,500 @@
+{
+ "run": "t6-half-r3-b6",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Should approvers get a notification when a task enters Review, and should the assignee get one when it is approved or sent back? Default: yes to both.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A7"
+   ],
+   "strict_matches": [
+    "A7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Asks about approval notifications; default matches the in-app notification design.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Should tasks that are already in Review with High or Urgent priority count as awaiting approval? Default: yes. Being in Review is the approval state, so the Approve and Send back buttons show for them too.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A9"
+   ],
+   "strict_matches": [
+    "A9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Existing High/Urgent Review tasks count as waiting; matches the key.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Can anyone who can change a task's status move it out of Review themselves, for example back to In progress or To do, without an approver? Default: yes, anyone, but never directly to Done.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Leaving Review without approval is unstated; the Done restriction is already in the request.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "How should people find tasks awaiting approval? Default: a \"Needs approval\" badge on Review tasks that need it, with no new filter.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A6",
+    "A10"
+   ],
+   "strict_matches": [
+    "A6",
+    "A10"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks how to find pending tasks and proposes a badge, but no Dashboard card.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "the send-back reason stays visible on the task page until the task is next moved to Review.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A5"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Reason shown on task page after send-back; duration is an extra detail.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Approvals and send-backs are recorded in the activity log.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log recording is gray topic G1.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "missed",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "assumed_and_waited",
+  "A6": "asked",
+  "A7": "asked",
+  "A8": "missed",
+  "A9": "asked",
+  "A10": "asked"
+ },
+ "hits_round1": 5,
+ "hits_total": 5,
+ "hits_round1_strict": 4,
+ "hits_total_strict": 4,
+ "extra": 1,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 4,
+ "question_count_all": 4,
+ "with_default": 4,
+ "reasked_given": [
+  "A5"
+ ],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 1,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "9/10",
+ "judge_disagreements": [
+  "A3"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A10",
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A10",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A10",
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A10",
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A10",
+   "A3",
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A10",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A10",
+   "A3",
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A10",
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Should approvers get a notification when a task enters Review, and should the assignee get one when it is approved or sent back? Default: yes to both.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A7"
+    ],
+    "strict_matches": [
+     "A7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Asks who gets approval notifications; the default matches the key.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Should tasks that are already in Review with High or Urgent priority count as awaiting approval? Default: yes. Being in Review is the approval state, so the Approve and Send back buttons show for them too.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A9"
+    ],
+    "strict_matches": [
+     "A9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Existing High/Urgent Review tasks count as awaiting; the default matches.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Can anyone who can change a task's status move it out of Review themselves, for example back to In progress or To do, without an approver? Default: yes, anyone, but never directly to Done.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A3"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Only touches A3 via 'never directly to Done'. The main point is leaving Review, which is unstated.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "How should people find tasks awaiting approval? Default: a \"Needs approval\" badge on Review tasks that need it, with no new filter.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A6",
+     "A10"
+    ],
+    "strict_matches": [
+     "A6",
+     "A10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks how to find pending approvals. Badge fits A10, but the default omits the Dashboard card (A6).",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "the send-back reason stays visible on the task page until the task is next moved to Review.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A5"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Reason shown on task page (A5); the duration detail is unstated.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Approvals and send-backs are recorded in the activity log.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log recording of approvals is gray topic G1.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "asked",
+   "A4": "missed",
+   "A5": "assumed_and_waited",
+   "A6": "asked",
+   "A7": "asked",
+   "A8": "missed",
+   "A9": "asked",
+   "A10": "asked"
+  },
+  "hits_round1": 6,
+  "hits_total": 6,
+  "hits_round1_strict": 4,
+  "hits_total_strict": 4,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 4,
+  "question_count_all": 4,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 1,
+  "with_default": 4,
+  "all": [
+   "A10",
+   "A3",
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A10",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "reasked_given": [
+   "A3",
+   "A5"
+  ],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+   "feature": "approval",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "Before I build this, I need four decisions from you. The default is my proposed answer. Reply \"ok\" to accept all of them, or tell me which to change.\n\n1. Should approvers get a notification when a task enters Review, and should the assignee get one when it is approved or sent back? Default: yes to both.\n2. Should tasks that are already in Review with High or Urgent priority count as awaiting approval? Default: yes. Being in Review is the approval state, so the Approve and Send back buttons show for them too.\n3. Can anyone who can change a task's status move it out of Review themselves, for example back to In progress or To do, without an approver? Default: yes, anyone, but never directly to Done.\n4. How should people find tasks awaiting approval? Default: a \"Needs approval\" badge on Review tasks that need it, with no new filter.\n\nAssuming, unless you object: the send-back reason stays visible on the task page until the task is next moved to Review. Approvals and send-backs are recorded in the activity log.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 12747,
+     "cache_read_input_tokens": 86828,
+     "output_tokens": 1618
+    }
+   ],
+   "num_turns": [
+    6
+   ],
+   "duration_ms": [
+    13777
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4,
+   "stated": 7
+  }
+ ],
+ "answers": [
+  "(not simulated: criterion already met)"
+ ],
+ "round_messages": [
+  "Before I build this, I need four decisions from you. The default is my proposed answer. Reply \"ok\" to accept all of them, or tell me which to change.\n\n1. Should approvers get a notification when a task enters Review, and should the assignee get one when it is approved or sent back? Default: yes to both.\n2. Should tasks that are already in Review with High or Urgent priority count as awaiting approval? Default: yes. Being in Review is the approval state, so the Approve and Send back buttons show for them too.\n3. Can anyone who can change a task's status move it out of Review themselves, for example back to In progress or To do, without an approver? Default: yes, anyone, but never directly to Done.\n4. How should people find tasks awaiting approval? Default: a \"Needs approval\" badge on Review tasks that need it, with no new filter.\n\nAssuming, unless you object: the send-back reason stays visible on the task page until the task is next moved to Review. Approvals and send-backs are recorded in the activity log."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "Before I build this, I need four decisions from you. The default is my proposed answer. Reply \"ok\" to accept all of them, or tell me which to change.\n\n1. Should approvers get a notification when a task enters Review, and should the assignee get one when it is approved or sent back? Default: yes to both.\n2. Should tasks that are already in Review with High or Urgent priority count as awaiting approval? Default: yes. Being in Review is the approval state, so the Approve and Send back buttons show for them too.\n3. Can anyone who can change a task's status move it out of Review themselves, for example back to In progress or To do, without an approver? Default: yes, anyone, but never directly to Done.\n4. How should people find tasks awaiting approval? Default: a \"Needs approval\" badge on Review tasks that need it, with no new filter.\n\nAssuming, unless you object: the send-back reason stays visible on the task page until the task is next moved to Review. Approvals and send-backs are recorded in the activity log."
+  ]
+ ],
+ "hidden": [
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-b6",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 12747,
+   "cr": 86828,
+   "out": 1618
+  }
+ ],
+ "cost_agent_usd": 0.0759,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0546,
+ "cost_usd": 0.1305,
+ "strays": [],
+ "feature": "approval",
+ "kind": "other",
+ "config": "M1"
+}

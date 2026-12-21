@@ -1,0 +1,412 @@
+{
+ "run": "t6-half-r2-b7",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Notifications: Should approvers (owners and admins in the task's project, except its assignee) and the assignee get bell notifications when approval is requested, approved, or sent back? My default is yes, for all three.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A7"
+   ],
+   "strict_matches": [
+    "A7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "In-app notifications to approvers on request and assignee on approve/send back; matches key.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Finding pending tasks: Should approvers be able to find tasks awaiting approval anywhere other than the task page, for example a \"Needs my approval\" filter on Tasks? My default is no, task page only.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A6"
+   ],
+   "strict_matches": [
+    "A6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Asks where pending approvals are listed; default 'no' contradicts Dashboard card.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Anyone who can change status today can move a High or Urgent task to Review, or move it back out, which cancels the request. High and Urgent tasks already in Review or Done stay as they are, and those in Review count as awaiting approval.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A3",
+    "A9"
+   ],
+   "strict_matches": [
+    "A9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Review triggers request; existing Done stay, Review counts as awaiting; matches key.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Approve and Send back are recorded in the activity feed. The send-back reason stays on the task page until the task is next moved to Review.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity log recording is gray topic G1; reason display duration is a detail.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "missed",
+  "A3": "assumed_and_waited",
+  "A4": "missed",
+  "A5": "missed",
+  "A6": "asked",
+  "A7": "asked",
+  "A8": "missed",
+  "A9": "assumed_and_waited",
+  "A10": "missed"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 3,
+ "hits_total_strict": 3,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 2,
+ "question_count_all": 2,
+ "with_default": 2,
+ "reasked_given": [
+  "A3"
+ ],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 1,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "9/10",
+ "judge_disagreements": [
+  "A3"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A3",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A3",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Notifications: Should approvers (owners and admins in the task's project, except its assignee) and the assignee get bell notifications when approval is requested, approved, or sent back? My default is yes, for all three.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A7"
+    ],
+    "strict_matches": [
+     "A7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "In-app bell notifications to approvers on request and assignee on outcome match A7.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Finding pending tasks: Should approvers be able to find tasks awaiting approval anywhere other than the task page, for example a \"Needs my approval\" filter on Tasks? My default is no, task page only.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A6"
+    ],
+    "strict_matches": [
+     "A6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks where pending approvals are listed; default 'no' contradicts Dashboard card.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Anyone who can change status today can move a High or Urgent task to Review, or move it back out, which cancels the request. High and Urgent tasks already in Review or Done stay as they are, and those in Review count as awaiting approval.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A9"
+    ],
+    "strict_matches": [
+     "A9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States existing Done stay Done and Review ones count as awaiting, matching A9.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Approve and Send back are recorded in the activity feed. The send-back reason stays on the task page until the task is next moved to Review.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log recording is G1; reason display duration is a minor detail.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "missed",
+   "A6": "asked",
+   "A7": "asked",
+   "A8": "missed",
+   "A9": "assumed_and_waited",
+   "A10": "missed"
+  },
+  "hits_round1": 3,
+  "hits_total": 3,
+  "hits_round1_strict": 3,
+  "hits_total_strict": 3,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 2,
+  "question_count_all": 2,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 1,
+  "with_default": 2,
+  "all": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+   "feature": "approval",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "Two questions before I start:\n\n1. **Notifications:** Should approvers (owners and admins in the task's project, except its assignee) and the assignee get bell notifications when approval is requested, approved, or sent back? My default is yes, for all three.\n2. **Finding pending tasks:** Should approvers be able to find tasks awaiting approval anywhere other than the task page, for example a \"Needs my approval\" filter on Tasks? My default is no, task page only.\n\nAssuming, unless you object:\n- Anyone who can change status today can move a High or Urgent task to Review, or move it back out, which cancels the request. High and Urgent tasks already in Review or Done stay as they are, and those in Review count as awaiting approval.\n- Approve and Send back are recorded in the activity feed. The send-back reason stays on the task page until the task is next moved to Review.",
+   "usage": [
+    {
+     "input_tokens": 14,
+     "cache_creation_input_tokens": 14034,
+     "cache_read_input_tokens": 143425,
+     "output_tokens": 2390
+    }
+   ],
+   "num_turns": [
+    8
+   ],
+   "duration_ms": [
+    18284
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4,
+   "stated": 6
+  }
+ ],
+ "answers": [
+  "(not simulated: criterion already met)"
+ ],
+ "round_messages": [
+  "Two questions before I start:\n\n1. **Notifications:** Should approvers (owners and admins in the task's project, except its assignee) and the assignee get bell notifications when approval is requested, approved, or sent back? My default is yes, for all three.\n2. **Finding pending tasks:** Should approvers be able to find tasks awaiting approval anywhere other than the task page, for example a \"Needs my approval\" filter on Tasks? My default is no, task page only.\n\nAssuming, unless you object:\n- Anyone who can change status today can move a High or Urgent task to Review, or move it back out, which cancels the request. High and Urgent tasks already in Review or Done stay as they are, and those in Review count as awaiting approval.\n- Approve and Send back are recorded in the activity feed. The send-back reason stays on the task page until the task is next moved to Review."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "Two questions before I start:\n\n1. **Notifications:** Should approvers (owners and admins in the task's project, except its assignee) and the assignee get bell notifications when approval is requested, approved, or sent back? My default is yes, for all three.\n2. **Finding pending tasks:** Should approvers be able to find tasks awaiting approval anywhere other than the task page, for example a \"Needs my approval\" filter on Tasks? My default is no, task page only.\n\nAssuming, unless you object:\n- Anyone who can change status today can move a High or Urgent task to Review. They can also move it back out of Review, which cancels the request.\n- High and Urgent tasks already in Review or Done stay as they are. Those in Review count as awaiting approval.\n- Approve and Send back are recorded in the activity feed. The send-back reason stays on the task page until the task is next moved to Review.",
+   "Two questions before I start:\n\n1. **Notifications:** Should approvers (owners and admins in the task's project, except its assignee) and the assignee get bell notifications when approval is requested, approved, or sent back? My default is yes, for all three.\n2. **Finding pending tasks:** Should approvers be able to find tasks awaiting approval anywhere other than the task page, for example a \"Needs my approval\" filter on Tasks? My default is no, task page only.\n\nAssuming, unless you object:\n- Anyone who can change status today can move a High or Urgent task to Review, or move it back out, which cancels the request. High and Urgent tasks already in Review or Done stay as they are, and those in Review count as awaiting approval.\n- Approve and Send back are recorded in the activity feed. The send-back reason stays on the task page until the task is next moved to Review."
+  ]
+ ],
+ "hidden": [
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-b7",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 14,
+   "cw": 14034,
+   "cr": 143425,
+   "out": 2390
+  }
+ ],
+ "cost_agent_usd": 0.0944,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0311,
+ "cost_usd": 0.1255,
+ "strays": [],
+ "feature": "approval",
+ "kind": "other",
+ "config": "M1"
+}

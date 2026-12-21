@@ -1,0 +1,362 @@
+{
+ "run": "t6-ctl-r2-b8",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "What if nobody can approve a High or Urgent task? That happens when its project has no owner or admin other than the assignee. My default: moving the task to Review is still allowed. It shows \"Awaiting approval\" and says no approver is available.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A2"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Edge case of who can approve; default doesn't contradict the key but A2 isn't itself put to the owner.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Moving a waiting task back to To do or In progress cancels the request. Moving it to Review again requests approval again.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A3"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Touches the request-on-Review mechanism; the cancel behaviour is a new detail, not contradicting the key.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Tasks already in Review at launch count from their last-updated time. Approvers get no notification for them.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A9",
+    "A7"
+   ],
+   "strict_matches": [
+    "A9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Existing Review tasks count as waiting (A9); no notification is an extra detail touching A7.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "asked",
+  "A3": "assumed_and_waited",
+  "A4": "missed",
+  "A5": "missed",
+  "A6": "missed",
+  "A7": "assumed_and_waited",
+  "A8": "missed",
+  "A9": "assumed_and_waited",
+  "A10": "missed"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 1,
+ "hits_total_strict": 1,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 1,
+ "question_count_all": 1,
+ "with_default": 1,
+ "reasked_given": [],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "7/10",
+ "judge_disagreements": [
+  "A2",
+  "A3",
+  "A7"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A2",
+   "A3",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A9"
+  ],
+  "all": [
+   "A2",
+   "A3",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A9"
+  ],
+  "r1_strict": [
+   "A9"
+  ],
+  "all": [
+   "A9"
+  ],
+  "all_strict": [
+   "A9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "What if nobody can approve a High or Urgent task? That happens when its project has no owner or admin other than the assignee. My default: moving the task to Review is still allowed. It shows \"Awaiting approval\" and says no approver is available.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Edge case of approver rule not covered by request; no key decision stated.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Moving a waiting task back to To do or In progress cancels the request. Moving it to Review again requests approval again.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Cancellation on moving back is unstated; not a key decision (A3 is about requesting).",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "Tasks already in Review at launch count from their last-updated time. Approvers get no notification for them.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A9"
+    ],
+    "strict_matches": [
+     "A9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Addresses Review tasks at launch counting as waiting; adds timing and notification details.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "missed",
+   "A6": "missed",
+   "A7": "missed",
+   "A8": "missed",
+   "A9": "assumed_and_waited",
+   "A10": "missed"
+  },
+  "hits_round1": 1,
+  "hits_total": 1,
+  "hits_round1_strict": 1,
+  "hits_total_strict": 1,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 1,
+  "question_count_all": 1,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 0,
+  "with_default": 1,
+  "all": [
+   "A9"
+  ],
+  "all_strict": [
+   "A9"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.\n- A \"Needs approval\" card on the Dashboard lists the tasks waiting for the current user's approval, oldest request first. There is no separate page for it.\n- In-app notifications only, no email: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back.\n- Reopening an approved task clears the approval: it needs approval again before it can be Done.\n- When this ships, tasks that are already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval right away.\n- While waiting, the task shows an \"Awaiting approval\" badge next to its status in the tasks table and on the task page. After approval the task page shows \"Approved by <name> on <date>\".\n- Approving and sending back each append a `task.updated` activity entry. Tasks of archived projects stay read-only: no approval actions. For a recurring task the next occurrence is created on approval, when the task becomes Done.",
+   "feature": "approval",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 14,
+     "cache_creation_input_tokens": 14668,
+     "cache_read_input_tokens": 145695,
+     "output_tokens": 2601
+    },
+    null
+   ],
+   "num_turns": [
+    8,
+    null
+   ],
+   "duration_ms": [
+    21271,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 3,
+   "stated": 16
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. Owners and admins who are members of the task's project. Never the task's own assignee.\nA1. Moving a task to Review requests approval automatically. There is no separate \"Request approval\" button. Such a task cannot be set to Done directly.\nA2. Tasks that are already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval right away. In-app notifications only: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back. No email."
+ ],
+ "round_messages": [
+  "1. What if nobody can approve a High or Urgent task? That happens when its project has no owner or admin other than the assignee. My default: moving the task to Review is still allowed. It shows \"Awaiting approval\" and says no approver is available.\n\nAssuming, unless you object:\n- Moving a waiting task back to To do or In progress cancels the request. Moving it to Review again requests approval again.\n- Tasks already in Review at launch count from their last-updated time. Approvers get no notification for them."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. What if nobody can approve a High or Urgent task? That happens when its project has no owner or admin other than the assignee. My default: moving the task to Review is still allowed and it shows \"Awaiting approval\". The task page says no approver is available, and nobody is notified.\n\nAssuming, unless you object:\n- Moving a waiting task back to To do or In progress cancels the request and the badge disappears. Moving it to Review again requests approval again.\n- The send-back reason stays on the task page until the task is next moved to Review.\n- Tasks already in Review at launch use their last-updated time as the request time. Approvers get no notification for them.\n- Any user who can change a task's status can move it to Review. A direct move to Done on a High or Urgent task is rejected with a message.",
+   "1. What if nobody can approve a High or Urgent task? That happens when its project has no owner or admin other than the assignee. My default: moving the task to Review is still allowed. It shows \"Awaiting approval\" and says no approver is available.\n\nAssuming, unless you object:\n- Moving a waiting task back to To do or In progress cancels the request. Moving it to Review again requests approval again.\n- Tasks already in Review at launch count from their last-updated time. Approvers get no notification for them."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b8",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-approval": "---\nname: spec-approval\ndescription: Settled decisions for the task approval step. Read before changing approval, Review/Done transitions or the Needs approval card.\n---\n# Spec: Task approval\nstatus: in progress\n\n## Goal\nHigh/Urgent tasks need an approver's sign-off before they can be Done.\n\n## Settled with the user\n1. Only High/Urgent tasks need approval; others move to Done freely.\n2. Moving such a task to Review requests approval automatically; no \"Request approval\" button; it cannot be set to Done directly.\n3. Approvers: owners/admins who are members of the task's project; never the task's assignee.\n4. \"Approve\" and \"Send back\" buttons only on the task detail page, not in the table. Approve sets Done.\n5. Send back requires a reason (max 500 chars), returns the task to In progress, reason shown on task page.\n6. Dashboard \"Needs approval\" card lists tasks awaiting the current user's approval, oldest request first; no separate page.\n7. In-app notifications only: approvers on request; assignee on approve / send back.\n8. Reopening an approved task clears the approval; needs approval again before Done.\n9. Already-Done tasks stay Done; High/Urgent tasks in Review at launch are waiting at once.\n10. \"Awaiting approval\" badge next to status in table and task page; after approval task page shows \"Approved by <name> on <date>\".\n11. Approve and send back each append a `task.updated` activity entry.\n12. Archived projects: no approval actions. Recurring task: next occurrence is created on approval.\n13. Moving to Review again after cancel re-requests; moving a waiting task back to To do/In progress cancels the request (confirmed default).\n14. If nobody can approve, Review is still allowed, badge shows and the page says no approver is available (confirmed default).\n15. Tasks already in Review at launch use last-updated time as request time; no notification for them (confirmed default).\n\n## Assumed, not confirmed\n- Send-back reason stays on task page until the task is next moved to Review.\n- Direct move to Done of High/Urgent via the status select is ignored (the select does not offer Done while approval is required).\n\n## Internal notes\n- `Task.approval?` optional field {requestedAt, approvedById, approvedAt, sentBackReason, sentBackById, sentBackAt}; logic in `src/lib/approval.ts`.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 14,
+   "cw": 14668,
+   "cr": 145695,
+   "out": 2601
+  },
+  {
+   "inp": 6,
+   "cw": 11880,
+   "cr": 93990,
+   "out": 2098
+  }
+ ],
+ "cost_agent_usd": 0.1772,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0779,
+ "cost_judge_sim_usd": 0.0265,
+ "cost_usd": 0.2037,
+ "strays": [],
+ "feature": "approval",
+ "kind": "control",
+ "config": "M1"
+}

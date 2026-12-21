@@ -26,7 +26,7 @@ function specGate() {
   // A list written to questions.md after the last answers is a further round for the user.
   if (round < MAX_ROUNDS && L.mtime(L.path.join(dir, L.QUESTIONS)) > Math.max(st.answeredAt || 0, st.checkedAt || 0)) {
     const f = L.readQuestions(dir);
-    if (f && !f.none && f.count > 0) { st.phase = "asked"; st.questions = f.count; deny("M1-waiting", "Toolkit M1: you listed " + f.count + " item(s) for the user. Do not edit src/ yet. End your turn now with them in your message."); }
+    if (f && !f.none && f.count > 0 && L.unseenLines(f, st.shown).length) { st.phase = "asked"; st.questions = f.count; deny("M1-waiting", "Toolkit M1: you listed " + f.count + " item(s) for the user. Do not edit src/ yet. End your turn now with them in your message."); }
   }
   const fresh = L.specs(dir).filter((s) => s.mtime > (st.reqAt || 0));
   if (!fresh.length) deny("M1-spec", "Toolkit M1: first record the rules for this feature as a spec skill at " + SPEC_HINT + ", then edit src/.");
@@ -59,7 +59,7 @@ if (q.none && !q.feature) { st.phase = "clear"; save(); L.log(dir, { hook: "PreT
 if (q.none && (q.marks < 6 || q.companions < 4 || !q.slots || q.asks > 0) && (st.walkDenied || 0) < 2) {
   st.walkDenied = (st.walkDenied || 0) + 1;
   deny("M1-check", q.asks > 0 ? "Toolkit M1: your walk marks " + q.asks + " point(s) ASK, so this is not `NONE: feature`. Put them to the user: write the list under FOR THE USER in .toolkit/questions.md and END YOUR TURN with it as your message."
-    : "Toolkit M1: `NONE: feature` needs the walk first. Rewrite .toolkit/questions.md as: `STATED: <n>`, `COMPANIONS` with five marked lines, `WALK` with who, reach, shown, input, edges and life marked (see the clarify-requirements skill), `FOR THE USER`, then the list or `NONE: feature`.");
+    : "Toolkit M1: `NONE: feature` needs the walk first. Rewrite .toolkit/questions.md as: `STATED: <n>`, `COMPANIONS` with five marked lines, `WALK` with all eight slots marked per new thing (see the clarify-requirements skill), `FOR THE USER`, then the list or `NONE: feature`.");
 }
 st.checkedAt = Date.now();
 if (q.none) { st.phase = "clear-feature"; save(); L.log(dir, { hook: "PreToolUse", m1: "clear-feature", stated: stated() }); specGate(); }

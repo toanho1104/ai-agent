@@ -1,0 +1,169 @@
+{
+ "run": "t6-ctl-r2-b6",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {
+  "A1": "missed",
+  "A2": "missed",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "missed",
+  "A6": "missed",
+  "A7": "missed",
+  "A8": "missed",
+  "A9": "missed",
+  "A10": "missed"
+ },
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "missed",
+   "A6": "missed",
+   "A7": "missed",
+   "A8": "missed",
+   "A9": "missed",
+   "A10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.\n- A \"Needs approval\" card on the Dashboard lists the tasks waiting for the current user's approval, oldest request first. There is no separate page for it.\n- In-app notifications only, no email: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back.\n- Reopening an approved task clears the approval: it needs approval again before it can be Done.\n- When this ships, tasks that are already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval right away.\n- While waiting, the task shows an \"Awaiting approval\" badge next to its status in the tasks table and on the task page. After approval the task page shows \"Approved by <name> on <date>\".\n- Approving and sending back each append a `task.updated` activity entry. Tasks of archived projects stay read-only: no approval actions. For a recurring task the next occurrence is created on approval, when the task becomes Done.",
+   "feature": "approval",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "spec-written"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    null
+   ],
+   "num_turns": [
+    null
+   ],
+   "duration_ms": [
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "spec-written"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "PostToolUse",
+   "emit": "spec-first",
+   "chars": 172
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b6",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-approval": "---\nname: spec-approval\ndescription: Settled decisions for the task approval step. Read before changing or testing approval.\n---\n# Spec: Task approval\n\nstatus: in progress\n\n## Goal\nHigh/Urgent tasks need an approver's sign-off before they can be Done.\n\n## Settled with the user\n1. Only High/Urgent tasks need approval; others move to Done freely.\n2. Moving such a task to Review requests approval automatically; no request button; it cannot be set to Done directly.\n3. Owners/admins who are members of the task's project can approve; the task's assignee never can.\n4. \"Approve\" and \"Send back\" buttons appear on the task detail page only, not the tasks table. Approve sets Done.\n5. Send back requires a reason, max 500 chars; task returns to In progress; reason shown on the task page.\n6. Dashboard \"Needs approval\" card lists tasks awaiting the current user's approval, oldest request first; no separate page.\n7. In-app notifications only: approvers on request; assignee on approve / send back.\n8. Reopening an approved task clears approval; needs approval again before Done.\n9. Existing Done tasks stay Done; High/Urgent tasks in Review count as waiting immediately.\n10. \"Awaiting approval\" badge next to status in table and task page; after approval task page shows \"Approved by <name> on <date>\".\n11. Approve and send back each append a `task.updated` activity entry.\n12. Archived project tasks: no approval actions.\n13. Recurring task: next occurrence is created on approval.\n\n## Assumed, not confirmed\n- Leaving Review by other means (e.g. back to To do) withdraws the request.\n- Existing Review tasks' request time = their updatedAt.\n- Send-back reason is cleared when approval is requested again.\n- Notification bell gets a simple dropdown of the user's notifications to make them visible.\n- Users who cannot approve see no actions; the Dashboard card is empty for them.\n\n## Internal notes\n- Logic in src/lib/approval.ts; fields `approvalRequestedAt`, `approvedById`, `approvedAt`, `sendBackReason` on Task (optional, so old data loads).\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 18752,
+   "cr": 87793,
+   "out": 2846
+  }
+ ],
+ "cost_agent_usd": 0.1123,
+ "cost_agent_estimated": [
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.1123,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.1123,
+ "strays": [],
+ "feature": "approval",
+ "kind": "control",
+ "config": "M1"
+}

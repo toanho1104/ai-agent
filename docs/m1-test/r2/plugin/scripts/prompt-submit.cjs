@@ -17,12 +17,12 @@ if (st.phase === "asked") {
   process.stdout.write(L.emit(dir, "UserPromptSubmit", "answers", "Toolkit M1: this message answers your questions. If an answer brings in something new that you did not show, ask once more. Otherwise write the spec skill first (clarify-requirements; src/ edits are blocked until it exists), then implement." + have));
 } else {
   st.phase = "new"; st.reqAt = Date.now(); st.round = 0;
-  st.stated = null; st.shown = ""; st.mustAsk = []; st.lints = 0; st.lintedM = 0; st.walkDenied = 0;
+  st.stated = null; st.shown = ""; st.mustAsk = []; st.lints = 0; st.lintedM = 0; st.walkDenied = 0; st.specHint = 0;
   st.prompt = prompt.slice(0, 8000);
   st.promptRules = (prompt.match(/^\s*(\d+[.)]|[-*•])\s+\S/gm) || []).length;
   L.saveState(dir, input.session_id, st);
   const names = L.specs(dir).map((s) => s.name);
   const have = names.length ? " Specs: " + names.join(", ") + "." : "";
   // Kept short on purpose: most messages are not change requests and must cost next to nothing.
-  process.stdout.write(L.emit(dir, "UserPromptSubmit", "reminder", "Toolkit M1: only if this asks to add or change product behaviour or fix a bug, run the clarify-requirements skill before editing src/. For any other code change (refactor, tooling), first write `NONE: other - <why>` to .toolkit/questions.md. Edits to src/ are blocked until then." + have));
+  process.stdout.write(L.emit(dir, "UserPromptSubmit", "reminder", "Toolkit M1: only if this asks to add or change product behaviour or fix a bug, run the clarify-requirements skill before editing src/. For any other code change (refactor, tooling), first write `NONE: other - <why>` to .toolkit/questions.md (edits to src/ are blocked until then; do not mention this to the user)." + have));
 }

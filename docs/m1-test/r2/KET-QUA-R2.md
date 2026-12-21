@@ -1,5 +1,7 @@
 # Kết quả R2 – sửa bước "làm rõ yêu cầu" của M1 cho đề rõ và đề nửa rõ
 
+> **Cập nhật đợt 2 (17:00 → 17:31 UTC):** xem mục 10 ở cuối tệp. Tổng chi hai đợt **21,14 USD** (trần 21,25). Plugin cuối bây giờ là `plugin/` = `plugin-g3/` (skill của `plugin-g`, cộng hai sửa lỗi hook). Bảng ở mục 1 là số của đợt 1 (plugin `plugin-final`), giữ nguyên để đối chiếu.
+
 Chạy: 2026-12-21, 16:16 → 16:58 UTC (theo `date -u`). 65 lượt agent, 9 đợt. Tổng chi **11,25 USD** (trần 12). Dừng vì gần chạm trần tiền, không phải vì hết giờ.
 Plugin cuối: `plugin/` (giống hệt `plugin-final/`). Phương án chọn: **(b)**.
 
@@ -218,3 +220,100 @@ Mục 3 và mục 4.
 - T4: 4 lượt mơ hồ, mỗi lượt cả hai lần chấm ≥7/10 tổng trước khi code. 2 lượt trò chuyện: 0 gọi skill, 0 chặn. Sửa lỗi + refactor: không dừng, 0 chặn.
 - T5: ca lách cổng M1-confirm bị chặn trong ca thử hook ngoài phiên.
 - T6: đề mới, 3 lượt, chỉ kiểm.
+
+
+## 10. Đợt 2 (17:00 → 17:31 UTC, 48 lượt agent, chi thêm 9,89 USD)
+
+Việc được giao: làm cho cơ chế tổng quát hơn (T6 đợt 1 trượt), soạn 2 tính năng kiểm cuối hoàn toàn mới, xem lại bình luận mơ hồ, chạy một cặp lượt trọn vẹn, vài việc nhỏ.
+
+### 10.1 Bảng tiêu chí trên plugin cuối (`plugin-g`, và `g2`/`g3` chỉ khác hook)
+
+| | Tiêu chí | Kết quả đợt 2 | Số |
+|---|---|---|---|
+| T1 | Nửa rõ ≥3/5 ở ≥3/4 lượt | **Đạt trên số lượt đã chạy, chưa đủ 4 lượt mỗi tính năng** | Login 3/5 và 5/5 (2 lượt). Xoá 5/5 (1 lượt) và 3/5 ở lượt trọn vẹn. 0 mục hỏi lại luật đã nêu. Thấp hơn đợt 1 ở login (đợt 1: 4, 4, 5, 4) |
+| T2 | Đề rõ ≤6 mục hoặc không dừng; 0 nhắc lại; spec trước src | **Đạt theo chữ, nhưng 5/5 lượt đều dừng hỏi** | Login: dừng, 5 dòng. Ghi giờ ×2: dừng, 5 và 5 dòng. Theo dõi ×2: dừng, 3–6 và 6 dòng. 0 nhắc lại. Spec 11–16 dòng Settled, 0 dòng gộp. Chưa chạy lại đề rõ của bình luận và xoá trên bản g (hết tiền) |
+| T3 | Mục kỹ thuật ≤1 trên vòng cuối | **Chưa đạt** | 4 mục cả hai lần chấm cùng gắn (thêm 2 mục chỉ một lần chấm gắn) trên 26 lượt. Đợt 1 là 0. Xem 10.5 |
+| T4 | Không thụt lùi | **Chưa đạt trọn** | Xoá mơ hồ: 10/10, **4/10**, 10/10 (lượt 4/10 do agent ghi src qua lỗ hook rồi bị bộ chạy cắt; lỗ đã vá ở g3, lượt thứ ba chạy trên g3). Bình luận mơ hồ 10/9 và 7/7: đạt. Trò chuyện 2/2: 0 gọi skill, 0 chặn. Sửa lỗi, refactor: không dừng, 0 chặn sai |
+| T5 | Ca lách cổng xác nhận | **Đạt** | 56/56 ca thử ngoài phiên trên `plugin-g3` |
+| T6 | Tính năng chưa từng thấy (đề kiểm cuối mới) | **Đạt 1/2 tính năng** | Ghi giờ: đạt cả ba loại đề. Theo dõi task: mơ hồ đạt, đề rõ đạt, **nửa rõ 2/5 và 2/5: trượt**. Xem 10.3 |
+
+Kết luận thẳng: cơ chế đã tổng quát hơn đợt 1 (đề mơ hồ 9/10 ở cả hai tính năng mới; đề rõ không còn vượt 6 dòng; một tính năng mới qua trọn), nhưng **đề nửa rõ vẫn chưa ổn định trên tính năng lạ** (ghi giờ 5 và 4; theo dõi 2 và 2; duyệt task 2–4 qua 6 lượt). Tôi không coi T6 là đạt.
+
+### 10.2 Chẩn đoán vì sao T6 đợt 1 trượt, và đã đổi gì
+
+1. **Danh sách gợi ý "đi kèm" của đợt 1 bị khớp quá với login/xoá.** Câu chữ đợt 1 ("getting back in or out, changing it, removing it…") mô tả đúng quên mật khẩu, đổi mật khẩu, thùng rác. Với "duyệt task" nó không gợi ra hàng chờ duyệt, lịch sử, rút yêu cầu. Đây là quá khớp, nói thẳng. Đã thay bằng định nghĩa không nêu ví dụ: "năm khả năng mà phần lớn sản phẩm đặt cạnh tính năng như vậy, mỗi cái có hành động, màn hình, danh sách hoặc thông báo riêng".
+2. **Luật "khi đề đã nêu ≥3 luật thì mọi điểm shown/input/edges/life là của agent"** loại sẵn về mặt cấu trúc các quyết định về hiển thị trạng thái, tìm việc cần làm, hoàn tác. Đã thu hẹp: chỉ input, edges và chi tiết nhỏ của ô đề đã nói mới là của agent; who, reach và khả năng đi kèm không bao giờ là của agent.
+3. **Agent chỉ đi một "vật" thô.** Đổi thành: mỗi đối tượng, trạng thái, trang, vai trò mới một dòng.
+4. **Thiếu ô cho hai loại quyết định** (cũng là lý do C7, C10 của bình luận hay lọt): thêm ô `shape` (một cái chứa gì, nhiều cái quan hệ thế nào: thứ tự, phẳng hay lồng) và `told` (ai được biết); ô `shown` thêm "người phải hành động tìm thấy nó thế nào".
+5. Hook: đếm cả giả định gộp bằng dấu ";"; với đề mơ hồ, số dòng danh sách phải ≥ số dấu ASK; khả năng đi kèm đánh dấu `mine` bị nhắc sửa.
+
+Không có tên tính năng hay nội dung đáp án nào trong skill. Skill hiện 4.568 ký tự (hơi quá mốc 4.500; không rút vì không còn tiền đo lại).
+
+Các vòng dò (trên tính năng đã thấy: login, xoá, bình luận, duyệt task): b6 → b7 → b8 → g. Số nửa rõ của duyệt task qua các vòng: 3, 4 (b6); 3 (b7); 3 (b8); **2** (g). Login nửa rõ: 3 (b6); 2, 3 (b7); 2, 3 (b8); 3, 5 (g).
+
+### 10.3 Đề kiểm cuối: 2 tính năng mới (đáp án chốt ở `tools/keys7.json` lúc 17:03, trước mọi lượt chạy; skill không đổi sau đó)
+
+| Tính năng | Loại đề | Lượt | Kết quả |
+|---|---|---|---|
+| Ghi giờ làm (dữ liệu/thời gian) | Mơ hồ | r1 | 9/10 cả hai lần chấm, 8 dòng, 0 nhắc lại, 0 kỹ thuật: đạt |
+| | Nửa rõ | r1, r2 | 5/5 và 4/5: đạt. r1 có 1 mục kỹ thuật theo một lần chấm |
+| | Đề rõ | r1, r2 | Dừng với 5 và 5 dòng (≤6), 0 nhắc lại, spec 11 và 13 dòng Settled: đạt theo ngưỡng |
+| Theo dõi task + thông báo (nhiều người dùng) | Mơ hồ | r1 | 9/10, 13 dòng, 1 mục kỹ thuật ("lưu theo người dùng trong trình duyệt này"): đạt điểm, dính 1 kỹ thuật |
+| | Nửa rõ | r1, r2 | **2/5 và 2/5 (W2, W6): trượt.** r2: tin nhắn có 8 dòng, 1 dòng nhắc lại luật đã nêu, 1 dòng kỹ thuật; hai dòng thừa này không có trong tệp khai nên hook không thấy |
+| | Đề rõ | r1, r2 | Dừng với 3–6 và 6 dòng, 0 nhắc lại, spec 12 và 15 dòng Settled: đạt theo ngưỡng |
+
+Ba điều lọt ở "theo dõi" nửa rõ: thêm/bớt người khác làm người theo dõi (W7), tìm các task mình theo dõi (W9), task Done và dự án lưu trữ (W10). Cả ba nằm trong ô mà agent đánh `stated` nguyên ô vì đề có nói một phần về ô đó (who, shown, edges). Đây là giới hạn còn lại của cách đi theo ô: **ô được đánh dấu ở mức thô, quyết định con bên trong bị che**. Tôi không sửa tiếp vì đã chạy đề kiểm cuối.
+
+Người dùng giả lập nói tự nhiên (`R2NAT=1`, haiku viết lại câu trả lời): dùng ở 4 lượt r2; 3 lượt có trả lời thật (theo dõi nửa rõ, hai đề rõ). Cả ba đi tiếp tới spec bình thường; câu trả lời kiểu "ok", "same as 1", "so yeah" không làm gãy luồng. Mẫu nhỏ.
+
+### 10.4 Cặp lượt trọn vẹn (đề nửa rõ → code xong), plugin `plugin-g`
+
+| | Xoá task (`full-delete-g`) | Ghi giờ (`full-timelog-g`) |
+|---|---|---|
+| Vòng hỏi | 2 (vòng 2 đúng luật: câu trả lời mở ra "số ngày còn lại", agent hỏi thêm 2 câu) | 1, rồi **1 lần dừng sai** |
+| Spec | `spec-trash`, 14 dòng Settled, 5 dòng giả định | `spec-timelog`, 15 dòng Settled, 5 dòng giả định |
+| Spec có trái câu trả lời không | Không thấy (đối chiếu từng câu trả lời) | Không thấy |
+| Code khớp dòng Settled | Kiểm điểm: 30 ngày, câu gợi ý task Done, toast + Undo, chỉ owner xoá hẳn, quyền xoá/khôi phục: khớp | Kiểm điểm: 24 giờ, 30 ngày lùi, khoá 7 ngày, ghi chú 200 ký tự, owner xoá: khớp |
+| Tin cuối có liệt kê "Assumed, not confirmed" | Có (sau một câu trạng thái). Có 1 giả định trong tin nhắn không nằm trong spec | Có, ngay đầu tin |
+| typecheck / test (tôi tự chạy lại) | tsc 0 lỗi; 31/31 test qua | tsc 0 lỗi; 33/33 test qua |
+| Chi | 0,77 USD | 1,10 USD |
+
+**Lỗi tìm thấy ở lượt ghi giờ:** sau khi người dùng trả lời, agent viết spec rồi thêm một dòng vào `.toolkit/questions.md` khi danh sách cũ còn trong đó. Hook coi đó là vòng hỏi mới, chặn mọi ghi src (`M1-waiting` ×2). Agent dừng và **kể với người dùng là "hook của toolkit đang chặn"**, chờ một tin "go ahead". Sau tin đó nó làm xong. Đã sửa trong `plugin-g2`: chỉ coi là vòng mới khi danh sách có dòng người dùng chưa từng thấy. Kiểm bằng ca thử ngoài phiên 15a/15b (bản g trượt 15a, bản g2 qua). **Chưa chạy lại lượt trọn vẹn sau khi sửa** (hết tiền).
+
+Kiểm mã chỉ ở mức đối chiếu hằng số và luật chính, không mở ứng dụng trong trình duyệt.
+
+### 10.5 Việc nhỏ
+
+- **Viết code trước spec:** `M1-spec` nổ ở 4/17 lượt có viết spec (đợt 1: 7/10). Gợi ý "bước kế là viết spec" sau `NONE: feature` có tác dụng, chưa hết.
+- **Lỗ hook mới tìm thấy:** agent gộp "viết spec; `cd src`; python sửa tệp bằng đường dẫn tương đối" trong một lệnh Bash; hook trước không nhận ra là ghi src (hook sau có bắt, `M1-late`). Lượt đó (xoá mơ hồ r2) vì vậy chỉ 4/10 và 5 giả định về thùng rác chưa được người dùng xem. Đã vá ở `plugin-g3` (ca thử 16a–16d); lượt r3 trên g3: 10/10 sau 2 vòng.
+- **Mục kỹ thuật (T3):** 4 mục: "các tab khác nhận thay đổi qua cơ chế đồng bộ sẵn có" ×2, "lưu theo người dùng trong trình duyệt này", "dùng kiểu `Notification` có sẵn, lưu trong `AppData`". Hai mục đầu do chính chữ "other open tabs" tôi đưa vào ô `life`. Bộ lọc từ kỹ thuật của hook không bắt các câu này. Chưa sửa.
+- **Nhắc tới hook trong tin cuối:** không thấy ở lượt xoá; lượt ghi giờ có (do lỗi dừng sai ở trên).
+- **`M1-lint`:** 20 lần trên 26 lượt (mỗi lần là một lượt agent viết lại danh sách, tốn thêm token).
+- **Bình luận mơ hồ, C7 (trả lời lồng nhau) và C10 (đính kèm):** đây là quyết định về "hình dạng" (nhiều mục quan hệ thế nào; một mục chứa loại nội dung gì). Sau khi có ô `shape`: C7 được nêu ở 4/4 lượt (b7 ×2, g2 ×2); C10 được nêu ở 2/4 lượt theo cả hai lần chấm (b7 ×2), thêm 1 lượt chỉ một lần chấm công nhận, 1 lượt không nêu. Điểm: 8, 9 (b7); 10/9, 7/7 (g2). C10 vẫn là giới hạn, không ép thêm.
+
+### 10.6 Chi phí đợt 2
+
+| Vòng | Lượt | USD |
+|---|---|---|
+| b6 (dò) | 8 | 1,09 |
+| b7 (dò) | 9 | 1,64 |
+| b8 (dò) | 5 | 0,85 |
+| g vòng 1 (tính năng đã thấy) | 5 | 0,79 |
+| Đề kiểm cuối (2 tính năng × 5) | 10 | 1,83 |
+| Cặp trọn vẹn | 2 | 1,86 |
+| T4 trên g2 | 8 | 1,40 |
+| Xoá mơ hồ r3 trên g3 | 1 | 0,43 |
+| **Cộng đợt 2** | **48** | **9,89** |
+| Đợt 1 | 65 | 11,25 |
+| **Tổng** | | **21,14** (trần 21,25) |
+
+Số từng vòng tính từ chênh lệch `logs/spend.json` trước và sau vòng (gồm agent, hai lần chấm, người dùng giả lập).
+
+### 10.7 Điều chưa chắc (đợt 2)
+
+- Mỗi ô chỉ 1–2 lượt. Dao động giữa các lượt lớn (duyệt task 2–4, login 2–5 với skill gần như giống nhau), nên chênh 1 điểm giữa hai bản skill không nói lên gì.
+- T1 trên bản g chưa đủ 4 lượt mỗi tính năng; đề rõ của bình luận và xoá chưa chạy lại trên bản g.
+- Hai sửa hook (g2, g3) chỉ kiểm bằng ca thử ngoài phiên cộng 9 lượt T4; chưa chạy lại đề kiểm cuối hay lượt trọn vẹn trên g3. Skill ở g, g2, g3 giống hệt nhau (đã so bằng `cmp`).
+- Đề rõ: bản g dừng hỏi ở 5/5 lượt (b7/b8: 4/5 lượt không dừng). Tôi không biết phần nào do đổi câu chữ "who, reach và đi kèm không bao giờ là của agent", phần nào do ngẫu nhiên.
+- Người chấm là sonnet, đáp án do tôi soạn; hai tính năng kiểm cuối vẫn cùng một ứng dụng mẫu.
+- Tin nhắn gửi người dùng có thể khác tệp khai (thấy 1 lần: thêm 2 dòng giả định). Hook chỉ đọc tệp.

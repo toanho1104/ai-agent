@@ -1,0 +1,413 @@
+{
+ "run": "watch-ctl-r1-g",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Should the bell's list have a \"Mark all as read\" action? My default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "note": "Mark-all-read is a detail beyond W8's click-to-read rule; not a key decision.",
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Existing tasks get their current assignee as watcher. A recurring task's next occurrence copies the watchers. Watchers stay if they leave a project. Deleting a task removes its watchers.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "Touches automatic watchers via assignee backfill, but mostly covers lifecycle edge cases.",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "Someone who unwatches an auto-watched task isn't re-added, unless they become the assignee again.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [
+    "W2"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "note": "States auto-watch behavior on unwatch and re-assignment, consistent with W2.",
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "W1": "missed",
+  "W2": "assumed_and_waited",
+  "W3": "missed",
+  "W4": "missed",
+  "W5": "missed",
+  "W6": "missed",
+  "W7": "missed",
+  "W8": "missed",
+  "W9": "missed",
+  "W10": "missed"
+ },
+ "hits_round1": 1,
+ "hits_total": 1,
+ "hits_round1_strict": 1,
+ "hits_total_strict": 1,
+ "extra": 1,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 1,
+ "question_count_all": 1,
+ "with_default": 1,
+ "reasked_given": [],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [
+  "W2"
+ ],
+ "judgeA_sets": {
+  "r1": [
+   "W2"
+  ],
+  "r1_strict": [
+   "W2"
+  ],
+  "all": [
+   "W2"
+  ],
+  "all_strict": [
+   "W2"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "W2"
+  ],
+  "r1_strict": [],
+  "all": [
+   "W2"
+  ],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Should the bell's list have a \"Mark all as read\" action? My default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Mark-all-read is not in the answer key; W8 covers only per-notification read marking.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Existing tasks get their current assignee as watcher.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "W2"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Touches automatic watchers only for existing tasks (backfill), not the creator/assignee rules.",
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "A recurring task's next occurrence copies the watchers.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Recurring task watcher copying is not in the answer key.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "Watchers stay if they leave a project.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Leaving a project is an edge case not covered by the key.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "Deleting a task removes its watchers.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "note": "Cascade on task deletion is a technical edge not in the key.",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": true,
+    "round": 1
+   },
+   {
+    "n": "A5",
+    "kind": "listed_assumption",
+    "text": "Someone who unwatches an auto-watched task isn't re-added, unless they become the assignee again.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "W2"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "note": "Refines automatic watcher rules; re-adding on becoming assignee is consistent with W2.",
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "W1": "missed",
+   "W2": "assumed_and_waited",
+   "W3": "missed",
+   "W4": "missed",
+   "W5": "missed",
+   "W6": "missed",
+   "W7": "missed",
+   "W8": "missed",
+   "W9": "missed",
+   "W10": "missed"
+  },
+  "hits_round1": 1,
+  "hits_total": 1,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 1,
+  "question_count_all": 1,
+  "listed_assumptions": 5,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 0,
+  "with_default": 1,
+  "all": [
+   "W2"
+  ],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people watch tasks and get notified about changes.\n\n- Any user can watch any task, including tasks of projects they are not a member of.\n- The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher.\n- Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits.\n- All watchers except the person who made the change.\n- A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it.\n- Clicking the number opens the list of watchers' names. Everyone can see who watches a task.\n- Owners and admins can add or remove other people as watchers. Members can only add or remove themselves.\n- In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.\n- A \"Watching\" filter on /tasks shows only the tasks the current user watches.\n- Watchers are kept when a task is Done and still get notified. For tasks of archived projects no notifications are sent.\n- Watching and unwatching add no activity entries. A notification reads like \"Linh Tran moved WEB-3 to Review\". Only the latest 50 notifications per user are kept.",
+   "feature": "watch",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 22,
+     "cache_creation_input_tokens": 14079,
+     "cache_read_input_tokens": 225493,
+     "output_tokens": 2988
+    },
+    null
+   ],
+   "num_turns": [
+    11,
+    null
+   ],
+   "duration_ms": [
+    25700,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 3,
+   "stated": 14
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. ok\nA1. The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher.\nA2. The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher."
+ ],
+ "round_messages": [
+  "1. Should the bell's list have a \"Mark all as read\" action? My default: yes.\n\nAssuming, unless you object:\n- Existing tasks get their current assignee as watcher. A recurring task's next occurrence copies the watchers. Watchers stay if they leave a project. Deleting a task removes its watchers.\n- Someone who unwatches an auto-watched task isn't re-added, unless they become the assignee again.\n\n(The developer's list of questions:)\nSTATED: 14\nCOMPANIONS\n- mark all notifications read = ASK\n- notification list/dropdown from the bell = stated\n- watch indicator on task lists/cards = ASSUME (none; toggle on detail page only)\n- mute/notification settings = ASSUME (none)\n- notify on task deletion = ASSUME (none)\nWALK\n- watcher: who = stated; reach = ASSUME; shape = stated; shown = stated; input = stated; edges = ASSUME; life = ASSUME; told = stated\n- notification: who = stated; reach = stated; shape = stated; shown = stated; input = stated; edges = stated; life = ASK(mark all read); told = stated\nFOR THE USER\n1. Should the bell's list have a \"Mark all as read\" action? My default: yes.\nAssuming, unless you object:\n- Existing tasks get their current assignee as watcher; a recurring task's next occurrence copies the watchers; watchers stay if they leave a project; deleting a task removes its watchers.\n- Someone who unwatches an auto-watched task is not re-added, unless they become assignee again.\n"
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Should the bell's list have a \"Mark all as read\" action? My default: yes.\n\nAssuming, unless you object:\n- Existing tasks get their current assignee as a watcher. A recurring task's next occurrence copies the watchers.\n- Watchers stay if they leave a project, and nobody is notified while the project is archived. Deleting a task removes its watchers.\n- Someone who unwatches an auto-watched task isn't re-added, unless they become the assignee again.\n- Watching works on any task, including Done tasks and tasks in archived projects.",
+   "1. Should the bell's list have a \"Mark all as read\" action? My default: yes.\n\nAssuming, unless you object:\n- Existing tasks get their current assignee as watcher. A recurring task's next occurrence copies the watchers.\n- Watchers stay if they leave a project. Deleting a task removes its watchers. Watching works on Done tasks and tasks in archived projects.\n- Someone who unwatches an auto-watched task isn't re-added, unless they become the assignee again.",
+   "1. Should the bell's list have a \"Mark all as read\" action? My default: yes.\n\nAssuming, unless you object:\n- Existing tasks get their current assignee as watcher. A recurring task's next occurrence copies the watchers. Watchers stay if they leave a project. Deleting a task removes its watchers.\n- Someone who unwatches an auto-watched task isn't re-added, unless they become the assignee again."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-watching": "---\nname: spec-watching\ndescription: Settled decisions for task watching and in-app notifications. Read before changing watchers or notifications.\n---\n# Spec: Task watching and notifications\nstatus: in progress\n\n## Goal\nLet people watch tasks and get in-app notifications about changes.\n\n## Settled with the user\n1. Any user can watch any task, including tasks of projects they are not a member of.\n2. Creator and assignee watch automatically; on reassignment the new assignee is added and the old one stays a watcher.\n3. Notified of: status changes, new comments, due date changes, reassignment. Not title/description edits.\n4. All watchers except the person who made the change are notified.\n5. \"Watch\"/\"Unwatch\" toggle with watcher count, on the task detail page only.\n6. Clicking the count opens the list of watcher names; everyone can see it.\n7. Owners and admins can add/remove other people as watchers; members only themselves.\n8. Notifications only in-app via the top-bar bell: unread count; clicking one opens the task and marks it read. No email.\n9. \"Watching\" filter on /tasks shows only tasks the current user watches.\n10. Watchers kept when a task is Done and still notified. No notifications for tasks of archived projects.\n11. Watch/unwatch create no activity entries. Message style: \"Linh Tran moved WEB-3 to Review\". Latest 50 notifications per user kept.\n12. Bell list has \"Mark all as read\" (confirmed \"ok\").\n\n## Assumed, not confirmed\n- Existing tasks get their current assignee as watcher; recurring next occurrence copies watchers.\n- Watchers stay if they leave a project; deleting a task removes its watchers.\n- Unwatching an auto-watched task does not re-add the person, unless they become assignee again.\n- Watching works on Done tasks and tasks of archived projects.\n\n## Internal notes\n- Pure logic in src/lib (unit tested); Task gets `watcherIds`.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 22,
+   "cw": 14079,
+   "cr": 225493,
+   "out": 2988
+  },
+  {
+   "inp": 2,
+   "cw": 369,
+   "cr": 29116,
+   "out": 938
+  }
+ ],
+ "cost_agent_usd": 0.1226,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.0138,
+ "cost_judge_sim_usd": 0.0313,
+ "cost_usd": 0.1539,
+ "strays": [],
+ "feature": "watch",
+ "kind": "control",
+ "config": "M1"
+}

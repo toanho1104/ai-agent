@@ -39,9 +39,18 @@ function srcWrites(input, dir) {
   }
   if (input.tool_name !== "Bash") return [];
   const c = stripDataHeredocs(String(ti.command || ""));
-  if (!/src\//.test(c)) return [];
+  if (!/\bsrc\b/.test(c)) return [];
   const hits = new Set();
   const add = (p) => { const r = inSrc(p); if (r) hits.add(r); };
+  // `cd src` (or into a folder below it) and then writing with relative paths: the paths no longer mention src/.
+  const cdm = [...c.matchAll(/(?:^|[;&|\n(])\s*cd\s+(['"]?)([^\s'"&|;<>()]+)\1/g)].filter((m) => { const r = path.relative(dir, path.resolve(dir, m[2])); return r === "src" || r.startsWith("src" + path.sep); }).pop();
+  if (cdm) {
+    const cwd = path.resolve(dir, cdm[2]); const rest = c.slice(cdm.index + cdm[0].length);
+    const rel = (p) => { const q = String(p).replace(/^['"]|['"]$/g, ""); if (q && !q.startsWith("/") && !q.startsWith("~") && !q.startsWith("$")) add(path.resolve(cwd, q)); };
+    for (const m of rest.matchAll(/(?:^|[^<>0-9&])>>?\s*(['"]?)([^\s'"&|;<>()]+)\1/g)) rel(m[2]);
+    for (const m of rest.matchAll(/\btee\s+(?:-a\s+)?(['"]?)([^\s'"&|;<>]+)\1/g)) rel(m[2]);
+    if (/(writeFile|appendFile|write_text|open\([^)]*['"][wa]\+?['"])/.test(rest) || /\b(sed|perl)\s+(?:-[a-zA-Z0-9]+\s+|--[\w-]+\s+)*-[a-zA-Z0-9]*i\b/.test(rest) || /(?:^|[;&|\n])\s*(mv|cp|rm|touch|mkdir|patch|git\s+apply)\b/.test(rest)) hits.add(path.relative(dir, cwd) + path.sep + "*");
+  }
   for (const m of c.matchAll(/(?:^|[^<>0-9&])>>?\s*(['"]?)([^\s'"&|;<>()]+)\1/g)) add(m[2]);         // > file, >> file
   for (const m of c.matchAll(/\btee\s+(?:-a\s+)?(['"]?)([^\s'"&|;<>]+)\1/g)) add(m[2]);                  // tee file
   // In-place editors: their scripts may contain "|" or ";", so look at whole lines instead of pipeline segments.
@@ -78,11 +87,14 @@ function readQuestions(dir) {
   const asks = (walk.match(/\bASK\b/g) || []).length;
   const comp = walk.search(/^[#*\s]*COMPANIONS\b/mi);
   const compEnd = comp >= 0 ? walk.slice(comp + 5).search(/^[#*\s]*WALK\b/mi) : -1;
-  const companions = comp >= 0 ? itemLines(compEnd >= 0 ? walk.slice(comp, comp + 5 + compEnd) : walk.slice(comp)).length : 0;
-  const slots = /\bwho\b/i.test(walk) && /\breach\b/i.test(walk);
+  const compText = comp >= 0 ? (compEnd >= 0 ? walk.slice(comp, comp + 5 + compEnd) : walk.slice(comp)) : "";
+  const companions = itemLines(compText).length;
+  // A companion capability marked "mine" (and not ASK/ASSUME/stated on the same line): the agent kept a product decision to itself.
+  const compMine = compText.split("\n").filter((l) => /=\s*`?mine\b/i.test(l)).length;
+  const slots = /\bwho\b/i.test(walk) && /\breach\b/i.test(walk) && /\bshown\b/i.test(walk) && /\blife\b/i.test(walk);
   // A walk with nothing under FOR THE USER still means "there are things to ask" (the list went into the message only).
   const count = none ? 0 : Math.max(itemLines(user).length, user ? 1 : 0, cut >= 0 && !user ? Math.max(asks, 1) : 0);
-  return { none, feature, count, stated: sm ? Number(sm[1]) : null, marks: (walk.match(/\b(stated|ASK|ASSUME|mine)\b/g) || []).length, asks, companions, slots, listed: itemLines(user).length, user, text: t };
+  return { none, feature, count, stated: sm ? Number(sm[1]) : null, marks: (walk.match(/\b(stated|ASK|ASSUME|mine)\b/g) || []).length, asks, companions, compMine, slots, listed: itemLines(user).length, user, text: t };
 }
 const STOP = new Set("this that with from have will would should could they them their there then than when what which where your yours default assuming unless object user users also only each into after before about same other still does page".split(" "));
 /** Significant words of a line, crudely stemmed. */
@@ -94,11 +106,21 @@ const CAMEL = /`[a-z]+[A-Z]\w*`/;
 /** Problems in a questions file the user should not have to read: too many lines for a request that states its rules, internals, repeats of the request. */
 function lint(q, stated, prompt, round) {
   const lines = itemLines(q.user); const out = [];
+  // Things to read: every question line; every assumption, also when several are folded into one line with ";".
+  let toRead = 0, inAssume = false;
+  for (const l of q.user.split("\n")) {
+    const head = /^\s*[*_#\s]*(I'm also |I am also |Also )?assuming\b[^:]*:/i.test(l) || /^\s*[*_#\s]*unless you object\b[^:]*:/i.test(l);
+    const parts = (s) => Math.max(1, s.split(";").filter((x) => x.trim().length > 3).length);
+    if (head) { inAssume = true; const rest = l.slice(l.indexOf(":") + 1).replace(/[*_\s]/g, ""); if (rest) toRead += parts(l.slice(l.indexOf(":") + 1)); continue; }
+    if (/^(\d+[.)]|[-*•])\s+\S/.test(l)) toRead += inAssume ? parts(l) : 1;
+  }
   // The walk is checked on the first list only; a follow-up round is about what the answers opened.
   if (round) { /* no walk checks */ }
-  else if (q.marks < 6 || q.companions < 4 || !q.slots) out.push("the walk is incomplete (layout: STATED, COMPANIONS with five marked lines, WALK with who, reach, shown, input, edges and life marked for each new thing, then FOR THE USER and the list): complete it, add to the list what it turns up, and keep the walk out of your message");
+  else if (q.marks < 6 || q.companions < 4 || !q.slots) out.push("the walk is incomplete (layout: STATED, COMPANIONS with five marked lines, WALK with one line per new thing and all eight slots marked, then FOR THE USER and the list): complete it, add to the list what it turns up, and keep the walk out of your message");
+  else if (stated <= 2 && toRead < Math.min(q.asks, 10)) out.push("the walk marks " + q.asks + " points ASK but the list has " + toRead + " lines: give every ASK mark its own numbered question (up to 10, costliest first) and every ASSUME mark its own line; do not fold several decisions into one line");
+  if (!round && q.compMine) out.push(q.compMine + " companion line(s) are marked mine: whether the product has such a capability is the user's call; mark it ASK or ASSUME and give it a line in the list");
   if (!q.listed) out.push("the list for the user is missing under FOR THE USER: put the same numbered list there that you send as your message");
-  if (stated >= 3 && lines.length > 6) out.push("it has " + lines.length + " lines, but the request states its own rules: keep at most 6 (the ones a wrong guess would cost most) and decide the rest yourself (record them in the spec under \"Assumed, not confirmed\")");
+  if (stated >= 3 && toRead > 6) out.push("it has " + toRead + " lines, but the request states its own rules: keep at most 6 (the ones a wrong guess would cost most) and decide the rest yourself (record them in the spec under \"Assumed, not confirmed\")");
   const tech = lines.filter((l) => INTERNALS.test(l) || CAMEL.test(l)).map((l) => l.slice(0, 60));
   if (tech.length) out.push("these lines mention internals, which are yours to decide; drop them or reword them as what the user sees: " + tech.map((l) => JSON.stringify(l)).join(", "));
   // A repeat is a line that says what one sentence of the request says (not: uses words found somewhere in a long request).
@@ -106,6 +128,13 @@ function lint(q, stated, prompt, round) {
   const rep = lines.filter((l) => sentences.some((s) => overlap(l, s) >= 0.8)).map((l) => l.slice(0, 60));
   if (rep.length) out.push("these lines repeat what the request already states; drop them: " + rep.map((l) => JSON.stringify(l)).join(", "));
   return out;
+}
+/** Lines of a list the user has not been shown yet (compared literally, ignoring case, spacing and list markers).
+ *  A questions file that was merely touched after the answers still holds the old list: that is not a further round. */
+function unseenLines(q, shown) {
+  const norm = (s) => String(s).toLowerCase().replace(/^\s*(\d+[.)]|[-*•])\s*/gm, "").replace(/[*_`\s]+/g, " ").trim();
+  const S = norm(shown || "");
+  return itemLines(q.user).filter((l) => { const n = norm(l); return n.length > 3 && !S.includes(n); });
 }
 /** Sends text to the model (stdout context or stderr block message) and records its size for metering. */
 function emit(dir, hook, kind, text, extra) {
@@ -138,4 +167,4 @@ function srcState(dir) {
     return execFileSync("git", ["status", "--porcelain", "--", "src"], o) + "\u0000" + execFileSync("git", ["diff", "--stat", "--", "src"], o);
   } catch { return ""; }
 }
-module.exports = { settled, lint, overlap, itemLines, visibleAssumptions, srcState, emit, readInput, projectDir, loadState, saveState, log, srcWrites, stripDataHeredocs, readQuestions, specs, mtime, QUESTIONS, fs, path };
+module.exports = { unseenLines, settled, lint, overlap, itemLines, visibleAssumptions, srcState, emit, readInput, projectDir, loadState, saveState, log, srcWrites, stripDataHeredocs, readQuestions, specs, mtime, QUESTIONS, fs, path };

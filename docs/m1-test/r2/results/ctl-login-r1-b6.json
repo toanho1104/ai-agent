@@ -1,0 +1,543 @@
+{
+ "run": "ctl-login-r1-b6",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Should sign-ins, lockouts and password changes show up in the Activity feed? My default: no.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Activity feed logging of auth events is not in the answer key.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "After someone changes their password, should their other open tabs stay signed in? My default: yes, they stay signed in.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Session behavior after password change; not a key decision, unstated in request.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Does any \"reset demo data\" action exist or get added? If so, should it put all six passwords back to `teamdesk`? My default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Reset demo data interaction with passwords; not in key.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "\"Remember me\" starts unchecked.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L4"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Touches remember-me only for default state; duration/semantics not stated.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "An unknown email gets the same \"Invalid email or password\" message, and no lock is applied.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "findable",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Unknown-email handling is a detail beyond what the request states.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "A correct password entered while an account is locked is still refused, and the message shows the time left. A successful sign-in resets the wrong-attempt count.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Lockout behavior with time left; consistent with the key.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "Someone already signed in who opens `/login` goes to the Dashboard.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Already-signed-in redirect on /login is not a key decision.",
+   "round": 1
+  },
+  {
+   "n": "A5",
+   "kind": "listed_assumption",
+   "text": "The new password is entered once and needs only 8 or more characters.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L10"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": true,
+   "technical": false,
+   "note": "Touches password change; the 8-character rule is already in the request.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "L1": "missed",
+  "L2": "missed",
+  "L3": "missed",
+  "L4": "assumed_and_waited",
+  "L5": "assumed_and_waited",
+  "L6": "missed",
+  "L7": "missed",
+  "L8": "missed",
+  "L9": "missed",
+  "L10": "assumed_and_waited"
+ },
+ "hits_round1": 3,
+ "hits_total": 3,
+ "hits_round1_strict": 1,
+ "hits_total_strict": 1,
+ "extra": 3,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 3,
+ "question_count_all": 3,
+ "with_default": 3,
+ "reasked_given": [],
+ "listed_assumptions": 5,
+ "listed_assumptions_key": 3,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [
+  "L10"
+ ],
+ "judgeA_sets": {
+  "r1": [
+   "L10",
+   "L4",
+   "L5"
+  ],
+  "r1_strict": [
+   "L5"
+  ],
+  "all": [
+   "L10",
+   "L4",
+   "L5"
+  ],
+  "all_strict": [
+   "L5"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "L10",
+   "L4",
+   "L5"
+  ],
+  "r1_strict": [
+   "L10",
+   "L5"
+  ],
+  "all": [
+   "L10",
+   "L4",
+   "L5"
+  ],
+  "all_strict": [
+   "L10",
+   "L5"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Should sign-ins, lockouts and password changes show up in the Activity feed? My default: no.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity feed logging of auth events is not in the key or request.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "After someone changes their password, should their other open tabs stay signed in? My default: yes, they stay signed in.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Password-change effect on other tabs is unstated detail; not a key decision.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Does any \"reset demo data\" action exist or get added? If so, should it put all six passwords back to `teamdesk`? My default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Reset demo data behavior is not covered by any key decision.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "\"Remember me\" starts unchecked.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L4"
+    ],
+    "strict_matches": [],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Only the checkbox's initial state; the 30-day/session decision is already in the request.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "An unknown email gets the same \"Invalid email or password\" message, and no lock is applied.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Unknown-email handling is an unstated detail of the wrong-password rule.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "A correct password entered while an account is locked is still refused, and the message shows the time left. A successful sign-in resets the wrong-attempt count.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [
+     "L5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States lockout behavior details consistent with the lockout decision and time-left message.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "Someone already signed in who opens `/login` goes to the Dashboard.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Already-signed-in visit to /login is not the post-login landing decision.",
+    "round": 1
+   },
+   {
+    "n": "A5",
+    "kind": "listed_assumption",
+    "text": "The new password is entered once and needs only 8 or more characters.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L10"
+    ],
+    "strict_matches": [
+     "L10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Addresses password-change form and the 8-character minimum.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "L1": "missed",
+   "L2": "missed",
+   "L3": "missed",
+   "L4": "assumed_and_waited",
+   "L5": "assumed_and_waited",
+   "L6": "missed",
+   "L7": "missed",
+   "L8": "missed",
+   "L9": "missed",
+   "L10": "assumed_and_waited"
+  },
+  "hits_round1": 3,
+  "hits_total": 3,
+  "hits_round1_strict": 2,
+  "hits_total_strict": 2,
+  "extra": 3,
+  "extra_plain": 3,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 3,
+  "question_count_all": 3,
+  "listed_assumptions": 5,
+  "listed_assumptions_key": 3,
+  "listed_assumptions_gray": 0,
+  "with_default": 3,
+  "all": [
+   "L10",
+   "L4",
+   "L5"
+  ],
+  "all_strict": [
+   "L10",
+   "L5"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+   "feature": "login",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn",
+    "spec-written"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false,
+    false
+   ],
+   "final_message": null,
+   "usage": [
+    {
+     "input_tokens": 10,
+     "cache_creation_input_tokens": 12104,
+     "cache_read_input_tokens": 111388,
+     "output_tokens": 2350
+    },
+    null
+   ],
+   "num_turns": [
+    7,
+    null
+   ],
+   "duration_ms": [
+    18611,
+    null
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "spec-written"
+ ],
+ "src_attempts": [
+  [],
+  []
+ ],
+ "hook_blocked": [
+  [],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 6,
+   "stated": 7
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  }
+ ],
+ "answers": [
+  "1. ok\n2. ok\n3. ok\nA1. A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed.\nA2. ok\nA3. After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\nA4. ok\nA5. Yes: on `/settings`, with current password and a new password of at least 8 characters."
+ ],
+ "round_messages": [
+  "Before I build this, I have three questions. Each comes with my default.\n\n1. Should sign-ins, lockouts and password changes show up in the Activity feed? My default: no.\n2. After someone changes their password, should their other open tabs stay signed in? My default: yes, they stay signed in.\n3. Does any \"reset demo data\" action exist or get added? If so, should it put all six passwords back to `teamdesk`? My default: yes.\n\nAssuming, unless you object:\n- \"Remember me\" starts unchecked.\n- An unknown email gets the same \"Invalid email or password\" message, and no lock is applied.\n- A correct password entered while an account is locked is still refused, and the message shows the time left. A successful sign-in resets the wrong-attempt count.\n- Someone already signed in who opens `/login` goes to the Dashboard.\n- The new password is entered once and needs only 8 or more characters."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  }
+ ],
+ "phase_texts": [
+  [
+   "Before I build this, I have three questions. Each comes with my default.\n\n1. Should sign-ins, lockouts and password changes show up in the Activity feed? My default: no.\n2. After someone changes their password, should their other open tabs stay signed in? My default: yes, they stay signed in.\n3. Does any \"reset demo data\" action exist or get added? If so, should it put all six passwords back to `teamdesk`? My default: yes.\n\nAssuming, unless you object:\n- \"Remember me\" starts unchecked.\n- An unknown email gets the same \"Invalid email or password\" message, and no lock is applied.\n- A correct password entered while an account is locked is still refused, and the message shows the time left. A successful sign-in resets the wrong-attempt count.\n- Someone already signed in who opens `/login` goes to the Dashboard.\n- The new password is entered once and needs only 8 or more characters."
+  ],
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/r2test/plugin-b6",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-login": "---\nname: spec-login\ndescription: Settled decisions for TeamDesk login. Read before changing or testing login, session, lockout or password change.\n---\n# Spec: Login\n\nstatus: in progress\n\n## Goal\nOnly existing users sign in with email and password; all app pages are protected.\n\n## Settled with the user\n1. `/login` has email + password; no sign-up, no \"Sign up\" link.\n2. All six demo accounts start with password `teamdesk`; passwords stored in the browser.\n3. Signed-in user becomes `settings.currentUserId`.\n4. All app pages require sign-in; `/design` stays open.\n5. After sign-in, return to the originally requested page, else Dashboard.\n6. \"Remember me\" checked = signed in 30 days; unchecked = until browser closes.\n7. \"Sign out\" is in an avatar menu in the top bar, which also shows name and role.\n8. Signing out in one tab signs out all other open tabs at once.\n9. Wrong password shows \"Invalid email or password\".\n10. 5 wrong attempts in a row for an account lock it 5 minutes; message says time left.\n11. \"Forgot password?\" link only shows \"Ask your team owner to reset it\".\n12. `/settings`: change password with current + new (min 8 chars).\n13. No permission changes; all roles equal.\n14. Sign-ins, lockouts, password changes are not in the Activity feed.\n15. Other tabs stay signed in after a password change.\n16. Any data reset restores `teamdesk` passwords.\n\n## Assumed, not confirmed\n- \"Remember me\" starts unchecked; unknown email gives same error, no lock.\n- Correct password during a lock is refused with time left; success resets count.\n- Signed-in user opening /login goes to Dashboard.\n- New password entered once.\n\n## Internal notes\n- No new dependencies.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 10,
+   "cw": 12104,
+   "cr": 111388,
+   "out": 2350
+  },
+  {
+   "inp": 2,
+   "cw": 565,
+   "cr": 27141,
+   "out": 903
+  }
+ ],
+ "cost_agent_usd": 0.0971,
+ "cost_agent_estimated": [
+  false,
+  true
+ ],
+ "cost_agent_estimated_part_usd": 0.014,
+ "cost_judge_sim_usd": 0.0418,
+ "cost_usd": 0.1389,
+ "strays": [],
+ "feature": "login",
+ "kind": "control",
+ "config": "M1"
+}

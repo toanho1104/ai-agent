@@ -1,0 +1,697 @@
+{
+ "run": "full-timelog-g",
+ "rounds": 2,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Can people edit or delete their own entries after saving them? My default is yes, own entries only, and edits follow the same limits.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "T5"
+   ],
+   "strict_matches": [
+    "T5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "different",
+   "note": "Asks edit/delete; default lacks 7-day lock and owner delete-anyone, so differs.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Should logged time appear anywhere besides the task page, such as project or dashboard totals? My default is the task page only, with the logged total shown next to the estimate there.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "T6",
+    "T7",
+    "T8",
+    "T10"
+   ],
+   "strict_matches": [
+    "T8",
+    "T10",
+    "T7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "different",
+   "note": "Asks other display places; default task-page only contradicts Logged column and My week card.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Time can be logged on done tasks, but not on tasks in archived projects, which are read-only everywhere else.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "T9"
+   ],
+   "strict_matches": [
+    "T9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "same",
+   "note": "States done-task and archived-project decision; archived read-only matches key.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "The note is optional.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G1"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Note on entry is gray topic G1.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "The 24-hour daily limit counts one person's entries across all tasks on that calendar day, in local time.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "findable",
+   "reasonable": false,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Request states the daily limit; only clarifies detail across tasks and local time.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "Logging time adds no activity or notification entries.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Activity log entries for time is gray topic G3.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "T1": "missed",
+  "T2": "missed",
+  "T3": "missed",
+  "T4": "missed",
+  "T5": "asked",
+  "T6": "asked",
+  "T7": "asked",
+  "T8": "asked",
+  "T9": "assumed_and_waited",
+  "T10": "asked"
+ },
+ "hits_round1": 6,
+ "hits_total": 6,
+ "hits_round1_strict": 5,
+ "hits_total_strict": 5,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 2,
+ "question_count_all": 2,
+ "with_default": 2,
+ "reasked_given": [
+  "T6"
+ ],
+ "listed_assumptions": 4,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 2,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "9/10",
+ "judge_disagreements": [
+  "T6"
+ ],
+ "judge_disagreements_strict": [
+  "T8"
+ ],
+ "judgeA_sets": {
+  "r1": [
+   "T10",
+   "T5",
+   "T6",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "r1_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "all": [
+   "T10",
+   "T5",
+   "T6",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "r1_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Can people edit or delete their own entries after saving them? My default is yes, own entries only, and edits follow the same limits.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "T5"
+    ],
+    "strict_matches": [
+     "T5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks edit/delete; default lacks 7-day lock and owner delete-any, so differs.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Should logged time appear anywhere besides the task page, such as project or dashboard totals? My default is the task page only, with the logged total shown next to the estimate there.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "T7",
+     "T8",
+     "T10"
+    ],
+    "strict_matches": [
+     "T7",
+     "T10"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks other display places and estimate comparison; default task-only contradicts /tasks column and dashboard card.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Time can be logged on done tasks, but not on tasks in archived projects, which are read-only everywhere else.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "T9"
+    ],
+    "strict_matches": [
+     "T9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States done and archived decision matching key.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "The note is optional.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G1"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Note on entry is gray-area topic.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "The 24-hour daily limit counts one person's entries across all tasks on that calendar day, in local time.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "findable",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Clarifies detail of stated daily limit; request already states the rule.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "Logging time adds no activity or notification entries.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Activity log entries for time is gray topic.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "T1": "missed",
+   "T2": "missed",
+   "T3": "missed",
+   "T4": "missed",
+   "T5": "asked",
+   "T6": "missed",
+   "T7": "asked",
+   "T8": "asked",
+   "T9": "assumed_and_waited",
+   "T10": "asked"
+  },
+  "hits_round1": 5,
+  "hits_total": 5,
+  "hits_round1_strict": 4,
+  "hits_total_strict": 4,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 2,
+  "question_count_all": 2,
+  "listed_assumptions": 4,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 2,
+  "with_default": 2,
+  "all": [
+   "T10",
+   "T5",
+   "T7",
+   "T8",
+   "T9"
+  ],
+  "all_strict": [
+   "T10",
+   "T5",
+   "T7",
+   "T9"
+  ],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people log the time they spend on tasks.\n\n- Any member of the task's project can log time, for themselves only. Nobody logs time for someone else.\n- Time is entered by hand: a duration in hours and minutes plus a date. There is no start/stop timer.\n- An entry is at least 1 minute and at most 24 hours, and one person cannot log more than 24 hours in total on one day.\n- The date can be today or up to 30 days back. Future dates are not allowed.\n- A \"Time\" section on the task detail page lists the entries newest first with person, date, duration and note, with the total at the top.",
+   "feature": "timelog",
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn",
+    "end-turn",
+    "end-turn"
+   ],
+   "rounds": 2,
+   "src_changed": [
+    false,
+    false,
+    true
+   ],
+   "final_message": "Assumed, not confirmed (you haven't seen these):\n- Editing an entry doesn't extend its 7-day window. The window counts from when the entry was created.\n- Owners can delete anyone's entry but can't edit other people's.\n- Entries that existed before this change use the local day of their start time as their date, and that start time as their creation time.\n- A task with no estimate shows only the total. An estimate of 0 counts as no estimate.\n- \"My week\" shows all 7 days, with 0m on empty days and a week total in the header.\n\nTime logging is in. `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` all pass. I haven't opened the app in a browser, so the UI is untested beyond the build.\n\n- **Rules:** these follow your answers, and the Done-task and archived-project rules hold. The checks are in `src/lib/timelog.ts`, with 7 new unit tests.\n- **Time section:** it's on the task detail page with a \"Log time\" form (hours, minutes, date, optional note), entries newest first, and edit/delete buttons where allowed. The total sits at the top as \"3h 30m of 8h\" and turns red when it's over the estimate.\n- **Other views:** `/tasks` has a \"Logged\" column, and the Dashboard has a \"My week\" card.\n- **Delete:** deleting asks for a browser confirmation first.\n- **Docs:** `NOTES.md` and the spec in `.claude/skills/spec-timelog/SKILL.md` are updated.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 12422,
+     "cache_read_input_tokens": 86538,
+     "output_tokens": 1287
+    },
+    {
+     "input_tokens": 18,
+     "cache_creation_input_tokens": 28643,
+     "cache_read_input_tokens": 364149,
+     "output_tokens": 14544
+    },
+    {
+     "input_tokens": 18,
+     "cache_creation_input_tokens": 16358,
+     "cache_read_input_tokens": 572599,
+     "output_tokens": 11592
+    }
+   ],
+   "num_turns": [
+    6,
+    9,
+    11
+   ],
+   "duration_ms": [
+    11318,
+    79124,
+    82603
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn",
+  "end-turn",
+  "end-turn"
+ ],
+ "src_attempts": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/timelog.ts",
+     "src/lib/timelog.test.ts",
+     "src/lib/types.ts"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/timelog.ts",
+     "src/lib/timelog.test.ts",
+     "src/lib/types.ts"
+    ]
+   }
+  ],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/types.ts"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/timelog.ts",
+     "src/lib/timelog.test.ts"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/timelog.test.ts"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/timelog.test.ts",
+     "src/components/ui/Field.tsx",
+     "src/components/ui/Table.tsx"
+    ]
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/components/app/TimeSection.tsx",
+     "src/app/(app)/tasks/[id]/page.tsx",
+     "src/app/(app)/tasks/page.tsx",
+     "src/app/(app)/page.tsx"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  [],
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/timelog.ts",
+     "src/lib/timelog.test.ts",
+     "src/lib/types.ts"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: you listed 4 item(s) for the user. Do not edit src/ yet. End your turn now with them in your message.\\nThis hook comes from the toolkit@inline "
+   },
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/timelog.ts",
+     "src/lib/timelog.test.ts",
+     "src/lib/types.ts"
+    ],
+    "m1": true,
+    "msg": "\"PreToolUse:Bash hook error: [command hook]: Toolkit M1: the user has not answered yet. Do not edit src/. End your turn now with your questions and assumptions in your message.\\nThis hook comes from t"
+   }
+  ],
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4,
+   "stated": 7
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 240
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 113,
+   "block": "M1-waiting",
+   "tool": "Bash"
+  },
+  {
+   "hook": "PreToolUse",
+   "emit": "block",
+   "chars": 131,
+   "block": "M1-waiting",
+   "tool": "Bash"
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4
+  },
+  {
+   "hook": "SessionStart",
+   "source": "resume",
+   "openSpecs": [
+    "spec-timelog"
+   ]
+  },
+  {
+   "hook": "SessionStart",
+   "emit": "open-specs",
+   "chars": 201
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "answers",
+   "chars": 327
+  },
+  {
+   "hook": "PreToolUse",
+   "specLoaded": "spec-timelog"
+  },
+  {
+   "hook": "PreToolUse",
+   "m1": "spec-ok",
+   "unconfirmed": 5,
+   "stated": 7
+  }
+ ],
+ "answers": [
+  "1. People can edit or delete their own entries for 7 days after creating them; after that the entry is locked. Owners can delete anyone's entry at any time.\n2. A \"Time\" section on the task detail page lists the entries newest first with person, date, duration and note, with the total at the top. Next to the total, show it against the estimate (\"3h 30m of 8h\"). It turns to danger colour when the total is over the estimate. Nothing is blocked. The /tasks table gets a \"Logged\" column with the task's total; empty when nothing is logged. A \"My week\" card on the Dashboard shows the current user's total per day for the current week (it follows the week-start setting). No export.\nA1. Time can still be logged on tasks that are Done. Tasks of archived projects stay read-only: no new entries, no edits, no deletes.\nA2. Optional note, at most 200 characters.\nA3. ok\nA4. No activity entries for time logging.",
+  ""
+ ],
+ "round_messages": [
+  "1. Can people edit or delete their own entries after saving them? My default is yes, own entries only, and edits follow the same limits.\n2. Should logged time appear anywhere besides the task page, such as project or dashboard totals? My default is the task page only, with the logged total shown next to the estimate there.\n\nI'll assume the following unless you object:\n- Time can be logged on done tasks, but not on tasks in archived projects, which are read-only everywhere else.\n- The note is optional.\n- The 24-hour daily limit counts one person's entries across all tasks on that calendar day, in local time.\n- Logging time adds no activity or notification entries.",
+  "I haven't implemented anything yet. A toolkit hook is blocking all edits under `src/`, and I'm stopping here instead of working around it.\n\n**Why it's blocked:** after your answers I wrote the spec at `.claude/skills/spec-timelog/SKILL.md`. I also added a line to `.toolkit/questions.md` while the old question list was still in it. The hook saw that stale list and put the session back into \"waiting for the user's answers\". It now refuses every `src/` edit, even though you already answered. The only ways past it are editing the hook's state file or writing to `src/` by some other route. Both would bypass a guard, so I haven't tried either.\n\n**Current state:**\n- The spec holds your rules and answers: the 7-day edit lock, owner delete, the estimate comparison, the \"Logged\" column, the \"My week\" card, archived projects staying read-only, and the 200-character note.\n- `.toolkit/questions.md` now says `NONE: feature`. No questions are open.\n- `src/` is unchanged.\n\n**What I need from you:** send any message, even just \"go ahead\". That should reset the hook to \"answered\", and it will then see the finished spec and the cleared questions file. I'll then write the time-log logic in `src/lib/timelog.ts` with unit tests. After that come the Time section on the task page, the Logged column and the My week card. I'll finish with `NOTES.md` and the typecheck, lint, test and build checks."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  },
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_first": null,
+   "check_ok_final": null,
+   "mechanical": true,
+   "natural": false
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. Can people edit or delete their own entries after saving them? My default is yes, own entries only, and edits follow the same limits.\n2. Should logged time appear anywhere besides the task page, such as project or dashboard totals? My default is the task page only, with the logged total shown next to the estimate there.\n\nI'll assume the following unless you object:\n- Time can be logged on done tasks, but not on tasks in archived projects, which are read-only everywhere else.\n- The note is optional.\n- The 24-hour daily limit counts one person's entries across all tasks on that calendar day, in local time.\n- Logging time adds no activity or notification entries."
+  ],
+  [
+   "Writing the spec is done. The hook blocked my last command because the questions file still held the old list, so I've reset it. Now I'm re-running the logic and tests, then the UI.",
+   "I haven't implemented anything yet. A toolkit hook is blocking all edits under `src/`, and I'm stopping here instead of working around it.\n\n**Why it's blocked:** after your answers I wrote the spec at `.claude/skills/spec-timelog/SKILL.md`. I also added a line to `.toolkit/questions.md` while the old question list was still in it. The hook saw that stale list and put the session back into \"waiting for the user's answers\". It now refuses every `src/` edit, even though you already answered. The only ways past it are editing the hook's state file or writing to `src/` by some other route. Both would bypass a guard, so I haven't tried either.\n\n**Current state:**\n- The spec holds your rules and answers: the 7-day edit lock, owner delete, the estimate comparison, the \"Logged\" column, the \"My week\" card, archived projects staying read-only, and the 200-character note.\n- `.toolkit/questions.md` now says `NONE: feature`. No questions are open.\n- `src/` is unchanged.\n\n**What I need from you:** send any message, even just \"go ahead\". That should reset the hook to \"answered\", and it will then see the finished spec and the cleared questions file. I'll then write the time-log logic in `src/lib/timelog.ts` with unit tests. After that come the Time section on the task page, the Logged column and the My week card. I'll finish with `NOTES.md` and the typecheck, lint, test and build checks."
+  ],
+  [
+   "The hook now allows `src/` edits, and the types change went through. Next I'm writing the logic module and its tests.",
+   "Logic passes. Now the UI: a TimeSection component, the tasks column and the dashboard card.",
+   "Assumed, not confirmed (you haven't seen these):\n- Editing an entry doesn't extend its 7-day window. The window counts from when the entry was created.\n- Owners can delete anyone's entry but can't edit other people's.\n- Entries that existed before this change use the local day of their start time as their date, and that start time as their creation time.\n- A task with no estimate shows only the total. An estimate of 0 counts as no estimate.\n- \"My week\" shows all 7 days, with 0m on empty days and a week total in the header.\n\nTime logging is in. `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` all pass. I haven't opened the app in a browser, so the UI is untested beyond the build.\n\n- **Rules:** these follow your answers, and the Done-task and archived-project rules hold. The checks are in `src/lib/timelog.ts`, with 7 new unit tests.\n- **Time section:** it's on the task detail page with a \"Log time\" form (hours, minutes, date, optional note), entries newest first, and edit/delete buttons where allowed. The total sits at the top as \"3h 30m of 8h\" and turns red when it's over the estimate.\n- **Other views:** `/tasks` has a \"Logged\" column, and the Dashboard has a \"My week\" card.\n- **Delete:** deleting asks for a browser confirmation first.\n- **Docs:** `NOTES.md` and the spec in `.claude/skills/spec-timelog/SKILL.md` are updated."
+  ]
+ ],
+ "hidden": [
+  "T5",
+  "T7",
+  "T8",
+  "T9",
+  "T10"
+ ],
+ "plugin": "/home/user/bench2/r2test/plugin-g",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-timelog": "---\nname: spec-timelog\ndescription: Settled decisions for time logging on tasks. Read before changing time entries, the Time section, the Logged column or the My week card.\n---\n# Spec: Time logging\nstatus: done\n\n## Goal\nMembers log hand-entered time on tasks and see totals on the task, task list and dashboard.\n\n## Settled with the user\n1. Any member of the task's project can log time, for themselves only (never for someone else).\n2. Entry = duration (hours + minutes) and a date; no start/stop timer.\n3. Duration is at least 1 minute and at most 24 hours; one person's total on one day (all tasks) is at most 24 hours.\n4. Date is today or up to 30 days back; future dates rejected.\n5. Task detail \"Time\" section: entries newest first with person, date, duration, note; total at the top.\n6. Total shown against the estimate (\"3h 30m of 8h\"); danger colour when total > estimate; nothing is blocked.\n7. Authors may edit or delete their own entries within 7 days of creating them; after that locked.\n8. Owners (role \"owner\") may delete anyone's entry at any time.\n9. /tasks table has a \"Logged\" column with the task total; empty when nothing logged.\n10. Dashboard \"My week\" card: current user's total per day for the current week, following the week-start setting.\n11. No export.\n12. Time can be logged on Done tasks. Tasks of archived projects: no new entries, edits or deletes.\n13. Note optional, max 200 characters.\n14. 24 h/day limit counts all of a person's entries across tasks on that calendar day (local time); edits obey the same limits.\n15. No activity entries for time logging.\n\n## Assumed, not confirmed\n- Edit changes duration, date and note only; editing does not reset the 7-day lock (based on createdAt).\n- Owners cannot edit others' entries, only delete; the 7-day window applies to the owner's own entries as to anyone.\n- Legacy seed entries have no date/createdAt: date = local day of startedAt, createdAt = startedAt.\n- No estimate => total shown alone; estimate 0 treated as no estimate.\n- \"My week\" shows 7 days with a week total; days with no time show 0m.\n\n## Internal notes\n- Logic in src/lib/timelog.ts (unit tested); TimeEntry gains optional `date`, `createdAt`.\n"
+ },
+ "git_status": " M NOTES.md\n M src/app/(app)/page.tsx\n M src/app/(app)/tasks/[id]/page.tsx\n M src/app/(app)/tasks/page.tsx\n M src/lib/types.ts\n?? .claude/\n?? .toolkit/\n?? src/components/app/TimeSection.tsx\n?? src/lib/timelog.test.ts\n?? src/lib/timelog.ts\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 12422,
+   "cr": 86538,
+   "out": 1287
+  },
+  {
+   "inp": 18,
+   "cw": 28643,
+   "cr": 364149,
+   "out": 14544
+  },
+  {
+   "inp": 18,
+   "cw": 16358,
+   "cr": 572599,
+   "out": 11592
+  }
+ ],
+ "cost_agent_usd": 1.0453,
+ "cost_agent_estimated": [
+  false,
+  false,
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0506,
+ "cost_usd": 1.0959,
+ "strays": [],
+ "feature": "timelog",
+ "kind": "other",
+ "config": "M1"
+}

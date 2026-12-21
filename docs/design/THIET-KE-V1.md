@@ -118,7 +118,21 @@ Vì vậy, mọi skill của tool phải tuân thủ:
     Danh sách rỗng thì code luôn. Không rỗng thì phải hỏi. Điều kiện cũ "đoán sai thì sửa đắt" đã bỏ: với nó, agent hỏi 0 câu trong 12 giai đoạn, kể cả giai đoạn cố ý mơ hồ, và đoán sai ý người dùng.
   - **Hỏi một lượt**, tối đa khoảng 10 câu, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa.
   - **Chặn:** hook chặn sửa code cho tới khi agent đã khai danh sách quyết định, và nếu có câu hỏi thì tới khi có câu trả lời. Hook phải nhận diện đúng lệnh Bash ghi file: bản thử đầu chặn nhầm cả 10/10 lần (agent ghi file yêu cầu hoặc file tạm ở `/tmp` mà nội dung có chữ `src/`).
-  - **Đầu ra:** file spec ngắn khoảng 20 dòng gồm: mục tiêu; đã hỏi và chốt; giả định (bảo mật và mất dữ liệu đứng đầu); ngoài phạm vi. Không có mã `R1…` và không có hook Stop kiểm truy vết: bản `REQUIREMENTS.md` đầy đủ làm B4 đắt hơn A khoảng 27% mà điểm ý định không đổi.
+  - **Đầu ra: spec viết dưới dạng skill** (ý của người dùng).
+    - Chuẩn `SKILL.md`, đặt ở `.claude/skills/spec-<vùng tính năng>/` (ví dụ `spec-auth`). Mỗi vùng tính năng một skill, không phải mỗi lần giao việc một skill, để số skill không phình nhanh.
+    - Thường vài trăm token, tối đa 5k. Gồm: trạng thái (`đang làm` / `xong`); mục tiêu; đã hỏi và chốt; giả định (bảo mật và mất dữ liệu đứng đầu); ngoài phạm vi.
+    - Không có mã `R1…` và không có hook Stop kiểm truy vết: bản `REQUIREMENTS.md` đầy đủ làm B4 đắt hơn A khoảng 27% mà điểm ý định không đổi.
+    - Lợi thế: chỉ dòng mô tả (30–50 token) nằm sẵn trong ngữ cảnh, nội dung chỉ nạp khi việc đang làm đụng tới tính năng đó; subagent cũng nạp được; sửa tính năng xong thì cập nhật chính skill đó, nên spec thành tài liệu sống.
+    - Rủi ro đã biết: nhiều skill thì danh sách mô tả dài ra. Chấp nhận vì mỗi spec nhỏ; theo dõi khi số spec lớn.
+  - **Giữ spec trong ngữ cảnh:**
+    - Hook `SessionStart` (mở phiên, resume, `/clear`, sau compact): với spec `đang làm`, chèn một dòng nhắc nạp skill đó nếu liên quan. Không chèn nội dung.
+    - Hook `Stop`: phiên có sửa code liên quan mà spec chưa cập nhật thì nhắc.
+    - Kết quả thử thật (Claude Code 2.1.353, mỗi trường hợp 1 lần chạy):
+      - subagent general-purpose thấy skill dự án trong danh sách và nạp được bằng Skill tool;
+      - nạp skill rồi compact trong cùng tiến trình: skill được gắn lại (khối `invoked_skills`);
+      - nạp skill, thoát, resume, rồi compact: skill **không** được gắn lại. Vì vậy hook nhắc là bắt buộc.
+    - Lợi ích với việc dài (bị compact, kéo qua nhiều phiên) chưa đo bằng benchmark.
+  - **Giữa chừng:** gặp quyết định mới mà người dùng thấy được thì agent tự chọn, ghi vào mục "Giả định" của spec và liệt kê ở cuối phiên. Chỉ dừng lại hỏi khi mâu thuẫn với điều đã chốt, hoặc đụng bảo mật / mất dữ liệu.
   - Mỗi lần giao việc M1 chỉ chạy một lượt, kể cả khi gồm nhiều tính năng. Spec không chia phase.
   - **Đóng gói thành skill `clarify-requirements`**, kèm hook làm "cò súng" (xem mục 3.3).
 - **Đo bằng** bài test đi từ ý tưởng thô:

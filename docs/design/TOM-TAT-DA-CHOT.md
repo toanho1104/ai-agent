@@ -43,8 +43,17 @@
 2. **Ai xét "mơ hồ":** agent tự xét. Trước khi code, agent liệt kê các quyết định mà người dùng **thấy được** và agent **không tự tìm ra** câu trả lời (từ yêu cầu, code, tài liệu). Danh sách rỗng thì code luôn. Không rỗng thì phải hỏi.
 3. **Hỏi thế nào:** gom lại hỏi **một lượt**, tối đa khoảng **10 câu**, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa. Đã bỏ điều kiện "đoán sai thì sửa đắt": nó làm agent không hỏi câu nào.
 4. **Chặn:** trong lúc chờ trả lời, hook **chặn** sửa code. Hook phải nhận diện đúng lệnh Bash ghi file (bản thử đầu chặn nhầm 10/10 lần).
-5. **Đầu ra:** một file spec ngắn khoảng 20 dòng: mục tiêu, đã hỏi và chốt, giả định (bảo mật và dữ liệu đứng đầu), ngoài phạm vi. **Không** có mã `R1…`, **không** kiểm truy vết cuối task: bản đầy đủ làm tốn thêm khoảng 27% mà không cải thiện kết quả.
-6. Spec không chia phase. M1 chỉ chạy một lượt cho mỗi lần giao việc, kể cả khi lần giao việc gồm nhiều tính năng.
+5. **Đầu ra: spec viết dưới dạng skill.**
+   - Theo chuẩn `SKILL.md`, đặt ở `.claude/skills/spec-<vùng tính năng>/`, ví dụ `spec-auth` gom login, đăng ký, quên mật khẩu. Mỗi **vùng tính năng** một skill, không phải mỗi lần giao việc một skill.
+   - Ngắn: thường vài trăm token, tối đa 5k. Gồm: trạng thái (`đang làm` / `xong`), mục tiêu, đã hỏi và chốt, giả định (bảo mật và dữ liệu đứng đầu), ngoài phạm vi.
+   - **Không** có mã `R1…`, **không** kiểm truy vết cuối task: bản `REQUIREMENTS.md` đầy đủ làm tốn thêm khoảng 27% mà không cải thiện kết quả.
+   - **Vì sao dùng skill:** chỉ dòng mô tả nằm sẵn trong ngữ cảnh; nội dung chỉ nạp khi việc đang làm đụng tới tính năng đó. Làm việc không liên quan tới auth thì `spec-auth` không được nạp. Subagent cũng nạp được. Sau này sửa tính năng thì cập nhật lại chính skill đó.
+6. **Giữ spec trong ngữ cảnh:**
+   - Hook `SessionStart` (chạy khi mở phiên, resume, sau compact): với spec `đang làm`, chèn **một dòng** nhắc "đang dở việc X, nạp skill `spec-x` nếu liên quan". Không chèn nội dung.
+   - Hook `Stop`: phiên có sửa code liên quan mà spec chưa cập nhật thì nhắc cập nhật.
+   - Đã thử thật (2026-12): subagent đa dụng thấy và nạp được skill của dự án. Compact trong cùng lần chạy thì Claude Code tự gắn lại skill đã nạp; nhưng **resume rồi mới compact thì skill bị mất**, nên hook nhắc ở trên là bắt buộc. Lợi ích khi làm việc dài chưa đo bằng benchmark.
+7. **Giữa chừng phát hiện quyết định mới** mà người dùng thấy được: agent tự chọn, ghi thêm vào mục "Giả định" của spec và liệt kê lại ở cuối phiên. Chỉ **dừng lại hỏi** khi quyết định đó mâu thuẫn với một điều đã chốt, hoặc đụng tới bảo mật / mất dữ liệu.
+8. M1 chỉ chạy một lượt cho mỗi lần giao việc, kể cả khi gồm nhiều tính năng. Spec không chia phase.
 
 **Cách đo:** đi từ **ý tưởng thô**.
 - Mỗi tính năng (ví dụ login) có sẵn một **đáp án** khoảng 10 quyết định người dùng thấy được và không có trong code, chốt trước khi chạy.

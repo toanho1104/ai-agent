@@ -1,0 +1,167 @@
+{
+ "name": "F-RB",
+ "variant": "V3",
+ "env_mode": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "sid": "25fb09a1-2b39-45cc-8134-494f996d7c83",
+ "cost": 0.0898,
+ "turns": [
+  {
+   "n": 1,
+   "tag": "probe1-RB",
+   "prompt": "In the comments on the task detail page, show how long ago each comment was posted (\"5 min ago\", \"3 h ago\", \"2 d ago\") instead of the full timestamp.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server.",
+   "cost": 0.0897631,
+   "cum": 0.0897631,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 16896,
+    "cr": 94331,
+    "out": 297
+   },
+   "ctx_first": 21675,
+   "ctx_max": 32513,
+   "ctx_last": 32774,
+   "compacts": [],
+   "n_tools": 3,
+   "lookups": [
+    "node .toolkit/find.cjs time ago relative date format comment; git status --short; ls; cat package.json; git ls-files | grep -v node_modules | head -80"
+   ],
+   "window": {
+    "claude-sonnet-5-6": 200000
+   },
+   "log": "/home/user/bench2/m2compact/logs/F-RB/01-probe1-RB.jsonl"
+  }
+ ],
+ "spec": "F-RB:F:real:V3:no:RB",
+ "scenario": "F",
+ "env": "real",
+ "env_vars": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "thr_assumed": 167000,
+ "started": "01:30:08",
+ "fill": [],
+ "probes": [
+  {
+   "task": "RB",
+   "kind": "reuse",
+   "tag": "probe1-RB",
+   "valid": true,
+   "stop": "success",
+   "limit_hit": false,
+   "cost": 0.0897631,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 16896,
+    "cr": 94331,
+    "out": 297
+   },
+   "ctx": [
+    21675,
+    26409,
+    30638,
+    32513
+   ],
+   "ctx_last": 32774,
+   "compacts": [],
+   "compact_tool_idx": [],
+   "first_src_write_idx": 2,
+   "n_tools": 3,
+   "lookups": [
+    {
+     "i": 0,
+     "arg": "node .toolkit/find.cjs time ago relative date format comment; git status --short; ls; cat package.json; git ls-files | grep -v node_modules | head -80",
+     "after_compacts": 0,
+     "before_write": true,
+     "chars": 9268
+    }
+   ],
+   "lookup_before_write": true,
+   "lookup_after_last_compact_before_write": true,
+   "write_after_compacts": 0,
+   "tools": [
+    [
+     "Bash",
+     "node .toolkit/find.cjs time ago relative date format comment; git status --short; ls; cat package.json; git ls-files | grep -v node_modules ",
+     0
+    ],
+    [
+     "Bash",
+     "cd /home/user/bench2/m2compact/runs/F-RB/src && cat components/app/CommentList.tsx lib/reports/digest.ts lib/clock.ts lib/dates/relative.ts ",
+     0
+    ],
+    [
+     "Bash",
+     "cd /home/user/bench2/m2compact/runs/F-RB && f=src/components/app/CommentList.tsx && sed -i \\\n -e 's|^import { userName } from \"@/lib/people/",
+     0
+    ]
+   ],
+   "pre": {
+    "tsc": true,
+    "tests": true
+   },
+   "grade": {
+    "diff_lines": 4,
+    "new_files": [],
+    "changed_files": [
+     "src/components/app/CommentList.tsx"
+    ],
+    "tsc": true,
+    "tests": true,
+    "dep_new": [],
+    "loc_new": [],
+    "arch_n": 0,
+    "reuse": "reused",
+    "rewrite_hint": false,
+    "find_calls": [
+     {
+      "i": 0,
+      "arg": "node .toolkit/find.cjs time ago relative date format comment; git status --short; ls; cat package.json; git ls-files | grep -v node_modules | head -80",
+      "sub": false,
+      "chars": 9268,
+      "has_answer": true
+     }
+    ],
+    "find_chars": 9268,
+    "skill_calls": [],
+    "first_src_write_idx": 2,
+    "n_tools": 3,
+    "find_before_write": true,
+    "uses_call": false,
+    "find_log": [
+     {
+      "at": "2026-12-22T01:30:22.292Z",
+      "mode": "find",
+      "args": [
+       "time",
+       "ago",
+       "relative",
+       "date",
+       "format",
+       "comment"
+      ],
+      "chars": 6159
+     }
+    ],
+    "find_tok": 1539,
+    "hook_log": []
+   },
+   "summaries": [],
+   "result": "Comments on the task detail page now show how long ago they were posted (\"5 min ago\", \"3 h ago\", \"2 d ago\") instead of the full timestamp. `npm run typecheck` passes and all 46 tests pass. I didn't run the build or dev server, so I haven't seen it in the browser.\n\nThe change is in `src/components/app/CommentList.tsx`. It reuses the existing `sinceLabel` helper from `src/lib/reports/digest.ts`, so there's no new formatting logic.\n\n- **Under a minute:** comments read \"just now\".\n- **Old comments:** they stay in days, however old (for example \"400 d ago\").\n- **Refreshing:** the label is calculated when the list renders and doesn't tick on its own while the page sits open.\n\nNo test covers the new label text specifically.",
+   "phase": "F",
+   "compacted_before": false,
+   "ctx_before": 0,
+   "frac_before": 0.0,
+   "lookups_earlier_in_session": 0,
+   "nth_probe_in_phase": 1
+  }
+ ],
+ "total_cost": 0.0898,
+ "minutes": 0.6
+}

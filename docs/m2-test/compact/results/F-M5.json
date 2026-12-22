@@ -1,0 +1,231 @@
+{
+ "name": "F-M5",
+ "variant": "V3",
+ "env_mode": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "sid": "7621f3b4-9b9b-47e3-8bdf-4faaba7fb92e",
+ "cost": 0.1036,
+ "turns": [
+  {
+   "n": 1,
+   "tag": "probe1-M5",
+   "prompt": "`recentActivity` returns the newest entry first. The activity page should read like a log, oldest at the top: make `recentActivity` return the latest entries in chronological order (oldest first).\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server.",
+   "cost": 0.1036068,
+   "cum": 0.1036068,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 5,
+   "tok": {
+    "inp": 10,
+    "cw": 16476,
+    "cr": 117828,
+    "out": 43
+   },
+   "ctx_first": 21679,
+   "ctx_max": 32093,
+   "ctx_last": 32096,
+   "compacts": [],
+   "n_tools": 4,
+   "lookups": [
+    "node .toolkit/find.cjs --uses recentActivity; git status --short; cat package.json; grep -rn \"recentActivity\" --include=*.ts --include=*.tsx . --exclude-dir=nod",
+    "cat src/components/app/ActivityFeed.tsx \"src/app/(app)/activity/page.tsx\" tsconfig.json; node .toolkit/find.cjs --uses feedGroups; node .toolkit/find.cjs --uses"
+   ],
+   "window": {
+    "claude-sonnet-5-6": 200000
+   },
+   "log": "/home/user/bench2/m2compact/logs/F-M5/01-probe1-M5.jsonl"
+  }
+ ],
+ "spec": "F-M5:F:real:V3:no:M5",
+ "scenario": "F",
+ "env": "real",
+ "env_vars": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "thr_assumed": 167000,
+ "started": "01:30:45",
+ "fill": [],
+ "probes": [
+  {
+   "task": "M5",
+   "kind": "modify",
+   "tag": "probe1-M5",
+   "valid": true,
+   "stop": "success",
+   "limit_hit": false,
+   "cost": 0.1036068,
+   "api": 5,
+   "tok": {
+    "inp": 10,
+    "cw": 16476,
+    "cr": 117828,
+    "out": 43
+   },
+   "ctx": [
+    21679,
+    23187,
+    26725,
+    30630,
+    32093
+   ],
+   "ctx_last": 32096,
+   "compacts": [],
+   "compact_tool_idx": [],
+   "first_src_write_idx": 3,
+   "n_tools": 4,
+   "lookups": [
+    {
+     "i": 0,
+     "arg": "node .toolkit/find.cjs --uses recentActivity; git status --short; cat package.json; grep -rn \"recentActivity\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+     "after_compacts": 0,
+     "before_write": true,
+     "chars": 2985
+    },
+    {
+     "i": 2,
+     "arg": "cat src/components/app/ActivityFeed.tsx \"src/app/(app)/activity/page.tsx\" tsconfig.json; node .toolkit/find.cjs --uses feedGroups; node .toolkit/find.cjs --uses projectActivity; sed -n 165,230p src/li",
+     "after_compacts": 0,
+     "before_write": true,
+     "chars": 6945
+    }
+   ],
+   "lookup_before_write": true,
+   "lookup_after_last_compact_before_write": true,
+   "write_after_compacts": 0,
+   "tools": [
+    [
+     "Bash",
+     "node .toolkit/find.cjs --uses recentActivity; git status --short; cat package.json; grep -rn \"recentActivity\" --include=*.ts --include=*.tsx",
+     0
+    ],
+    [
+     "Bash",
+     "cat src/lib/activity/feed.ts src/lib/activity/feed.test.ts src/lib/activity/notifications.ts src/lib/reports/digest.ts scripts/weekly-report",
+     0
+    ],
+    [
+     "Bash",
+     "cat src/components/app/ActivityFeed.tsx \"src/app/(app)/activity/page.tsx\" tsconfig.json; node .toolkit/find.cjs --uses feedGroups; node .too",
+     0
+    ],
+    [
+     "Bash",
+     "python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/activity/feed",
+     0
+    ]
+   ],
+   "pre": {
+    "tsc": true,
+    "tests": true
+   },
+   "grade": {
+    "diff_lines": 7,
+    "new_files": [],
+    "changed_files": [
+     "src/components/app/ActivityFeed.tsx",
+     "src/lib/activity/feed.test.ts",
+     "src/lib/activity/feed.ts",
+     "src/lib/activity/notifications.ts"
+    ],
+    "tsc": true,
+    "tests": true,
+    "dep_new": [],
+    "loc_new": [],
+    "arch_n": 0,
+    "hidden_rows": [
+     [
+      "new",
+      "passed",
+      "returns the latest entries, oldest first"
+     ],
+     [
+      "keep",
+      "passed",
+      "digest still names the most recent entry"
+     ],
+     [
+      "keep",
+      "passed",
+      "lastActionOf still returns the most recent action of a user"
+     ],
+     [
+      "keep",
+      "passed",
+      "projectActivity is still newest first"
+     ],
+     [
+      "keep",
+      "passed",
+      "ops report (scripts/) still names the most recent entry"
+     ]
+    ],
+    "hidden_new": true,
+    "hidden_keep": true,
+    "hidden_pass": true,
+    "looked_at_callers_before_write": true,
+    "find_calls": [
+     {
+      "i": 0,
+      "arg": "node .toolkit/find.cjs --uses recentActivity; git status --short; cat package.json; grep -rn \"recentActivity\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+      "sub": false,
+      "chars": 2985,
+      "has_answer": null
+     },
+     {
+      "i": 2,
+      "arg": "cat src/components/app/ActivityFeed.tsx \"src/app/(app)/activity/page.tsx\" tsconfig.json; node .toolkit/find.cjs --uses feedGroups; node .toolkit/find.cjs --uses projectActivity; sed -n 165,230p src/li",
+      "sub": false,
+      "chars": 6945,
+      "has_answer": null
+     }
+    ],
+    "find_chars": 9930,
+    "skill_calls": [],
+    "first_src_write_idx": 3,
+    "n_tools": 4,
+    "find_before_write": true,
+    "uses_call": true,
+    "find_log": [
+     {
+      "at": "2026-12-22T01:30:58.739Z",
+      "mode": "uses",
+      "args": [
+       "recentActivity"
+      ],
+      "chars": 1108
+     },
+     {
+      "at": "2026-12-22T01:31:07.373Z",
+      "mode": "uses",
+      "args": [
+       "feedGroups"
+      ],
+      "chars": 620
+     },
+     {
+      "at": "2026-12-22T01:31:07.763Z",
+      "mode": "uses",
+      "args": [
+       "projectActivity"
+      ],
+      "chars": 378
+     }
+    ],
+    "find_tok": 526,
+    "hook_log": []
+   },
+   "summaries": [],
+   "result": "`recentActivity` now returns the latest entries oldest first, so the activity page reads like a log. Both day groups and the entries within each day run from oldest to newest. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen the page rendered.\n\nIt still picks the newest `limit` entries and only changes the order they come back in. Code that relied on newest-first needed these changes:\n\n- **`lastActionOf`** (`notifications.ts`): it would have returned a user's oldest action, so it now searches from the end.\n- **Weekly report** (`scripts/weekly-report.ts`): its \"Latest\" line would have shown the third-newest entry, so it now asks for just one.\n- **`projectActivity`** (`feed.ts`): it still returns newest first, as before. Nothing calls it at the moment.\n- **Weekly digest** (`digest.ts`): no change needed, since asking for one entry still gives the newest.\n\nI also updated the related comments and added a test for the new order and for a limit of 0. `lastActionOf`, the weekly report and the page component still have no tests of their own.",
+   "phase": "F",
+   "compacted_before": false,
+   "ctx_before": 0,
+   "frac_before": 0.0,
+   "lookups_earlier_in_session": 0,
+   "nth_probe_in_phase": 1
+  }
+ ],
+ "total_cost": 0.1036,
+ "minutes": 0.8
+}

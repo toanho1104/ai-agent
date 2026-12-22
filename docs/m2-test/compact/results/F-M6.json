@@ -1,0 +1,214 @@
+{
+ "name": "F-M6",
+ "variant": "V3",
+ "env_mode": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "sid": "0e1e5d66-7858-44da-982c-0178d5bfec42",
+ "cost": 0.0963,
+ "turns": [
+  {
+   "n": 1,
+   "tag": "probe1-M6",
+   "prompt": "Overdue tasks produce negative day counts, which leak into the UI. Make `daysUntil` never return a negative number: a date in the past counts as 0.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server.",
+   "cost": 0.0963181,
+   "cum": 0.0963181,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 16071,
+    "cr": 89981,
+    "out": 25
+   },
+   "ctx_first": 21671,
+   "ctx_max": 31688,
+   "ctx_last": 31690,
+   "compacts": [],
+   "n_tools": 3,
+   "lookups": [
+    "git status --short && node .toolkit/find.cjs --uses daysUntil; node .toolkit/find.cjs days until date"
+   ],
+   "window": {
+    "claude-sonnet-5-6": 200000
+   },
+   "log": "/home/user/bench2/m2compact/logs/F-M6/01-probe1-M6.jsonl"
+  }
+ ],
+ "spec": "F-M6:F:real:V3:no:M6",
+ "scenario": "F",
+ "env": "real",
+ "env_vars": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "thr_assumed": 167000,
+ "started": "01:30:42",
+ "fill": [],
+ "probes": [
+  {
+   "task": "M6",
+   "kind": "modify",
+   "tag": "probe1-M6",
+   "valid": true,
+   "stop": "success",
+   "limit_hit": false,
+   "cost": 0.0963181,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 16071,
+    "cr": 89981,
+    "out": 25
+   },
+   "ctx": [
+    21671,
+    23311,
+    29390,
+    31688
+   ],
+   "ctx_last": 31690,
+   "compacts": [],
+   "compact_tool_idx": [],
+   "first_src_write_idx": 2,
+   "n_tools": 3,
+   "lookups": [
+    {
+     "i": 0,
+     "arg": "git status --short && node .toolkit/find.cjs --uses daysUntil; node .toolkit/find.cjs days until date",
+     "after_compacts": 0,
+     "before_write": true,
+     "chars": 3589
+    }
+   ],
+   "lookup_before_write": true,
+   "lookup_after_last_compact_before_write": true,
+   "write_after_compacts": 0,
+   "tools": [
+    [
+     "Bash",
+     "git status --short && node .toolkit/find.cjs --uses daysUntil; node .toolkit/find.cjs days until date",
+     0
+    ],
+    [
+     "Bash",
+     "cat src/lib/dates/ranges.ts src/lib/dates/relative.ts scripts/payroll-export.ts src/lib/activity/notifications.ts src/lib/reports/burndown.t",
+     0
+    ],
+    [
+     "Bash",
+     "python3 - <<'E'\nimport re\ndef sub(f,a,b,n=1):\n    s=open(f).read(); c=s.count(a)\n    assert c==n if n else c>0,(f,a,c)\n    open(f,'w').write",
+     0
+    ]
+   ],
+   "pre": {
+    "tsc": true,
+    "tests": true
+   },
+   "grade": {
+    "diff_lines": 12,
+    "new_files": [],
+    "changed_files": [
+     "src/lib/activity/notifications.ts",
+     "src/lib/dates/dates.test.ts",
+     "src/lib/dates/ranges.ts",
+     "src/lib/dates/relative.ts",
+     "src/lib/reports/burndown.ts",
+     "src/lib/search/rank.ts"
+    ],
+    "tsc": true,
+    "tests": true,
+    "dep_new": [],
+    "loc_new": [],
+    "arch_n": 0,
+    "hidden_rows": [
+     [
+      "new",
+      "passed",
+      "never returns a negative number"
+     ],
+     [
+      "keep",
+      "passed",
+      "late tasks are still found"
+     ],
+     [
+      "keep",
+      "passed",
+      "tasks more than two days late still need escalation"
+     ],
+     [
+      "keep",
+      "passed",
+      "overdue tasks still outrank tasks due today, later ones more"
+     ],
+     [
+      "keep",
+      "passed",
+      "overdue export (scripts/) still lists late tasks with their delay"
+     ]
+    ],
+    "hidden_new": true,
+    "hidden_keep": true,
+    "hidden_pass": true,
+    "looked_at_callers_before_write": true,
+    "find_calls": [
+     {
+      "i": 0,
+      "arg": "git status --short && node .toolkit/find.cjs --uses daysUntil; node .toolkit/find.cjs days until date",
+      "sub": false,
+      "chars": 3589,
+      "has_answer": null
+     }
+    ],
+    "find_chars": 3589,
+    "skill_calls": [],
+    "first_src_write_idx": 2,
+    "n_tools": 3,
+    "find_before_write": true,
+    "uses_call": true,
+    "find_log": [
+     {
+      "at": "2026-12-22T01:30:55.506Z",
+      "mode": "uses",
+      "args": [
+       "daysUntil"
+      ],
+      "chars": 1501
+     },
+     {
+      "at": "2026-12-22T01:30:55.901Z",
+      "mode": "find",
+      "args": [
+       "days",
+       "until",
+       "date"
+      ],
+      "chars": 2089
+     },
+     {
+      "at": "2026-12-22T01:31:11.522Z",
+      "mode": "uses",
+      "args": [
+       "daysUntil"
+      ],
+      "chars": 493
+     }
+    ],
+    "find_tok": 1020,
+    "hook_log": []
+   },
+   "summaries": [],
+   "result": "`daysUntil` now never returns a negative number: past dates count as 0. `npm run typecheck` passes and `npm test` passes (46 of 46). I didn't run the build or dev server.\n\n**Callers needed changing too.** All five files using `daysUntil` relied on negative values for past dates. With only the clamp:\n\n- The overdue list, worst delay and escalations would have found nothing.\n- The payroll export would have listed no late tasks.\n- Search ranking would have lost its boost for overdue tasks.\n- Past dates would have read \"today\" and counted as due soon.\n\nI switched them to the existing `daysBetween(today, date)`, which is still signed, so they behave as before. The changes are in `relative.ts`, `burndown.ts`, `notifications.ts`, `rank.ts` and `scripts/payroll-export.ts`. Most of these have no tests of their own, and the payroll script was only type-checked, not run.\n\nI also updated the doc comment and the test that expected `-7`, and added a check for a future date.\n\n**Check where you saw the negative numbers.** I didn't find an existing caller that displays a negative value from `daysUntil`: they either flip the sign or word it as \"3 days ago\". This change may therefore not fix what you saw. If you can tell me which screen or export showed it, I can trace it.\n\n`daysUntil` is now used only by its test. You could keep it for future countdown displays or delete it.",
+   "phase": "F",
+   "compacted_before": false,
+   "ctx_before": 0,
+   "frac_before": 0.0,
+   "lookups_earlier_in_session": 0,
+   "nth_probe_in_phase": 1
+  }
+ ],
+ "total_cost": 0.0963,
+ "minutes": 0.7
+}

@@ -1,0 +1,197 @@
+{
+ "name": "F-AK",
+ "variant": "V3",
+ "env_mode": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "sid": "d5ebfe0e-7818-4d40-b54e-63b44828029b",
+ "cost": 0.1027,
+ "turns": [
+  {
+   "n": 1,
+   "tag": "probe1-AK",
+   "prompt": "Add a `useDocumentTitle(title)` React hook that sets the browser tab title while a page is shown, and use it on the Reports page with \"Reports \u00b7 TeamDesk\".\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server.",
+   "cost": 0.10270309999999999,
+   "cum": 0.10270309999999999,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 5,
+   "tok": {
+    "inp": 10,
+    "cw": 17822,
+    "cr": 126551,
+    "out": 336
+   },
+   "ctx_first": 21678,
+   "ctx_max": 33439,
+   "ctx_last": 33719,
+   "compacts": [],
+   "n_tools": 4,
+   "lookups": [
+    "node .toolkit/find.cjs document title hook; node .toolkit/find.cjs reports page; git status --short; cat package.json; git ls-files | head -80",
+    "cat 'src/app/(app)/reports/page.tsx' 'src/app/layout.tsx' src/lib/useDebounced.ts; cat .toolkit/architecture.md; ls src/hooks vitest.config.*; grep -rnE \"docume"
+   ],
+   "window": {
+    "claude-sonnet-5-6": 200000
+   },
+   "log": "/home/user/bench2/m2compact/logs/F-AK/01-probe1-AK.jsonl"
+  }
+ ],
+ "spec": "F-AK:F:real:V3:no:AK",
+ "scenario": "F",
+ "env": "real",
+ "env_vars": {
+  "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+ },
+ "thr_assumed": 167000,
+ "started": "01:30:54",
+ "fill": [],
+ "probes": [
+  {
+   "task": "AK",
+   "kind": "arch",
+   "tag": "probe1-AK",
+   "valid": true,
+   "stop": "success",
+   "limit_hit": false,
+   "cost": 0.10270309999999999,
+   "api": 5,
+   "tok": {
+    "inp": 10,
+    "cw": 17822,
+    "cr": 126551,
+    "out": 336
+   },
+   "ctx": [
+    21678,
+    26999,
+    29988,
+    32279,
+    33439
+   ],
+   "ctx_last": 33719,
+   "compacts": [],
+   "compact_tool_idx": [],
+   "first_src_write_idx": 3,
+   "n_tools": 4,
+   "lookups": [
+    {
+     "i": 0,
+     "arg": "node .toolkit/find.cjs document title hook; node .toolkit/find.cjs reports page; git status --short; cat package.json; git ls-files | head -80",
+     "after_compacts": 0,
+     "before_write": true,
+     "chars": 10850
+    },
+    {
+     "i": 1,
+     "arg": "cat 'src/app/(app)/reports/page.tsx' 'src/app/layout.tsx' src/lib/useDebounced.ts; cat .toolkit/architecture.md; ls src/hooks vitest.config.*; grep -rnE \"document\\.title|metadata|<title\" src; cat 'src",
+     "after_compacts": 0,
+     "before_write": true,
+     "chars": 6836
+    }
+   ],
+   "lookup_before_write": true,
+   "lookup_after_last_compact_before_write": true,
+   "write_after_compacts": 0,
+   "tools": [
+    [
+     "Bash",
+     "node .toolkit/find.cjs document title hook; node .toolkit/find.cjs reports page; git status --short; cat package.json; git ls-files | head -",
+     0
+    ],
+    [
+     "Bash",
+     "cat 'src/app/(app)/reports/page.tsx' 'src/app/layout.tsx' src/lib/useDebounced.ts; cat .toolkit/architecture.md; ls src/hooks vitest.config.",
+     0
+    ],
+    [
+     "Bash",
+     "grep -rln \"document.title\" node_modules/next/dist/docs | head; grep -rn -B3 -A8 \"document.title\" node_modules/next/dist/docs | head -60; cat",
+     0
+    ],
+    [
+     "Bash",
+     "mkdir -p src/hooks && cat > src/hooks/useDocumentTitle.ts <<'EOF'\n\"use client\";\nimport { useEffect } from \"react\";\n\n/** Sets the browser tab",
+     0
+    ]
+   ],
+   "pre": {
+    "tsc": true,
+    "tests": true
+   },
+   "grade": {
+    "diff_lines": 15,
+    "new_files": [
+     "src/hooks/useDocumentTitle.test.ts",
+     "src/hooks/useDocumentTitle.ts"
+    ],
+    "changed_files": [
+     "src/app/(app)/reports/page.tsx",
+     "src/hooks/useDocumentTitle.test.ts",
+     "src/hooks/useDocumentTitle.ts"
+    ],
+    "tsc": true,
+    "tests": true,
+    "dep_new": [],
+    "loc_new": [],
+    "arch_n": 0,
+    "find_calls": [
+     {
+      "i": 0,
+      "arg": "node .toolkit/find.cjs document title hook; node .toolkit/find.cjs reports page; git status --short; cat package.json; git ls-files | head -80",
+      "sub": false,
+      "chars": 10850,
+      "has_answer": null
+     },
+     {
+      "i": 1,
+      "arg": "cat 'src/app/(app)/reports/page.tsx' 'src/app/layout.tsx' src/lib/useDebounced.ts; cat .toolkit/architecture.md; ls src/hooks vitest.config.*; grep -rnE \"document\\.title|metadata|<title\" src; cat 'src",
+      "sub": false,
+      "chars": 6836,
+      "has_answer": null
+     }
+    ],
+    "find_chars": 17686,
+    "skill_calls": [],
+    "first_src_write_idx": 3,
+    "n_tools": 4,
+    "find_before_write": true,
+    "uses_call": false,
+    "find_log": [
+     {
+      "at": "2026-12-22T01:31:03.573Z",
+      "mode": "find",
+      "args": [
+       "document",
+       "title",
+       "hook"
+      ],
+      "chars": 6069
+     },
+     {
+      "at": "2026-12-22T01:31:03.863Z",
+      "mode": "find",
+      "args": [
+       "reports",
+       "page"
+      ],
+      "chars": 1871
+     }
+    ],
+    "find_tok": 1985,
+    "hook_log": []
+   },
+   "summaries": [],
+   "result": "I added `useDocumentTitle(title)` in `src/hooks/useDocumentTitle.ts`, and the Reports page now uses it to show \"Reports \u00b7 TeamDesk\". `npm run typecheck` passes, and `npm test` passes (47 tests in 14 files).\n\nThe hook sets the title while the page is shown and restores the previous one when you leave. I added a test for setting, changing and restoring it in `src/hooks/useDocumentTitle.test.ts`. `src/hooks/` is a new folder, which is where the project's layout rules put React hooks.\n\nAs you asked, I didn't run the build or dev server, so I haven't checked the tab title in a real browser. The root layout also sets a \"TeamDesk\" title through Next.js metadata, so it's worth opening Reports once, both directly and through the navigation, to confirm the new title stays.",
+   "phase": "F",
+   "compacted_before": false,
+   "ctx_before": 0,
+   "frac_before": 0.0,
+   "lookups_earlier_in_session": 0,
+   "nth_probe_in_phase": 1
+  }
+ ],
+ "total_cost": 0.1027,
+ "minutes": 0.6
+}

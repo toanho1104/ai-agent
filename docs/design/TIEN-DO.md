@@ -251,6 +251,27 @@ Bộ kiểm, app lớn:
 
 **M2/M2a dùng phương án "agent tự gọi khi cần"** (lệnh tra cứu sống + 2 dòng `CLAUDE.md`), không ép nạp mỗi phiên. Lý do người dùng nêu: tránh nạp ép mỗi phiên. Việc còn lại của phương án này: tăng tỉ lệ tìm trúng hàm tên khó đoán (ca `tally` 0/2), giảm nạp cố định từ 216 xuống ≤100 token.
 
+### Thử "tự gọi khi cần" trong phiên dài và sau compact tự động (22/12/2026) — 141 lượt, $14.08
+
+Chi tiết: `docs/m2-test/compact/KET-QUA-M2-COMPACT.md`; bản giao việc `docs/m2-test/BRIEF-COMPACT.md`. Người dùng yêu cầu: cố tình nạp ngữ cảnh vượt ngưỡng để Claude Code tự compact, xem agent có còn tự gọi lệnh tra không.
+
+**Kết luận: có.** Sau compact tự động, agent tự gọi lệnh tra trước khi viết code ở 11/11 lượt, kết quả đúng 11/11. 9 lượt nằm ở 5 phiên nạp đầy thật (cửa sổ 200k, compact ở khoảng 160–167k token).
+
+| Tình huống | Lượt | Gọi tra trước khi ghi `src/` | Kết quả đúng |
+|---|---|---|---|
+| Sau compact tự động, ngưỡng thật | 9 | 9/9 | dùng lại 3/3, test ẩn 4/4, kiến trúc 2/2 sạch |
+| Sau compact tự động, hạ ngưỡng | 2 | 2/2 | 2/2 |
+| Gần đầy, chưa compact (77–93% ngưỡng) | 3 | 3/3 | 3/3 |
+| Compact rơi giữa nhiệm vụ | 5 | 5/5 | dùng lại 3/3, test ẩn 1/2 |
+| Phiên mới (mốc) | 7 | 7/7 | 7/7 |
+| Agent thuần sau compact thật (1 phiên) | 3 | — | 0/3 |
+
+- Vì sao sống sót qua compact: 2 dòng `CLAUDE.md` còn nguyên văn sau compact (agent trích đúng từng chữ 12/12 lần, không mở file); 16/16 bản tóm tắt compact nhắc lệnh tra. Chưa tách được hai nguyên nhân này.
+- Lượt xấu duy nhất: sửa hàm số hoá đơn, compact rơi giữa chừng, test ẩn trượt vì `--uses` không liệt kê một file trong `scripts/` dùng chuỗi kết quả mà không gọi tên hàm. Lượt lặp lại cùng điều kiện thì qua. Đề xuất chưa làm: `--uses` khớp thêm theo chuỗi ví dụ trong JSDoc.
+- Phiên chính đã tự kiểm 1 phiên nạp đầy thật trong log: có sự kiện compact tự động (161.305 → 22.450 token), hai lượt dò sau đó đều gọi lệnh tra.
+- **Phát hiện về môi trường:** máy thử mặc định cửa sổ 1 triệu token và có sẵn `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=92`. Mọi đợt test M1/M2 trước chạy ở cấu hình đó, nên chưa từng gặp compact tự động. Đặt `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` để về 200k; `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (tối thiểu 100000) để hạ ngưỡng.
+- Chưa đo: chuỗi 5–10 lần compact trong một phiên; phiên nạp bằng nhiều lần sửa code (đợt này chủ yếu đọc); model khác.
+
 ### Chi phí 22/12
 
 | | Tiền chạy thử | Token của agent | Lượt |

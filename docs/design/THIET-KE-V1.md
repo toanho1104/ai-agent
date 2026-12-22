@@ -108,104 +108,81 @@ Vì vậy, mọi skill của tool phải tuân thủ:
 
 ### M1. Hợp đồng yêu cầu (loại 2): ưu tiên cao nhất
 
+Bản này thay cho bản "một lượt hỏi, chỉ khi đề mơ hồ". Đã đo 5 vòng; tóm tắt dễ đọc ở `TOM-TAT-DA-CHOT.md`, số liệu ở `TIEN-DO.md` mục 3, 5b, 5c.
+
 - **Mục đích:** đúng yêu cầu và cải tiến yêu cầu.
-- **Cách làm (chốt lại sau benchmark bench2, 2026-12; thay cho bản 3 điều kiện + `REQUIREMENTS.md` có mã `R1…`):**
-  - **Khi nào chạy:** chỉ khi yêu cầu là tính năng và còn mơ hồ. Yêu cầu rõ hoặc sửa nhỏ thì M1 không làm gì.
-  - **Làm hiện các quyết định ngầm.** Trước khi code, agent liệt kê các quyết định thỏa **cả hai** điều kiện:
-    1. *Người dùng thấy khác biệt:* chọn cách A hay cách B cho kết quả khác nhau mà người dùng nhìn thấy.
-    2. *Không tự tìm ra được:* yêu cầu, code, tài liệu và quy ước đều chưa có câu trả lời.
+- **Ba yêu cầu của người dùng:** R1 mập mờ → làm rõ → xác nhận → spec → code; R2 rõ → làm rõ phần chưa rõ → xác nhận → spec → code; R3 không phải tính năng hay sửa lỗi → trò chuyện bình thường.
+- **Luật gốc:** người dùng quyết sản phẩm làm gì; agent chỉ quyết cách thực hiện một luật đã nêu. Ba vòng đầu cho agent quyền "có gợi ý thì tự theo, không hỏi"; mọi câu khuyên thêm vào sau đều thua quyền đó. **Bài học:** muốn đổi hành vi thì đổi quyền mặc định và vị trí của bước trong quy trình, rồi mới tới hook; thêm câu khuyên vào một quy trình có lối tắt hợp lệ thì không ăn.
+- **Kích hoạt:**
+  - `UserPromptSubmit` chèn một dòng nhắc ngắn có điều kiện: "chỉ khi tin này yêu cầu thêm, đổi hành vi sản phẩm hoặc sửa lỗi thì chạy skill trước khi sửa `src/`". 34 lượt trò chuyện, sửa chữ, refactor đã đo: 0 lần gọi skill thừa.
+  - Skill không tự nạp theo từ khoá. Model đọc dòng mô tả rồi tự quyết.
+- **Bước 1, soát tính năng** (trước khi sửa `src/`): đọc yêu cầu, code, tài liệu liên quan, và spec của vùng nếu có. Đếm số luật đề nêu (n). Nêu 5 khả năng đi kèm. Đi từng thứ mới qua 8 ô: who, reach, shape, shown, input, edges, life, told. Mỗi điểm một dấu:
+  - `stated`: đề đã nói. Một ô đề chỉ nói một phần thì không phải `stated`.
+  - `ASK`: người dùng thấy được, không có gì chỉ ra câu trả lời. "Không nhắc tới" không có nghĩa "không muốn".
+  - `ASSUME`: người dùng thấy được, dự án có gợi ý: lấy làm mặc định.
+  - `mine`: việc nội bộ (tên, file, nơi lưu, thư viện). Khi n ≥ 3 thì thêm: mọi điểm input và edges, và các chi tiết nhỏ của ô đề đã đề cập. Who, reach và khả năng đi kèm không bao giờ là của agent.
+- **Bước 2, ghi `.toolkit/questions.md` ở một bước riêng**, theo khuôn cố định (STATED, COMPANIONS, WALK, FOR THE USER). Đây là dấu vết để hook kiểm được.
+  - Có `ASK` (hoặc n ≤ 2 và có `ASSUME`) → danh sách gửi người dùng: câu hỏi đánh số kèm mặc định, đắt nhất trước; các dòng "Assuming, unless you object"; dòng cuối "Not adding, unless you ask" nêu khả năng đi kèm định bỏ. Cỡ: n ≤ 2 tối đa 10 câu cộng giả định; n ≥ 3 tối đa 6 điểm. Rồi **dừng lượt**; tin nhắn chỉ là danh sách, không nhắc skill, hook, `.toolkit`.
+  - Không có `ASK`, là tính năng → `NONE: feature`: không dừng, viết spec trước khi sửa `src/`.
+  - Sửa lỗi một cách đúng, refactor, không đổi code → `NONE: other - <lý do>`.
+- **Bước 3, viết spec** (sau câu trả lời, hoặc ngay sau `NONE: feature`). "ok" là nhận mặc định. Câu trả lời mở ra thứ mới chưa trình thì hỏi thêm đúng một vòng.
+- **Bước 4, làm và đối chiếu** với từng dòng đã chốt, đặt `status: done`. Tin cuối mở đầu bằng các dòng "Assumed, not confirmed".
+- **Spec là skill** `.claude/skills/spec-<vùng>/SKILL.md`:
+  - mọi yêu cầu tính năng đều có spec, kể cả đề rõ; mỗi vùng một skill, tên một danh từ thường; có rồi thì cập nhật;
+  - mục: `status`; "Settled with the user" (mỗi luật một dòng kiểm được, không gộp); "Assumed, not confirmed" (n ≤ 2 thì phải rỗng khi code); "Internal notes";
+  - hai vai trò: subagent dùng chung; phiên sau nạp để nắm logic đã chốt trước khi đọc code (đã thấy chạy đúng: phiên sau tự nạp `spec-export` trước khi sửa);
+  - vài trăm token mỗi spec; chỉ dòng mô tả nằm sẵn trong ngữ cảnh;
+  - không `REQUIREMENTS.md`, không mã `R1…`, không kiểm truy vết (bản đó đắt thêm khoảng 27%, điểm ý định không đổi).
+- **Hook** (Node, 25–44 ms mỗi lần):
+  - `UserPromptSubmit`: đặt trạng thái yêu cầu mới, hoặc ghi nhận "đây là câu trả lời".
+  - `PreToolUse` (Bash, Write, Edit, MultiEdit, NotebookEdit, Skill): máy trạng thái. Chưa có `questions.md` mới → chặn; đang chờ trả lời → chặn; `NONE: feature` thiếu soát hoặc còn `ASK` → từ chối; phải có spec mới hơn yêu cầu; spec còn giả định người dùng chưa thấy → chặn (nhớ các dòng đã thấy, nên xoá hay chuyển sang Settled không qua được). Kiểm danh sách ngay khi tệp vừa được ghi.
+  - `PostToolUse` (Bash): so `git status` của `src/` trước và sau; cổng còn đóng mà `src/` đổi thì báo. Lưới an toàn cho chỗ bộ đọc lệnh sót.
+  - `Stop`: đánh dấu đã hỏi; nhắc spec còn dở hoặc đã nạp mà chưa cập nhật.
+  - `SessionStart`: một dòng nhắc cho mỗi spec `in progress`.
+  - **Bộ đọc lệnh Bash là bắt buộc:** trong 92 log, chỉ 5/116 lượt ghi `src/` đi qua Write/Edit; còn lại là script nội dòng 47%, heredoc 39%, `sed -i` 10%. Phải bắt: chuyển hướng, `tee`, `sed`/`perl -i`, `prettier --write`, `eslint --fix`, `mv`/`cp`/`rm`, `git apply`, script ghi file, `cd src` rồi đường dẫn tương đối, script ghi ra tệp rồi chạy.
+- **Cơ chế skill đã kiểm** (Claude Code 2.1.353): subagent thấy và nạp được skill dự án; nạp rồi compact cùng tiến trình thì skill được gắn lại; thoát, resume rồi compact thì **không**, nên dòng nhắc `SessionStart` là bắt buộc; skill đổi trên đĩa giữa phiên không được đọc lại.
+- **Kết quả và giới hạn:** xem bảng trong `TOM-TAT-DA-CHOT.md`. Điểm cần nhớ khi đo tiếp: nhiễu giữa các lượt khoảng 0,8 điểm trên 5, mỗi ô cần ít nhất 4 lượt; bộ kiểm phải có tính năng đủ khó; chưa đo người thật, đề tiếng Việt với cơ chế mới, model khác.
+- **Bản mẫu:** `docs/m1-test/v5/plugin/`; ghi chú triển khai `docs/m1-test/v5/GHI-CHU-TRIEN-KHAI-M1-V5.md`, `docs/m1-test/r2/GHI-CHU-TRIEN-KHAI-R2.md`, `docs/m1-test/GHI-CHU-TRIEN-KHAI-M1.md`.
 
-    Danh sách rỗng thì code luôn. Không rỗng thì phải hỏi. Điều kiện cũ "đoán sai thì sửa đắt" đã bỏ: với nó, agent hỏi 0 câu trong 12 giai đoạn, kể cả giai đoạn cố ý mơ hồ, và đoán sai ý người dùng.
-  - **Hỏi một lượt**, tối đa khoảng 10 câu, mỗi câu kèm đề xuất mặc định để người dùng chỉ cần "ok" hoặc sửa.
-  - **Chặn:** hook chặn sửa code cho tới khi agent đã khai danh sách quyết định, và nếu có câu hỏi thì tới khi có câu trả lời. Hook kiểm **trước khi lệnh chạy**: ở bản thử đầu, 8/10 lần bị chặn là do agent gộp viết file yêu cầu và code vào cùng một lệnh Bash, nên việc khai quyết định phải nằm ở một bước riêng, trước lệnh sửa code. Hook đọc được lệnh Bash ghi file (`>`, `tee`, `sed -i`, `cp`/`mv`, script Python/Node) và bỏ qua nội dung heredoc ghi ra ngoài `src/`.
-  - **Đầu ra: spec viết dưới dạng skill** (ý của người dùng).
-    - **Mọi yêu cầu tính năng đều có spec.** Đề mơ hồ: hỏi xong rồi ghi. Đề đã rõ: không hỏi, ghi lại các luật người dùng đã nêu rồi làm. Sửa lỗi nhỏ, refactor, câu hỏi thuần thì không tạo spec mới; nếu làm đổi một luật đã ghi thì cập nhật spec đó. (Bản thử đầu cấm tạo spec khi đề rõ; đã bỏ luật cấm này.)
-    - **Hai vai trò của spec:** (1) subagent dùng chung; (2) khi sửa lỗi hoặc làm tính năng liên quan, skill được nạp để agent nắm logic đã chốt trước khi đọc code. Đã thấy chạy đúng trong một lượt thử: phiên sau được giao "thêm cột vào file xuất", agent tự nạp `spec-export` trước khi sửa và cập nhật lại spec.
-    - Chuẩn `SKILL.md`, đặt ở `.claude/skills/spec-<vùng tính năng>/` (ví dụ `spec-auth`). Mỗi vùng tính năng một skill, không phải mỗi lần giao việc một skill, để số skill không phình nhanh.
-    - Thường vài trăm token, tối đa 5k. Gồm: trạng thái (`đang làm` / `xong`); mục tiêu; đã hỏi và chốt; giả định (bảo mật và mất dữ liệu đứng đầu); ngoài phạm vi.
-    - Không có mã `R1…` và không có hook Stop kiểm truy vết: bản `REQUIREMENTS.md` đầy đủ làm B4 đắt hơn A khoảng 27% mà điểm ý định không đổi.
-    - Lợi thế: chỉ dòng mô tả (30–50 token) nằm sẵn trong ngữ cảnh, nội dung chỉ nạp khi việc đang làm đụng tới tính năng đó; subagent cũng nạp được; sửa tính năng xong thì cập nhật chính skill đó, nên spec thành tài liệu sống.
-    - Rủi ro đã biết: nhiều skill thì danh sách mô tả dài ra. Chấp nhận vì mỗi spec nhỏ; theo dõi khi số spec lớn.
-  - **Giữ spec trong ngữ cảnh:**
-    - Hook `SessionStart` (mở phiên, resume, `/clear`, sau compact): với spec `đang làm`, chèn một dòng nhắc nạp skill đó nếu liên quan. Không chèn nội dung.
-    - Hook `Stop`: phiên có sửa code liên quan mà spec chưa cập nhật thì nhắc.
-    - Kết quả thử thật (Claude Code 2.1.353, mỗi trường hợp 1 lần chạy):
-      - subagent general-purpose thấy skill dự án trong danh sách và nạp được bằng Skill tool;
-      - nạp skill rồi compact trong cùng tiến trình: skill được gắn lại (khối `invoked_skills`);
-      - nạp skill, thoát, resume, rồi compact: skill **không** được gắn lại. Vì vậy hook nhắc là bắt buộc.
-    - Lợi ích với việc dài (bị compact, kéo qua nhiều phiên) chưa đo bằng benchmark.
-  - **Giữa chừng:** gặp quyết định mới mà người dùng thấy được thì agent tự chọn, ghi vào mục "Giả định" của spec và liệt kê ở cuối phiên. Chỉ dừng lại hỏi khi mâu thuẫn với điều đã chốt, hoặc đụng bảo mật / mất dữ liệu.
-  - Mỗi lần giao việc M1 chỉ chạy một lượt, kể cả khi gồm nhiều tính năng. Spec không chia phase.
-  - **Đóng gói thành skill `clarify-requirements`**, kèm hook làm "cò súng" (xem mục 3.3).
-- **Đo bằng** bài test đi từ ý tưởng thô:
-  - mỗi tính năng có đáp án khoảng 10 quyết định, chốt trước khi chạy; giao việc cố ý chung chung; đạt khi agent chủ động hỏi trúng ít nhất 7/10;
-  - tối đa 3 câu hỏi ngoài đáp án;
-  - bài đối chứng: yêu cầu rõ thì 0 câu hỏi;
-  - so với agent thuần, 2–3 tính năng, mỗi cấu hình 2 lần.
+### M2. Kiến trúc và hàm dùng chung: agent tự gọi khi cần (loại 2; gộp M2 và M2a cũ)
 
-### M2. Bối cảnh dự án ngắn (loại 2)
+Bản này thay cho "CLAUDE.md + ARCHITECTURE.md nạp mỗi phiên" và "danh mục 3 tầng". Người dùng chốt ngày 2026-12-22: agent tự gọi khi cần, không ép nạp mỗi phiên. Số liệu ở `TIEN-DO.md` mục 5b, 5c.
 
-- `CLAUDE.md` dài 50–150 dòng, chỉ chứa sự thật không có trong code:
-  - lệnh chạy;
-  - quy ước;
-  - quyết định kèm lý do;
-  - bẫy đã biết.
-- `ARCHITECTURE.md` mô tả thư mục nào chứa gì và luồng phụ thuộc được phép.
-- **Danh mục export** sinh tự động: mỗi hàm hoặc component dùng chung kèm một dòng mô tả. Dùng để tái sử dụng thay vì viết lại.
-- **Đo bằng:**
-  - tỷ lệ code trùng lặp (jscpd);
-  - số hàm viết lại trong khi đã có sẵn.
-
-### M2a. Danh mục hàm dùng chung (đã chốt, thuộc MVP)
-
-**Điểm yếu cần bù:** trong một phiên ngắn, agent nhớ các helper mình vừa viết. Khi sang phiên mới, sau `/clear` hoặc compact, hay ở subagent, agent không còn biết những hàm đã có, nên viết lại hàm tương tự.
-
-Bằng chứng từ benchmark:
-- jscpd: nhánh C (nhiều subagent) có 19 đoạn trùng, nhánh A (một phiên) chỉ có 3.
-- Nhánh B: jscpd báo 0 đoạn trùng, nhưng người chấm mù tìm ra hàm tạo mã task bị viết lại 4 lần (`code` / `taskCode`). Các hàm này ngắn, khác tên, khác thứ tự tham số nên công cụ không bắt được.
-- Kết luận: "trùng = 0" không có nghĩa là code tốt.
-
-**Lưu 3 tầng** (đo trên TeamDesk: 25 file, 217 export, chỉ 12% có JSDoc):
-
-| Tầng | File | Nội dung | Nạp vào ngữ cảnh | Token |
-|---|---|---|---|---|
-| 0 | `.toolkit/index.json` | Đầy đủ, cho máy đọc: hash từng file, export (tên, loại, chữ ký, kiểu, JSDoc, dòng), số nơi import, dấu vân tay thân hàm đã chuẩn hóa | **Không bao giờ** | (JSON đầy đủ ~10,5k) |
-| 1 | `.toolkit/catalog.md` | Bản đồ: mỗi file một dòng, chỉ tên export (không kèm kiểu dữ liệu) | Qua `@.toolkit/catalog.md` trong `CLAUDE.md`: lúc mở phiên, `/clear`, compact, và khi subagent khởi động | ~750 |
-| 2 | Sinh tại chỗ | Lát cắt chi tiết của các file liên quan: chữ ký, kiểu, mô tả JSDoc | Hook `PreToolUse`, **một lần mỗi task**, ở lần ghi đầu tiên vào `src/` | ~300–500 |
-
-- So sánh: nạp cả danh mục đầy đủ tốn khoảng 3,6k token mỗi phiên; cách 3 tầng tốn khoảng 1,2k.
-- JSON tốn gấp khoảng 9 lần markdown gọn, nên không bao giờ nạp JSON.
-
-**Thời điểm nạp:**
-- Mọi việc nạp tính theo **giai đoạn**, không theo số tin nhắn hay số lần sửa file.
-- Hook chạy ở mỗi lần sửa file (trên máy, 0 token), nhưng chỉ nạp vào ngữ cảnh khi chưa nạp.
-- `UserPromptSubmit` đặt lại trạng thái "chưa nạp" ở mỗi tin nhắn mới. Hook dựa vào **hành động** của agent (ghi vào `src/`), không dựa vào câu chữ của người dùng.
-- Trạng thái "đã nạp" tính riêng cho phiên chính và cho từng subagent.
-- Đang phiên mà file trên đĩa thay đổi: không nạp lại vào ngữ cảnh, để không phá prompt cache. Bản mới sẽ được nạp ở lần mở phiên, `/clear` hoặc compact tiếp theo.
-- Hàm mới do subagent viết: hook `SubagentStop` chèn một dòng ngắn (~50 token) vào phiên chính.
-- *(Tùy chọn)* Với task dài, nạp thêm tầng 2 khi lần đầu chạm vào một thư mục tính năng mới.
-
-**Cập nhật** (chạy trên máy, 0 token):
-- `SessionStart` khớp lại danh mục khi code bị đổi từ bên ngoài, ví dụ sau `git pull`.
-- `PostToolUse` phân tích lại file vừa sửa trong `lib/`, `utils/`, `hooks/`, `components/ui/`. Với lệnh Bash thì dựa vào `git status` để biết file nào đổi.
-- Chỉ phân tích lại file có hash thay đổi.
-
-**Kiểm tra:**
-- Khi tạo export mới trong thư mục dùng chung: nhắc các hàm có tên gần giống (~40 token).
-- `Stop`: so các export mới với danh mục, theo tên gần giống và theo dấu vân tay thân hàm. Nghi trùng thì báo.
-- Phần trùng về ý nghĩa (hai hàm khác tên, khác thân nhưng cùng việc): MVP chưa có bên nào kiểm, vì đã bỏ tester (M5).
-
-**Quy tắc lưu:**
-- Thứ tự cố định để kết quả sinh ra luôn giống nhau.
-- Kiểu dữ liệu dài thì cắt còn khoảng 30 ký tự.
-- Tầng 1 có trần khoảng 1,5k token. Vượt trần thì các file ít được import chỉ ghi số lượng export.
-- JSDoc chỉ hiện ở tầng 2. Luật lint bắt buộc JSDoc cho hàm export trong thư mục dùng chung.
-- Cả `.toolkit/` được đưa vào `.gitignore` và tự sinh lại trên mỗi máy.
-- Chỗ cần kiểm khi build: file nhúng bằng `@` có được đọc lại sau compact không. Nếu không, dùng hook `SessionStart` in danh mục ra.
+- **Yêu cầu của người dùng:** kiến trúc tối ưu; biết hàm dùng chung để dùng lại; sửa code dùng chung không làm hỏng chỗ khác; không nạp vô tội vạ.
+- **Thành phần:**
+  1. **`.toolkit/find.cjs`**, lệnh tra cứu sống. Mỗi lần gọi đọc lại code bằng cây cú pháp TypeScript và `paths` trong `tsconfig.json`. Không file danh mục, không hook cập nhật, không có gì để bị cũ.
+     - `<từ>`: tối đa 6 hàm export khớp nhất (chữ ký, mô tả, file:dòng, số file đang dùng). Chỉ khi không hàm nào khớp **mọi** từ đã hỏi mới in thêm chỉ mục tên (mỗi file một dòng, trần 4.200 ký tự; vượt trần thì file ít liên quan gộp thành "thư mục: số hàm"). Hàm một dòng không có JSDoc thì in luôn biểu thức trả về. Cuối cùng in phần ngắn của luật kiến trúc.
+     - `--uses <tên>`: mọi nơi dùng trong cả dự án, kèm dòng code và nhãn `[no test]`; đi theo tên đổi khi import, file `index` re-export, `export *`, `import * as`; in thêm "giá trị đi tiếp qua hàm nào" và "hàm cùng chủ đề".
+     - `--all`: chỉ mục tên. `--where`: bảng kiến trúc đầy đủ.
+     - Bỏ qua `node_modules`, `.next`, `dist`, `build`, `out`, `coverage`, `public`, thư mục bắt đầu bằng dấu chấm ở gốc, `*.config.*` ở gốc.
+  2. **Hai dòng trong `CLAUDE.md`**, `init` nối vào cuối file có sẵn:
+     - "New logic or a new file (helper, formatter, calculation, hook, component; even a tiny one): first run `node .toolkit/find.cjs <words>`, reuse what it lists and put new code where it says. Skip for questions and text-only or style-only edits."
+     - "Changing what an exported function returns, accepts or means: first run `node .toolkit/find.cjs --uses <name>`, then make every place it lists right, tested or not."
+  3. **`.toolkit/architecture.md`**: phần ngắn 4–5 dòng (in kèm mỗi lần tra) và bảng đầy đủ (thư mục nào chứa gì, được import từ đâu, các luật, cả ngoại lệ cũ). `init` soạn nháp, người dùng duyệt.
+  4. Không skill, không hook.
+- **Vì sao cách này:**
+  - Agent luôn gọi lệnh tra trước khi viết code mới, nên luật kiến trúc in kèm kết quả tra luôn tới đúng lúc, không phụ thuộc việc một skill có được nạp hay không.
+  - Câu chữ ăn: "even a tiny one"; nêu đúng lệnh phải chạy; "Skip for questions and text-only or style-only edits" (sau câu này 0/6 lượt đối chứng gọi thừa, trước đó 4/4).
+  - Hai dòng `CLAUDE.md` còn nguyên văn sau compact; bản tóm tắt compact cũng nhắc lệnh tra.
+- **Ràng buộc bắt buộc, rút từ lỗi thật:**
+  1. `--uses` phải quét cả dự án. Bản chỉ quét `src/` làm agent tin danh sách thiếu, thôi không tự `grep`, và làm hỏng 2/5 đến 3/5 nhiệm vụ. Lệnh tra thiếu sót tệ hơn không có lệnh tra.
+  2. Có `CLAUDE.md` thì Claude Code không đọc `AGENTS.md`. `init` phải thêm `@AGENTS.md` ở dòng đầu khi dự án có file đó.
+  3. Đầu ra hook `SessionStart` quá khoảng 10.000 ký tự bị cắt còn 2.000. Liên quan nếu sau này vẫn muốn ép nạp.
+  4. Agent hay nối nhiều lệnh trong một lần gọi Bash: đo token lệnh tra bằng sổ riêng của lệnh (`.toolkit/state/calls.jsonl`).
+- **Các cách đã thử và không chọn:**
+  - Danh mục 3 tầng nạp sẵn (bản cũ): 750–1.200 token mỗi phiên, phải có hook cập nhật.
+  - Ép nạp bản chụp một lần đầu phiên: đạt, nhưng 1.070–2.560 token mỗi phiên kể cả phiên không viết code. Giữ làm phương án dự phòng nếu model khác không tự gọi.
+  - Hook giữ cửa trước lần ghi đầu: không thêm gì.
+  - Luật kiến trúc hoặc danh mục viết thành skill: không đọc lại khi đổi giữa phiên; tỉ lệ nạp không ổn định.
+- **Prompt cache:** nối thêm vào cuối không phá cache; sửa nội dung đã nạp trong `CLAUDE.md` thì ghi lại khoảng 2.200 token mỗi lần. Cách tự gọi chỉ nối kết quả tra vào cuối.
+- **Môi trường thử:** máy thử mặc định cửa sổ 1 triệu token. Muốn gặp compact thật phải đặt `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` (về 200 nghìn; compact ở khoảng 160–167 nghìn). `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (tối thiểu 100000) hạ ngưỡng để thử rẻ.
+- **Việc còn lại khi dựng bản thật:** tìm theo mô tả JSDoc và từ đồng nghĩa; `--uses` khớp theo chuỗi ví dụ trong JSDoc; giảm hai dòng `CLAUDE.md` xuống dưới 100 token; ca hai hàm cùng việc khác tên; thử dự án vượt trần chỉ mục.
+- **Đo bằng:** tỉ lệ tự gọi trước lần ghi `src/` đầu; dùng lại đúng hàm (đáp án chốt trước); test ẩn cho nơi dùng; vi phạm kiến trúc mới (dependency-cruiser + luật vị trí file); token nạp cố định và token lệnh tra trả về.
+- **Bản mẫu:** `docs/m2-test/v2/plugin-v3/`; ghi chú triển khai `docs/m2-test/v2/GHI-CHU-TRIEN-KHAI-M2-V2.md`; bài thử compact `docs/m2-test/compact/`.
 
 ### M3. Kiểm tra kiến trúc tự động (loại 2)
 
-- dependency-cruiser hoặc eslint-boundaries để kiểm tra luồng phụ thuộc theo `ARCHITECTURE.md`;
+- dependency-cruiser hoặc eslint-boundaries để kiểm tra luồng phụ thuộc theo `.toolkit/architecture.md` (xem M2);
 - knip để tìm code chết;
 - jscpd để tìm code trùng;
 - giới hạn kích thước file.
@@ -256,7 +233,7 @@ Bằng chứng từ benchmark:
 **Ưu tiên của MVP: chất lượng code đầu ra.** Code phải sạch, đúng kiến trúc, tái sử dụng được, không phải kiểu "đụng đâu code đó".
 
 1. **M1** Hợp đồng yêu cầu, cùng **M6** Hàng rào an toàn (rẻ, làm kèm).
-2. **M3** Kiểm tra kiến trúc, cùng **M2** Bối cảnh ngắn (gồm danh mục export để tái sử dụng).
+2. **M2** Kiến trúc và hàm dùng chung (lệnh tra cứu, agent tự gọi), cùng **M3** Kiểm tra kiến trúc cuối task. M3 chưa duyệt lại sau khi M2 đổi hướng.
 3. **M4** Kiểm tra UI.
 4. **M8** Bàn giao tiến độ.
 5. *(Tùy chọn, sau MVP)* Cây quan hệ: xem mục 9, quyết định 6.
@@ -295,7 +272,7 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
      - Lõi đóng gói thành một file, không kèm `node_modules`.
      - Công cụ kiểm tra (dependency-cruiser, knip, jscpd…) cài làm devDependency của dự án.
    - **Bộ chuyển đơn giản:** các lệnh test, lint, typecheck khai báo trong `.toolkit/config.json`. Nhờ vậy BE, FE và mobile chỉ khác nhau ở cấu hình.
-   - **`/toolkit:init`** sinh vào repo các file: `CLAUDE.md`, `ARCHITECTURE.md` và thư mục `.toolkit/`.
+   - **`/toolkit:init`** chép `find.cjs` vào `.toolkit/`, nối hai dòng vào `CLAUDE.md` (thêm `@AGENTS.md` nếu dự án có file đó), và soạn nháp `.toolkit/architecture.md` để người dùng duyệt.
    - **Phát hành:**
      - v1: repo GitHub làm marketplace, nguồn plugin là GitHub.
      - Sau này: chuyển nguồn plugin sang npm (marketplace của Claude Code hỗ trợ nguồn npm), để có phiên bản semver và dùng được lõi qua `npx` trong CI.
@@ -306,7 +283,7 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
    - xóa dữ liệu hoặc file;
    - **thêm skill**.
 
-   Chi tiết bên trong (đặt tên, chia hàm) thì agent tự quyết; các kiểm tra máy canh chừng phần này. Câu hỏi được gom lại, hỏi một lượt theo M1 trước khi code. Skill mới phải viết theo chuẩn `SKILL.md` của Claude Code: thư mục `.claude/skills/<ten>/`, frontmatter có `name` và `description`. Agent soạn nháp, người dùng xác nhận rồi mới ghi.
+   Chi tiết bên trong (đặt tên, chia hàm) thì agent tự quyết; các kiểm tra máy canh chừng phần này. Câu hỏi được gom lại, trình cho người dùng theo M1 trước khi code (thêm tối đa một vòng nếu câu trả lời mở ra thứ mới). Skill mới phải viết theo chuẩn `SKILL.md` của Claude Code: thư mục `.claude/skills/<ten>/`, frontmatter có `name` và `description`. Agent soạn nháp, người dùng xác nhận rồi mới ghi.
 4. **Tester (M5) và skill học từ lỗi (M7): đã bỏ khỏi MVP.** Lý do xem mục 5, phần M5 và M7.
 5. *(Bỏ trống, trước là quyết định về nơi lưu skill học từ lỗi, nay không còn áp dụng.)*
 6. **Cây quan hệ (sơ đồ quan hệ file và hàm): tùy chọn, làm sau MVP.**
@@ -332,7 +309,7 @@ Mỗi bước: **làm bản tối thiểu → chạy benchmark → giữ hoặc 
      | Hàm | Dòng nào gọi `formatDate` (10 chỗ) | 5,6 s lần đầu, 32 ms các lần sau nếu có tiến trình chạy nền | 376 MB | Nạp 759 file, gồm cả khai báo kiểu của thư viện |
 
      Token đưa vào ngữ cảnh ở hai mức gần như bằng nhau (khoảng 100). "Nặng" ở đây là tốn máy, không phải tốn token.
-   - **Bước bổ sung đầu tiên, sau MVP:** lưu thêm bản đồ import ngược (mức file) vào tầng 0 của danh mục (M2a). Dùng để cảnh báo "file dùng chung được N file import" khi sắp sửa file đó, và để liệt kê các file bị ảnh hưởng ở cuối task.
+   - **Bước đầu đã có trong MVP:** lệnh `find.cjs --uses <tên>` của M2 liệt kê mọi nơi đang dùng một hàm trong cả dự án, tính lúc gọi (không lưu bản đồ). Phần còn lại để sau MVP: cảnh báo chủ động khi sắp sửa file dùng chung, và liệt kê file bị ảnh hưởng ở cuối task.
    - **Mức hàm làm sau nữa**, có thể chỉ chạy một lần ở hook `Stop` để khỏi phải duy trì tiến trình chạy nền.
 
 ## Phụ lục A. Ghi chú tạm: chi phí token và cách giảm số lượt
@@ -341,7 +318,7 @@ Phần này sẽ được cập nhật sau khi mổ xẻ ponytail.
 
 - **Mỗi lượt gửi lại toàn bộ ngữ cảnh.** Model không có trí nhớ. Mỗi lần agent gọi tool hoặc trả lời, cả hội thoại cùng mọi file đã đọc được gửi lại. Một tin nhắn của người dùng có thể sinh ra hàng chục lượt: nhánh A chỉ nhận 1 tin nhưng chạy 48 lượt.
 - **Prompt cache** giúp phần đã gửi ở lượt trước chỉ tốn khoảng 10% giá. Cache có hạn sống, thường 5 phút. Hết hạn thì lượt kế tiếp trả khoảng 1,25 lần giá cho toàn bộ ngữ cảnh, nhưng chỉ một lượt đó.
-- **Cache khớp từ đầu ngữ cảnh.** Phần đầu (`CLAUDE.md`, danh mục) phải giữ ổn định suốt phiên. Có thay đổi thì chỉ chèn phần thay đổi vào cuối.
+- **Cache khớp từ đầu ngữ cảnh.** Phần đầu (`CLAUDE.md`) phải giữ ổn định suốt phiên. Có thay đổi thì chỉ chèn phần thay đổi vào cuối.
 - **Ba đòn bẩy tiết kiệm thật:** số lượt, kích thước ngữ cảnh, độ ổn định phần đầu ngữ cảnh.
   - Nén code thành một dòng chỉ giảm khoảng 7–12% token của phần code (đo trên nhánh B, Prettier làm số dòng tăng 2,4 lần nhưng token chỉ tăng ~10%).
   - Ước tính nén chỉ tiết kiệm khoảng 3–5% tổng chi phí, đổi lại code khó đọc. **Không áp dụng.**

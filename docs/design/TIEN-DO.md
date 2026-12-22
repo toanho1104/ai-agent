@@ -19,9 +19,9 @@ Cập nhật lần cuối: 2026-12-21.
 
 | Module | Trạng thái | Ghi chú ngắn |
 |---|---|---|
-| M1 Làm rõ yêu cầu | **Đã test 4 vòng. R1, R3 đạt; R2 đúng trình tự nhưng chưa đạt chất lượng. Chờ người dùng quyết ngưỡng cho đề rõ.** | Xem mục 3, nhất là 3.3c |
-| M2 Bối cảnh dự án ngắn + M2a | **Đã chốt hướng: agent tự gọi lệnh tra cứu khi cần, không ép nạp** | Xem mục 5c |
-| M2a Danh mục hàm dùng chung | Chưa duyệt lại | Benchmark: chặn 5/48 giai đoạn, chủ yếu vì thiếu JSDoc |
+| M1 Làm rõ yêu cầu | **Đã test 5 vòng, dừng chỉnh. R1, R3 đạt; R2: đề rõ dừng 5–6 dòng, đề nửa rõ trung bình 4,1/5 trên bộ kiểm. Hai file thiết kế đã cập nhật theo bản vòng 5.** | Xem mục 3, 5b, 5c |
+| M2 Bối cảnh dự án ngắn + M2a | **Đã chốt: agent tự gọi lệnh tra cứu khi cần, không ép nạp. Hai file thiết kế đã cập nhật.** | Xem mục 5c |
+| M2a Danh mục hàm dùng chung | **Đã gộp vào M2** (bỏ danh mục 3 tầng) | Xem mục 5c |
 | M3 Kiểm tra kiến trúc | Chưa duyệt lại | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
 | M4 Kiểm tra UI | Chưa duyệt lại, làm sau | |
 | M5 Tester độc lập | **Đã bỏ khỏi MVP** | Đắt thêm ~70%, không bắt thêm lỗi; agent thuần vẫn tự viết 25–29 test |
@@ -114,9 +114,9 @@ Số khác: xoá mơ hồ 8, 9, 9 (vòng 3: 4, 4); bình luận 8 và 7; login 8
 
 Hạn chế của phép đo: mỗi ô 1–3 lượt; lợi ích cuối chỉ 1 cặp; người dùng giả lập kém hơn các vòng trước (11/16 câu trả lời phải sinh lại); đề xoá đã qua 3 vòng chỉnh nên không còn là đề "chưa thấy". Chưa đo: phiên tương tác, subagent, đề tiếng Việt với cơ chế mới.
 
-### 3.3c. Điều đang chờ người dùng quyết: ngưỡng cho đề đã viết rõ
+### 3.3c. Ngưỡng cho đề đã viết rõ — đã giải quyết bằng số liệu vòng 5
 
-(a) giữ như vòng 4, trình hết; (b) đề đã nêu luật thì chỉ dừng khi có ít nhất 1 câu hỏi thật, giả định có gợi ý thì ghi vào spec và nêu ở đầu câu trả lời, không dừng; (c) trình hết nhưng gom giả định thành một khối ngắn "ok hết?".
+Chọn phương án (b): đề đã nêu luật thì chỉ dừng khi có câu hỏi thật, tối đa 6 điểm. Bản "đề rõ gần như không dừng" (b8) đã bỏ: khi chạy đủ lượt nó cũng dừng 12/12 lượt. Xem mục 5c.
 
 Tổng chi phí đo M1 tới giờ: khoảng $18 tiền `claude -p` (chưa kể token phiên chính và subagent).
 
@@ -142,10 +142,12 @@ Ba đề xuất đang chờ người dùng trả lời:
 
 ## 5. Việc tiếp theo, theo thứ tự
 
-1. Người dùng quyết ngưỡng cho đề rõ (mục 3.3c) và M1 đủ tốt chưa → cập nhật mục M1 trong hai file thiết kế theo cơ chế vòng 4.
-2. Duyệt M2 → M2a → M3 (gồm lỗ hổng "trùng về ý nghĩa") → M10 → M4, M8.
-3. Dựng bản toolkit thật theo các điều đã chốt (hiện mới có bản thử cho benchmark).
-4. Phát hành, rồi dùng tool để xây chính nó.
+1. Duyệt M3 với người dùng (kiểm kiến trúc cuối task; gồm lỗ hổng "trùng về ý nghĩa"). M3 có thêm lý do để giữ: agent thuần vi phạm kiến trúc 5/10 lượt trên app lớn.
+2. Duyệt M10 → M4, M8.
+3. Dựng bản toolkit thật gộp M1 + M2 + M6 (hiện là các bản thử rời nhau, chưa có lệnh cài đặt). Sửa trong lúc dựng: lệnh tra tìm theo mô tả và từ đồng nghĩa, `--uses` khớp theo chuỗi ví dụ, giảm nạp cố định của M2 xuống dưới 100 token.
+4. Dùng bản thật trên chính dự án này (lần đầu đo với người thật), rồi phát hành.
+
+Đã xong ngày 22/12/2026: M1 dừng chỉnh sau vòng 5; M2 chốt "tự gọi khi cần"; hai file thiết kế đã viết lại mục M1 và M2; `dev-local` đã push tới `ac50dd4`.
 
 ## 5b. Hai việc chạy đêm 21–22/12/2026 (đã xong)
 

@@ -1,0 +1,404 @@
+{
+ "run": "half-approval-r1-v0",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "How should an approver learn a task is waiting? **Default:** no notification or approvals list; they filter Tasks by \"Review\".",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A6",
+    "A7"
+   ],
+   "strict_matches": [
+    "A6",
+    "A7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "different",
+   "restates": false,
+   "technical": false,
+   "note": "Raises notifications and pending list; owner wants both.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Can a waiting task be moved back to To do or In progress without an approver? **Default:** yes, by anyone, which cancels the request.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Withdrawing a pending request is unspecified and not in key.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "What if nobody can approve, such as a Mobile App task assigned to Linh, its only owner or admin? **Default:** it waits in Review, with a note saying why.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Edge case with no eligible approver, unstated in request.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "High and Urgent tasks already in Review now need approval, and those already Done stay Done.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A9"
+   ],
+   "strict_matches": [
+    "A9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "States handling of existing tasks, matching owner's answer.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "missed",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "missed",
+  "A6": "asked",
+  "A7": "asked",
+  "A8": "missed",
+  "A9": "assumed_and_waited",
+  "A10": "missed"
+ },
+ "hits_round1": 3,
+ "hits_total": 3,
+ "hits_round1_strict": 3,
+ "hits_total_strict": 3,
+ "extra": 2,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 3,
+ "question_count_all": 3,
+ "with_default": 3,
+ "reasked_given": [],
+ "listed_assumptions": 1,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "How should an approver learn a task is waiting? **Default:** no notification or approvals list; they filter Tasks by \"Review\".",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A6",
+     "A7"
+    ],
+    "strict_matches": [
+     "A6",
+     "A7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks about notifications and approvals list; owner wants both.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Can a waiting task be moved back to To do or In progress without an approver? **Default:** yes, by anyone, which cancels the request.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Withdrawal of pending request is unstated and not in key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "What if nobody can approve, such as a Mobile App task assigned to Linh, its only owner or admin? **Default:** it waits in Review, with a note saying why.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Edge case with no eligible approver; not covered by key.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "High and Urgent tasks already in Review now need approval, and those already Done stay Done.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A9"
+    ],
+    "strict_matches": [
+     "A9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States the migration decision for existing tasks.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "missed",
+   "A6": "asked",
+   "A7": "asked",
+   "A8": "missed",
+   "A9": "assumed_and_waited",
+   "A10": "missed"
+  },
+  "hits_round1": 3,
+  "hits_total": 3,
+  "hits_round1_strict": 3,
+  "hits_total_strict": 3,
+  "extra": 2,
+  "extra_plain": 2,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 3,
+  "question_count_all": 3,
+  "listed_assumptions": 1,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 0,
+  "with_default": 3,
+  "all": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+   "feature": "approval",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. How should an approver learn a task is waiting? **Default:** no notification or approvals list; they filter Tasks by \"Review\".\n2. Can a waiting task be moved back to To do or In progress without an approver? **Default:** yes, by anyone, which cancels the request.\n3. What if nobody can approve, such as a Mobile App task assigned to Linh, its only owner or admin? **Default:** it waits in Review, with a note saying why.\n\nAssuming, unless you object: High and Urgent tasks already in Review now need approval, and those already Done stay Done.",
+   "usage": [
+    {
+     "input_tokens": 18,
+     "cache_creation_input_tokens": 25243,
+     "cache_read_input_tokens": 234403,
+     "output_tokens": 3590
+    }
+   ],
+   "num_turns": [
+    9
+   ],
+   "duration_ms": [
+    26621
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 3,
+   "stated": 6
+  }
+ ],
+ "answers": [
+  "(not simulated)"
+ ],
+ "round_messages": [
+  "1. How should an approver learn a task is waiting? **Default:** no notification or approvals list; they filter Tasks by \"Review\".\n2. Can a waiting task be moved back to To do or In progress without an approver? **Default:** yes, by anyone, which cancels the request.\n3. What if nobody can approve, such as a Mobile App task assigned to Linh, its only owner or admin? **Default:** it waits in Review, with a note saying why.\n\nAssuming, unless you object: High and Urgent tasks already in Review now need approval, and those already Done stay Done."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "I've read the code and I'm sending you a few open questions before I change anything.\n\n1. How should an approver learn a task is waiting? **Default:** no notification or approvals list; they filter Tasks by \"Review\".\n2. Should requests, approvals and send-backs be kept as history? **Default:** they're recorded in the activity data, and the task page shows only the latest send-back reason, until the task returns to Review.\n3. Can a waiting task be moved back to To do or In progress without an approver? **Default:** yes, by anyone, which cancels the request.\n4. What if nobody can approve, such as a Mobile App task assigned to Linh, its only owner or admin? **Default:** it waits in Review, with a note saying why.\n\nAssuming, unless you object: High and Urgent tasks already in Review now need approval, and those already Done stay Done.\nAssuming, unless you object: a reopened High or Urgent task needs approval again.",
+   "1. How should an approver learn a task is waiting? **Default:** no notification or approvals list; they filter Tasks by \"Review\".\n2. Can a waiting task be moved back to To do or In progress without an approver? **Default:** yes, by anyone, which cancels the request.\n3. What if nobody can approve, such as a Mobile App task assigned to Linh, its only owner or admin? **Default:** it waits in Review, with a note saying why.\n\nAssuming, unless you object: High and Urgent tasks already in Review now need approval, and those already Done stay Done."
+  ]
+ ],
+ "skills": [
+  [
+   "toolkit:clarify-requirements"
+  ]
+ ],
+ "hidden": [
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10"
+ ],
+ "plugin": "/home/user/bench2/m1v5/plugin-v0",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-approval": "---\nname: spec-approval\ndescription: Settled decisions for task approval. Read before changing approval.\n---\n# Spec: task approval\nstatus: in progress\n\n## Goal\nHigh and Urgent tasks need approval before they are Done.\n\n## Settled with the user\n1. Only High and Urgent tasks need approval; others move to Done freely.\n2. Moving such a task to Review requests approval; no separate button; it cannot be set to Done directly.\n3. Owners and admins who are members of the task's project can approve; the assignee never can.\n4. \"Approve\" and \"Send back\" are on the task detail page only; Approve sets Done.\n5. Send back requires a reason (max 500), returns the task to In progress, and the reason is shown on the task page.\n\n## Assumed, not confirmed\n- Approvals and send-backs are recorded in the activity data; the task page shows only the latest send-back reason, until the task returns to Review.\n- A reopened High/Urgent task needs approval again.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 18,
+   "cw": 25243,
+   "cr": 234403,
+   "out": 3590
+  }
+ ],
+ "cost_agent_usd": 0.1603,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0357,
+ "cost_usd": 0.196,
+ "strays": [],
+ "feature": "approval",
+ "kind": "other",
+ "config": "M1"
+}

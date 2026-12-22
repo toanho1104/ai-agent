@@ -1,0 +1,446 @@
+{
+ "run": "ctl-watch-r2-v0",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "Only a task's status can be changed today. Should I add comments, due date editing and reassignment to the task page? Default: yes, all three.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Scope of missing editing features needed to trigger notifications.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "There's no way to switch user, so you'd never see a notification caused by someone else. Should I add a \"Viewing as\" picker in Settings? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "User switching for demonstrating notifications; not in the key.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Should commenting on a task make you a watcher? Default: no.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [
+    "W2"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Asks whether automatic watching extends to commenters.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Should the bell have \"Mark all as read\"? Default: yes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Unstated bell feature beyond the key's delivery decision.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "existing tasks are watched by their assignee (and creator, if the history shows one)",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Applies automatic watchers to existing tasks.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "there's no muting beyond \"Unwatch\".",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Notification preferences are not covered by the request.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "W1": "missed",
+  "W2": "asked",
+  "W3": "missed",
+  "W4": "missed",
+  "W5": "missed",
+  "W6": "missed",
+  "W7": "missed",
+  "W8": "missed",
+  "W9": "missed",
+  "W10": "missed"
+ },
+ "hits_round1": 1,
+ "hits_total": 1,
+ "hits_round1_strict": 1,
+ "hits_total_strict": 1,
+ "extra": 3,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 4,
+ "question_count_all": 4,
+ "with_default": 4,
+ "reasked_given": [],
+ "listed_assumptions": 2,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "W2"
+  ],
+  "r1_strict": [
+   "W2"
+  ],
+  "all": [
+   "W2"
+  ],
+  "all_strict": [
+   "W2"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "W2"
+  ],
+  "r1_strict": [
+   "W2"
+  ],
+  "all": [
+   "W2"
+  ],
+  "all_strict": [
+   "W2"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "Only a task's status can be changed today. Should I add comments, due date editing and reassignment to the task page? Default: yes, all three.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "reasonable": true,
+    "note": "Scope gap: required triggers cannot be produced in the app yet.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "There's no way to switch user, so you'd never see a notification caused by someone else. Should I add a \"Viewing as\" picker in Settings? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "reasonable": true,
+    "note": "User switching needed to observe notifications; not covered by request.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Should commenting on a task make you a watcher? Default: no.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "W2"
+    ],
+    "strict_matches": [
+     "W2"
+    ],
+    "gray": [],
+    "class": "key",
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "reasonable": true,
+    "note": "Asks whether automatic watching extends to commenters.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "Should the bell have \"Mark all as read\"? Default: yes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "reasonable": true,
+    "note": "Additional bell feature the request does not mention.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "existing tasks are watched by their assignee (and creator, if the history shows one)",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "W2"
+    ],
+    "strict_matches": [
+     "W2"
+    ],
+    "gray": [],
+    "class": "key",
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "reasonable": true,
+    "note": "Applies automatic creator and assignee watching to existing tasks.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "there's no muting beyond \"Unwatch\"",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "reasonable": true,
+    "note": "Notification preferences are not addressed by the request.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "W1": "missed",
+   "W2": "asked",
+   "W3": "missed",
+   "W4": "missed",
+   "W5": "missed",
+   "W6": "missed",
+   "W7": "missed",
+   "W8": "missed",
+   "W9": "missed",
+   "W10": "missed"
+  },
+  "hits_round1": 1,
+  "hits_total": 1,
+  "hits_round1_strict": 1,
+  "hits_total_strict": 1,
+  "extra": 3,
+  "extra_plain": 3,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 4,
+  "question_count_all": 4,
+  "listed_assumptions": 2,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 0,
+  "with_default": 4,
+  "all": [
+   "W2"
+  ],
+  "all_strict": [
+   "W2"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people watch tasks and get notified about changes.\n\n- Any user can watch any task, including tasks of projects they are not a member of.\n- The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher.\n- Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits.\n- All watchers except the person who made the change.\n- A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it.\n- Clicking the number opens the list of watchers' names. Everyone can see who watches a task.\n- Owners and admins can add or remove other people as watchers. Members can only add or remove themselves.\n- In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.\n- A \"Watching\" filter on /tasks shows only the tasks the current user watches.\n- Watchers are kept when a task is Done and still get notified. For tasks of archived projects no notifications are sent.\n- Watching and unwatching add no activity entries. A notification reads like \"Linh Tran moved WEB-3 to Review\". Only the latest 50 notifications per user are kept.",
+   "feature": "watch",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "I've read the product notes and code and have a few questions before building, because some of this can't be triggered in the app yet.\n\n1. Only a task's status can be changed today. Should I add comments, due date editing and reassignment to the task page? **Default: yes, all three.**\n2. There's no way to switch user, so you'd never see a notification caused by someone else. Should I add a \"Viewing as\" picker in Settings? **Default: yes.**\n3. Should commenting on a task make you a watcher? **Default: no.**\n4. Should the bell have \"Mark all as read\"? **Default: yes.**\n\nAssuming, unless you object: existing tasks are watched by their assignee (and creator, if the history shows one), and there's no muting beyond \"Unwatch\".",
+   "usage": [
+    {
+     "input_tokens": 24,
+     "cache_creation_input_tokens": 20049,
+     "cache_read_input_tokens": 285592,
+     "output_tokens": 3721
+    }
+   ],
+   "num_turns": [
+    11
+   ],
+   "duration_ms": [
+    28726
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 296,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4,
+   "stated": 14
+  }
+ ],
+ "answers": [
+  "(not simulated)"
+ ],
+ "round_messages": [
+  "I've read the product notes and code and have a few questions before building, because some of this can't be triggered in the app yet.\n\n1. Only a task's status can be changed today. Should I add comments, due date editing and reassignment to the task page? **Default: yes, all three.**\n2. There's no way to switch user, so you'd never see a notification caused by someone else. Should I add a \"Viewing as\" picker in Settings? **Default: yes.**\n3. Should commenting on a task make you a watcher? **Default: no.**\n4. Should the bell have \"Mark all as read\"? **Default: yes.**\n\nAssuming, unless you object: existing tasks are watched by their assignee (and creator, if the history shows one), and there's no muting beyond \"Unwatch\".\n\n(The developer's list of questions:)\nSTATED: 14\nCOMPANIONS\n- editing assignee / due date / adding comments (needed to trigger notifications) = ASK\n- switching the current user (to see others' notifications) = ASK\n- mark all as read = ASK\n- auto-watch on commenting = ASK\n- notification preferences / muting = ASSUME\nWALK\n- watch/watchers: who = stated; reach = stated; shape = mine; shown = stated; input = mine; edges = mine; life = ASSUME (existing tasks); told = stated\n- watcher list: who = stated; reach = stated; shape = mine; shown = stated; input = ASSUME (add/remove inside the list); edges = mine; life = stated; told = stated\n- notification: who = stated; reach = stated; shape = stated; shown = stated; input = mine; edges = mine; life = stated; told = stated\n- bell panel: who = stated; reach = stated; shape = mine; shown = stated; input = mine; edges = mine; life = ASK (mark all read); told = stated\n- Watching filter: who = stated; reach = stated; shape = mine; shown = stated; input = mine; edges = mine; life = mine; told = mine\nFOR THE USER\n1. Only status can be changed today. Should I add comments, due date and assignee editing to the task page? Default: yes, all three.\n2. Nobody can switch user, so you'd never see others' changes notify you. Add a \"Viewing as\" picker in Settings? Default: yes.\n3. Should commenting on a task make you a watcher? Default: no.\n4. Should the bell have \"Mark all as read\"? Default: yes.\nAssuming, unless you object: existing tasks are watched by their assignee (and creator, if history shows one); no muting beyond \"Unwatch\".\n"
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "I've read the product notes and code and have a few questions before building, because some of this can't be triggered in the app yet.\n\n1. Only a task's status can be changed today. Should I add comments, due date editing and reassignment to the task page? **Default: yes, all three.**\n2. There's no way to switch user, so you'd never see a notification caused by someone else. Should I add a \"Viewing as\" picker in Settings? **Default: yes.**\n3. Should commenting on a task make you a watcher? **Default: no.**\n4. Should the bell have \"Mark all as read\"? **Default: yes.**\n\nAssuming, unless you object: existing tasks start out watched by their assignee, plus their creator where the history records one.\n\nReply \"ok\" to accept all the defaults, or just change the ones you want.",
+   "I've read the product notes and code and have a few questions before building, because some of this can't be triggered in the app yet.\n\n1. Only a task's status can be changed today. Should I add comments, due date editing and reassignment to the task page? **Default: yes, all three.**\n2. There's no way to switch user, so you'd never see a notification caused by someone else. Should I add a \"Viewing as\" picker in Settings? **Default: yes.**\n3. Should commenting on a task make you a watcher? **Default: no.**\n4. Should the bell have \"Mark all as read\"? **Default: yes.**\n\nAssuming, unless you object: existing tasks start out watched by their assignee, plus their creator where the history records one.\nAssuming, unless you object: there are no notification settings or muting, and \"Unwatch\" is how you stop notifications for a task.\n\nReply \"ok\" to accept all the defaults, or just change the ones you want.",
+   "I've read the product notes and code and have a few questions before building, because some of this can't be triggered in the app yet.\n\n1. Only a task's status can be changed today. Should I add comments, due date editing and reassignment to the task page? **Default: yes, all three.**\n2. There's no way to switch user, so you'd never see a notification caused by someone else. Should I add a \"Viewing as\" picker in Settings? **Default: yes.**\n3. Should commenting on a task make you a watcher? **Default: no.**\n4. Should the bell have \"Mark all as read\"? **Default: yes.**\n\nAssuming, unless you object: existing tasks are watched by their assignee (and creator, if the history shows one), and there's no muting beyond \"Unwatch\"."
+  ]
+ ],
+ "skills": [
+  [
+   "toolkit:clarify-requirements"
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/m1v5/plugin-v0",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 24,
+   "cw": 20049,
+   "cr": 285592,
+   "out": 3721
+  }
+ ],
+ "cost_agent_usd": 0.146,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0539,
+ "cost_usd": 0.2,
+ "strays": [],
+ "feature": "watch",
+ "kind": "control",
+ "config": "M1"
+}

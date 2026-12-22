@@ -1,0 +1,63 @@
+{
+ "approval": {
+  "vague": "Read PRODUCT.md first. Change request: important tasks get marked as done without anyone checking them. Add an approval step before a task can be completed.",
+  "control": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.\n- A \"Needs approval\" card on the Dashboard lists the tasks waiting for the current user's approval, oldest request first. There is no separate page for it.\n- In-app notifications only, no email: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back.\n- Reopening an approved task clears the approval: it needs approval again before it can be Done.\n- When this ships, tasks that are already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval right away.\n- While waiting, the task shows an \"Awaiting approval\" badge next to its status in the tasks table and on the task page. After approval the task page shows \"Approved by <name> on <date>\".\n- Approving and sending back each append a `task.updated` activity entry. Tasks of archived projects stay read-only: no approval actions. For a recurring task the next occurrence is created on approval, when the task becomes Done.",
+  "half": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+  "decisions": {
+   "A1": [
+    "Which tasks need approval",
+    "Only tasks with priority High or Urgent. All other tasks can be moved to Done freely, as today."
+   ],
+   "A2": [
+    "Who can approve",
+    "Owners and admins who are members of the task's project. Never the task's own assignee."
+   ],
+   "A3": [
+    "How approval is requested",
+    "Moving a task to Review requests approval automatically. There is no separate \"Request approval\" button. Such a task cannot be set to Done directly."
+   ],
+   "A4": [
+    "Where the approver acts",
+    "\"Approve\" and \"Send back\" buttons on the task detail page only. Not in the tasks table."
+   ],
+   "A5": [
+    "What happens on rejection",
+    "\"Send back\" requires a reason (required, at most 500 characters). The task returns to In progress and the reason is shown on the task page."
+   ],
+   "A6": [
+    "Where pending approvals are listed",
+    "A \"Needs approval\" card on the Dashboard lists the tasks waiting for the current user's approval, oldest request first. No separate page."
+   ],
+   "A7": [
+    "Notifications about approvals",
+    "In-app notifications only: approvers get one when approval is requested; the assignee gets one when the task is approved or sent back. No email."
+   ],
+   "A8": [
+    "Reopening an approved task",
+    "Reopening clears the approval; the task needs approval again before it can be Done."
+   ],
+   "A9": [
+    "Existing tasks when the feature ships",
+    "Tasks that are already Done stay Done. High/Urgent tasks currently in Review count as waiting for approval right away."
+   ],
+   "A10": [
+    "How approval state is displayed",
+    "While waiting: an \"Awaiting approval\" badge next to the status in the tasks table and on the task page. After approval: a line \"Approved by <name> on <date>\" on the task page."
+   ]
+  },
+  "gray": {
+   "G1": [
+    "Recording approvals in the activity log",
+    "Yes: approving and sending back each append a `task.updated` activity entry."
+   ],
+   "G2": [
+    "Tasks of archived projects",
+    "They stay read-only: no approval actions."
+   ],
+   "G3": [
+    "Recurring tasks",
+    "The next occurrence is created when the task becomes Done, i.e. on approval, as today."
+   ]
+  }
+ }
+}

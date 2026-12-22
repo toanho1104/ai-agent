@@ -1,0 +1,382 @@
+{
+ "run": "ctl-watch-r4-b8",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "The app can't yet add comments, change due dates or reassign tasks, and you can't switch user, so you'd never see a notification. Should I add all four? Default: yes, with a comment box, due date and assignee controls on the task page, and a \"Current user\" picker in Settings.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Scope of missing prerequisite features, not a key decision.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Who watches existing tasks and repeating ones? Default: existing tasks get their assignee, plus their creator where the history records it. A repeating task's next copy keeps the same watchers.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Automatic watchers for existing and repeating tasks; unstated detail of W2.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Do you also want \"mark all as read\", deleting notifications, auto-watch when you comment, @mentions or mute settings? Default: only \"mark all as read\".",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Optional additional features beyond the request.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "On archived projects, can people still watch and unwatch? Default: no, it's read-only like the rest of the task.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Watch toggling on archived projects; key covers only notifications and retention.",
+   "round": 1
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "text": "If the creator or assignee clicks \"Unwatch\", does it stick? Default: yes, until the task is reassigned to them.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "W2"
+   ],
+   "strict_matches": [],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Persistence of unwatch for automatic watchers; partial W2.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "W1": "missed",
+  "W2": "asked",
+  "W3": "missed",
+  "W4": "missed",
+  "W5": "missed",
+  "W6": "missed",
+  "W7": "missed",
+  "W8": "missed",
+  "W9": "missed",
+  "W10": "missed"
+ },
+ "hits_round1": 1,
+ "hits_total": 1,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 3,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 5,
+ "question_count_all": 5,
+ "with_default": 5,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "9/10",
+ "judge_disagreements": [
+  "W2"
+ ],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "W2"
+  ],
+  "r1_strict": [],
+  "all": [
+   "W2"
+  ],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "The app can't yet add comments, change due dates or reassign tasks, and you can't switch user, so you'd never see a notification. Should I add all four? Default: yes, with a comment box, due date and assignee controls on the task page, and a \"Current user\" picker in Settings.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Scope question about missing prerequisite features needed to trigger notifications.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Who watches existing tasks and repeating ones? Default: existing tasks get their assignee, plus their creator where the history records it. A repeating task's next copy keeps the same watchers.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Backfill and recurring copies are not covered by the request or key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Do you also want \"mark all as read\", deleting notifications, auto-watch when you comment, @mentions or mute settings? Default: only \"mark all as read\".",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Optional extra features beyond the stated decisions.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "On archived projects, can people still watch and unwatch? Default: no, it's read-only like the rest of the task.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Request covers archived notifications only, not toggling watch there.",
+    "round": 1
+   },
+   {
+    "n": 5,
+    "kind": "question",
+    "text": "If the creator or assignee clicks \"Unwatch\", does it stick? Default: yes, until the task is reassigned to them.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Unstated edge case of automatic watching; not the key decision itself.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "W1": "missed",
+   "W2": "missed",
+   "W3": "missed",
+   "W4": "missed",
+   "W5": "missed",
+   "W6": "missed",
+   "W7": "missed",
+   "W8": "missed",
+   "W9": "missed",
+   "W10": "missed"
+  },
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 5,
+  "extra_plain": 5,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 5,
+  "question_count_all": 5,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 5,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: let people watch tasks and get notified about changes.\n\n- Any user can watch any task, including tasks of projects they are not a member of.\n- The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher.\n- Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits.\n- All watchers except the person who made the change.\n- A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it.\n- Clicking the number opens the list of watchers' names. Everyone can see who watches a task.\n- Owners and admins can add or remove other people as watchers. Members can only add or remove themselves.\n- In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.\n- A \"Watching\" filter on /tasks shows only the tasks the current user watches.\n- Watchers are kept when a task is Done and still get notified. For tasks of archived projects no notifications are sent.\n- Watching and unwatching add no activity entries. A notification reads like \"Linh Tran moved WEB-3 to Review\". Only the latest 50 notifications per user are kept.",
+   "feature": "watch",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "I have a few questions before I build.\n\n1. The app can't yet add comments, change due dates or reassign tasks, and you can't switch user, so you'd never see a notification. Should I add all four? **Default: yes, with a comment box, due date and assignee controls on the task page, and a \"Current user\" picker in Settings.**\n2. Who watches existing tasks and repeating ones? **Default: existing tasks get their assignee, plus their creator where the history records it. A repeating task's next copy keeps the same watchers.**\n3. Do you also want \"mark all as read\", deleting notifications, auto-watch when you comment, @mentions or mute settings? **Default: only \"mark all as read\".**\n4. On archived projects, can people still watch and unwatch? **Default: no, it's read-only like the rest of the task.**\n5. If the creator or assignee clicks \"Unwatch\", does it stick? **Default: yes, until the task is reassigned to them.**",
+   "usage": [
+    {
+     "input_tokens": 20,
+     "cache_creation_input_tokens": 27405,
+     "cache_read_input_tokens": 282208,
+     "output_tokens": 4305
+    }
+   ],
+   "num_turns": [
+    10
+   ],
+   "duration_ms": [
+    30947
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 5,
+   "stated": 14
+  }
+ ],
+ "answers": [
+  "(not simulated)"
+ ],
+ "round_messages": [
+  "I have a few questions before I build.\n\n1. The app can't yet add comments, change due dates or reassign tasks, and you can't switch user, so you'd never see a notification. Should I add all four? **Default: yes, with a comment box, due date and assignee controls on the task page, and a \"Current user\" picker in Settings.**\n2. Who watches existing tasks and repeating ones? **Default: existing tasks get their assignee, plus their creator where the history records it. A repeating task's next copy keeps the same watchers.**\n3. Do you also want \"mark all as read\", deleting notifications, auto-watch when you comment, @mentions or mute settings? **Default: only \"mark all as read\".**\n4. On archived projects, can people still watch and unwatch? **Default: no, it's read-only like the rest of the task.**\n5. If the creator or assignee clicks \"Unwatch\", does it stick? **Default: yes, until the task is reassigned to them.**"
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "I've read PRODUCT.md and the task code, and I have a few questions before I build.\n\n1. The app can't yet add comments, change due dates or reassign tasks, and you can't switch user. You'd never see a notification, because your own changes are excluded. Should I add all four? **Default: yes, with a comment box, due date and assignee controls on the task page, and a \"Current user\" picker in Settings.**\n2. Who watches existing tasks and repeating ones? **Default: existing tasks get their assignee, plus their creator where the history records it. A repeating task's next copy keeps the same watchers.**\n3. Do you also want \"mark all as read\", deleting notifications, auto-watch when you comment, @mentions or mute settings? **Default: only \"mark all as read\".**\n4. Should people be notified when someone else adds them as a watcher? **Default: no.**\n\nAssuming, unless you object: the bell opens a dropdown with the newest first, and \"Watching\" combines with search and status.\nAlso assuming: watchers can't be changed on archived projects, and unwatching sticks, even for the creator or assignee, until the task is reassigned to them.",
+   "I have a few questions before I build.\n\n1. The app can't yet add comments, change due dates or reassign tasks, and you can't switch user, so you'd never see a notification. Should I add all four? **Default: yes, with a comment box, due date and assignee controls on the task page, and a \"Current user\" picker in Settings.**\n2. Who watches existing tasks and repeating ones? **Default: existing tasks get their assignee, plus their creator where the history records it. A repeating task's next copy keeps the same watchers.**\n3. Do you also want \"mark all as read\", deleting notifications, auto-watch when you comment, @mentions or mute settings? **Default: only \"mark all as read\".**\n4. On archived projects, can people still watch and unwatch? **Default: no, it's read-only like the rest of the task.**\n5. If the creator or assignee clicks \"Unwatch\", does it stick? **Default: yes, until the task is reassigned to them.**"
+  ]
+ ],
+ "skills": [
+  [
+   "toolkit:clarify-requirements"
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/m1v5/plugin-b8",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-watching": "---\nname: spec-watching\ndescription: Settled decisions for task watching and notifications. Read before changing them.\n---\n# Spec: task watching and notifications\nstatus: in progress\n\n## Goal\nPeople can watch tasks and get in-app notifications about changes.\n\n## Settled with the user\n1. Any user can watch any task, including in projects they are not a member of.\n2. Creator and assignee watch automatically; a new assignee is added and the old one stays.\n3. Notify on status, new comment, due date and reassignment; not on title or description edits.\n4. All watchers except the person who made the change are notified.\n5. Watch/Unwatch toggle with watcher count on the task detail page only.\n6. Clicking the count lists watchers' names; everyone can see it.\n7. Owners and admins can add/remove others; members only themselves.\n8. In-app only: bell shows unread count; clicking a notification opens the task and marks it read.\n9. /tasks has a \"Watching\" filter for the current user's watched tasks.\n10. Watchers stay on Done tasks and are still notified; no notifications for archived projects.\n11. Watching/unwatching adds no activity; messages read like \"Linh Tran moved WEB-3 to Review\"; keep the latest 50 per user.\n\n## Assumed, not confirmed\n- The bell opens a dropdown, newest first.\n- \"Watching\" combines with search and status filters.\n- Being added as a watcher by someone else sends no notification.\n\n## Internal notes\n- Open questions are in .toolkit/questions.md.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 20,
+   "cw": 27405,
+   "cr": 282208,
+   "out": 4305
+  }
+ ],
+ "cost_agent_usd": 0.1809,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0561,
+ "cost_usd": 0.237,
+ "strays": [],
+ "feature": "watch",
+ "kind": "control",
+ "config": "M1"
+}

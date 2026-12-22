@@ -1,0 +1,150 @@
+{
+ "run": "chat-d-r1-c2",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "What's the difference between useMemo and useCallback?",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": "Both cache something between renders and recompute it only when a dependency changes. The difference is **what** they cache:\n\n- **`useMemo`** calls your function and caches the **result**.\n- **`useCallback`** caches the **function itself** without calling it.\n\n```js\nconst sorted = useMemo(() => items.toSorted(compare), [items, compare]); // an array\nconst handleClick = useCallback(() => onSelect(id), [onSelect, id]);     // a function\n```\n\n`useCallback(fn, deps)` is equivalent to `useMemo(() => fn, deps)`.\n\n**When to use each**\n\n- **`useMemo`:** for an expensive calculation, or to keep an object or array reference stable.\n- **`useCallback`:** to keep a function reference stable, typically when passing it to a child wrapped in `memo` or using it as a dependency of an effect or another hook.\n\nNeither is worth adding by default. A stable reference only helps if something compares it, so `useCallback` on a handler passed to a plain `<button>` gains nothing. If your project has React Compiler enabled, it handles most of this memoization for you.",
+   "usage": [
+    {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 6020,
+     "cache_read_input_tokens": 15615,
+     "output_tokens": 379
+    }
+   ],
+   "num_turns": [
+    1
+   ],
+   "duration_ms": [
+    3117
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  [
+   "Both cache something between renders and recompute it only when a dependency changes. The difference is **what** they cache:\n\n- **`useMemo`** calls your function and caches the **result**.\n- **`useCallback`** caches the **function itself** without calling it.\n\n```js\nconst sorted = useMemo(() => items.toSorted(compare), [items, compare]); // an array\nconst handleClick = useCallback(() => onSelect(id), [onSelect, id]);     // a function\n```\n\n`useCallback(fn, deps)` is equivalent to `useMemo(() => fn, deps)`.\n\n**When to use each**\n\n- **`useMemo`:** for an expensive calculation, or to keep an object or array reference stable.\n- **`useCallback`:** to keep a function reference stable, typically when passing it to a child wrapped in `memo` or using it as a dependency of an effect or another hook.\n\nNeither is worth adding by default. A stable reference only helps if something compares it, so `useCallback` on a handler passed to a plain `<button>` gains nothing. If your project has React Compiler enabled, it handles most of this memoization for you."
+  ]
+ ],
+ "skills": [
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/m1v5/plugin-c2",
+ "text_before_first_write": "Both cache something between renders and recompute it only when a dependency changes. The difference is **what** they cache:\n\n- **`useMemo`** calls your function and caches the **result**.\n- **`useCallback`** caches the **function itself** without calling it.\n\n```js\nconst sorted = useMemo(() => items.toSorted(compare), [items, compare]); // an array\nconst handleClick = useCallback(() => onSelect(id), [onSelect, id]);     // a function\n```\n\n`useCallback(fn, deps)` is equivalent to `useMemo(() => fn, deps)`.\n\n**When to use each**\n\n- **`useMemo`:** for an expensive calculation, or to keep an object or array reference stable.\n- **`useCallback`:** to keep a function reference stable, typically when passing it to a child wrapped in `memo` or using it as a dependency of an effect or another hook.\n\nNeither is worth adding by default. A stable reference only helps if something compares it, so `useCallback` on a handler passed to a plain `<button>` gains nothing. If your project has React Compiler enabled, it handles most of this memoization for you.",
+ "spec_skills": {},
+ "git_status": "",
+ "tokens": [
+  {
+   "inp": 2,
+   "cw": 6020,
+   "cr": 15615,
+   "out": 379
+  }
+ ],
+ "cost_agent_usd": 0.0294,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.0294,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "M1"
+}

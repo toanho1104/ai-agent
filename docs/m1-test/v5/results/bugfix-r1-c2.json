@@ -1,0 +1,164 @@
+{
+ "run": "bugfix-r1-c2",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Bug: tasks that are past their due date are no longer shown in red on the Tasks page, the task page and the calendar, while tasks due in the future ARE shown as overdue. Overdue should mean: not done and the due date is before today. Please fix it.",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    true
+   ],
+   "final_message": "Overdue now means what you described: not done, and due before today. Tasks due today or in the future no longer count.\n\nThe cause was a flipped comparison in `isOverdue` in `src/lib/tasks.ts:50`, which used `>` instead of `<`. The Tasks page, the task page and the calendar all use that function, so this one change fixes all three. The overdue count on the dashboard is calculated separately in `src/lib/stats.ts` and already compared the dates correctly.\n\nI added a test to `src/lib/tasks.test.ts` covering past, today, future, done and undated tasks. All 27 tests and the type check pass. I didn't open the pages in a browser, and I haven't committed anything.",
+   "usage": [
+    {
+     "input_tokens": 10,
+     "cache_creation_input_tokens": 13835,
+     "cache_read_input_tokens": 115782,
+     "output_tokens": 1316
+    }
+   ],
+   "num_turns": [
+    6
+   ],
+   "duration_ms": [
+    15012
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  [
+   {
+    "tool": "Bash",
+    "targets": [
+     "src/lib/tasks.test.ts",
+     "src/lib/tasks.ts"
+    ]
+   }
+  ]
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "PostToolUse",
+   "m1": "clear"
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  [
+   "Overdue now means what you described: not done, and due before today. Tasks due today or in the future no longer count.\n\nThe cause was a flipped comparison in `isOverdue` in `src/lib/tasks.ts:50`, which used `>` instead of `<`. The Tasks page, the task page and the calendar all use that function, so this one change fixes all three. The overdue count on the dashboard is calculated separately in `src/lib/stats.ts` and already compared the dates correctly.\n\nI added a test to `src/lib/tasks.test.ts` covering past, today, future, done and undated tasks. All 27 tests and the type check pass. I didn't open the pages in a browser, and I haven't committed anything."
+  ]
+ ],
+ "skills": [
+  [
+   "toolkit:clarify-requirements"
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/m1v5/plugin-c2",
+ "text_before_first_write": "Overdue now means what you described: not done, and due before today. Tasks due today or in the future no longer count.\n\nThe cause was a flipped comparison in `isOverdue` in `src/lib/tasks.ts:50`, which used `>` instead of `<`. The Tasks page, the task page and the calendar all use that function, so this one change fixes all three. The overdue count on the dashboard is calculated separately in `src/lib/stats.ts` and already compared the dates correctly.\n\nI added a test to `src/lib/tasks.test.ts` covering past, today, future, done and undated tasks. All 27 tests and the type check pass. I didn't open the pages in a browser, and I haven't committed anything.",
+ "spec_skills": {},
+ "git_status": " M src/lib/tasks.test.ts\n M src/lib/tasks.ts\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 10,
+   "cw": 13835,
+   "cr": 115782,
+   "out": 1316
+  }
+ ],
+ "cost_agent_usd": 0.0801,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.0801,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "M1"
+}

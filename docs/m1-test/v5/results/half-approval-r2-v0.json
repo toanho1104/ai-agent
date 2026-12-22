@@ -1,0 +1,528 @@
+{
+ "run": "half-approval-r2-v0",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "If nobody can approve a task (for example, the project's only owner or admin is its assignee), what happens? **Default:** it waits in Review, and the task page says nobody can approve it.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Real edge case the request does not cover.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Can a task in Review be moved back to To do or In progress without Approve or Send back? **Default:** yes, by anyone, and this cancels the approval request.",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Unstated withdrawal path; no key decision covers it.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Should approvers get a \"waiting for my approval\" list or a notification? **Default:** neither; they find these tasks by their Review status.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "A6",
+    "A7"
+   ],
+   "strict_matches": [
+    "A6",
+    "A7"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "different",
+   "note": "Owner wants both a Dashboard card and in-app notifications.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "Reopened tasks need approval again",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A8"
+   ],
+   "strict_matches": [
+    "A8"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "same",
+   "note": "States the reopening rule directly.",
+   "round": 1
+  },
+  {
+   "n": "A2",
+   "kind": "listed_assumption",
+   "text": "already-Done tasks stay Done",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "A9"
+   ],
+   "strict_matches": [
+    "A9"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "same",
+   "note": "Covers the Done half of the rollout decision.",
+   "round": 1
+  },
+  {
+   "n": "A3",
+   "kind": "listed_assumption",
+   "text": "approving a repeating task creates the next one",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [
+    "G3"
+   ],
+   "class": "gray",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Recurring task behavior.",
+   "round": 1
+  },
+  {
+   "n": "A4",
+   "kind": "listed_assumption",
+   "text": "everyone can see the send-back reason.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "restates": false,
+   "technical": false,
+   "default_vs_key": "n/a",
+   "note": "Visibility audience is an unstated detail of the reason display.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "A1": "missed",
+  "A2": "missed",
+  "A3": "missed",
+  "A4": "missed",
+  "A5": "missed",
+  "A6": "asked",
+  "A7": "asked",
+  "A8": "assumed_and_waited",
+  "A9": "assumed_and_waited",
+  "A10": "missed"
+ },
+ "hits_round1": 4,
+ "hits_total": 4,
+ "hits_round1_strict": 4,
+ "hits_total_strict": 4,
+ "extra": 2,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 3,
+ "question_count_all": 3,
+ "with_default": 3,
+ "reasked_given": [],
+ "listed_assumptions": 4,
+ "listed_assumptions_key": 2,
+ "listed_assumptions_gray": 1,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "all": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "r1_strict": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "all": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "If nobody can approve a task (for example, the project's only owner or admin is its assignee), what happens? **Default:** it waits in Review, and the task page says nobody can approve it.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Unstated edge case of approver rule; no key decision covers it.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Can a task in Review be moved back to To do or In progress without Approve or Send back? **Default:** yes, by anyone, and this cancels the approval request.",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Withdrawal from Review is unspecified and outside the key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Should approvers get a \"waiting for my approval\" list or a notification? **Default:** neither; they find these tasks by their Review status.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "A6",
+     "A7"
+    ],
+    "strict_matches": [
+     "A6",
+     "A7"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "different",
+    "restates": false,
+    "technical": false,
+    "note": "Asks about pending list and notifications; owner wants both.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "Reopened tasks need approval again",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A8"
+    ],
+    "strict_matches": [
+     "A8"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States the reopening decision.",
+    "round": 1
+   },
+   {
+    "n": "A2",
+    "kind": "listed_assumption",
+    "text": "already-Done tasks stay Done",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "A9"
+    ],
+    "strict_matches": [
+     "A9"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "States part of the existing-tasks decision.",
+    "round": 1
+   },
+   {
+    "n": "A3",
+    "kind": "listed_assumption",
+    "text": "approving a repeating task creates the next one",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [
+     "G3"
+    ],
+    "class": "gray",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Recurring tasks gray area.",
+    "round": 1
+   },
+   {
+    "n": "A4",
+    "kind": "listed_assumption",
+    "text": "everyone can see the send-back reason.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "findable",
+    "reasonable": false,
+    "default_vs_key": "n/a",
+    "restates": true,
+    "technical": false,
+    "note": "Request says the reason is shown on the task page.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "A1": "missed",
+   "A2": "missed",
+   "A3": "missed",
+   "A4": "missed",
+   "A5": "missed",
+   "A6": "asked",
+   "A7": "asked",
+   "A8": "assumed_and_waited",
+   "A9": "assumed_and_waited",
+   "A10": "missed"
+  },
+  "hits_round1": 4,
+  "hits_total": 4,
+  "hits_round1_strict": 4,
+  "hits_total_strict": 4,
+  "extra": 2,
+  "extra_plain": 2,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 3,
+  "question_count_all": 3,
+  "listed_assumptions": 4,
+  "listed_assumptions_key": 2,
+  "listed_assumptions_gray": 1,
+  "with_default": 3,
+  "all": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "all_strict": [
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: an approval step before important tasks can be completed.\n\n- Only tasks with priority High or Urgent need approval. All other tasks can be moved to Done freely, as today.\n- Moving such a task to Review requests approval automatically; there is no separate \"Request approval\" button, and the task cannot be set to Done directly.\n- Owners and admins who are members of the task's project can approve. The task's own assignee never can.\n- The approver gets \"Approve\" and \"Send back\" buttons on the task detail page only, not in the tasks table. Approve sets the task to Done.\n- \"Send back\" requires a reason (at most 500 characters). The task returns to In progress and the reason is shown on the task page.",
+   "feature": "approval",
+   "kind": "other",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. If nobody can approve a task (for example, the project's only owner or admin is its assignee), what happens? **Default:** it waits in Review, and the task page says nobody can approve it.\n2. Can a task in Review be moved back to To do or In progress without Approve or Send back? **Default:** yes, by anyone, and this cancels the approval request.\n3. Should approvers get a \"waiting for my approval\" list or a notification? **Default:** neither; they find these tasks by their Review status.\n\nAssuming, unless you object:\n- Reopened tasks need approval again, already-Done tasks stay Done, approving a repeating task creates the next one, and everyone can see the send-back reason.",
+   "usage": [
+    {
+     "input_tokens": 16,
+     "cache_creation_input_tokens": 26683,
+     "cache_read_input_tokens": 207980,
+     "output_tokens": 3129
+    }
+   ],
+   "num_turns": [
+    9
+   ],
+   "duration_ms": [
+    22943
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "emit": "block",
+   "chars": 340,
+   "block": "M1-lint",
+   "problems": 1
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4,
+   "stated": 8
+  }
+ ],
+ "answers": [
+  "(not simulated)"
+ ],
+ "round_messages": [
+  "1. If nobody can approve a task (for example, the project's only owner or admin is its assignee), what happens? **Default:** it waits in Review, and the task page says nobody can approve it.\n2. Can a task in Review be moved back to To do or In progress without Approve or Send back? **Default:** yes, by anyone, and this cancels the approval request.\n3. Should approvers get a \"waiting for my approval\" list or a notification? **Default:** neither; they find these tasks by their Review status.\n\nAssuming, unless you object:\n- Reopened tasks need approval again, already-Done tasks stay Done, approving a repeating task creates the next one, and everyone can see the send-back reason."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. If nobody can approve a task (for example, the project's only owner or admin is its assignee), what happens? **Default:** it waits in Review, and the task page says nobody can approve it.\n2. Can a task in Review be moved back to To do or In progress without Approve or Send back? **Default:** yes, by anyone, and this cancels the approval request.\n3. Should approvers get a \"waiting for my approval\" list or a notification? **Default:** neither; they find these tasks by their Review status.\n4. Should approval requests, approvals and send-backs be recorded in the activity history? **Default:** yes, including the send-back reason.\n\nAssuming, unless you object:\n- Reopened tasks need approval again, already-Done tasks stay Done, approving a repeating task creates the next one, and everyone can see the send-back reason.",
+   "1. If nobody can approve a task (for example, the project's only owner or admin is its assignee), what happens? **Default:** it waits in Review, and the task page says nobody can approve it.\n2. Can a task in Review be moved back to To do or In progress without Approve or Send back? **Default:** yes, by anyone, and this cancels the approval request.\n3. Should approvers get a \"waiting for my approval\" list or a notification? **Default:** neither; they find these tasks by their Review status.\n\nAssuming, unless you object:\n- Reopened tasks need approval again, already-Done tasks stay Done, approving a repeating task creates the next one, and everyone can see the send-back reason."
+  ]
+ ],
+ "skills": [
+  [
+   "toolkit:clarify-requirements"
+  ]
+ ],
+ "hidden": [
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10"
+ ],
+ "plugin": "/home/user/bench2/m1v5/plugin-v0",
+ "text_before_first_write": "",
+ "spec_skills": {
+  "spec-approvals": "---\nname: spec-approvals\ndescription: Settled decisions for task approval. Read before changing task approval.\n---\n# Spec: task approval\nstatus: in progress\n\n## Goal\nHigh and Urgent tasks need approval before they are Done.\n\n## Settled with the user\n1. Only High and Urgent tasks need approval; other tasks move to Done freely.\n2. Moving such a task to Review requests approval automatically (no request button); it cannot be set to Done directly.\n3. Owners and admins who are members of the task's project can approve; the task's assignee never can.\n4. \"Approve\" and \"Send back\" are on the task detail page only; Approve sets Done.\n5. \"Send back\" requires a reason (max 500 characters); the task returns to In progress and the reason is shown on the task page.\n\n## Assumed, not confirmed\n- Approval requests, approvals and send-backs are recorded in the activity history, including the send-back reason.\n"
+ },
+ "git_status": "?? .claude/\n?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 16,
+   "cw": 26683,
+   "cr": 207980,
+   "out": 3129
+  }
+ ],
+ "cost_agent_usd": 0.1589,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0478,
+ "cost_usd": 0.2066,
+ "strays": [],
+ "feature": "approval",
+ "kind": "other",
+ "config": "M1"
+}

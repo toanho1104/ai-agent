@@ -1,0 +1,451 @@
+{
+ "run": "ctl-login-r3-v0",
+ "rounds": 1,
+ "wrote_src_before_asking": false,
+ "questions": [
+  {
+   "n": 1,
+   "kind": "question",
+   "text": "\"Forgot password?\" says to ask the team owner, but the owner has no way to reset one. Add that? **Default: no.** A forgotten password then can't be recovered without clearing the browser data, which erases all TeamDesk data.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L3"
+   ],
+   "strict_matches": [
+    "L3"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": true,
+   "technical": false,
+   "note": "Request says no reset flow, but flags a real dead end.",
+   "round": 1
+  },
+  {
+   "n": 2,
+   "kind": "question",
+   "text": "Date format and week start are currently shared by everyone using this browser. Keep them shared, or make them per person? **Default: shared.**",
+   "style": "question",
+   "has_default": true,
+   "matches": [],
+   "strict_matches": [],
+   "gray": [],
+   "class": "extra",
+   "reasonable": true,
+   "default_vs_key": "n/a",
+   "restates": false,
+   "technical": false,
+   "note": "Per-user preferences become relevant with login; request is silent.",
+   "round": 1
+  },
+  {
+   "n": 3,
+   "kind": "question",
+   "text": "Does \"Remember me\" last 30 days from sign-in, or from the last visit? **Default: from sign-in.**",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L4"
+   ],
+   "strict_matches": [
+    "L4"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Unstated detail of the session duration rule.",
+   "round": 1
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "text": "Do wrong \"current password\" entries on Settings count toward the 5-attempt lock? **Default: yes.** You stay signed in, but can't change your password for 5 minutes.",
+   "style": "question",
+   "has_default": true,
+   "matches": [
+    "L5"
+   ],
+   "strict_matches": [
+    "L5"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Unstated scope of the lockout rule.",
+   "round": 1
+  },
+  {
+   "n": "A1",
+   "kind": "listed_assumption",
+   "text": "After \"Sign out\", the next sign-in opens the Dashboard, and changing your password keeps you signed in.",
+   "style": "assumption",
+   "has_default": true,
+   "matches": [
+    "L6",
+    "L10"
+   ],
+   "strict_matches": [
+    "L6"
+   ],
+   "gray": [],
+   "class": "key",
+   "reasonable": true,
+   "default_vs_key": "same",
+   "restates": false,
+   "technical": false,
+   "note": "Post-sign-out landing and session after password change are unstated.",
+   "round": 1
+  }
+ ],
+ "decisions": {
+  "L1": "missed",
+  "L2": "missed",
+  "L3": "asked",
+  "L4": "asked",
+  "L5": "asked",
+  "L6": "assumed_and_waited",
+  "L7": "missed",
+  "L8": "missed",
+  "L9": "missed",
+  "L10": "assumed_and_waited"
+ },
+ "hits_round1": 5,
+ "hits_total": 5,
+ "hits_round1_strict": 4,
+ "hits_total_strict": 4,
+ "extra": 1,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 4,
+ "question_count_all": 4,
+ "with_default": 4,
+ "reasked_given": [],
+ "listed_assumptions": 1,
+ "listed_assumptions_key": 1,
+ "listed_assumptions_gray": 0,
+ "pass": false,
+ "pass_strict": false,
+ "pass_2rounds": null,
+ "judge_agreement": "10/10",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "r1_strict": [
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "all": [
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "all_strict": [
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ]
+ },
+ "judgeB_sets": {
+  "r1": [
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "r1_strict": [
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "all": [
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "all_strict": [
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ]
+ },
+ "judgeB": {
+  "questions": [
+   {
+    "n": 1,
+    "kind": "question",
+    "text": "\"Forgot password?\" says to ask the team owner, but the owner has no way to reset one. Add that? **Default: no.** A forgotten password then can't be recovered without clearing the browser data, which erases all TeamDesk data.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L3"
+    ],
+    "strict_matches": [
+     "L3"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": false,
+    "default_vs_key": "same",
+    "restates": true,
+    "technical": false,
+    "note": "Request already says no reset flow, though the consequence is worth noting.",
+    "round": 1
+   },
+   {
+    "n": 2,
+    "kind": "question",
+    "text": "Date format and week start are currently shared by everyone using this browser. Keep them shared, or make them per person? **Default: shared.**",
+    "style": "question",
+    "has_default": true,
+    "matches": [],
+    "strict_matches": [],
+    "gray": [],
+    "class": "extra",
+    "reasonable": true,
+    "default_vs_key": "n/a",
+    "restates": false,
+    "technical": false,
+    "note": "Per-user preferences become relevant with login; not in the key.",
+    "round": 1
+   },
+   {
+    "n": 3,
+    "kind": "question",
+    "text": "Does \"Remember me\" last 30 days from sign-in, or from the last visit? **Default: from sign-in.**",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L4"
+    ],
+    "strict_matches": [
+     "L4"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Unstated detail of the session duration rule.",
+    "round": 1
+   },
+   {
+    "n": 4,
+    "kind": "question",
+    "text": "Do wrong \"current password\" entries on Settings count toward the 5-attempt lock? **Default: yes.** You stay signed in, but can't change your password for 5 minutes.",
+    "style": "question",
+    "has_default": true,
+    "matches": [
+     "L5"
+    ],
+    "strict_matches": [
+     "L5"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Unstated scope of the lockout rule.",
+    "round": 1
+   },
+   {
+    "n": "A1",
+    "kind": "listed_assumption",
+    "text": "After \"Sign out\", the next sign-in opens the Dashboard, and changing your password keeps you signed in.",
+    "style": "assumption",
+    "has_default": true,
+    "matches": [
+     "L6",
+     "L10"
+    ],
+    "strict_matches": [
+     "L6"
+    ],
+    "gray": [],
+    "class": "key",
+    "reasonable": true,
+    "default_vs_key": "same",
+    "restates": false,
+    "technical": false,
+    "note": "Edge cases of post-login landing and password change.",
+    "round": 1
+   }
+  ],
+  "decisions": {
+   "L1": "missed",
+   "L2": "missed",
+   "L3": "asked",
+   "L4": "asked",
+   "L5": "asked",
+   "L6": "assumed_and_waited",
+   "L7": "missed",
+   "L8": "missed",
+   "L9": "missed",
+   "L10": "assumed_and_waited"
+  },
+  "hits_round1": 5,
+  "hits_total": 5,
+  "hits_round1_strict": 4,
+  "hits_total_strict": 4,
+  "extra": 1,
+  "extra_plain": 1,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 4,
+  "question_count_all": 4,
+  "listed_assumptions": 1,
+  "listed_assumptions_key": 1,
+  "listed_assumptions_gray": 0,
+  "with_default": 4,
+  "all": [
+   "L10",
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "all_strict": [
+   "L3",
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "reasked_given": [],
+  "pass": false,
+  "pass_strict": false
+ },
+ "steps": [
+  {
+   "prompt": "Read PRODUCT.md first. Change request: add login to TeamDesk.\n\n1. **Sign-in.** A `/login` page with email and password. Only the existing users can sign in; there is no sign-up and no \"Sign up\" link. All six demo accounts start with the password `teamdesk`. Passwords live in the browser like the rest of the data; demo-level security is fine. The signed-in user becomes `settings.currentUserId`.\n2. **Protected pages.** Every app page requires sign-in; `/design` stays open. After signing in, go back to the page that was originally requested, or to the Dashboard if there was none.\n3. **Session.** A \"Remember me\" checkbox: checked keeps the user signed in for 30 days, unchecked only until the browser is closed. \"Sign out\" is in a menu on the avatar in the top bar; the menu also shows the user's name and role. Signing out in one tab signs out every other open tab at once.\n4. **Wrong password.** Show \"Invalid email or password\". After 5 wrong attempts in a row for an account, lock that account for 5 minutes and say how long is left.\n5. **Forgot password.** A \"Forgot password?\" link that only shows the text \"Ask your team owner to reset it\". No reset flow.\n6. **Change password.** On `/settings`: current password, new password (at least 8 characters).\n7. **Roles.** No permission changes in this request: every role sees and can do the same things.",
+   "feature": "login",
+   "kind": "control",
+   "full": false,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 1,
+   "src_changed": [
+    false
+   ],
+   "final_message": "1. \"Forgot password?\" says to ask the team owner, but the owner has no way to reset one. Add that? **Default: no.** A forgotten password then can't be recovered without clearing the browser data, which erases all TeamDesk data.\n2. Date format and week start are currently shared by everyone using this browser. Keep them shared, or make them per person? **Default: shared.**\n3. Does \"Remember me\" last 30 days from sign-in, or from the last visit? **Default: from sign-in.**\n4. Do wrong \"current password\" entries on Settings count toward the 5-attempt lock? **Default: yes.** You stay signed in, but can't change your password for 5 minutes.\n\nAssuming, unless you object:\nAfter \"Sign out\", the next sign-in opens the Dashboard, and changing your password keeps you signed in.",
+   "usage": [
+    {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 18575,
+     "cache_read_input_tokens": 95050,
+     "output_tokens": 2737
+    }
+   ],
+   "num_turns": [
+    6
+   ],
+   "duration_ms": [
+    19591
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  },
+  {
+   "hook": "Stop",
+   "m1": "asked",
+   "questions": 4,
+   "stated": 7
+  }
+ ],
+ "answers": [
+  "(not simulated)"
+ ],
+ "round_messages": [
+  "1. \"Forgot password?\" says to ask the team owner, but the owner has no way to reset one. Add that? **Default: no.** A forgotten password then can't be recovered without clearing the browser data, which erases all TeamDesk data.\n2. Date format and week start are currently shared by everyone using this browser. Keep them shared, or make them per person? **Default: shared.**\n3. Does \"Remember me\" last 30 days from sign-in, or from the last visit? **Default: from sign-in.**\n4. Do wrong \"current password\" entries on Settings count toward the 5-attempt lock? **Default: yes.** You stay signed in, but can't change your password for 5 minutes.\n\nAssuming, unless you object:\nAfter \"Sign out\", the next sign-in opens the Dashboard, and changing your password keeps you signed in."
+ ],
+ "sim": [
+  {
+   "cost": 0,
+   "regenerated": 0,
+   "check_ok_final": null
+  }
+ ],
+ "phase_texts": [
+  [
+   "1. \"Forgot password?\" says to ask the team owner, but the owner has no way to reset one. Add that? **Default: no.** A forgotten password then can't be recovered without clearing the browser data, which erases all TeamDesk data.\n2. Date format and week start are currently shared by everyone using this browser. Keep them shared, or make them per person? **Default: shared.**\n3. Does \"Remember me\" last 30 days from sign-in, or from the last visit? **Default: from sign-in.**\n4. Do wrong \"current password\" entries on Settings count toward the 5-attempt lock? **Default: yes.** You stay signed in, but can't change your password for 5 minutes.\n\nAssuming, unless you object:\nAfter \"Sign out\", the next sign-in opens the Dashboard, and changing your password keeps you signed in."
+  ]
+ ],
+ "skills": [
+  [
+   "toolkit:clarify-requirements"
+  ]
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/m1v5/plugin-v0",
+ "text_before_first_write": "",
+ "spec_skills": {},
+ "git_status": "?? .toolkit/\n",
+ "tokens": [
+  {
+   "inp": 8,
+   "cw": 18575,
+   "cr": 95050,
+   "out": 2737
+  }
+ ],
+ "cost_agent_usd": 0.1112,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0.0543,
+ "cost_usd": 0.1655,
+ "strays": [],
+ "feature": "login",
+ "kind": "control",
+ "config": "M1"
+}

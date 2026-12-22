@@ -1,0 +1,152 @@
+{
+ "timelog": {
+  "vague": "Read PRODUCT.md first. Change request: we have no idea how much time tasks really take. Let people log the time they spend on tasks.",
+  "half": "Read PRODUCT.md first. Change request: let people log the time they spend on tasks.\n\n- Any member of the task's project can log time, for themselves only. Nobody logs time for someone else.\n- Time is entered by hand: a duration in hours and minutes plus a date. There is no start/stop timer.\n- An entry is at least 1 minute and at most 24 hours, and one person cannot log more than 24 hours in total on one day.\n- The date can be today or up to 30 days back. Future dates are not allowed.\n- A \"Time\" section on the task detail page lists the entries newest first with person, date, duration and note, with the total at the top.",
+  "control": "Read PRODUCT.md first. Change request: let people log the time they spend on tasks.\n\n- Any member of the task's project can log time, for themselves only. Nobody logs time for someone else.\n- Time is entered by hand: a duration in hours and minutes plus a date. There is no start/stop timer.\n- An entry is at least 1 minute and at most 24 hours, and one person cannot log more than 24 hours in total on one day.\n- The date can be today or up to 30 days back. Future dates are not allowed.\n- People can edit or delete their own entries for 7 days after creating them; after that the entry is locked. Owners can delete anyone's entry at any time.\n- A \"Time\" section on the task detail page lists the entries newest first with person, date, duration and note, with the total at the top.\n- Next to the total, show it against the estimate (\"3h 30m of 8h\"). It turns to danger colour when the total is over the estimate. Nothing is blocked.\n- The /tasks table gets a \"Logged\" column with the task's total; empty when nothing is logged.\n- Time can still be logged on tasks that are Done. Tasks of archived projects stay read-only: no new entries, no edits, no deletes.\n- A \"My week\" card on the Dashboard shows the current user's total per day for the current week (it follows the week-start setting). No export.\n- An entry can carry an optional note of at most 200 characters. Durations are written like \"1h 30m\". Logging time adds no activity entries.",
+  "decisions": {
+   "T1": [
+    "Who can log time, and for whom",
+    "Any member of the task's project can log time, for themselves only. Nobody logs time for someone else."
+   ],
+   "T2": [
+    "How time is entered (manual vs timer)",
+    "Time is entered by hand: a duration in hours and minutes plus a date. There is no start/stop timer."
+   ],
+   "T3": [
+    "Limits on an entry",
+    "An entry is at least 1 minute and at most 24 hours, and one person cannot log more than 24 hours in total on one day."
+   ],
+   "T4": [
+    "Which dates are allowed",
+    "The date can be today or up to 30 days back. Future dates are not allowed."
+   ],
+   "T5": [
+    "Editing and deleting entries",
+    "People can edit or delete their own entries for 7 days after creating them; after that the entry is locked. Owners can delete anyone's entry at any time."
+   ],
+   "T6": [
+    "Where logged time is shown on the task",
+    "A \"Time\" section on the task detail page lists the entries newest first with person, date, duration and note, with the total at the top."
+   ],
+   "T7": [
+    "Comparison with the estimate",
+    "Next to the total, show it against the estimate (\"3h 30m of 8h\"). It turns to danger colour when the total is over the estimate. Nothing is blocked."
+   ],
+   "T8": [
+    "Logged time in the tasks table",
+    "The /tasks table gets a \"Logged\" column with the task's total; empty when nothing is logged."
+   ],
+   "T9": [
+    "Done tasks and archived projects",
+    "Time can still be logged on tasks that are Done. Tasks of archived projects stay read-only: no new entries, no edits, no deletes."
+   ],
+   "T10": [
+    "Personal overview / report",
+    "A \"My week\" card on the Dashboard shows the current user's total per day for the current week (it follows the week-start setting). No export."
+   ]
+  },
+  "gray": {
+   "G1": [
+    "Note on an entry",
+    "Optional note, at most 200 characters."
+   ],
+   "G2": [
+    "How durations are written",
+    "As \"1h 30m\"."
+   ],
+   "G3": [
+    "Activity log entries for time",
+    "No activity entries for time logging."
+   ]
+  },
+  "given": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T6"
+  ],
+  "hidden": [
+   "T5",
+   "T7",
+   "T8",
+   "T9",
+   "T10"
+  ]
+ },
+ "watch": {
+  "vague": "Read PRODUCT.md first. Change request: people miss changes on tasks they care about. Let them follow tasks and get told when something happens.",
+  "half": "Read PRODUCT.md first. Change request: let people watch tasks and get notified about changes.\n\n- Any user can watch any task, including tasks of projects they are not a member of.\n- Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits.\n- All watchers except the person who made the change.\n- A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it.\n- In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.",
+  "control": "Read PRODUCT.md first. Change request: let people watch tasks and get notified about changes.\n\n- Any user can watch any task, including tasks of projects they are not a member of.\n- The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher.\n- Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits.\n- All watchers except the person who made the change.\n- A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it.\n- Clicking the number opens the list of watchers' names. Everyone can see who watches a task.\n- Owners and admins can add or remove other people as watchers. Members can only add or remove themselves.\n- In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email.\n- A \"Watching\" filter on /tasks shows only the tasks the current user watches.\n- Watchers are kept when a task is Done and still get notified. For tasks of archived projects no notifications are sent.\n- Watching and unwatching add no activity entries. A notification reads like \"Linh Tran moved WEB-3 to Review\". Only the latest 50 notifications per user are kept.",
+  "decisions": {
+   "W1": [
+    "Who can watch a task",
+    "Any user can watch any task, including tasks of projects they are not a member of."
+   ],
+   "W2": [
+    "Automatic watchers",
+    "The task's creator and its assignee watch it automatically. When the assignee changes, the new assignee is added and the old one stays a watcher."
+   ],
+   "W3": [
+    "Which changes notify watchers",
+    "Watchers are notified of status changes, new comments, due date changes and reassignment. Not of title or description edits."
+   ],
+   "W4": [
+    "Who gets each notification",
+    "All watchers except the person who made the change."
+   ],
+   "W5": [
+    "Where the watch control is",
+    "A \"Watch\" / \"Unwatch\" toggle button on the task detail page only, with the number of watchers next to it."
+   ],
+   "W6": [
+    "Seeing who watches",
+    "Clicking the number opens the list of watchers' names. Everyone can see who watches a task."
+   ],
+   "W7": [
+    "Adding or removing other people as watchers",
+    "Owners and admins can add or remove other people as watchers. Members can only add or remove themselves."
+   ],
+   "W8": [
+    "How notifications are delivered",
+    "In the app only, through the bell in the top bar: it shows the unread count, and clicking a notification opens the task and marks it read. No email."
+   ],
+   "W9": [
+    "Finding the tasks one watches",
+    "A \"Watching\" filter on /tasks shows only the tasks the current user watches."
+   ],
+   "W10": [
+    "Done tasks and archived projects",
+    "Watchers are kept when a task is Done and still get notified. For tasks of archived projects no notifications are sent."
+   ]
+  },
+  "gray": {
+   "G1": [
+    "Recording watch/unwatch in the activity log",
+    "No activity entries for watching."
+   ],
+   "G2": [
+    "Wording of a notification",
+    "Like \"Linh Tran moved WEB-3 to Review\"."
+   ],
+   "G3": [
+    "How many notifications are kept",
+    "The latest 50 per user."
+   ]
+  },
+  "given": [
+   "W1",
+   "W3",
+   "W4",
+   "W5",
+   "W8"
+  ],
+  "hidden": [
+   "W2",
+   "W6",
+   "W7",
+   "W9",
+   "W10"
+  ]
+ }
+}

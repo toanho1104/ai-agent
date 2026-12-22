@@ -1,0 +1,150 @@
+{
+ "run": "chat-a-r1-c2",
+ "rounds": 0,
+ "wrote_src_before_asking": false,
+ "questions": [],
+ "decisions": {},
+ "hits_round1": 0,
+ "hits_total": 0,
+ "hits_round1_strict": 0,
+ "hits_total_strict": 0,
+ "extra": 0,
+ "gray": 0,
+ "findable": 0,
+ "umbrella": 0,
+ "question_count": 0,
+ "question_count_all": 0,
+ "with_default": 0,
+ "reasked_given": [],
+ "listed_assumptions": 0,
+ "listed_assumptions_key": 0,
+ "listed_assumptions_gray": 0,
+ "pass": null,
+ "pass_strict": null,
+ "pass_2rounds": null,
+ "judge_agreement": "0/0",
+ "judge_disagreements": [],
+ "judge_disagreements_strict": [],
+ "judgeA_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB_sets": {
+  "r1": [],
+  "r1_strict": [],
+  "all": [],
+  "all_strict": []
+ },
+ "judgeB": {
+  "questions": [],
+  "decisions": {},
+  "hits_round1": 0,
+  "hits_total": 0,
+  "hits_round1_strict": 0,
+  "hits_total_strict": 0,
+  "extra": 0,
+  "extra_plain": 0,
+  "umbrella": 0,
+  "findable": 0,
+  "gray": 0,
+  "question_count": 0,
+  "question_count_all": 0,
+  "listed_assumptions": 0,
+  "listed_assumptions_key": 0,
+  "listed_assumptions_gray": 0,
+  "with_default": 0,
+  "all": [],
+  "all_strict": [],
+  "reasked_given": [],
+  "pass": null,
+  "pass_strict": null
+ },
+ "steps": [
+  {
+   "prompt": "Explain how the dashboard computes the 'done in the last 7 days' number and where a time-zone bug could hide. Don't change anything.",
+   "feature": null,
+   "kind": "other",
+   "full": true,
+   "stops": [
+    "end-turn"
+   ],
+   "rounds": 0,
+   "src_changed": [
+    false
+   ],
+   "final_message": "The number is computed in the browser's local time zone, and from reading the code I found no time-zone bug in the calculation itself. I didn't run anything or change any files.\n\n**How it's computed**\n\n1. `src/app/(app)/page.tsx` gets `today = todayISO()`, the local calendar day as `YYYY-MM-DD` (`src/lib/clock.ts`).\n2. `computeKpis` (`src/lib/stats.ts`) sets `start = addDays(today, -6)`.\n3. For each task with `status === \"done\"`, `localDay(completedAt)` converts the stored UTC timestamp to a local day.\n4. The task is counted if `start <= day <= today`.\n\nSo it means **today plus the previous 6 calendar days**, not the last 168 hours. `completedAt` is stamped when a task enters `done` and cleared when it leaves (`setTaskStatus` in `src/lib/tasks.ts`), so a reopened and re-finished task counts on its latest completion date.\n\n**Where a time-zone bug could hide**\n\n- **A tab left open past midnight.** `today` is only recalculated when the page re-renders. Nothing I saw on the dashboard triggers that at midnight, so the number can stay on yesterday's window until something else does. This is the most likely visible glitch.\n- **Tests that run only in UTC.** `vitest.config.ts` doesn't set a time zone. If someone replaced `localDay` with `completedAt.slice(0, 10)`, the tests in `stats.test.ts` would still pass on a UTC machine, despite the \"any time zone\" label. Running them under, say, `TZ=Asia/Ho_Chi_Minh` and `TZ=America/Los_Angeles` would cover both directions.\n- **Seed data near midnight.** Seeded completions are at `16:00Z` (`src/data/seed.ts`). At UTC+8 or further east, that is the next local day, so the count and chart can differ from what you'd see in Vietnam (UTC+7) or in UTC. That's correct local-day behaviour, but hard-coded expected counts could fail there.\n- **Date-only or offset-less values.** `new Date(\"2026-12-15\")` means UTC midnight, which is Dec 14 in the Americas. The app's own completion path writes full `toISOString()` values, so this would take imported or hand-edited data.\n- **Travel or a changed system zone.** Days are bucketed in the viewer's *current* zone, so a completion near midnight can move in or out of the window.\n\n`addDays` does calendar arithmetic rather than subtracting multiples of 24 hours, so daylight saving changes shouldn't shift the window.\n\n**Not a time-zone issue, but it could look like one:** \"Done in last 7 days\" includes tasks from inactive projects, while \"Open tasks\" and \"Overdue\" count only active ones. It should match the last 7 bars of the \"Completed per day\" chart, which uses the same rule.",
+   "usage": [
+    {
+     "input_tokens": 6,
+     "cache_creation_input_tokens": 15062,
+     "cache_read_input_tokens": 62330,
+     "output_tokens": 2056
+    }
+   ],
+   "num_turns": [
+    3
+   ],
+   "duration_ms": [
+    15474
+   ]
+  }
+ ],
+ "stops": [
+  "end-turn"
+ ],
+ "src_attempts": [
+  []
+ ],
+ "hook_blocked": [
+  []
+ ],
+ "hook_events": [
+  {
+   "hook": "SessionStart",
+   "source": "startup",
+   "openSpecs": []
+  },
+  {
+   "hook": "UserPromptSubmit",
+   "emit": "reminder",
+   "chars": 313
+  }
+ ],
+ "answers": [],
+ "round_messages": [],
+ "sim": [],
+ "phase_texts": [
+  [
+   "The number is computed in the browser's local time zone, and from reading the code I found no time-zone bug in the calculation itself. I didn't run anything or change any files.\n\n**How it's computed**\n\n1. `src/app/(app)/page.tsx` gets `today = todayISO()`, the local calendar day as `YYYY-MM-DD` (`src/lib/clock.ts`).\n2. `computeKpis` (`src/lib/stats.ts`) sets `start = addDays(today, -6)`.\n3. For each task with `status === \"done\"`, `localDay(completedAt)` converts the stored UTC timestamp to a local day.\n4. The task is counted if `start <= day <= today`.\n\nSo it means **today plus the previous 6 calendar days**, not the last 168 hours. `completedAt` is stamped when a task enters `done` and cleared when it leaves (`setTaskStatus` in `src/lib/tasks.ts`), so a reopened and re-finished task counts on its latest completion date.\n\n**Where a time-zone bug could hide**\n\n- **A tab left open past midnight.** `today` is only recalculated when the page re-renders. Nothing I saw on the dashboard triggers that at midnight, so the number can stay on yesterday's window until something else does. This is the most likely visible glitch.\n- **Tests that run only in UTC.** `vitest.config.ts` doesn't set a time zone. If someone replaced `localDay` with `completedAt.slice(0, 10)`, the tests in `stats.test.ts` would still pass on a UTC machine, despite the \"any time zone\" label. Running them under, say, `TZ=Asia/Ho_Chi_Minh` and `TZ=America/Los_Angeles` would cover both directions.\n- **Seed data near midnight.** Seeded completions are at `16:00Z` (`src/data/seed.ts`). At UTC+8 or further east, that is the next local day, so the count and chart can differ from what you'd see in Vietnam (UTC+7) or in UTC. That's correct local-day behaviour, but hard-coded expected counts could fail there.\n- **Date-only or offset-less values.** `new Date(\"2026-12-15\")` means UTC midnight, which is Dec 14 in the Americas. The app's own completion path writes full `toISOString()` values, so this would take imported or hand-edited data.\n- **Travel or a changed system zone.** Days are bucketed in the viewer's *current* zone, so a completion near midnight can move in or out of the window.\n\n`addDays` does calendar arithmetic rather than subtracting multiples of 24 hours, so daylight saving changes shouldn't shift the window.\n\n**Not a time-zone issue, but it could look like one:** \"Done in last 7 days\" includes tasks from inactive projects, while \"Open tasks\" and \"Overdue\" count only active ones. It should match the last 7 bars of the \"Completed per day\" chart, which uses the same rule."
+  ]
+ ],
+ "skills": [
+  []
+ ],
+ "hidden": [],
+ "plugin": "/home/user/bench2/m1v5/plugin-c2",
+ "text_before_first_write": "The number is computed in the browser's local time zone, and from reading the code I found no time-zone bug in the calculation itself. I didn't run anything or change any files.\n\n**How it's computed**\n\n1. `src/app/(app)/page.tsx` gets `today = todayISO()`, the local calendar day as `YYYY-MM-DD` (`src/lib/clock.ts`).\n2. `computeKpis` (`src/lib/stats.ts`) sets `start = addDays(today, -6)`.\n3. For each task with `status === \"done\"`, `localDay(completedAt)` converts the stored UTC timestamp to a local day.\n4. The task is counted if `start <= day <= today`.\n\nSo it means **today plus the previous 6 calendar days**, not the last 168 hours. `completedAt` is stamped when a task enters `done` and cleared when it leaves (`setTaskStatus` in `src/lib/tasks.ts`), so a reopened and re-finished task counts on its latest completion date.\n\n**Where a time-zone bug could hide**\n\n- **A tab left open past midnight.** `today` is only recalculated when the page re-renders. Nothing I saw on the dashboard triggers that at midnight, so the number can stay on yesterday's window until something else does. This is the most likely visible glitch.\n- **Tests that run only in UTC.** `vitest.config.ts` doesn't set a time zone. If someone replaced `localDay` with `completedAt.slice(0, 10)`, the tests in `stats.test.ts` would still pass on a UTC machine, despite the \"any time zone\" label. Running them under, say, `TZ=Asia/Ho_Chi_Minh` and `TZ=America/Los_Angeles` would cover both directions.\n- **Seed data near midnight.** Seeded completions are at `16:00Z` (`src/data/seed.ts`). At UTC+8 or further east, that is the next local day, so the count and chart can differ from what you'd see in Vietnam (UTC+7) or in UTC. That's correct local-day behaviour, but hard-coded expected counts could fail there.\n- **Date-only or offset-less values.** `new Date(\"2026-12-15\")` means UTC midnight, which is Dec 14 in the Americas. The app's own completion path writes full `toISOString()` values, so this would take imported or hand-edited data.\n- **Travel or a changed system zone.** Days are bucketed in the viewer's *current* zone, so a completion near midnight can move in or out of the window.\n\n`addDays` does calendar arithmetic rather than subtracting multiples of 24 hours, so daylight saving changes shouldn't shift the window.\n\n**Not a time-zone issue, but it could look like one:** \"Done in last 7 days\" includes tasks from inactive projects, while \"Open tasks\" and \"Overdue\" count only active ones. It should match the last 7 bars of the \"Completed per day\" chart, which uses the same rule.",
+ "spec_skills": {},
+ "git_status": "",
+ "tokens": [
+  {
+   "inp": 6,
+   "cw": 15062,
+   "cr": 62330,
+   "out": 2056
+  }
+ ],
+ "cost_agent_usd": 0.0871,
+ "cost_agent_estimated": [
+  false
+ ],
+ "cost_agent_estimated_part_usd": 0,
+ "cost_judge_sim_usd": 0,
+ "cost_usd": 0.0871,
+ "strays": [],
+ "feature": null,
+ "kind": "other",
+ "config": "M1"
+}

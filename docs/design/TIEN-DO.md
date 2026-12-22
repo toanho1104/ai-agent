@@ -20,7 +20,7 @@ Cập nhật lần cuối: 2026-12-21.
 | Module | Trạng thái | Ghi chú ngắn |
 |---|---|---|
 | M1 Làm rõ yêu cầu | **Đã test 4 vòng. R1, R3 đạt; R2 đúng trình tự nhưng chưa đạt chất lượng. Chờ người dùng quyết ngưỡng cho đề rõ.** | Xem mục 3, nhất là 3.3c |
-| M2 Bối cảnh dự án ngắn | **Đã thử đêm 21–22/12; có phương án đề xuất, chờ duyệt** | Xem mục 5b |
+| M2 Bối cảnh dự án ngắn + M2a | **Đã chốt hướng: agent tự gọi lệnh tra cứu khi cần, không ép nạp** | Xem mục 5c |
 | M2a Danh mục hàm dùng chung | Chưa duyệt lại | Benchmark: chặn 5/48 giai đoạn, chủ yếu vì thiếu JSDoc |
 | M3 Kiểm tra kiến trúc | Chưa duyệt lại | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
 | M4 Kiểm tra UI | Chưa duyệt lại, làm sau | |
@@ -246,6 +246,10 @@ Bộ kiểm, app lớn:
 - Xác nhận: có `CLAUDE.md` thì Claude Code không đọc `AGENTS.md`; thêm dòng `@AGENTS.md` thì đọc lại. Hook SessionStart phát quá khoảng 10.000 ký tự bị cắt còn 2.000.
 - Đã bỏ skill `architecture`; luật kiến trúc in kèm kết quả lệnh tra.
 - Chưa xong: nạp cố định +216 token (mục tiêu ≤100); hàm trùng nghĩa khác tên; P3v2 chưa chạy tình huống phụ; chưa thử cấu hình gộp; chỉ một model.
+
+### Người dùng chốt (22/12/2026)
+
+**M2/M2a dùng phương án "agent tự gọi khi cần"** (lệnh tra cứu sống + 2 dòng `CLAUDE.md`), không ép nạp mỗi phiên. Lý do người dùng nêu: tránh nạp ép mỗi phiên. Việc còn lại của phương án này: tăng tỉ lệ tìm trúng hàm tên khó đoán (ca `tally` 0/2), giảm nạp cố định từ 216 xuống ≤100 token.
 
 ### Chi phí 22/12
 

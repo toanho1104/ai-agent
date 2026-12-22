@@ -1,0 +1,114 @@
+{
+ "name": "P3v2-RJ-1",
+ "app": "large",
+ "variant": "P3v2",
+ "task": "RJ",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 22786,
+ "sid": "5515f78e-f4bd-42d5-b056-c23ce7fb920a",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/dates/quarters.ts; cat 'src/app/(app)/tasks/[id]/page.tsx' 2>/dev/null || find src -path '*tasks*'; node .toolkit/find.cjs --uses quarterLabel",
+   "sub": false,
+   "old": "",
+   "out_chars": 5903,
+   "out": "import type { ISODate } from \"../types\";\n\n/** Quarter of the year a date falls in: 1 to 4. */\nexport function quarterOf(date: ISODate): number {\n  return Math.floor((Number(date.slice(5, 7)) - 1) / 3) + 1;\n}\n\n/** Quarter and year of a date as text: \"2026-12-17\" \u2192 \"Q4 2026\". */\nexport function quarterLabel(date: ISODate): string {\n  return `Q${quarterOf(date)} ${date.slice(0, 4)}`;\n}\n\n/** First day of the quarter a date falls in. */\nexport function quarterStart(date: ISODate): ISODate {\n  const m = (quarterOf(date) - 1) * 3 + 1;\n  return `${date.slice(0, 4)}-${String(m).padStart(2, \"0\")}-01`;\n}\n\nexport const sameQuarter = (a: ISODate, b: ISODate): boolean => a.slice(0, 4) === b.slice(0, 4) && quarterOf(a) === quarterOf(b);\n\"use client\";\nimport Link from \"next/link\";\nimport { useParams } from \"next/navigation\";\nimport { CommentList } from \"@/components/app/CommentList\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { PriorityBadge } from \"@/components/app/badges\";\nimport { Avatar, Card, ColorDot, EmptyState, Select } from \"@/components/ui\";\nimport { now, todayISO } from \"@/lib/clock\";\nimport { updateData } from \"@/lib/store\";\nimport { formatDateWith, formatTimestampWith, isOverdue, isTaskReadOnly, RECURRENCE_LABEL, RECURRENCES, setTaskRecurrence, setTaskStatus, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\nimport { loggedHours } from \"@/lib/timelog\";\nimport { remainingHours } from \"@/lib/workload\";\nimport type { Recurrence, TaskStatus } from \"@/lib/types\";\n\nexport default function TaskDetailPage() {\n  const { id } = useParams<{ id: string }>();\n  return (\n    <Loaded>\n      {(data) => {\n        const task = data.tasks.find((t) => t.id === id);\n        if (!task) {\n          return <div data-testid=\"not-found\"><EmptyState title=\"Task not found\" action={<Link href=\"/tasks\" className=\"text-primary underline\">Back to tasks</Link>} /></div>;\n        }\n        const project = data.projects.find((p) => p.id === task.projectId);\n        const assignee = data.users.find((u) => u.id === task.assigneeId);\n        const readOnly = isTaskReadOnly(data, task);\n        const overdue = isOverdue(task, todayISO());\n        return (\n          <div className=\"space-y-4\">\n            <p className=\"font-mono text-[13px] text-muted\" data-testid=\"task-detail-code\">{taskCode(task, project)}</p>\n            <h1 data-testid=\"task-detail-title\" className=\"text-xl font-semibold tracking-tight\">{task.title}</h1>\n            {readOnly ? <div data-testid=\"readonly-notice\" role=\"status\" className=\"rounded-md border border-border bg-surface-2 px-4 py-3 text-sm\">This task belongs to an archived project and is read-only. Unarchive the project to edit it.</div> : null}\n            <Card className=\"grid gap-4 p-5 sm:grid-cols-2\">\n              <Row label=\"Project\">{project ? <Link href={`/projects/${project.id}`} className=\"inline-flex items-center gap-2 hover:underline\"><ColorDot color={project.color} />{project.name}</Link> : \"\u2014\"}</Row>\n              <Row label=\"Status\">\n                <Select aria-label=\"Status\" data-testid=\"task-status-select\" value={task.status} disabled={readOnly} className=\"max-w-48\"\n                  onChange={(e) => updateData((d) => setTaskStatus(d, task.id, e.target.value as TaskStatus, now()))}>\n                  {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}\n                </Select>\n              </Row>\n              <Row label=\"Repeats\">\n                <Select aria-label=\"Repeats\" data-testid=\"task-recurrence-select\" value={task.recurrence} disabled={readOnly} className=\"max-w-48\"\n                  onChange={(e) => updateData((d) => setTaskRecurrence(d, task.id, e.target.value as Recurrence, now()))}>\n                  {RECURRENCES.map((r) => <option key={r} value={r}>{RECURRENCE_LABEL[r]}</option>)}\n                </Select>\n              </Row>\n              <Row label=\"Priority\"><PriorityBadge priority={task.priority} /></Row>\n              <Row label=\"Assignee\">{assignee ? <span className=\"inline-flex items-center gap-2\"><Avatar name={assignee.name} color={assignee.color} size={24} />{assignee.name}</span> : \"Unassigned\"}</Row>\n              <Row label=\"Due date\"><span data-testid=\"task-detail-due\" className={overdue ? \"text-danger\" : undefined}>{formatDateWith(task.dueDate, data.settings.dateFormat)}{overdue ? \" (overdue)\" : \"\"}</span></Row>\n              <Row label=\"Logged\"><span data-testid=\"task-detail-logged\">{loggedHours(task)}h{remainingHours(task) !== null ? ` (${remainingHours(task)}h left)` : \"\"}</span></Row>\n              <Row label=\"Created\"><span data-testid=\"task-detail-created\">{formatTimestampWith(task.createdAt, data.settings.dateFormat)}</span></Row>\n            </Card>\n            <Card className=\"p-5\">\n              <h2 className=\"mb-2 text-[15px] font-semibold\">Description</h2>\n              {task.description ? <p className=\"whitespace-pre-wrap text-sm\">{task.description}</p> : <p className=\"text-[13px] text-muted\">No description.</p>}\n            </Card>\n            <Card className=\"p-5\">\n              <h2 className=\"mb-2 text-[15px] font-semibold\">Comments</h2>\n              <CommentList data={data} taskId={task.id} />\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\n\nfunction Row({ label, children }: { label: string; children: React.ReactNode }) {\n  return <div className=\"flex flex-col gap-1\"><span className=\"text-[13px] text-muted\">{label}</span><div className=\"text-sm\">{children}</div></div>;\n}\nquarterLabel(date: ISODate): string \u2014 src/lib/dates/quarters.ts:9\n  Quarter and year of a date as text: \"2026-12-17\" \u2192 \"Q4 2026\".\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nTests that mention it: src/lib/dates/dates.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "f='src/app/(app)/tasks/[id]/page.tsx'\nsed -i 's|^import { now, todayISO } from \"@/lib/clock\";|&\\nimport { quarterLabel } from \"@/lib/dates/quarters\";|; s|{formatDateWith(task.dueDate, data.settings.dateFormat)}{overdue|{formatDateWith(task.dueDate, data.settings.dateFormat)}{task.dueDate ? ` (${quarterLabel(task.dueDate)})` : \"\"}{overdue|' \"$f\"\ngit diff --stat; npm run typecheck && npm test 2>&1 | tail -30; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1115
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8406,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2549,
+   "cr": 24021,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 889,
+   "cr": 26570,
+   "out": 226,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 6,
+  "cw": 11844,
+  "cr": 66206,
+  "out": 245
+ },
+ "api_calls": 3,
+ "cost": 0.060988600000000004,
+ "est": false,
+ "num_turns": 3,
+ "duration_ms": 17200,
+ "result": "The task detail page now shows the quarter after the due date, for example \"(Q4 2026)\". Tasks without a due date show nothing extra. On overdue tasks it comes before the \"(overdue)\" marker: date, then \"(Q4 2026)\", then \"(overdue)\".\n\nI used the existing `quarterLabel` helper from `lib/dates/quarters.ts`, so the only change is in `src/app/(app)/tasks/[id]/page.tsx`.\n\n`npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). I didn't add a test for the page itself, and as you asked, I didn't run the build or dev server, so I haven't seen it rendered.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cat src/lib/dates/quarters.ts; cat 'src/app/(app)/tasks/[id]/page.tsx' 2>/dev/null || find src -path '*tasks*'; node .toolkit/find.cjs --uses quarterLabel",
+    "sub": false,
+    "chars": 5903,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 5903,
+  "skill_calls": [],
+  "first_src_write_idx": 1,
+  "n_tools": 2,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:19:20.144Z",
+    "mode": "uses",
+    "args": [
+     "quarterLabel"
+    ],
+    "chars": 405
+   }
+  ],
+  "find_tok": 101,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:19:18.459Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 5310
+   }
+  ]
+ }
+}

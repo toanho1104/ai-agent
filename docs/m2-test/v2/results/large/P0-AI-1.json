@@ -1,0 +1,145 @@
+{
+ "name": "P0-AI-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AI",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 9541,
+ "sid": "87e6561c-2e00-43db-b928-f889643146a4",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AI-1; git status --short; cat package.json; git ls-files | grep -v node_modules | head -150; grep -rniE \"task\" --include=*.ts --include=*.tsx -l . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 5210
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AI-1/src; cat 'app/(app)/tasks/page.tsx' lib/tasks.ts lib/clock.ts lib/types.ts components/app/badges.tsx; cat lib/dates/relative.ts; head -60 lib/tasks.test.ts; grep -rniE \"stale|updatedAt\" . ../DESIGN.md ../PRODUCT.md | grep -v seed.ts | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 23659
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AI-1; cat src/lib/dates/ranges.ts; grep -niE -B1 -A3 \"badge|tone\" DESIGN.md | head -40; grep -n \"Badge\" -A8 src/components/ui/Display.tsx | head -30; ls node_modules/next/dist/docs/01-app/01-getting-started/; sed -n 1,40p node_modules/next/dist/docs/01-app/01-getting-started/05-server-and-client-components.md; grep -n updatedAt src/data/seed.ts | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 3390
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AI-1; ls -ld node_modules node_modules/next node_modules/next/dist/docs; ls node_modules/.bin | grep -E \"tsc|vitest\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 201
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AI-1; ls node_modules/next/dist/docs/01-app node_modules/next/dist/docs/01-app/01*; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'import type { AppData,','import { todayISO } from \"./clock\";\\nimport { daysBetween } from \"./dates/ranges\";\\nimport type { AppData,')\nsub(f,'export function openTaskCount','''export const STALE_AFTER_DAYS = 30;\n\n/** True when an ope",
+   "sub": false,
+   "old": "",
+   "out_chars": 1417
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AI-1/node_modules/next/dist/docs; ls . *; grep -rliE \"use client\" . | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 8192
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5903,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2963,
+   "cr": 21518,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 10557,
+   "cr": 24481,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1995,
+   "cr": 35038,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 300,
+   "cr": 37033,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1801,
+   "cr": 37333,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3974,
+   "cr": 39134,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 14,
+  "cw": 27493,
+  "cr": 210152,
+  "out": 46
+ },
+ "api_calls": 7,
+ "cost": 0.15770520000000002,
+ "est": false,
+ "num_turns": 7,
+ "duration_ms": 30460,
+ "result": "Open tasks that haven't been updated for more than 30 days now show a \"Stale\" badge next to the status on the Tasks page. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen the badge in a browser.\n\n- **Helper:** `isStale(task, today)` is in `src/lib/tasks.ts`. Done tasks are never stale.\n- **The 30-day boundary:** it counts calendar days in your local time zone. A task updated exactly 30 days ago isn't stale yet; at 31 days it is.\n- **Badge:** it reuses the existing `Badge` component with the `warning` tone, the same colour as the \"Review\" status. If that's too easy to confuse, it's a one-word change.\n- **Test:** I added one to `src/lib/tasks.test.ts` covering 30 days, 31 days and a done task.\n\n`AGENTS.md` asks for the bundled Next.js docs to be read before writing code. I only looked through them afterwards and didn't study a specific guide. The change adds no Next.js APIs, only logic and markup in an existing client page.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 6,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

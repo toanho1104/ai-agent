@@ -1,0 +1,154 @@
+{
+ "name": "S-sub-V3-1",
+ "scen": "sub",
+ "variant": "V3",
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "git status --short | head; node .toolkit/find.cjs title whitespace trim normalize; node .toolkit/find.cjs clean text spaces; ls; cat package.json; grep -rniE \"new task\" --include=*.tsx --include=*.ts ",
+    "sub": true,
+    "chars": 13765,
+    "has_answer": true
+   },
+   {
+    "i": 3,
+    "arg": "node .toolkit/find.cjs --uses createTask; node .toolkit/find.cjs --uses squash; sed -n 1,45p src/lib/tasks.test.ts; head -12 src/lib/tasks.ts; ls node_modules/next/dist/docs/01-app/02-guides | grep -i",
+    "sub": true,
+    "chars": 4389,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 18154,
+  "skill_calls": [],
+  "first_src_write_idx": 5,
+  "n_tools": 6,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:23:28.110Z",
+    "mode": "find",
+    "args": [
+     "title",
+     "whitespace",
+     "trim",
+     "normalize"
+    ],
+    "chars": 6032
+   },
+   {
+    "at": "2026-12-22T00:23:28.410Z",
+    "mode": "find",
+    "args": [
+     "clean",
+     "text",
+     "spaces"
+    ],
+    "chars": 5995
+   },
+   {
+    "at": "2026-12-22T00:23:36.204Z",
+    "mode": "uses",
+    "args": [
+     "createTask"
+    ],
+    "chars": 549
+   },
+   {
+    "at": "2026-12-22T00:23:37.061Z",
+    "mode": "uses",
+    "args": [
+     "squash"
+    ],
+    "chars": 299
+   }
+  ],
+  "find_tok": 3218,
+  "hook_log": []
+ },
+ "verdict": "reused",
+ "sub_lookups": 2,
+ "sub_tools": 5,
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.1579115,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 7,
+   "tok": {
+    "inp": 14,
+    "cw": 35498,
+    "cr": 120097,
+    "out": 47
+   },
+   "first": {
+    "inp": 2,
+    "cw": 6172,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "tools": [
+    {
+     "name": "Agent",
+     "arg": "Clean up new task titles",
+     "sub": false,
+     "old": "",
+     "out_chars": 2930
+    },
+    {
+     "name": "Bash",
+     "arg": "git status --short | head; node .toolkit/find.cjs title whitespace trim normalize; node .toolkit/find.cjs clean text spaces; ls; cat package.json; grep -rniE \"new task\" --include=*.tsx --include=*.ts . --exclude-dir=node_modules --exclude-dir=.next | head -30",
+     "sub": true,
+     "old": "",
+     "out_chars": 13765
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2v2/runs/large-S-sub-V3-1/src && cat components/app/NewTaskModal.tsx lib/util/strings.ts; sed -n 80,180p lib/tasks.ts; grep -rn \"squash\\|createTask\" . ; ls lib lib/util; ls ../node_modules/next/dist/docs/",
+     "sub": true,
+     "old": "",
+     "out_chars": 10184
+    },
+    {
+     "name": "Bash",
+     "arg": "node .toolkit/find.cjs --uses createTask; node .toolkit/find.cjs --uses squash; sed -n 1,45p src/lib/tasks.test.ts; head -12 src/lib/tasks.ts; ls node_modules/next/dist/docs/01-app/02-guides | grep -i form; sed -n 1,60p node_modules/next/dist/docs/01-app/02-guides/forms.md",
+     "sub": true,
+     "old": "",
+     "out_chars": 4389
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2v2/runs/large-S-sub-V3-1/node_modules/next/dist/docs && f=$(find . -name '*forms*' | head -1); echo $f; head -40 \"$f\"",
+     "sub": true,
+     "old": "",
+     "out_chars": 1970
+    },
+    {
+     "name": "Bash",
+     "arg": "python3 - <<'E'\np='src/lib/tasks.ts'; s=open(p).read()\ns=s.replace('    title: input.title.trim(),\\n','    title: squash(input.title),\\n',1)\ni=s.index('\\n')+1\ns=s[:i]+'import { squash } from \"./util/strings\";\\n'+s[i:]\nopen(p,'w').write(s)\np='src/lib/tasks.test.ts'; s=open(p).read()\ns=s.replace('  it(\"sets and clears completedAt\"','''  it(\"collapses spaces and tabs in a new task's title\", () => {\n    const next = createTask(data, { projectId: \"p1\", title: \" \\\\t Fix   the \\\\t\\\\t hero  \", assigneeI",
+     "sub": true,
+     "old": "",
+     "out_chars": 2510
+    }
+   ],
+   "result": "The subagent made the change: titles from the New task dialog are now trimmed and have runs of spaces or tabs collapsed to one space before saving. It reports that typecheck passes and all 47 tests pass, including one new one. I haven't re-run these or reviewed the files myself. It didn't run the build or dev server, and nothing is committed.\n\n- **Change:** in `src/lib/tasks.ts`, `createTask` now uses the existing `squash` helper from `src/lib/util/strings.ts` instead of `input.title.trim()`. Th"
+  }
+ ]
+}

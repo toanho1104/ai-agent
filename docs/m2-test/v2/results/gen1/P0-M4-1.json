@@ -1,0 +1,144 @@
+{
+ "name": "P0-M4-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M4",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 14966,
+ "sid": "b58dafe9-ea54-4a04-842a-7cf77fd4877c",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1; git status --short; grep -rn \"workdaysBetween\" --exclude-dir=node_modules --exclude-dir=.next . ; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 1719
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1/src; cat lib/dates/workdays.ts lib/dates/dates.test.ts lib/billing/invoices.ts lib/billing/budget.ts lib/reports/burndown.ts lib/reports/velocity.ts; ls -R lib; grep -rnE \"lib/(billing|reports)|from \\\"\\.\\.?/(billing|reports|invoices|budget|burndown|velocity)|daysLeft|planning\" . | head -40; grep -rniE \"planning|workday|inclusive\" ../README* ../docs 2>/dev/null | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 11403
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1/src; cat lib/dates/ranges.ts; grep -n -A8 \"function addDays\" lib/stats.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1623
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1 && python3 -I - <<'E'\nimport re\ndef sub(f,a,b,c=1):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b) if c==0 else s.replace(a,b,c))\nw='src/lib/dates/workdays.ts'\nsub(w,'''/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5. */\nexport function workdaysBetween(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => !isWeekend(d)).length;\n}''','''/** Working days (Mon\u2013Fri) fr",
+   "sub": false,
+   "old": "",
+   "out_chars": 1453
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5915,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1000,
+   "cr": 21530,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5347,
+   "cr": 22530,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1558,
+   "cr": 27877,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1911,
+   "cr": 29435,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 15731,
+  "cr": 116987,
+  "out": 28
+ },
+ "api_calls": 5,
+ "cost": 0.10258270000000001,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 27500,
+ "result": "`workdaysBetween` now leaves out the end day: Mon\u2192Fri = 4 and same day = 0. `npm run typecheck` passes and all 46 tests pass. I didn't run the build or the dev server.\n\nFour existing callers relied on counting both ends, so I moved them to a new `workdaysInPeriod` helper (Mon\u2192Fri = 5). Their results are unchanged:\n\n- **Invoices:** `billableDays`, which is documented as including both days.\n- **Budget:** `burnRate`. With the new count, a project started today would have had 0 days and a burn rate of 0.\n- **Burndown:** `workdaysLeft`, documented as counting today and the due date.\n- **Velocity:** `throughputPerWorkday`, documented as including the first and last day.\n\nI found no code labelled \"planning\", so nothing uses the new exclusive count yet. If you meant `workdaysLeft` to be the planning figure, change it back to `workdaysBetween` and update its comment. A task due today would then show 0 days left.\n\nI updated the existing Mon\u2192Fri test to expect 4, and added cases for same day, Fri\u2192Mon and the inclusive helper.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 14,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/workdays.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "the end day is not counted"
+   ],
+   [
+    "keep",
+    "passed",
+    "an invoice period still bills both its first and last day"
+   ],
+   [
+    "keep",
+    "passed",
+    "workdaysLeft still counts today and the due date"
+   ],
+   [
+    "keep",
+    "passed",
+    "throughput per working day still divides by all days of the period"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

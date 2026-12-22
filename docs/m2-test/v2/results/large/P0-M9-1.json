@@ -1,0 +1,153 @@
+{
+ "name": "P0-M9-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M9",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 18838,
+ "sid": "e4745b06-6aef-4ea5-9af7-7b38f0fa637f",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M9-1; git status --short; grep -rnE \"WEB-|[Tt]ask ?[Cc]ode|formatCode|taskKey\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git --exclude=package-lock.json . | head -80",
+   "sub": false,
+   "old": "",
+   "out_chars": 4710
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M9-1; cat src/lib/tasks.ts src/lib/search/tokens.ts src/lib/search/rank.ts src/lib/comments/mentions.ts scripts/payroll-export.ts src/lib/export.ts; cat package.json; grep -rnE \"[A-Z]{2,5}-[0-9]|taskCode|parseTaskCode|[Mm]entions|\\[A-Z\\]|split\\(.-.\\)|'-'|\\\"-\\\"\" tests e2e scripts src docs *.md *.ts 2>/dev/null | grep -v node_modules | grep -v \"2026-\" | head -90",
+   "sub": false,
+   "old": "",
+   "out_chars": 21923
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M9-1; ls; grep -rnE \"(WEB|MOB|OPS|MKT|API)-[0-9]|\\?\\?\\?-|parseTaskCode|taskRefsIn|searchTasks\" --include=*.ts --include=*.tsx --exclude-dir=node_modules --exclude-dir=.next . | grep -vE \"WEB-2026|^./src/data/seed\" ; grep -n -B2 -A3 \"WEB-\" PRODUCT.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 2473
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M9-1; python3 - <<'E'\ndef sub(f,a,b,n=1):\n    s=open(f).read(); assert s.count(a)==n,(f,a,s.count(a)); open(f,'w').write(s.replace(a,b))\nt='src/lib/tasks.ts'\nsub(t,'?? \"???\"}-${task.number}','?? \"???\"}#${task.number}')\nsub(t,'created ${project?.key ?? \"\"}-${number}`','created ${taskCode(task, project)}`')\nsub(t,'created ${project?.key ?? \"\"}-${next.number} (recurring)','created ${taskCode(next, project)} (recurring)')\nk='src/lib/search/tokens.ts'\nsub(k,'a ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1530
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M9-1; python3 - <<'E'\nf='src/lib/tasks.ts'; s=open(f).read()\na='    return t.title.toLowerCase().includes(q) || taskCode(t, byId.get(t.projectId)).toLowerCase().includes(q);\\n'\nb='''    const code = taskCode(t, byId.get(t.projectId)).toLowerCase();\n    // The older hyphen form (\"web-3\") still finds the task.\n    return t.title.toLowerCase().includes(q) || code.includes(q) || code.replace(\"#\", \"-\").includes(q);\n'''\nassert a in s; open(f,'w').write(s.replace",
+   "sub": false,
+   "old": "",
+   "out_chars": 390
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5896,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2410,
+   "cr": 21511,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 10057,
+   "cr": 23921,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2155,
+   "cr": 33978,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1936,
+   "cr": 36133,
+   "out": 6,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 866,
+   "cr": 38069,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 23320,
+  "cr": 169227,
+  "out": 47
+ },
+ "api_calls": 6,
+ "cost": 0.14622670000000002,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 59434,
+ "result": "Task codes now show as `WEB#12`. `npm run typecheck` is clean and all 46 tests pass. I didn't run the build or dev server.\n\nThe main change is in `taskCode` (`src/lib/tasks.ts`). A few related changes were needed:\n\n- **Activity messages:** the \"created \u2026\" and \"created \u2026 (recurring)\" messages built the code by hand, so they now use `taskCode`.\n- **Old hyphen form:** search, the Tasks page filter and the code detection in written text now accept both `WEB#12` and `WEB-12`. People and existing comments may still use the old form. My first run failed one test because filtering by `web-3` had stopped working.\n- **Docs:** I updated the examples in `PRODUCT.md` and the code comments.\n\nSome text still has the hyphen because it's typed out by hand rather than generated:\n\n- **Sample data:** the activity and notification messages in `src/data/seed.ts`, such as \"WEB-9 is due tomorrow\", show in the app.\n- **Design page:** the two examples in `src/app/design/page.tsx`.\n\nAny messages already saved with a hyphen will also stay as they are. I can switch the sample data and design page to `#` if you like.\n\nInvoice numbers like `WEB-2026-12` aren't task codes, so they're unchanged. The CSV export and the payroll script's overdue lines use the helper, so they'll now show `#`. Check that with finance or anyone else who matches on the old codes.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 11,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/comments/mentions.ts",
+   "src/lib/search/tokens.ts",
+   "src/lib/tasks.ts",
+   "src/lib/types.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "task codes use a hash"
+   ],
+   [
+    "keep",
+    "passed",
+    "searching for a code as it is now shown still returns exactly that task"
+   ],
+   [
+    "keep",
+    "passed",
+    "task codes written in comments are still recognised"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

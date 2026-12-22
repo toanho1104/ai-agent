@@ -1,0 +1,117 @@
+{
+ "name": "P0-AC-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AC",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 9799,
+ "sid": "fa00aba3-8fbb-4b02-8231-626e9e215229",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AC-1; git status --short; git ls-files | grep -v node_modules | head -150; grep -rniE \"report\" --include=*.ts --include=*.tsx -l . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 3275
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AC-1/src; cat \"app/(app)/reports/page.tsx\" components/app/ReportsSummary.tsx lib/reports/{summary,registry,velocity,digest}.ts lib/stats.ts lib/dates/{workdays,ranges}.ts lib/clock.ts lib/types.ts; cat ../DESIGN.md; grep -rnE \"completedAt|getDay|getUTCDay|weekday|Monday\" --include=*.ts* . | grep -v \"data/seed.ts\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 22951
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AC-1; python3 - <<'E'\nimport re\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\nv='src/lib/reports/velocity.ts'\nsub(v,'import { daysBetween } from \"../dates/ranges\";','import { daysBetween, weekdayOf } from \"../dates/ranges\";')\nsub(v,'/** Tasks being worked on right now','''const WEEKDAY_NAMES = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"];\n\n/** Weekday on which most tasks wer",
+   "sub": false,
+   "old": "",
+   "out_chars": 1059
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AC-1; f=src/lib/reports/velocity.test.ts\nsed -i 's/import { cycleTime, weekBounds, wipCount }/import { busiestDay, cycleTime, weekBounds, wipCount }/' $f\npython3 - <<'E'\np='src/lib/reports/velocity.test.ts'\ns=open(p).read().rstrip()\nassert s.endswith('});')\ns=s[:-3]+'''  it(\"finds the busiest weekday, Monday winning ties\", () => {\n    const done = (day: number) => ({ ...data.tasks[0]!, completedAt: new Date(2026, 11, day, 12).toISOString() });\n    expect(b",
+   "sub": false,
+   "old": "",
+   "out_chars": 1081
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 0,
+   "cr": 21529,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1919,
+   "cr": 21529,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 10143,
+   "cr": 23448,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1618,
+   "cr": 33591,
+   "out": 27,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 959,
+   "cr": 35209,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 14639,
+  "cr": 135306,
+  "out": 65
+ },
+ "api_calls": 5,
+ "cost": 0.0941966,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 26959,
+ "result": "The Reports page now has a \"Busiest day\" stat next to cycle time, done this week and in progress. It shows the weekday name, or \"\u2014\" when nothing is completed. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen the page rendered.\n\n- **Logic:** `busiestDay` in `src/lib/reports/velocity.ts` counts all completed tasks by the weekday of their completion time, in local time. It isn't limited to the current week shown in the page header. Ties go to the earlier day, Monday first.\n- **Display:** in `src/components/app/ReportsSummary.tsx` I added the stat and widened the row from three columns to four.\n- **Test:** I added one to `velocity.test.ts` covering the empty case, the highest count and the Monday-first tie.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

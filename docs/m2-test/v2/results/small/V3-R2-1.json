@@ -1,0 +1,138 @@
+{
+ "name": "V3-R2-1",
+ "app": "small",
+ "variant": "V3",
+ "task": "R2",
+ "kind": "reuse",
+ "split": null,
+ "pid": 9018,
+ "sid": "dbc17325-7bd3-4799-9e94-bf147738c5f1",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs truncate title ellipsis text; git status --short; grep -rn \"title=\" --include=*.tsx src app components 2>/dev/null | head -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 5238,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- validateTitle(title: string): string | null \u21d2 null  [lib/tasks.ts:90, used in 1 file(s)]\n- Textarea  [components/ui/Field.tsx:36, used in 1 file(s)]\n- toCsv(data: AppData): string \u2014 CSV text for the whole workspace (header + rows), fields quoted when needed.  [lib/export.ts:18, used in 0 file(s)]\n- clip(text: string, max: number): string \u2014 Shorten text to at most `max` characters; a cut text ends with \"\u2026\".  [lib/text.ts:4, used in 1 file(s)]\n- CardHeader({ title, description, actions }: { title: ReactNode; description?: ReactNode; actions?: R  [components/ui/Display.tsx:8, used in 3 file(s)]\n- Avatar({ name, color, size = 28 }: { name: string; color: string; size?: number })  [components/ui/Display.tsx:39, used in 4 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/export.ts: exportRows\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\ncomponents/app/: Loaded, NewTaskModal, Shell, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, Badge, ColorDot, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Select, Checkbox, Switch, Modal, Tabs, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/lib/`: framework-free logic, tested next to the file; extend an existing module before adding a file.\n- Imports point downward: app \u2192 components \u2192 lib. Nothing imports from `src/app`.\nsrc/components/ui/Display.tsx:43:      title={name}\nsrc/components/app/NewTaskModal.tsx:81:      title=\"New task\"\nsrc/app/design/page.tsx:13:      <PageHeader title=\"UI kit\" description=\"Reference for every screen. Reuse these components.\" actions={<Button onClick={() => setOpen(true)}>Open modal</Button>} />\nsrc/app/design/page.tsx:15:        <CardHeader title=\"Buttons\" />\nsrc/app/design/page.tsx:24:        <CardHeader title=\"Form\" description=\"Field wires label, hint and error.\" />\nsrc/app/design/page.tsx:40:      <EmptyState title=\"No tasks match\" description=\"Try clearing a filter.\" action={<Button variant=\"secondary\">Clear filters</Button>} />\nsrc/app/design/page.tsx:41:      <Modal open={open} onClose={() => setOpen(false)} title=\"New task\" footer={<><Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button><Button>Create</Button></>}>\nsrc/app/design/page.tsx:44:      <Modal side=\"right\" open={drawer} onClose={() => setDrawer(false)} title=\"WEB-3 Fix navbar overflow\"><p className=\"text-muted\">Drawer body</p></Modal>\nsrc/app/(app)/projects/page.tsx:30:      <PageHeader title=\"Projects\" />\nsrc/app/(app)/projects/page.tsx:39:              ) : <EmptyState title=\"No active projects\" />}\nsrc/app/(app)/projects/[id]/page.tsx:21:          return <div data-testid=\"not-found\"><EmptyState title=\"Project not found\" action={<Link href=\"/projects\" className=\"text-primary underline\">Back to projects</Link>} /></div>;\nsrc/app/(app)/projects/[id]/page.tsx:27:            <PageHeader title={project.name} description={project.description} actions={<><ColorDot color={project.color} /><Badge>{project.key}</Badge>{project.status === \"archived\" ? <Badge tone=\"warning\">Archived</Badge> : null}{project.status === \"archived\"\nsrc/app/(app)/projects/[id]/page.tsx:33:              title={project.status === \"archived\" ? \"Unarchive project\" : \"Archive project\"}\nsrc/app/(app)/projects/[id]/page.tsx:39:              <CardHeader title=\"Members\" />\nsrc/app/(app)/projects/[id]/page.tsx:47:              <CardHeader title=\"Tasks\" description={`${projectLoggedHours(data.tasks, project.id)}h logged`} />\nsrc/app/(app)/projects/[id]/page.tsx:59:              ) : <div className=\"p-5\"><EmptyState title=\"No tasks yet\" /></div>}\nsrc/app/(app)/calendar/page.tsx:20:      <PageHeader title=\"Calendar\" />\nsrc/app/(app)/calendar/page.tsx:75:                                    title={`${taskCode(t, project)} ${t.title}${overdue ? \" (overdue)\" : done ? \" (done)\" : \"\"}`}\nsrc/app/(app)/calendar/page.tsx:98:              {data.tasks.length === 0 ? <EmptyState title=\"No tasks yet\" description=\"Tasks with due dates will appear here.\" /> : null}\nsrc/app/(app)/page.tsx:26:            <PageHeader title=\"Dashboard\" />"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat lib/text.ts src/lib/text.ts 2>/dev/null; cat \"src/app/(app)/calendar/page.tsx\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 7039
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/small-V3-R2-1/src/app/(app)/calendar/page.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 5521
+  },
+  {
+   "name": "Bash",
+   "arg": "f='src/app/(app)/calendar/page.tsx'; sed -i -e '75s/\\${t\\.title}/${clip(t.title, 30)}/' -e '8a import { clip } from \"@/lib/text\";' \"$f\" && git diff && npm run typecheck && npm test 2>&1 | tail -15",
+   "sub": false,
+   "old": "",
+   "out_chars": 2300
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6128,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2444,
+   "cr": 21743,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2675,
+   "cr": 24187,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2310,
+   "cr": 26862,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1215,
+   "cr": 29172,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 14772,
+  "cr": 117579,
+  "out": 57
+ },
+ "api_calls": 5,
+ "cost": 0.0794159,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 13123,
+ "result": "The calendar tooltip now cuts task titles longer than 30 characters, ending them with \"\u2026\". The 30 includes the ellipsis. `npm run typecheck` passes and `npm test` passes (28 of 28). I didn't add a test for the tooltip itself or check it in a browser.\n\nThe change is in `src/app/(app)/calendar/page.tsx`, and it reuses the existing `clip` helper from `@/lib/text`.\n\nThe limit applies to the title only. The task code before it and the \" (overdue)\" or \" (done)\" after it still show in full, so the whole tooltip can be longer than 30 characters. The visible chip text is unchanged.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/calendar/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs truncate title ellipsis text; git status --short; grep -rn \"title=\" --include=*.tsx src app components 2>/dev/null | head -20",
+    "sub": false,
+    "chars": 5238,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 5238,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:27:55.056Z",
+    "mode": "find",
+    "args": [
+     "truncate",
+     "title",
+     "ellipsis",
+     "text"
+    ],
+    "chars": 2513
+   }
+  ],
+  "find_tok": 628,
+  "hook_log": []
+ }
+}

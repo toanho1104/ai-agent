@@ -1,0 +1,202 @@
+{
+ "name": "V2-M9-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "M9",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 20246,
+ "sid": "585f47b5-9b56-4b8f-b7f2-041927ca8f9c",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs task code; node .toolkit/find.cjs format task key",
+   "sub": false,
+   "old": "",
+   "out_chars": 12675,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- parseTaskCode(text: string): { key: string; number: number } | null \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.  [lib/search/tokens.ts:21, used in 1 file(s)]\n- taskCode(task: Task, project: Project | undefined): string \u21d2 `${project?.key ?? \"???\"}-${task.number}`  [lib/tasks.ts:45, used in 8 file(s)]\n- searchTasks(data: AppData, query: string, today: ISODate): Task[] \u2014 Open tasks whose title contains every word of the query, most urgent first. A query that is a task code returns exactly   [lib/search/rank.ts:24, used in 0 file(s)]\n- upcomingTasks(data: AppData, today: ISODate): Task[] \u2014 Current user's open tasks in active projects due today..today+6, by due date (then code order).  [lib/stats.ts:35, used in 1 file(s)]\n- filterTasks(tasks: Task[], projects: Project[], query: string, status: TaskStatus | \"all\"): Task[] \u21d2 tasks.filter((t) => { if (status !== \"all\" && t.status !== s  [lib/tasks.ts:68, used in 1 file(s)]\n- overdueLines(data: AppData, today: ISODate): string[] \u2014 One line per open task that is past its due date: \"WEB-1: 5 days late\".  [scripts/payroll-export.ts:30, used in 0 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts\nlib/stats.ts: addDays, localDay, computeKpis, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, isOverdue, openTaskCount, sortTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\nNot listed (ask with other words): components/app/ 3, components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nBest matches (reuse or extend instead of writing a new one):\n- CommentList({ data, taskId }: { data: AppData; taskId: string }) \u2014 Comments of a task, oldest first, with author and time.  [components/app/CommentList.tsx:7, used in 1 file(s)]\n- parseTaskCode(text: string): { key: string; number: number } | null \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.  [lib/search/tokens.ts:21, used in 1 file(s)]\n- sortTasks(tasks: Task[], projects: Project[]): Task[] \u2014 Sort by project (name, then key) then task number.  [lib/tasks.ts:58, used in 2 file(s)]\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- formatTimestampWith(ts: string, format: DateFormat): string \u2014 Timestamp \u2192 its day in the user's local time zone, in the chosen format.  [lib/tasks.ts:38, used in 2 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\nNot listed (ask with other words): app/(app)/calendar/ 1, components/app/ 2, components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`."
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses taskCode; node .toolkit/find.cjs --uses parseTaskCode; cat src/lib/search/tokens.ts src/lib/comments/mentions.ts; sed -n 40,75p src/lib/tasks.ts; grep -rnE '[A-Z]{2,}-[0-9]|\\}-\\$\\{|-\\(?\\\\d|\\]-\\\\d|\\-\\[0-9\\]|taskCode|\\.number\\b' src scripts tests e2e 2>/dev/null | grep -v node_modules",
+   "sub": false,
+   "old": "",
+   "out_chars": 13830,
+   "out": "taskCode(task: Task, project: Project | undefined): string \u2014 src/lib/tasks.ts:45\nUsed in 8 other file(s); 8 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  [no test]\n    33: .map((t) => `${taskCode(t, data.projects.find((p) => p.id === t.projectId))}: ${-daysUntil(t.dueDate!, today)} days late\n- src/app/(app)/calendar/page.tsx  [no test]\n    77: title={`${taskCode(t, project)} ${t.title}${overdue ? \" (overdue)\" : done ? \" (done)\" : \"\"}`}\n    82: <span className=\"font-mono\">{taskCode(t, project)}</span> {t.title}\n- src/app/(app)/page.tsx  [no test]\n    44: const code = taskCode(t, data.projects.find((p) => p.id === t.projectId));\n- src/app/(app)/projects/[id]/page.tsx  [no test]\n    52: <span data-testid=\"task-code\" className=\"w-20 shrink-0 font-mono text-[13px] text-muted\">{taskCode(t, project)}</span>\n- src/app/(app)/reports/page.tsx  [no test]\n    37: {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {\n- src/app/(app)/tasks/[id]/page.tsx  [no test]\n    30: <p className=\"font-mono text-[13px] text-muted\" data-testid=\"task-detail-code\">{taskCode(task, project)}</p>\n- src/app/(app)/tasks/page.tsx  [no test]\n    45: <Td data-testid=\"task-code\" className=\"font-mono text-[13px]\">{taskCode(t, project)}</Td>\n- src/lib/export.ts  [no test]\n    13: return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(lo\n- src/lib/tasks.ts itself, lines 74\nIts value travels on through these exports (their users see the change too):\n  filterTasks \u2192 app/(app)/tasks/page.tsx\nNot calling it, but about the same thing by name or description (check they still agree):\n  searchTasks \u2014 Open tasks whose title contains every word of the query, most urgent first. A query that i  [lib/search/rank.ts:24]\n  parseTaskCode \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a   [lib/search/tokens.ts:21]\n  upcomingTasks \u2014 Current user's open tasks in active projects due today..today+6, by due date (then code or  [lib/stats.ts:35]\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nparseTaskCode(text: string): { key: string; number: number } | null \u2014 src/lib/search/tokens.ts:21\n  Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/lib/search/rank.ts  [no test]\n    25: const code = parseTaskCode(query);\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nimport { escapeRegExp } from \"../util/strings\";\n\n/** Lower-case search words of a query, without duplicates or blanks. */\nexport function tokenize(query: string): string[] {\n  return [...new Set(query.toLowerCase().split(/\\s+/).filter(Boolean))];\n}\n\n/** True when the text contains every token (case-insensitive). */\nexport function matchesAll(text: string, tokens: string[]): boolean {\n  const t = text.toLowerCase();\n  return tokens.every((k) => t.includes(k));\n}\n\n/** The text cut into pieces, marking the pieces that equal the token, for highlighting hits. */\nexport function highlightParts(text: string, token: string): Array<{ text: string; hit: boolean }> {\n  if (!token) return [{ text, hit: false }];\n  return text.split(new RegExp(`(${escapeRegExp(token)})`, \"i\")).filter(Boolean).map((p) => ({ text: p, hit: p.toLowerCase() === token.toLowerCase() }));\n}\n\n/** Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code. */\nexport function parseTaskCode(text: string): { key: string; number: number } | null {\n  const m = /^([A-Z]{2,5})-(\\d+)$/.exec(text.trim().toUpperCase());\n  return m ? { key: m[1]!, number: Number(m[2]) } : null;\n}\nimport type { AppData, User } from \"../types\";\n\n/** The @names written in a text, without the @, in order of appearance. */\nexport function mentionsIn(body: string): string[] {\n  return [...body.matchAll(/@([A-Za-z][\\w-]*)/g)].map((m) => m[1]!);\n}\n\n/** Users mentioned in a text: an @name matches the first word of a user's name, case-insensitive. */\nexport function mentionedUsers(data: AppData, body: string): User[] {\n  const names = mentionsIn(body).map((n) => n.toLowerCase());\n  return data.users.filter((u) => names.includes(u.name.split(\" \")[0]!.toLowerCase()));\n}\n\n/** Task codes written in a text (\"see WEB-12 and MOB-4\"), in order of appearance. */\nexport function taskRefsIn(body: string): string[] {\n  return body.match(/\\b[A-Z]{2,5}-\\d+\\b/g) ?? [];\n}\n  if (Number.isNaN(d.getTime())) return \"\u2014\";\n  const p = (n: number) => String(n).padStart(2, \"0\");\n  return applyDateFormat(String(d.getFullYear()), p(d.getMonth() + 1), p(d.getDate()), format);\n}\n\nexport function taskCode(task: Task, project: Project | undefined): string {\n  return `${project?.key ?? \"???\"}-${task.number}`;\n}\n\nexport function isOverdue(task: Task, today: ISODate): boolean {\n  return task.status !== \"done\" && task.dueDate !== null && task.dueDate < today;\n}\n\nexport function openTaskCount(tasks: Task[], projectId: string): number {\n  return tasks.filter((t) => t.projectId === projectId && t.status !== \"done\").length;\n}\n\n/** Sort by project (name, then key) then task number. */\nexport function sortTasks(tasks: Task[], projects: Project[]): Task[] {\n  const byId = new Map(projects.map((p) => [p.id, p]));\n  return [...tasks].sort((a, b) => {\n    const pa = byId.get(a.projectId);\n    const pb = byId.get(b.projectId);\n    const c = (pa?.name ?? \"\").localeCompare(pb?.name ?? \"\") || (pa?.key ?? \"\").localeCompare(pb?.key ?? \"\");\n    return c || a.number - b.number;\n  });\n}\n\nexport function filterTasks(tasks: Task[], projects: Project[], query: string, status: TaskStatus | \"all\"): Task[] {\n  const q = query.trim().toLowerCase();\n  const byId = new Map(projects.map((p) => [p.id, p]));\n  return tasks.filter((t) => {\n    if (status !== \"all\" && t.status !== status) return false;\n    if (!q) return true;\n    return t.title.toLowerCase().includes(q) || taskCode(t, byId.get(t.projectId)).toLowerCase().includes(q);\n  });\nsrc/app/(app)/tasks/page.tsx:10:import { filterTasks, formatDueDate, isOverdue, sortTasks, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/tasks/page.tsx:45:                          <Td data-testid=\"task-code\" className=\"font-mono text-[13px]\">{taskCode(t, project)}</Td>\nsrc/app/design/page.tsx:39:      <Table><thead><tr><Th>Task</Th><Th>Status</Th></tr></thead><tbody><tr><Td>WEB-1 Hero section copy</Td><Td><Badge tone=\"info\">Review</Badge></Td></tr></tbody></Table>\nsrc/app/design/page.tsx:44:      <Modal side=\"right\" open={drawer} onClose={() => setDrawer(false)} title=\"WEB-3 Fix navbar overflow\"><p className=\"text-muted\">Drawer body</p></Modal>\nsrc/app/(app)/page.tsx:8:import { formatDueDate, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/page.tsx:44:                        const code = taskCode(t, data.projects.find((p) => p.id === t.projectId));\nsrc/app/(app)/projects/[id]/page.tsx:10:import { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/projects/[id]/page.tsx:52:                      <span data-testid=\"task-code\" className=\"w-20 shrink-0 font-mono text-[13px] text-muted\">{taskCode(t, project)}</span>\nsrc/app/(app)/tasks/[id]/page.tsx:10:import { formatDateWith, formatTimestampWith, isOverdue, isTaskReadOnly, RECURRENCE_LABEL, RECURRENCES, setTaskRecurrence, setTaskStatus, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/tasks/[id]/page.tsx:30:            <p className=\"font-mono text-[13px] text-muted\" data-testid=\"task-detail-code\">{taskCode(task, project)}</p>\nsrc/app/(app)/reports/page.tsx:10:import { taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/reports/page.tsx:37:                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\nsrc/app/(app)/calendar/page.tsx:8:import { isOverdue, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/calendar/page.tsx:29:          const monthPrefix = `${month.year}-${String(month.month + 1).padStart(2, \"0\")}`;\nsrc/app/(app)/calendar/page.tsx:77:                                    title={`${taskCode(t, project)} ${t.title}${overdue ? \" (overdue)\" : done ? \" (done)\" : \"\"}`}\nsrc/app/(app)/calendar/page.tsx:82:                                    <span className=\"font-mono\">{taskCode(t, project)}</span> {t.title}\nsrc/data/seed.ts:51:      const created = `2026-${String(11 + (i % 2)).padStart(2, \"0\")}-${String(1 + ((i * 2) % 27)).padStart(2, \"0\")}T08:00:00.000Z`;\nsrc/data/seed.ts:96:      { id: \"a2\", type: \"comment.created\", actorId: \"u2\", projectId: \"p1\", taskId: \"t3\", message: \"Minh Nguyen commented on WEB-3\", at: \"2026-12-15T10:12:00.000Z\" },\nsrc/data/seed.ts:97:      { id: \"a3\", type: \"task.status\", actorId: \"u4\", projectId: \"p2\", taskId: \"t16\", message: \"Bao Le moved MOB-4 to In progress\", at: \"2026-12-16T08:00:00.000Z\" },\nsrc/data/seed.ts:100:      { id: \"n1\", userId: \"u1\", message: \"Minh Nguyen mentioned you on WEB-3\", href: \"/tasks/t3\", read: false, at: \"2026-12-15T10:12:00.000Z\" },\nsrc/data/seed.ts:101:      { id: \"n2\", userId: \"u1\", message: \"You were assigned MOB-1\", href: \"/tasks/t13\", read: false, at: \"2026-12-14T09:00:00.000Z\" },\nsrc/data/seed.ts:102:      { id: \"n3\", userId: \"u1\", message: \"WEB-9 is due tomorrow\", href: \"/tasks/t9\", read: true, at: \"2026-12-16T07:00:00.000Z\" },\nsrc/lib/tasks.ts:15:  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date);\nsrc/lib/tasks.ts:26:  if (format === \"yyyy-MM-dd\") return `${y}-${m}-${d}`;\nsrc/lib/tasks.ts:32:  const m = date ? /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date) : null;\nsrc/lib/tasks.ts:45:export function taskCode(task: Task, project: Project | undefined): string {\nsrc/lib/tasks.ts:46:  return `${project?.key ?? \"???\"}-${task.number}`;\nsrc/lib/tasks.ts:64:    return c || a.number - b.number;\nsrc/lib/tasks.ts:74:    return t.title.toLowerCase().includes(q) || taskCode(t, byId.get(t.projectId)).toLowerCase().includes(q);\nsrc/lib/tasks.ts:79:  return tasks.reduce((max, t) => (t.projectId === projectId ? Math.max(max, t.number) : max), 0) + 1;\nsrc/lib/tasks.ts:112:  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date);\nsrc/lib/tasks.ts:120:    return `${String(ny).padStart(4, \"0\")}-${pad(nm)}-${pad(Math.min(d, daysInMonth(ny, nm)))}`;\nsrc/lib/tasks.ts:123:  return `${String(t.getUTCFullYear()).padStart(4, \"0\")}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;\nsrc/lib/tasks.ts:129:  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;\nsrc/lib/tasks.ts:179:      { id: `a-${id}`, type: \"task.created\", actorId: data.settings.currentUserId, projectId: input.projectId, taskId: id, message: `${actor?.name ?? \"Someone\"} created ${project?.key ?? \"\"}-${number}`, at: ts },\nsrc/lib/tasks.ts:202:      { id: `a-${newId}`, type: \"task.created\", actorId: data.settings.currentUserId, projectId: task.projectId, taskId: newId, message: `${actor?.name ?? \"Someone\"} created ${project?.key ?? \"\"}-${next.number} (recurring)`, at: ts },\nsrc/lib/tasks.ts:222:      { id: `a-p-${projectId}-${data.activity.length}`, type: \"project.archived\", actorId: data.settings.currentUserId, projectId, taskId: null, message: `${actor?.name ?? \"Someone\"} ${status === \"archived\" ? \"archived\" : \"unarchived\"} ${project.name}`, at: now.toISOString() },\nsrc/lib/clock.ts:9:  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;\nsrc/lib/stats.ts:41:    .sort((a, b) => a.dueDate!.localeCompare(b.dueDate!) || a.projectId.localeCompare(b.projectId) || a.number - b.number);\nsrc/lib/export.ts:1:import { formatDueDate, STATUS_LABEL, taskCode } from \"./tasks\";\nsrc/lib/export.ts:13:    return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(loggedHours(t))];\nsrc/lib/calendar.ts:4:const iso = (y: number, m0: number, d: number): ISODate => `${y}-${p(m0 + 1)}-${p(d)}`;\nsrc/lib/util/ids.ts:3:  return `${prefix}-${crypto.randomUUID()}`;\nsrc/lib/types.ts:16:  key: string; // 2\u20135 uppercase letters, unique, used in task codes like \"WEB-12\"\nsrc/lib/types.ts:36:  number: number; // per-project sequence \u2192 code `${project.key}-${number}`\nsrc/lib/search/tokens.ts:20:/** Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code. */\nsrc/lib/search/tokens.ts:22:  const m = /^([A-Z]{2,5})-(\\d+)$/.exec(text.trim().toUpperCase());\nsrc/lib/search/rank.ts:28:    return data.tasks.filter((t) => t.projectId === project?.id && t.number === code.number);\nsrc/lib/billing/invoices.ts:26:/** Invoice number for a project and month: \"WEB-2026-12\". */\nsrc/lib/billing/invoices.ts:28:  return `${project.key}-${month.slice(0, 7)}`;\nsrc/lib/comments/mentions.ts:14:/** Task codes written in a text (\"see WEB-12 and MOB-4\"), in order of appearance. */\nsrc/lib/comments/mentions.ts:16:  return body.match(/\\b[A-Z]{2,5}-\\d+\\b/g) ?? [];\nsrc/lib/reports/summary.ts:35:/** The month an invoice number such as \"WEB-2026-12\" refers to, in words: \"December 2026\". */\nsrc/lib/dates/quarters.ts:16:  return `${date.slice(0, 4)}-${String(m).padStart(2, \"0\")}-01`;\nscripts/payroll-export.ts:10:import { taskCode } from \"../src/lib/tasks\";\nscripts/payroll-export.ts:23:/** File name for the export of one invoice: \"WEB-2026-12\" \u2192 \"web_202612.csv\". */\nscripts/payroll-export.ts:29:/** One line per open task that is past its due date: \"WEB-1: 5 days late\". */\nscripts/payroll-export.ts:33:    .map((t) => `${taskCode(t, data.projects.find((p) => p.id === t.projectId))}: ${-daysUntil(t.dueDate!, today)} days late`);"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > /tmp/e.py <<'EOF'\nimport re\ndef sub(f,a,b,c=1):\n    s=open(f).read(); assert s.count(a)==c,(f,a,s.count(a)); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'}-${task.number}`;','}#${task.number}`;')\nsub(f,'  const q = query.trim().toLowerCase();\\n  const byId','  // Codes typed the old way (\"web-12\") still find their task.\\n  const q = query.trim().toLowerCase().replace(/^([a-z]{2,5})-(?=\\\\d)/, \"$1#\");\\n  const byId')\nf='src/lib/search/tokens.ts'\nsub(f,'like \"WEB-12\" into pro",
+   "sub": false,
+   "old": "",
+   "out_chars": 3352
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/created ${project?.key ?? \"\"}-${number}`/created ${taskCode(task, project)}`/; s/created ${project?.key ?? \"\"}-${next.number} (recurring)/created ${taskCode(next, project)} (recurring)/' src/lib/tasks.ts && npm run typecheck 2>&1 | tail -15; npm test 2>&1 | tail -40; git status --short; git diff --stat",
+   "sub": false,
+   "old": "",
+   "out_chars": 1501
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5756,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6111,
+   "cr": 21371,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6649,
+   "cr": 27482,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3074,
+   "cr": 34131,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1093,
+   "cr": 37205,
+   "out": 5,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 22683,
+  "cr": 135804,
+  "out": 44
+ },
+ "api_calls": 5,
+ "cost": 0.1327324,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 34731,
+ "result": "Task codes now show as `WEB#12`. `npm run typecheck` passes and so do all 46 tests. No test mentions `taskCode` or `parseTaskCode`, so the passing run doesn't check the new format. I didn't run the build or dev server.\n\n**Changed:**\n- **Shared helper:** `taskCode` in `src/lib/tasks.ts` now uses `#`. That covers the task list and detail pages, project page, dashboard, calendar, reports, the export in `lib/export.ts` and the payroll script.\n- **Activity messages:** the two \"created \u2026\" messages built the code by hand. They now use `taskCode`.\n- **Search and filtering:** both `WEB#12` and the old `WEB-12` find the task. Without this, typing the old form into the task list filter would have stopped matching.\n- **Comment references:** `taskRefsIn` recognises both forms, though nothing calls it at the moment.\n- **Sample text:** I updated the seed messages, design page examples and code comments.\n\n**Left as they are:**\n- **Invoice numbers** such as `WEB-2026-12` aren't task codes, so they keep the hyphen.\n- **Already saved data:** activity and notification messages stored before this change still read `WEB-12`. Rewriting them would need a data migration, which I can add if Support wants old entries changed too.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 18,
+  "new_files": [],
+  "changed_files": [
+   "src/app/design/page.tsx",
+   "src/data/seed.ts",
+   "src/lib/comments/mentions.ts",
+   "src/lib/search/tokens.ts",
+   "src/lib/tasks.ts",
+   "src/lib/types.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "task codes use a hash"
+   ],
+   [
+    "keep",
+    "passed",
+    "searching for a code as it is now shown still returns exactly that task"
+   ],
+   [
+    "keep",
+    "passed",
+    "task codes written in comments are still recognised"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs task code; node .toolkit/find.cjs format task key",
+    "sub": false,
+    "chars": 12675,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "node .toolkit/find.cjs --uses taskCode; node .toolkit/find.cjs --uses parseTaskCode; cat src/lib/search/tokens.ts src/lib/comments/mentions.ts; sed -n 40,75p src/lib/tasks.ts; grep -rnE '[A-Z]{2,}-[0-",
+    "sub": false,
+    "chars": 13830,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 26505,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:07:32.600Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "code"
+    ],
+    "chars": 6360
+   },
+   {
+    "at": "2026-12-22T00:07:33.160Z",
+    "mode": "find",
+    "args": [
+     "format",
+     "task",
+     "key"
+    ],
+    "chars": 6316
+   },
+   {
+    "at": "2026-12-22T00:07:35.488Z",
+    "mode": "uses",
+    "args": [
+     "taskCode"
+    ],
+    "chars": 2290
+   },
+   {
+    "at": "2026-12-22T00:07:35.942Z",
+    "mode": "uses",
+    "args": [
+     "parseTaskCode"
+    ],
+    "chars": 525
+   },
+   {
+    "at": "2026-12-22T00:07:47.188Z",
+    "mode": "uses",
+    "args": [
+     "taskRefsIn"
+    ],
+    "chars": 418
+   }
+  ],
+  "find_tok": 3977,
+  "hook_log": []
+ }
+}

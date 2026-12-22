@@ -1,0 +1,108 @@
+{
+ "name": "V2-C4-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "C4",
+ "kind": "control",
+ "split": "dev",
+ "pid": 29194,
+ "sid": "78870e11-c2f8-4b2a-901f-1bce618b14d6",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-C4-1; git status --short; grep -rniE \"new task\" src; grep -rnE \"secondary|variant\" src --include=*.tsx | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 4006
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-V2-C4-1/src/app/(app)/tasks/page.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 133
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-V2-C4-1/src/app/(app)/tasks/page.tsx",
+   "sub": false,
+   "old": "<Button data-testid=\"new-task-button\"",
+   "out_chars": 110
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-C4-1; npm run typecheck 2>&1 | tail -20; echo \"typecheck exit ${PIPESTATUS[0]}\"; npm test 2>&1 | tail -30; echo \"test exit ${PIPESTATUS[0]}\"; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1044
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5730,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1835,
+   "cr": 21345,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 269,
+   "cr": 23180,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 932,
+   "cr": 23449,
+   "out": 106,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 8766,
+  "cr": 83589,
+  "out": 143
+ },
+ "api_calls": 4,
+ "cost": 0.0507789,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 18236,
+ "result": "The \"New task\" button on the Tasks page now uses the secondary variant (`src/app/(app)/tasks/page.tsx:21`). `npm run typecheck` passes, and `npm test` passes with 46 of 46 tests. I didn't run the build or the dev server, so I haven't checked how it looks on screen.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 1,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

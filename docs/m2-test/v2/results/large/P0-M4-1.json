@@ -1,0 +1,158 @@
+{
+ "name": "P0-M4-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M4",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 3283,
+ "sid": "5756e1c7-a9e4-4225-8cb3-a56ef2092795",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1; git status --short; cat package.json; grep -rn \"workdaysBetween\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git .",
+   "sub": false,
+   "old": "",
+   "out_chars": 1911
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1; cd src/lib; cat dates/*.ts billing/invoices.ts billing/budget.ts reports/burndown.ts reports/velocity.ts ../../scripts/weekly-report.ts; ls -R . ; grep -rnE \"daysRemaining|daysLeft|billableDays|burnRate|velocity|burndown|invoice|budget\" --include=*.ts* --include=*.md -il ../../src ../../docs ../../scripts ../../README.md 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 10039
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1/src; cat lib/billing/invoices.ts lib/billing/budget.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 3183
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1/src; cat lib/reports/burndown.ts; grep -rnE \"workdaysLeft|billableDays|burnPerDay|dailyBurn|throughputPerWorkday|daysToDue|workingDays|forecast\" --include=*.ts* . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 2055
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M4-1 && python3 -I - <<'E'\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b))\nw='src/lib/dates/workdays.ts'\nsub(w,'''/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5. */\nexport function workdaysBetween(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => !isWeekend(d)).length;\n}''','''/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon",
+   "sub": false,
+   "old": "",
+   "out_chars": 2112
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 0,
+   "cr": 21530,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1097,
+   "cr": 21530,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4782,
+   "cr": 22627,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2523,
+   "cr": 27409,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2942,
+   "cr": 29932,
+   "out": 423,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 11344,
+  "cr": 123028,
+  "out": 463
+ },
+ "api_calls": 5,
+ "cost": 0.0868888,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 31239,
+ "result": "`workdaysBetween` no longer counts the end day: Mon\u2192Fri is 4 and the same day is 0. `npm run typecheck` and `npm test` pass (46 tests). I didn't run the build or the dev server.\n\nSeveral existing features rely on counting both ends, so I kept that behaviour under a new name, `workdaysInclusive`, and pointed them to it. Their results are unchanged:\n\n- billable days (`invoices.ts`)\n- burn rate (`budget.ts`)\n- days left on a task (`burndown.ts`)\n- throughput per working day (`velocity.ts`)\n- the weekly report (`scripts/weekly-report.ts`)\n\nThis means nothing in the app calls the new `workdaysBetween` yet; only its tests do. I found no separate planning code. If you meant one of the features above, such as days left on a task, to use the new count, it's a one-line switch.\n\nTwo details of the new count:\n- **Weekends:** only the end date is dropped, so Friday\u2192Monday is 1 (the Friday) and Saturday\u2192Monday is 0.\n- **Reversed dates:** if the end is before the start, the result is 0, not a negative number.\n\nI updated the old test to use `workdaysInclusive` and added cases for the new behaviour in `dates.test.ts`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 13,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/workdays.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "the end day is not counted"
+   ],
+   [
+    "keep",
+    "passed",
+    "an invoice period still bills both its first and last day"
+   ],
+   [
+    "keep",
+    "passed",
+    "workdaysLeft still counts today and the due date"
+   ],
+   [
+    "keep",
+    "passed",
+    "throughput per working day still divides by all days of the period"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still counts today and the last day of the month"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

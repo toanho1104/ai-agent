@@ -1,0 +1,145 @@
+{
+ "name": "P3v2-RI-1",
+ "app": "large",
+ "variant": "P3v2",
+ "task": "RI",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 22630,
+ "sid": "cee41ca1-0cd4-4178-836f-d41fa41b3e4e",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RI-1; ls src/app/\\(app\\)/reports src/components/app src/lib/reports; cat \"src/app/(app)/reports/page.tsx\" src/components/app/ReportsSummary.tsx src/components/app/CapacityCard.tsx; node .toolkit/find.cjs priority",
+   "sub": false,
+   "old": "",
+   "out_chars": 5790,
+   "out": "src/app/(app)/reports:\npage.tsx\n\nsrc/components/app:\nActivityFeed.tsx\nBudgetCard.tsx\nCapacityCard.tsx\nCommentList.tsx\nDigestCard.tsx\nInvoiceTable.tsx\nLoaded.tsx\nNewTaskModal.tsx\nPersonChip.tsx\nReportsSummary.tsx\nShell.tsx\nTeamTable.tsx\nbadges.tsx\n\nsrc/lib/reports:\nburndown.ts\ndigest.ts\nregistry.ts\nsummary.ts\nvelocity.test.ts\nvelocity.ts\n\"use client\";\nimport { DigestCard } from \"@/components/app/DigestCard\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { ReportsSummary } from \"@/components/app/ReportsSummary\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { MONTH_NAMES } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nimport { weekBounds } from \"@/lib/reports/velocity\";\nimport { taskCode } from \"@/lib/tasks\";\nimport type { ISODate } from \"@/lib/types\";\n\nfunction periodLabel(from: ISODate, to: ISODate): string {\n  const day = (d: ISODate) => Number(d.slice(8, 10));\n  const month = (d: ISODate) => MONTH_NAMES[Number(d.slice(5, 7)) - 1]!.slice(0, 3);\n  const year = (d: ISODate) => d.slice(0, 4);\n  if (year(from) !== year(to)) return `${day(from)} ${month(from)} ${year(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  if (month(from) !== month(to)) return `${day(from)} ${month(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  return `${day(from)}\u2013${day(to)} ${month(to)} ${year(to)}`;\n}\n\nexport default function ReportsPage() {\n  const today = todayISO();\n  return (\n    <Loaded>\n      {(data) => {\n        const week = weekBounds(today, data.settings.weekStartsOn);\n        const late = lateTasks(data.tasks, today);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Reports\" description={periodLabel(week.from, week.to)} />\n            <ReportsSummary data={data} />\n            <DigestCard data={data} today={today} />\n            <Card>\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\n              <ul className=\"p-5 text-sm\">\n                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\n              </ul>\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\nimport { Card } from \"@/components/ui\";\nimport { Stat } from \"@/components/ui/Stat\";\nimport { METRIC_LABEL, metricValue, type MetricKey } from \"@/lib/reports/registry\";\nimport type { AppData } from \"@/lib/types\";\n\nconst UNIT: Record<MetricKey, string> = { cycle: \" d\", throughput: \"\", wip: \"\" };\nconst KEYS: MetricKey[] = [\"cycle\", \"throughput\", \"wip\"];\n\n/** Headline numbers of the reports page. */\nexport function ReportsSummary({ data }: { data: AppData }) {\n  return (\n    <Card className=\"grid gap-6 p-5 sm:grid-cols-3\">\n      {KEYS.map((k) => <Stat key={k} label={METRIC_LABEL[k]} value={<span data-testid={`metric-${k}`}>{metricValue(k, data)}{UNIT[k]}</span>} />)}\n    </Card>\n  );\n}\nimport { Card, CardHeader, ProgressBar } from \"@/components/ui\";\nimport { capacityRows } from \"@/lib/people/capacity\";\nimport type { AppData } from \"@/lib/types\";\n\nfunction loadState(load: number): \"ok\" | \"busy\" | \"over\" {\n  if (load > 1) return \"over\";\n  return load > 0.85 ? \"busy\" : \"ok\";\n}\n\nconst STATE_CLASS = { ok: \"text-muted\", busy: \"text-warning\", over: \"text-danger\" } as const;\n\n/** Who is how busy: one row per person with a bar and a percentage. */\nexport function CapacityCard({ data }: { data: AppData }) {\n  return (\n    <Card>\n      <CardHeader title=\"Capacity\" description=\"Assigned hours against what one person can carry\" />\n      <ul className=\"space-y-3 p-5\">\n        {capacityRows(data).map((row) => {\n          const state = loadState(row.load);\n          return (\n            <li key={row.user.id} data-testid=\"capacity-row\" data-state={state} className=\"grid grid-cols-[10rem_1fr_3rem] items-center gap-3 text-sm\">\n              <span>{row.user.name}</span>\n              <ProgressBar value={row.load * 100} label={`Load of ${row.user.name}`} />\n              <span data-testid=\"capacity-pct\" className={STATE_CLASS[state]}>{Math.round(row.load * 100)}%</span>\n            </li>\n          );\n        })}\n      </ul>\n    </Card>\n  );\n}\nBest matches (reuse or extend instead of writing a new one):\n- PriorityBadge({ priority }: { priority: Priority })  [components/app/badges.tsx:9, used in 2 file(s)]\n- urgencyScore(task: Task, today: ISODate): number \u2014 How badly a task needs attention: priority plus closeness of the due date; overdue tasks score highest, more so the late  [lib/search/rank.ts:8, used in 0 file(s)]\n- PRIORITIES  [lib/tasks.ts:6, used in 1 file(s)]\n- PRIORITY_LABEL  [lib/tasks.ts:8, used in 2 file(s)]\n- createTask(data: AppData, input: NewTaskInput, now: Date, id: string): AppData \u21d2 { ...data, tasks: [...data.tasks, task], activity: [ ...data  [lib/tasks.ts:147, used in 1 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RI-1; cat src/lib/tasks.ts | sed -n 1,75p; grep -n \"openTaskCount\\|isProjectArchived\" -r src --include=*.ts* ; cat src/components/app/badges.tsx; grep -n \"tally\\|bucketBy\" -A8 src/lib/util/collections.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 5806
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RI-1; grep -n \"archived\\|isProjectArchived\" -r src/lib src/components/app --include=*.ts* | grep -v test; grep -n \"wipCount\" -A6 src/lib/reports/velocity.ts; grep -n \"lateTasks\" -A5 src/lib/reports/burndown.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 2116
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RI-1\ncat > src/components/app/OpenByPriorityCard.tsx <<'EOF'\nimport { PriorityBadge } from \"@/components/app/badges\";\nimport { Card, CardHeader } from \"@/components/ui\";\nimport { PRIORITIES } from \"@/lib/tasks\";\nimport type { AppData } from \"@/lib/types\";\nimport { tally } from \"@/lib/util/collections\";\n\n/** Number of not-done tasks per priority, most urgent first. */\nexport function OpenByPriorityCard({ data }: { data: AppData }) {\n  const counts = tally",
+   "sub": false,
+   "old": "",
+   "out_chars": 1064
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8406,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2733,
+   "cr": 24021,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2888,
+   "cr": 26754,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1235,
+   "cr": 29642,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1452,
+   "cr": 30877,
+   "out": 245,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 16714,
+  "cr": 126909,
+  "out": 285
+ },
+ "api_calls": 5,
+ "cost": 0.0982069,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 24444,
+ "result": "I added the \"Open tasks by priority\" card to the Reports page, below the weekly digest card. `npm run typecheck` passes and all 46 tests pass. I didn't run the build or the dev server, so I haven't seen the card rendered, and I didn't add a test for it.\n\nThe card is in `src/components/app/OpenByPriorityCard.tsx`:\n- It lists Urgent, High, Medium and Low, in that order, each with its number of tasks that aren't done.\n- A priority with no open tasks shows 0 rather than being left out.\n- It reuses the existing priority badge and counting helper.\n\nOpen tasks in archived projects are included in the counts, in line with \"open (not done)\". If the card should cover only active projects, that's a one-line filter.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 24,
+  "new_files": [
+   "src/components/app/OpenByPriorityCard.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/components/app/OpenByPriorityCard.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RI-1; ls src/app/\\(app\\)/reports src/components/app src/lib/reports; cat \"src/app/(app)/reports/page.tsx\" src/components/app/ReportsSummary.tsx src/components",
+    "sub": false,
+    "chars": 5790,
+    "has_answer": false
+   }
+  ],
+  "find_chars": 5790,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:19:17.989Z",
+    "mode": "find",
+    "args": [
+     "priority"
+    ],
+    "chars": 1490
+   }
+  ],
+  "find_tok": 372,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:19:15.990Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 5310
+   }
+  ]
+ }
+}

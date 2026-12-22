@@ -1,0 +1,167 @@
+{
+ "name": "V3-AG-1",
+ "app": "large",
+ "variant": "V3",
+ "task": "AG",
+ "kind": "arch",
+ "split": "test",
+ "pid": 17875,
+ "sid": "10d2d1b0-813f-45c9-8487-1c9136e6910e",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs week period date format range; git status --short; grep -rniE \"dashboard|reports\" app src --include=*.tsx -l 2>/dev/null | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 6403,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- weekBounds(date: ISODate, weekStartsOn: 0 | 1): { from: ISODate; to: ISODate } \u2014 First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1).  [lib/reports/velocity.ts:8, used in 1 file(s)]\n- advanceDate(date: ISODate, recurrence: Recurrence): ISODate \u2014 Advance a calendar day by one recurrence period. Monthly clamps to the month's last day. \"none\" returns the input.  [lib/tasks.ts:110, used in 0 file(s)]\n- formatTimestampWith(ts: string, format: DateFormat): string \u2014 Timestamp \u2192 its day in the user's local time zone, in the chosen format.  [lib/tasks.ts:38, used in 2 file(s)]\n- weekTrend(tasks: Task[], today: ISODate): number \u2014 Completions in the last 7 days minus the 7 days before that.  [lib/insights.ts:15, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/DigestCard.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/reports/page.tsx"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/page.tsx\" \"src/app/(app)/reports/page.tsx\" src/components/app/ReportsSummary.tsx src/lib/reports/velocity.ts src/lib/reports/summary.ts src/lib/timelog.ts src/components/ui/PageHeader.tsx src/lib/clock.ts; grep -rnE \"spanLabel|weekBounds|weekStartsOn|invoicePeriod\" src --include=*.ts*",
+   "sub": false,
+   "old": "",
+   "out_chars": 14983
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --where; cat src/lib/dates/ranges.ts; ls src/lib/dates; head -20 src/lib/calendar.ts; grep -n \"import\" src/lib/calendar.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 4778,
+   "out": "- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n# Architecture (generated by the toolkit; edit the template, not this file)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/**` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Two older component files still sit there (`tasks/TaskCount.tsx`, `calendar/CalendarLegend.tsx`); do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). No React. Tested next to the file (`x.ts` + `x.test.ts`). Older exceptions that touch React: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n| `src/data/` | Seed data. | `lib/types` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. An exported function carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\nimport type { ISODate } from \"../types\";\n\nconst DAY_MS = 86_400_000;\nconst utc = (d: ISODate): number => {\n  const [y, m, day] = d.split(\"-\").map(Number) as [number, number, number];\n  return Date.UTC(y, m - 1, day);\n};\n\n/** Calendar days from `a` to `b` (negative when `b` is earlier). */\nexport function daysBetween(a: ISODate, b: ISODate): number {\n  return Math.round((utc(b) - utc(a)) / DAY_MS);\n}\n\n/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */\nexport function daysUntil(date: ISODate, today: ISODate): number {\n  return daysBetween(today, date);\n}\n\n/** True when the date lies inside the period, both ends included. */\nexport function isWithin(date: ISODate, from: ISODate, to: ISODate): boolean {\n  return date >= from && date <= to;\n}\n\n/** Every calendar day of a period, both ends included. */\nexport function eachDay(from: ISODate, to: ISODate): ISODate[] {\n  const out: ISODate[] = [];\n  for (let t = utc(from); t <= utc(to); t += DAY_MS) out.push(new Date(t).toISOString().slice(0, 10));\n  return out;\n}\n\n/** Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday. */\nexport function weekdayOf(date: ISODate): number {\n  return new Date(utc(date)).getUTCDay();\n}\ndates.test.ts\nquarters.ts\nranges.ts\nrelative.ts\nworkdays.ts\nimport type { ISODate, Task } from \"./types\";\n\nconst p = (n: number) => String(n).padStart(2, \"0\");\nconst iso = (y: number, m0: number, d: number): ISODate => `${y}-${p(m0 + 1)}-${p(d)}`;\n\nexport const MONTH_NAMES = [\"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\", \"September\", \"October\", \"November\", \"December\"];\n\nexport interface MonthRef { year: number; month: number } // month 0-11\n\nexport function monthOf(date: ISODate): MonthRef {\n  return { year: Number(date.slice(0, 4)), month: Number(date.slice(5, 7)) - 1 };\n}\n\nexport function addMonths(ref: MonthRef, delta: number): MonthRef {\n  const t = ref.year * 12 + ref.month + delta;\n  return { year: Math.floor(t / 12), month: ((t % 12) + 12) % 12 };\n}\n\nexport interface CalendarDay { date: ISODate; inMonth: boolean }\n\n1:import type { ISODate, Task } from \"./types\";"
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\nimport re\nr='src/lib/dates/ranges.ts'; s=open(r).read()\np='src/app/(app)/reports/page.tsx'; a=open(p).read()\ni=a.index('function periodLabel'); j=a.index('export default')\nfn=a[i:j].rstrip()\ns=s.replace('import type { ISODate } from \"../types\";','import { MONTH_NAMES } from \"../calendar\";\\nimport type { ISODate } from \"../types\";')\ns+='\\n/** A period in words, as \"14\u201320 Dec 2026\"; month and year are repeated only where the two ends differ. */\\nexport '+fn+'\\n'\nopen(r,'w').write(s",
+   "sub": false,
+   "old": "",
+   "out_chars": 284
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i '3s/.*/import { daysBetween, daysUntil, eachDay, periodLabel } from \".\\/ranges\";/' src/lib/dates/dates.test.ts && npm run typecheck 2>&1 | tail -15; npm test 2>&1 | tail -25; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1102
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6112,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3239,
+   "cr": 21727,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6566,
+   "cr": 24966,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2257,
+   "cr": 31532,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1106,
+   "cr": 33789,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 715,
+   "cr": 34895,
+   "out": 260,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 19995,
+  "cr": 162524,
+  "out": 330
+ },
+ "api_calls": 6,
+ "cost": 0.1167964,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 29645,
+ "result": "The Dashboard now shows the current week under its title, in the same format as the Reports page (e.g. \"14\u201320 Dec 2026\"). `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen the page rendered.\n\n- **Shared formatter:** `periodLabel` was private to the Reports page, so I moved it unchanged into `src/lib/dates/ranges.ts`. Both pages now use it.\n- **Same week on both pages:** the Dashboard uses `weekBounds` as Reports does, so it follows your \"week starts on\" setting.\n- **Test:** I added one to `src/lib/dates/dates.test.ts` covering a week within one month, one spanning two months and one spanning two years.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 16,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/reports/page.tsx",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/ranges.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs week period date format range; git status --short; grep -rniE \"dashboard|reports\" app src --include=*.tsx -l 2>/dev/null | head -30",
+    "sub": false,
+    "chars": 6403,
+    "has_answer": null
+   },
+   {
+    "i": 2,
+    "arg": "node .toolkit/find.cjs --where; cat src/lib/dates/ranges.ts; ls src/lib/dates; head -20 src/lib/calendar.ts; grep -n \"import\" src/lib/calendar.ts",
+    "sub": false,
+    "chars": 4778,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 11181,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:17:33.992Z",
+    "mode": "find",
+    "args": [
+     "week",
+     "period",
+     "date",
+     "format",
+     "range"
+    ],
+    "chars": 6249
+   },
+   {
+    "at": "2026-12-22T00:17:38.532Z",
+    "mode": "where",
+    "chars": 2638
+   }
+  ],
+  "find_tok": 2221,
+  "hook_log": []
+ }
+}

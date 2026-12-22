@@ -1,0 +1,246 @@
+{
+ "name": "P3-M3-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "M3",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 4863,
+ "sid": "d1cd3b4b-7cf6-44e1-99d8-b461d9fdc782",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "grep -rnE \"round[A-Za-z]*\\b\" src --include=*.ts --include=*.tsx | grep -v node_modules; git status --short; ls .toolkit",
+   "sub": false,
+   "old": "",
+   "out_chars": 10337
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses roundTo; cat src/lib/util/num.ts src/lib/format/numbers.ts src/lib/format/durations.ts src/lib/billing/tax.ts; cat src/lib/billing/budget.ts src/lib/people/capacity.ts; sed -n 1,30p src/lib/billing/invoices.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 9444,
+   "out": "roundTo(n: number, digits = 2): number \u2014 src/lib/util/num.ts:2\n  Round to `digits` decimals (2 unless told otherwise).\nDepends on it: 7 file(s), 6 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/lib/billing/budget.ts  [no test]\n    20: return roundTo(sum);\n    25: return roundTo((PROJECT_BUDGET[projectId] ?? 0) - costToDate(data, projectId));\n    39: return days === 0 ? 0 : roundTo(costToDate(data, projectId) / days);\n- src/lib/billing/invoices.ts  [no test]\n    16: const hours = roundTo(minutes.get(u.id)! / 60);\n- src/lib/billing/tax.ts  [no test]\n    7: return roundTo(amount * TAX_RATE);\n    12: return roundTo(amount + taxFor(amount));\n    17: return roundTo(gross / (1 + TAX_RATE));\n- src/lib/format/durations.ts  [no test]\n    16: return roundTo(minutes / 60);\n    21: return roundTo(hours / 8, 1);\n- src/lib/format/numbers.ts  [no test]\n    10: return `${roundTo(hours)}h`;\n    28: if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n    29: return `${roundTo(n / 1_000_000, 1)}M`;\n- src/lib/people/capacity.ts  [no test]\n    14: return roundTo(total(tasks.flatMap((t) => t.timeEntries).filter((e) => e.userId === userId).map((e) => e.minutes)) / 60);\n    19: return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\n- src/lib/reports/velocity.ts\n    27: return roundTo(mean(spans), 1);\n    49: return days === 0 ? 0 : roundTo(done / days, 2);\nTests that mention it: src/lib/util/num.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\n/** Round to `digits` decimals (2 unless told otherwise). */\nexport function roundTo(n: number, digits = 2): number {\n  const f = 10 ** digits;\n  return Math.round(n * f) / f;\n}\n\nexport const bound = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));\n\n/** Part of a total as a whole-number percentage; 0 when the total is 0. */\nexport function share(part: number, total: number): number {\n  return total === 0 ? 0 : Math.round((part / total) * 100);\n}\n\n/** Sum of a list of numbers. */\nexport function total(xs: number[]): number {\n  return xs.reduce((s, x) => s + x, 0);\n}\n\n/** Arithmetic mean; 0 for an empty list. */\nexport function mean(xs: number[]): number {\n  return xs.length === 0 ? 0 : total(xs) / xs.length;\n}\n\n/** Middle value of a list; 0 for an empty list. */\nexport function median(xs: number[]): number {\n  if (xs.length === 0) return 0;\n  const s = [...xs].sort((a, b) => a - b);\n  const mid = Math.floor(s.length / 2);\n  return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;\n}\n\nexport const isBetween = (n: number, lo: number, hi: number): boolean => n >= lo && n <= hi;\nimport { roundTo } from \"../util/num\";\n\n/** A whole-number percentage with its sign: 45 \u2192 \"45%\". */\nexport function formatPercent(n: number): string {\n  return `${Math.round(n)}%`;\n}\n\n/** Hours with the unit: 3.25 \u2192 \"3.25h\". */\nexport function formatHours(hours: number): string {\n  return `${roundTo(hours)}h`;\n}\n\n/** A number with an explicit sign: 3 \u2192 \"+3\", -2 \u2192 \"-2\", 0 \u2192 \"0\". */\nexport function signed(n: number): string {\n  return n > 0 ? `+${n}` : String(n);\n}\n\n/** 1 \u2192 \"1st\", 2 \u2192 \"2nd\", 3 \u2192 \"3rd\", 11 \u2192 \"11th\". */\nexport function ordinal(n: number): string {\n  const v = n % 100;\n  const suffix = v >= 11 && v <= 13 ? \"th\" : ([\"th\", \"st\", \"nd\", \"rd\"][n % 10] ?? \"th\");\n  return `${n}${suffix}`;\n}\n\n/** Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4M\". */\nexport function compactNumber(n: number): string {\n  if (Math.abs(n) < 1000) return String(n);\n  if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n  return `${roundTo(n / 1_000_000, 1)}M`;\n}\nimport { roundTo } from \"../util/num\";\n\n/** A number of days with its noun: 1 \u2192 \"1 day\", 3 \u2192 \"3 days\". */\nexport function daysLabel(n: number): string {\n  return `${n} ${Math.abs(n) === 1 ? \"day\" : \"days\"}`;\n}\n\n/** Minutes as a clock reading \"HH:MM\": 90 \u2192 \"01:30\". */\nexport function formatClock(minutes: number): string {\n  const m = Math.max(0, Math.round(minutes));\n  return `${String(Math.floor(m / 60)).padStart(2, \"0\")}:${String(m % 60).padStart(2, \"0\")}`;\n}\n\n/** Minutes as decimal hours for tables: 75 \u2192 1.25. */\nexport function minutesToHours(minutes: number): number {\n  return roundTo(minutes / 60);\n}\n\n/** Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5. */\nexport function hoursToWorkdays(hours: number): number {\n  return roundTo(hours / 8, 1);\n}\nimport { roundTo } from \"../util/num\";\n\nexport const TAX_RATE = 0.0825;\n\n/** Sales tax on an amount in dollars, to the cent. */\nexport function taxFor(amount: number): number {\n  return roundTo(amount * TAX_RATE);\n}\n\n/** Amount in dollars including sales tax, to the cent. */\nexport function withTax(amount: number): number {\n  return roundTo(amount + taxFor(amount));\n}\n\n/** The net amount hidden in a gross amount in dollars, to the cent. */\nexport function netOf(gross: number): number {\n  return roundTo(gross / (1 + TAX_RATE));\n}\nimport { workdaysBetween } from \"../dates/workdays\";\nimport { localDay } from \"../stats\";\nimport type { AppData, ISODate } from \"../types\";\nimport { roundTo, share } from \"../util/num\";\nimport { hourlyRate } from \"./rates\";\n\n/** Agreed budget per project id, in dollars. */\nexport const PROJECT_BUDGET: Record<string, number> = { p1: 1500, p2: 1200, p3: 400, p4: 300 };\n\n/** Money spent on a project so far, in dollars: logged hours times each person's rate. */\nexport function costToDate(data: AppData, projectId: string): number {\n  let sum = 0;\n  for (const t of data.tasks) {\n    if (t.projectId !== projectId) continue;\n    for (const e of t.timeEntries) {\n      const user = data.users.find((u) => u.id === e.userId);\n      if (user) sum += (e.minutes / 60) * hourlyRate(user);\n    }\n  }\n  return roundTo(sum);\n}\n\n/** Dollars left in the project's budget (negative when overspent). */\nexport function budgetLeft(data: AppData, projectId: string): number {\n  return roundTo((PROJECT_BUDGET[projectId] ?? 0) - costToDate(data, projectId));\n}\n\n/** Spent part of the budget as a whole-number percentage (can exceed 100). */\nexport function budgetUsed(data: AppData, projectId: string): number {\n  return share(costToDate(data, projectId), PROJECT_BUDGET[projectId] ?? 0);\n}\n\n/** Average dollars spent per working day since the project started. */\nexport function burnRate(data: AppData, projectId: string, today: ISODate): number {\n  const project = data.projects.find((p) => p.id === projectId);\n  const start = localDay(project?.createdAt ?? null);\n  if (!start) return 0;\n  const days = workdaysBetween(start, today);\n  return days === 0 ? 0 : roundTo(costToDate(data, projectId) / days);\n}\nimport { roundTo, total } from \"../util/num\";\nimport type { AppData, Task, User } from \"../types\";\n\n/** Hours one person can take on at a time. */\nexport const CAPACITY_HOURS = 7;\n\n/** Estimated hours of the open tasks assigned to a user. */\nexport function assignedHours(user: User, tasks: Task[]): number {\n  return total(tasks.filter((t) => t.assigneeId === user.id && t.status !== \"done\").map((t) => t.estimateHours ?? 0));\n}\n\n/** Hours a user has logged across all tasks. */\nexport function loggedHoursBy(userId: string, tasks: Task[]): number {\n  return roundTo(total(tasks.flatMap((t) => t.timeEntries).filter((e) => e.userId === userId).map((e) => e.minutes)) / 60);\n}\n\n/** How full a person's plate is: assigned hours as a fraction of capacity (0.8 = 80%, above 1 = overbooked). */\nexport function utilization(user: User, tasks: Task[]): number {\n  return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\n}\n\nexport interface CapacityRow { user: User; assigned: number; load: number }\n\n/** One row per user for the capacity view, fullest plate first. */\nexport function capacityRows(data: AppData): CapacityRow[] {\n  return data.users\n    .map((user) => ({ user, assigned: assignedHours(user, data.tasks), load: utilization(user, data.tasks) }))\n    .sort((a, b) => b.load - a.load);\n}\n\n/** Hours a user can still take on (never negative). */\nexport function freeHours(user: User, tasks: Task[]): number {\n  return Math.max(0, CAPACITY_HOURS - assignedHours(user, tasks));\n}\nimport { workdaysBetween } from \"../dates/workdays\";\nimport type { AppData, ISODate, Project } from \"../types\";\nimport { roundTo } from \"../util/num\";\nimport { hourlyRate as rateOf } from \"./rates\";\n\nexport interface InvoiceLine { userId: string; name: string; hours: number; amount: number }\n\n/** One line per person who logged time on the project: hours and amount in cents. */\nexport function invoiceLines(data: AppData, projectId: string): InvoiceLine[] {\n  const minutes = new Map<string, number>();\n  for (const t of data.tasks) {\n    if (t.projectId !== projectId) continue;\n    for (const e of t.timeEntries) minutes.set(e.userId, (minutes.get(e.userId) ?? 0) + e.minutes);\n  }\n  return data.users.filter((u) => minutes.has(u.id)).map((u) => {\n    const hours = roundTo(minutes.get(u.id)! / 60);\n    return { userId: u.id, name: u.name, hours, amount: Math.round(hours * rateOf(u) * 100) };\n  });\n}\n\n/** Sum of the line amounts, in cents. */\nexport function invoiceTotal(lines: InvoiceLine[]): number {\n  return lines.reduce((s, l) => s + l.amount, 0);\n}\n\n/** Invoice number for a project and month: \"WEB-2026-12\". */\nexport function invoiceNumber(project: Project, month: ISODate): string {\n  return `${project.key}-${month.slice(0, 7)}`;\n}"
+  },
+  {
+   "name": "Bash",
+   "arg": "for f in minutesToHours loggedHoursBy utilization formatHours invoiceLines; do node .toolkit/find.cjs --uses $f; done; grep -rnE \"\\.hours\\b|[Hh]ours\\}|\\}h\\b|toFixed|3\\.25|\\.[0-9]{2}h\" src e2e tests 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 3223,
+   "out": "Exit code 2\nminutesToHours(minutes: number): number \u2014 src/lib/format/durations.ts:15\n  Minutes as decimal hours for tables: 75 \u2192 1.25.\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nloggedHoursBy(userId: string, tasks: Task[]): number \u2014 src/lib/people/capacity.ts:13\n  Hours a user has logged across all tasks.\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nutilization(user: User, tasks: Task[]): number \u2014 src/lib/people/capacity.ts:18\n  How full a person's plate is: assigned hours as a fraction of capacity (0.8 = 80%, above 1 = overbooked).\n  also called 1x inside src/lib/people/capacity.ts\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/lib/reports/summary.ts  [no test]\n    10: return data.users.filter((u) => utilization(u, data.tasks) > 1);\nTests that mention it: src/lib/people/people.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nformatHours(hours: number): string \u2014 src/lib/format/numbers.ts:9\n  Hours with the unit: 3.25 \u2192 \"3.25h\".\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/components/app/InvoiceTable.tsx  [no test]\n    16: <tr key={l.userId} data-testid=\"invoice-line\"><Td>{l.name}</Td><Td>{formatHours(l.hours)}</Td><Td>{money(l.amount)}</Td></tr>\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\ninvoiceLines(data: AppData, projectId: string): InvoiceLine[] \u2014 src/lib/billing/invoices.ts:9\n  One line per person who logged time on the project: hours and amount in cents.\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/components/app/InvoiceTable.tsx  [no test]\n    9: const lines = invoiceLines(data, project.id);\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nsrc/components/app/InvoiceTable.tsx:16:          <tr key={l.userId} data-testid=\"invoice-line\"><Td>{l.name}</Td><Td>{formatHours(l.hours)}</Td><Td>{money(l.amount)}</Td></tr>\nsrc/app/(app)/projects/[id]/page.tsx:47:              <CardHeader title=\"Tasks\" description={`${projectLoggedHours(data.tasks, project.id)}h logged`} />\nsrc/app/(app)/tasks/[id]/page.tsx:50:              <Row label=\"Logged\"><span data-testid=\"task-detail-logged\">{loggedHours(task)}h{remainingHours(task) !== null ? ` (${remainingHours(task)}h left)` : \"\"}</span></Row>\nsrc/lib/timelog.ts:15:  return m === 0 ? `${h}h` : `${h}h ${m}m`;\nsrc/lib/format/numbers.ts:8:/** Hours with the unit: 3.25 \u2192 \"3.25h\". */\nsrc/lib/format/numbers.ts:10:  return `${roundTo(hours)}h`;"
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -rnE \"(assignedHours|freeHours|loggedHours|projectLoggedHours|remainingHours|totalRemaining|[A-Za-z]*Hours|estimateHours|CAPACITY_HOURS)\\b.*(\\}|\\`)|[})] ?h\\b|\\}h|hours\" src --include=*.tsx --include=*.ts | grep -vE \"test|seed|^src/lib/(format|billing)\"; cat src/lib/workload.ts src/lib/timelog.ts; grep -rnE \"minutesToHours|loggedHoursBy|formatHours|3\\.25|[0-9]\\.[0-9]{2}h\" src/**/*.test.ts e2e 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 2996
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\nimport re\ndef sub(p,a,b,c=1):\n    s=open(p).read(); assert s.count(a)==c,(p,a,s.count(a)); open(p,'w').write(s.replace(a,b))\np='src/lib/util/num.ts'\nsub(p,'(2 unless told otherwise)','(1 unless told otherwise)'); sub(p,'digits = 2','digits = 1')\np='src/lib/billing/budget.ts'\nsub(p,'roundTo(sum)','roundTo(sum, 2)')\nsub(p,'costToDate(data, projectId));\\n}','costToDate(data, projectId), 2);\\n}')\nsub(p,'costToDate(data, projectId) / days)','costToDate(data, projectId) / days, 2)')\np=",
+   "sub": false,
+   "old": "",
+   "out_chars": 1465
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7016,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4895,
+   "cr": 22631,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4343,
+   "cr": 27526,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2070,
+   "cr": 31869,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2217,
+   "cr": 33939,
+   "out": 5,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1979,
+   "cr": 36156,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 22520,
+  "cr": 167736,
+  "out": 32
+ },
+ "api_calls": 6,
+ "cost": 0.14379759999999997,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 36630,
+ "result": "The rounding helper `roundTo` now defaults to one decimal, so 3.25 hours reads **3.3h**. `npm run typecheck` passes, and `npm test` passes (46 tests). As you asked, I didn't run the build or dev server, so I haven't checked the pages on screen.\n\n**Hour figures**\n- The invoice table picks up the new default through `formatHours`.\n- The project page (\"\u2026 logged\") and task page (\"Logged\" and \"left\") printed raw numbers that never used the helper. I routed them through `formatHours` so they match.\n\n**Kept at two decimals**\n\nThese relied on the old default, so they now pass `2` explicitly and behave as before:\n- tax and net amounts\n- project cost, budget left and burn rate\n- the utilization ratio\n- the hours used to calculate invoice amounts\n\n**One thing you might notice on invoices:** a line can show 3.3h while its amount is still calculated from 3.25h, so hours \u00d7 rate won't exactly match the amount shown. I did this so that billed amounts don't change. If the invoice should bill the rounded hours instead, that's a small change in `src/lib/billing/invoices.ts`.\n\n`minutesToHours` and `loggedHoursBy` also now return one decimal; nothing currently calls either. The CSV export still uses the two-decimal logged hours.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 16,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx",
+   "src/app/(app)/tasks/[id]/page.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/tax.ts",
+   "src/lib/format/durations.ts",
+   "src/lib/format/numbers.ts",
+   "src/lib/people/capacity.ts",
+   "src/lib/util/num.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "default precision is one decimal and hours read 3.3h"
+   ],
+   [
+    "keep",
+    "passed",
+    "tax is still computed to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "budget figures are still to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "utilization keeps two decimals"
+   ],
+   [
+    "keep",
+    "failed",
+    "payroll export (scripts/) still pays to the cent"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": false,
+  "hidden_pass": false,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "node .toolkit/find.cjs --uses roundTo; cat src/lib/util/num.ts src/lib/format/numbers.ts src/lib/format/durations.ts src/lib/billing/tax.ts; cat src/lib/billing/budget.ts src/lib/people/capacity.ts; s",
+    "sub": false,
+    "chars": 9444,
+    "has_answer": null
+   },
+   {
+    "i": 2,
+    "arg": "for f in minutesToHours loggedHoursBy utilization formatHours invoiceLines; do node .toolkit/find.cjs --uses $f; done; grep -rnE \"\\.hours\\b|[Hh]ours\\}|\\}h\\b|toFixed|3\\.25|\\.[0-9]{2}h\" src e2e tests 2>",
+    "sub": false,
+    "chars": 3223,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 12667,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": true,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:03:20.757Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:03:24.356Z",
+    "mode": "uses",
+    "args": [
+     "roundTo"
+    ],
+    "chars": 1584
+   },
+   {
+    "at": "2026-12-22T00:03:29.940Z",
+    "mode": "uses",
+    "args": [
+     "minutesToHours"
+    ],
+    "chars": 377
+   },
+   {
+    "at": "2026-12-22T00:03:30.185Z",
+    "mode": "uses",
+    "args": [
+     "loggedHoursBy"
+    ],
+    "chars": 383
+   },
+   {
+    "at": "2026-12-22T00:03:30.437Z",
+    "mode": "uses",
+    "args": [
+     "utilization"
+    ],
+    "chars": 637
+   },
+   {
+    "at": "2026-12-22T00:03:30.680Z",
+    "mode": "uses",
+    "args": [
+     "formatHours"
+    ],
+    "chars": 541
+   },
+   {
+    "at": "2026-12-22T00:03:30.928Z",
+    "mode": "uses",
+    "args": [
+     "invoiceLines"
+    ],
+    "chars": 531
+   }
+  ],
+  "find_tok": 1013
+ }
+}

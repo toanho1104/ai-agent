@@ -1,0 +1,162 @@
+{
+ "name": "P1b-AI-1",
+ "app": "large",
+ "variant": "P1b",
+ "task": "AI",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 30441,
+ "sid": "ae84e392-a907-4b5b-b443-5b21a603a098",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-AI-1; node .toolkit/find.cjs stale task days date; node .toolkit/find.cjs badge status; git status --short; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 12618,
+   "out": "Existing exports matching your words (reuse or extend instead of writing a new one):\n- needsEscalation(task: Task, today: ISODate): boolean \u2014 True when an open task is more than two days past its due date and should be escalated.  [src/lib/activity/notifications.ts:21, used in 0 other file(s)]\n- tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> \u2014 Group tasks with a valid due date by that date. Tasks without a due date are skipped.  [src/lib/calendar.ts:42, used in 1 other file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [src/lib/reports/burndown.ts:36, used in 0 other file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [src/lib/tasks.ts:31, used in 1 other file(s)]\n- advanceDate(date: ISODate, recurrence: Recurrence): ISODate \u2014 Advance a calendar day by one recurrence period. Monthly clamps to the month's last day. \"none\" returns the input.  [src/lib/tasks.ts:110, used in 0 other file(s)]\n- daysUntil(date: ISODate, today: ISODate): number \u2014 Days from today until the date: 0 today, 3 in three days, negative when the date has passed.  [src/lib/dates/ranges.ts:15, used in 4 other file(s)]\n- lateTasks(tasks: Task[], today: ISODate): Task[] \u2014 Open tasks whose due date has passed.  [src/lib/reports/burndown.ts:8, used in 1 other file(s)]\n- upcomingTasks(data: AppData, today: ISODate): Task[] \u2014 Current user's open tasks in active projects due today..today+6, by due date (then code order).  [src/lib/stats.ts:35, used in 1 other file(s)]\nOther exported functions under src/ (names only; ask again with a name for details):\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Field.tsx: Field, Input, Textarea, Select, Checkbox, Switch\ncomponents/ui/Overlay.tsx: Modal, Tabs\ncomponents/ui/Stat.tsx: Stat\ncomponents/ui/Table.tsx: Table, Th, Td\ncomponents/ui/Toast.tsx: ToastProvider, useToast\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner\nlib/reports/burndown.ts: remainingEstimate, burndownSeries, worstDelay\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatTimestampWith, taskCode, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle, isProjectArchived, isTaskReadOnly, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2, clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf, indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound, share, total, mean, median, isBetween\nlib/util/strings.ts: squash, capitalize, kebab, isBlank, stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\nExisting exports matching your words (reuse or extend instead of writing a new one):\n- StatusBadge({ status }: { status: TaskStatus })  [src/components/app/badges.tsx:8, used in 2 other file(s)]\n- PriorityBadge({ priority }: { priority: Priority })  [src/components/app/badges.tsx:9, used in 2 other file(s)]\n- Badge({ tone = \"neutral\", className, ...rest }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone })  [src/components/ui/Display.tsx:30, used in 7 other file(s)]\n- Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) \u2014 A labelled figure: small muted label above a large value.  [src/components/ui/Stat.tsx:4, used in 1 other file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto.randomUUID()}`): AppData \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also creates its next oc  [src/lib/tasks.ts:188, used in 1 other file(s)]\n- setProjectStatus(data: AppData, projectId: string, status: ProjectStatus, now: Date): AppData  [src/lib/tasks.ts:213, used in 1 other file(s)]\n- ProjectStatus  [src/lib/types.ts:12, used in 1 other file(s)]\n- TaskStatus  [src/lib/types.ts:26, used in 5 other file(s)]\nOther exported functions under src/ (names only; ask again with a name for details):\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card, CardHeader, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Field.tsx: Field, Input, Textarea, Select, Checkbox, Switch\ncomponents/ui/Overlay.tsx: Modal, Tabs\ncomponents/ui/Table.tsx: Table, Th, Td\ncomponents/ui/Toast.tsx: ToastProvider, useToast\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence\nlib/text.ts: pad2, clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf, indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound, share, total, mean, median, isBetween\nlib/util/strings.ts: squash, capitalize, kebab, isBlank, stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}"
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": "",
+   "out_chars": 29,
+   "out": "Launching skill: architecture"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-AI-1; cat src/app/\\(app\\)/tasks/page.tsx src/components/app/badges.tsx src/lib/dates/ranges.ts src/lib/clock.ts; cat src/lib/types.ts; cat src/lib/tasks.ts | sed -n 1,110p; grep -n \"localDay\" -B3 -A8 src/lib/stats.ts | head -30; grep -rn \"updatedAt\" src --include=*.ts* | grep -v test | grep -v seed",
+   "sub": false,
+   "old": "",
+   "out_chars": 15654
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-AI-1; grep -n \"^import\" src/lib/stats.ts src/lib/tasks.ts; sed -n 1,20p src/lib/tasks.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1329
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-AI-1; python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'import type { AppData,','import { daysBetween } from \"./dates/ranges\";\\nimport { localDay } from \"./stats\";\\nimport type { AppData,')\nsub(f,'export function openTaskCount','''/** True when an open task has not been updated for more than 30 calendar days. */\nexport function isStale(task: Task, today: ISODa",
+   "sub": false,
+   "old": "",
+   "out_chars": 1171
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5806,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 7153,
+   "cr": 21421,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6893,
+   "cr": 28574,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 866,
+   "cr": 35467,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1569,
+   "cr": 36333,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 22287,
+  "cr": 137410,
+  "out": 42
+ },
+ "api_calls": 5,
+ "cost": 0.124619,
+ "est": false,
+ "num_turns": 7,
+ "duration_ms": 29835,
+ "result": "Open tasks that haven't been updated for more than 30 days now show a \"Stale\" badge next to their status on the Tasks page. `npm run typecheck` passes and `npm test` passes (47 of 47). I didn't run the build or dev server, so I haven't seen the badge on screen.\n\n- **Helper:** `isStale(task, today)` is in `src/lib/tasks.ts`. It reuses the existing `localDay` and `daysBetween` functions.\n- **Rule:** it counts calendar days in your local time zone. A task updated exactly 30 days ago is not stale, one updated 31 days ago is, and done tasks never are.\n- **Page:** the badge uses the existing `Badge` component in the warning colour.\n- **Test:** I added one to `src/lib/tasks.test.ts` covering the 30/31-day boundary and done tasks.\n\n\"Updated\" means the task's `updatedAt` field. In the code I searched, it's set when a task is created and when its status or recurrence changes. I saw nothing that bumps it for comments or logged time, so a task with recent comments can still show as stale. If those should count as activity, the rule would need to look at them too.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 16,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-AI-1; node .toolkit/find.cjs stale task days date; node .toolkit/find.cjs badge status; git status --short; cat package.json",
+    "sub": false,
+    "chars": 12618,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 12618,
+  "skill_calls": [
+   {
+    "i": 1,
+    "arg": "architecture",
+    "sub": false,
+    "chars": 29
+   }
+  ],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:01:52.697Z",
+    "mode": "find",
+    "args": [
+     "stale",
+     "task",
+     "days",
+     "date"
+    ],
+    "chars": 6114
+   },
+   {
+    "at": "2026-12-22T00:01:53.021Z",
+    "mode": "find",
+    "args": [
+     "badge",
+     "status"
+    ],
+    "chars": 5646
+   }
+  ],
+  "find_tok": 2940
+ }
+}

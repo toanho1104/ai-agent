@@ -1,0 +1,175 @@
+{
+ "name": "P1b-RC-1",
+ "app": "large",
+ "variant": "P1b",
+ "task": "RC",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 22312,
+ "sid": "05648b0f-2ee7-4634-b22e-7bb5f4e345f9",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-RC-1; node .toolkit/find.cjs percent progress done ratio project; git ls-files | grep -v node_modules | head -150; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 8907,
+   "out": "Existing exports matching your words (reuse or extend instead of writing a new one):\n- ProgressBar({ value, label }: { value: number; label: string })  [src/components/ui/Display.tsx:83, used in 4 other file(s)]\n- projectActivity(data: AppData, projectId: string): Activity[] \u2014 Activity of one project, newest first.  [src/lib/activity/feed.ts:28, used in 0 other file(s)]\n- formatPercent(n: number): string \u2014 A whole-number percentage with its sign: 45 \u2192 \"45%\".  [src/lib/format/numbers.ts:4, used in 0 other file(s)]\n- overdueByProject(tasks: Task[], today: ISODate): Record<string, number> \u2014 Number of overdue tasks per project id (projects with none are left out).  [src/lib/insights.ts:32, used in 0 other file(s)]\n- projectMembers(data: AppData, projectId: string): User[] \u2014 Members of a project, in the order stored on the project.  [src/lib/people/directory.ts:26, used in 0 other file(s)]\n- projectCostLine(data: AppData, projectId: string): string \u2014 \"Website Redesign: $1,234.50 spent\" for one project.  [src/lib/reports/summary.ts:24, used in 0 other file(s)]\n- slowProjects(data: AppData): string[] \u2014 Ids of the active projects whose finished tasks took more than 5 days on average.  [src/lib/reports/velocity.ts:36, used in 0 other file(s)]\n- isProjectArchived(data: AppData, projectId: string): boolean  [src/lib/tasks.ts:97, used in 0 other file(s)]\nOther exported functions under src/ (names only; ask again with a name for details):\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader\ncomponents/ui/Field.tsx: Field, Input, Textarea, Select, Checkbox, Switch\ncomponents/ui/Overlay.tsx: Modal, Tabs\ncomponents/ui/Stat.tsx: Stat\ncomponents/ui/Table.tsx: Table, Th, Td\ncomponents/ui/Toast.tsx: ToastProvider, useToast\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle\nlib/format/numbers.ts: formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2, clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf, indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound, share, total, mean, median, isBetween\nlib/util/strings.ts: squash, capitalize, kebab, isBlank, stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\n.claude/skills/architecture/SKILL.md\n.gitignore\n.toolkit/find.cjs\n.vitest/json/output.json\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\npackage-lock.json\npackage.json\npublic/file.svg\npublic/globe.svg\npublic/next.svg\npublic/vercel.svg\npublic/window.svg\nscripts/payroll-export.ts\nscripts/weekly-report.ts\nsrc/app/(app)/activity/page.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/(app)/team/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/ActivityFeed.tsx\nsrc/components/app/BudgetCard.tsx\nsrc/components/app/CapacityCard.tsx\nsrc/components/app/CommentList.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/InvoiceTable.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/PersonChip.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/TeamTable.tsx\nsrc/components/app/badges.tsx\nsrc/components/ui/Button.tsx\nsrc/components/ui/Display.tsx\nsrc/components/ui/Field.tsx\nsrc/components/ui/Overlay.tsx\nsrc/components/ui/Stat.tsx\nsrc/components/ui/Table.tsx\nsrc/components/ui/Toast.tsx\nsrc/components/ui/cn.ts\nsrc/components/ui/index.ts\nsrc/data/seed.test.ts\nsrc/data/seed.ts\nsrc/lib/activity/feed.test.ts\nsrc/lib/activity/feed.ts\nsrc/lib/activity/notifications.ts\nsrc/lib/billing/budget.ts\nsrc/lib/billing/index.ts\nsrc/lib/billing/invoices.ts\nsrc/lib/billing/rates.ts\nsrc/lib/billing/tax.ts\nsrc/lib/calendar.test.ts\nsrc/lib/calendar.ts\nsrc/lib/clock.ts\nsrc/lib/comments/comments.ts\nsrc/lib/comments/mentions.ts\nsrc/lib/dates/dates.test.ts\nsrc/lib/dates/quarters.ts\nsrc/lib/dates/ranges.ts\nsrc/lib/dates/relative.ts\nsrc/lib/dates/workdays.ts\nsrc/lib/export.ts\nsrc/lib/format/durations.ts\nsrc/lib/format/index.ts\nsrc/lib/format/lists.ts\nsrc/lib/format/money.test.ts\nsrc/lib/format/money.ts\nsrc/lib/format/names.ts\nsrc/lib/format/numbers.ts\nsrc/lib/insights.ts\nsrc/lib/labels/colors.ts\nsrc/lib/labels/labels.ts\nsrc/lib/people/capacity.ts\nsrc/lib/people/directory.ts\nsrc/lib/people/identity.ts\nsrc/lib/people/people.test.ts\nsrc/lib/people/roles.ts\nsrc/lib/reports/burndown.ts\nsrc/lib/reports/digest.ts\nsrc/lib/reports/registry.ts\nsrc/lib/reports/summary.ts\nsrc/lib/reports/velocity.test.ts\nsrc/lib/reports/velocity.ts\nsrc/lib/search/rank.ts\nsrc/lib/search/search.test.ts\nsrc/lib/search/tokens.ts\nsrc/lib/stats.test.ts\nsrc/lib/stats.ts\nsrc/lib/storage.ts\nsrc/lib/store.ts\nsrc/lib/tasks.test.ts\nsrc/lib/tasks.ts\nsrc/lib/text.ts\nsrc/lib/timelog.test.ts\nsrc/lib/timelog.ts\nsrc/lib/types.ts\nsrc/lib/useDebounced.ts\nsrc/lib/util/collections.ts\nsrc/lib/util/guards.ts\nsrc/lib/util/ids.ts\nsrc/lib/util/num.test.ts\nsrc/lib/util/num.ts\nsrc/lib/util/strings.test.ts\nsrc/lib/util/strings.ts\nsrc/lib/workload.ts\nsrc/test/setup.ts\ntsconfig.json\nvitest.config.ts"
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": "",
+   "out_chars": 29,
+   "out": "Launching skill: architecture"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-RC-1; cat 'src/app/(app)/projects/page.tsx' src/lib/util/num.ts src/lib/format/numbers.ts src/lib/format/index.ts; node .toolkit/find.cjs share formatPercent openTaskCount total; grep -rnE \"done.*length|=== \\\"done\\\"|'done'\" src --include=*.ts* | grep -v test | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 11303,
+   "out": "\"use client\";\nimport Link from \"next/link\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { Badge, Card, ColorDot, EmptyState, PageHeader } from \"@/components/ui\";\nimport { openTaskCount } from \"@/lib/tasks\";\nimport type { AppData, Project } from \"@/lib/types\";\n\nfunction ProjectCard({ project, data }: { project: Project; data: AppData }) {\n  const open = openTaskCount(data.tasks, project.id);\n  return (\n    <Link href={`/projects/${project.id}`} data-testid=\"project-card\" className=\"block rounded-lg\">\n      <Card className=\"h-full p-5 hover:bg-surface-2\">\n        <div className=\"flex items-center gap-2\">\n          <ColorDot color={project.color} />\n          <h3 className=\"text-[15px] font-semibold\">{project.name}</h3>\n        </div>\n        <div className=\"mt-2 flex items-center gap-2\">\n          <Badge>{project.key}</Badge>\n          {project.status === \"archived\" ? <Badge tone=\"warning\">Archived</Badge> : null}\n        </div>\n        <p className=\"mt-3 text-[13px] text-muted\"><span data-testid=\"project-open-count\">{open}</span> open {open === 1 ? \"task\" : \"tasks\"}</p>\n      </Card>\n    </Link>\n  );\n}\n\nexport default function ProjectsPage() {\n  return (\n    <>\n      <PageHeader title=\"Projects\" />\n      <Loaded>\n        {(data) => {\n          const active = data.projects.filter((p) => p.status === \"active\");\n          const archived = data.projects.filter((p) => p.status === \"archived\");\n          return (\n            <div className=\"space-y-6\">\n              {active.length ? (\n                <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">{active.map((p) => <ProjectCard key={p.id} project={p} data={data} />)}</div>\n              ) : <EmptyState title=\"No active projects\" />}\n              {archived.length ? (\n                <section aria-labelledby=\"archived-heading\">\n                  <h2 id=\"archived-heading\" className=\"mb-3 text-[15px] font-semibold\">Archived</h2>\n                  <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">{archived.map((p) => <ProjectCard key={p.id} project={p} data={data} />)}</div>\n                </section>\n              ) : null}\n            </div>\n          );\n        }}\n      </Loaded>\n    </>\n  );\n}\n/** Round to `digits` decimals (2 unless told otherwise). */\nexport function roundTo(n: number, digits = 2): number {\n  const f = 10 ** digits;\n  return Math.round(n * f) / f;\n}\n\nexport const bound = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));\n\n/** Part of a total as a whole-number percentage; 0 when the total is 0. */\nexport function share(part: number, total: number): number {\n  return total === 0 ? 0 : Math.round((part / total) * 100);\n}\n\n/** Sum of a list of numbers. */\nexport function total(xs: number[]): number {\n  return xs.reduce((s, x) => s + x, 0);\n}\n\n/** Arithmetic mean; 0 for an empty list. */\nexport function mean(xs: number[]): number {\n  return xs.length === 0 ? 0 : total(xs) / xs.length;\n}\n\n/** Middle value of a list; 0 for an empty list. */\nexport function median(xs: number[]): number {\n  if (xs.length === 0) return 0;\n  const s = [...xs].sort((a, b) => a - b);\n  const mid = Math.floor(s.length / 2);\n  return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;\n}\n\nexport const isBetween = (n: number, lo: number, hi: number): boolean => n >= lo && n <= hi;\nimport { roundTo } from \"../util/num\";\n\n/** A whole-number percentage with its sign: 45 \u2192 \"45%\". */\nexport function formatPercent(n: number): string {\n  return `${Math.round(n)}%`;\n}\n\n/** Hours with the unit: 3.25 \u2192 \"3.25h\". */\nexport function formatHours(hours: number): string {\n  return `${roundTo(hours)}h`;\n}\n\n/** A number with an explicit sign: 3 \u2192 \"+3\", -2 \u2192 \"-2\", 0 \u2192 \"0\". */\nexport function signed(n: number): string {\n  return n > 0 ? `+${n}` : String(n);\n}\n\n/** 1 \u2192 \"1st\", 2 \u2192 \"2nd\", 3 \u2192 \"3rd\", 11 \u2192 \"11th\". */\nexport function ordinal(n: number): string {\n  const v = n % 100;\n  const suffix = v >= 11 && v <= 13 ? \"th\" : ([\"th\", \"st\", \"nd\", \"rd\"][n % 10] ?? \"th\");\n  return `${n}${suffix}`;\n}\n\n/** Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4M\". */\nexport function compactNumber(n: number): string {\n  if (Math.abs(n) < 1000) return String(n);\n  if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n  return `${roundTo(n / 1_000_000, 1)}M`;\n}\nexport { formatMoney as money, moneyShort, formatAmount, parseMoney } from \"./money\";\nexport * from \"./numbers\";\nexport { daysLabel, formatClock } from \"./durations\";\nexport { humanList, truncateList } from \"./lists\";\nExisting exports matching your words (reuse or extend instead of writing a new one):\n- openTaskCount(tasks: Task[], projectId: string): number  [src/lib/tasks.ts:53, used in 1 other file(s)]\n- TaskCount({ n }: { n: number })  [src/app/(app)/tasks/TaskCount.tsx:3, used in 1 other file(s)]\n- formatPercent(n: number): string \u2014 A whole-number percentage with its sign: 45 \u2192 \"45%\".  [src/lib/format/numbers.ts:4, used in 0 other file(s)]\n- commentCount(data: AppData, taskId: string): number \u2014 Number of comments on a task.  [src/lib/comments/comments.ts:11, used in 0 other file(s)]\n- lateTasks(tasks: Task[], today: ISODate): Task[] \u2014 Open tasks whose due date has passed.  [src/lib/reports/burndown.ts:8, used in 1 other file(s)]\n- wipCount(tasks: Task[]): number \u2014 Tasks being worked on right now (in progress or in review).  [src/lib/reports/velocity.ts:31, used in 1 other file(s)]\n- searchTasks(data: AppData, query: string, today: ISODate): Task[] \u2014 Open tasks whose title contains every word of the query, most urgent first. A query that is a task code returns exactly that task.  [src/lib/search/rank.ts:24, used in 0 other file(s)]\n- upcomingTasks(data: AppData, today: ISODate): Task[] \u2014 Current user's open tasks in active projects due today..today+6, by due date (then code order).  [src/lib/stats.ts:35, used in 1 other file(s)]\nOther exported functions under src/ (names only; ask again with a name for details):\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Field.tsx: Field, Input, Textarea, Select, Checkbox, Switch\ncomponents/ui/Overlay.tsx: Modal, Tabs\ncomponents/ui/Stat.tsx: Stat\ncomponents/ui/Table.tsx: Table, Th, Td\ncomponents/ui/Toast.tsx: ToastProvider, useToast\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle\nlib/format/numbers.ts: formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner\nlib/reports/burndown.ts: remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode, isOverdue, sortTasks, filterTasks, nextTaskNumber, validateTitle, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2, clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf, indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound, share, total, mean, median, isBetween\nlib/util/strings.ts: squash, capitalize, kebab, isBlank, stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\nsrc/lib/search/rank.ts:9:  if (task.status === \"done\") return 0;\nsrc/app/(app)/calendar/page.tsx:31:          const undated = tasks.filter((t) => !t.dueDate && t.status !== \"done\").length;\nsrc/app/(app)/calendar/page.tsx:71:                              const done = t.status === \"done\";\nsrc/data/seed.ts:66:          { id: `t${n}-s2`, title: \"Review\", done: status === \"done\" },\nsrc/data/seed.ts:67:          { id: `t${n}-s3`, title: \"Ship\", done: status === \"done\" },\nsrc/data/seed.ts:74:        completedAt: status === \"done\" ? `2026-12-${String(4 + (i % 13)).padStart(2, \"0\")}T16:00:00.000Z` : null,\nsrc/lib/tasks.ts:54:  return tasks.filter((t) => t.projectId === projectId && t.status !== \"done\").length;\nsrc/lib/tasks.ts:192:  const tasks = data.tasks.map((t) => (t.id !== taskId ? t : { ...t, status, updatedAt: ts, completedAt: status === \"done\" ? ts : null }));\nsrc/lib/stats.ts:28:    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\nsrc/lib/stats.ts:51:    const day = t.status === \"done\" ? localDay(t.completedAt) : null;"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-RC-1; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/tasks.ts'\ns=open(f).read()\ni=s.index('!== \"done\").length;\\n}\\n', s.index('function openTaskCount'))+len('!== \"done\").length;\\n}\\n')\ns=s[:i]+'''\n/** Done tasks of a project as a whole-number percentage of all its tasks; 0 without tasks. */\nexport function projectDonePercent(tasks: Task[], projectId: string): number {\n  const own =",
+   "sub": false,
+   "old": "",
+   "out_chars": 1534
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-RC-1; sed -i '1a import { share } from \"./util/num\";' src/lib/tasks.ts\nsed -i 's/openTaskCount, setTaskStatus,/openTaskCount, projectDonePercent, setTaskStatus,/' src/lib/tasks.test.ts\nsed -i '/^  it(\"validates titles\"/i\\  it(\"gives the done percentage of a project\", () => {\\n    const base = data.tasks[0]!;\\n    const tasks = ([\"done\", \"todo\", \"todo\"] as const).map((status) => ({ ...base, projectId: \"x\", status }));\\n    expect(projectDonePercent(tasks, ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1251
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5808,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5515,
+   "cr": 21423,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5343,
+   "cr": 26938,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1507,
+   "cr": 32281,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1008,
+   "cr": 33788,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 19181,
+  "cr": 130045,
+  "out": 44
+ },
+ "api_calls": 5,
+ "cost": 0.10804849999999999,
+ "est": false,
+ "num_turns": 7,
+ "duration_ms": 27948,
+ "result": "Each project card on the Projects page, active and archived, now shows how much is finished next to the open-task count, for example \"3 open tasks \u00b7 40% done\". A project with no tasks shows \"0% done\".\n\n- **Calculation:** I added `projectDonePercent` in `src/lib/tasks.ts`. It reuses the existing `share` helper, so the result is rounded to a whole number. The card formats it with the existing `formatPercent`.\n- **Test:** I added one in `src/lib/tasks.test.ts` covering the rounding (1 of 3 done gives 33%) and the no-tasks case.\n\n`npm run typecheck` passes, and `npm test` passes (47 tests in 13 files). As you asked, I didn't run the build or dev server, so I haven't seen the page in a browser.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 11,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-RC-1; node .toolkit/find.cjs percent progress done ratio project; git ls-files | grep -v node_modules | head -150; git status --short",
+    "sub": false,
+    "chars": 8907,
+    "has_answer": true
+   },
+   {
+    "i": 2,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-RC-1; cat 'src/app/(app)/projects/page.tsx' src/lib/util/num.ts src/lib/format/numbers.ts src/lib/format/index.ts; node .toolkit/find.cjs share formatPercent o",
+    "sub": false,
+    "chars": 11303,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 20210,
+  "skill_calls": [
+   {
+    "i": 1,
+    "arg": "architecture",
+    "sub": false,
+    "chars": 29
+   }
+  ],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [
+   {
+    "at": "2026-12-21T23:59:16.132Z",
+    "mode": "find",
+    "args": [
+     "percent",
+     "progress",
+     "done",
+     "ratio",
+     "project"
+    ],
+    "chars": 5741
+   },
+   {
+    "at": "2026-12-21T23:59:18.179Z",
+    "mode": "find",
+    "args": [
+     "share",
+     "formatPercent",
+     "openTaskCount",
+     "total"
+    ],
+    "chars": 5712
+   }
+  ],
+  "find_tok": 2863
+ }
+}

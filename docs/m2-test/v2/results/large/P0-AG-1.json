@@ -1,0 +1,105 @@
+{
+ "name": "P0-AG-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AG",
+ "kind": "arch",
+ "split": "test",
+ "pid": 20627,
+ "sid": "5b3e7133-95ee-4b77-ae33-d6ca314c03f4",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AG-1; git status --short; git ls-files | grep -v node_modules | head -200; cat package.json; grep -rniE \"dashboard|reports|week|period\" src app lib components 2>/dev/null | head -80",
+   "sub": false,
+   "old": "",
+   "out_chars": 12758
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AG-1/src; cat \"app/(app)/page.tsx\" \"app/(app)/reports/page.tsx\" lib/reports/velocity.ts lib/format/index.ts; cat lib/dates/ranges.ts; grep -rn \"PageHeader\" components/ui/Display.tsx; grep -rn \"periodLabel\\|\u2013\" --include=*.ts* lib components | head -20; ls ../node_modules/next/dist/docs/",
+   "sub": false,
+   "old": "",
+   "out_chars": 10988
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AG-1; ls node_modules/next/dist/docs/01-app/01-getting-started/; grep -n -A8 \"use client\" node_modules/next/dist/docs/01-app/01-getting-started/05-server-and-client-components.md | head -40\ncat > src/lib/format/periods.ts <<'EOF'\nimport { MONTH_NAMES } from \"../calendar\";\nimport type { ISODate } from \"../types\";\n\n/** A period as shown under page titles, e.g. \"14\u201320 Dec 2026\"; month and year are repeated only when they differ. */\nexport function periodLabel",
+   "sub": false,
+   "old": "",
+   "out_chars": 4180
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5896,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6415,
+   "cr": 21511,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4747,
+   "cr": 27926,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3342,
+   "cr": 32673,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 20400,
+  "cr": 97725,
+  "out": 40
+ },
+ "api_calls": 4,
+ "cost": 0.1116785,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 26422,
+ "result": "The Dashboard now shows the current week under its title, in the same format as Reports (e.g. \"21\u201327 Dec 2026\" today). It follows the \"Week starts on\" setting, as Reports does.\n\n- I moved `periodLabel` out of the Reports page into `src/lib/format/periods.ts`, unchanged, so both pages use the same function.\n- `npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). I didn't add a test, and as requested I didn't run the build or the dev server, so I haven't seen the page rendered.\n- The Next.js docs path I tried didn't exist and I didn't look further. The change uses no Next.js APIs.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [
+   "src/lib/format/periods.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/reports/page.tsx",
+   "src/lib/format/periods.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

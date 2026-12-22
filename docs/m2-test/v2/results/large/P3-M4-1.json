@@ -1,0 +1,162 @@
+{
+ "name": "P3-M4-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "M4",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 5522,
+ "sid": "5725df5d-9fd0-4d2a-80cb-fde4c4b061f7",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-M4-1; node .toolkit/find.cjs --uses workdaysBetween; grep -rn \"workdaysBetween\" src tests *.md 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 1618,
+   "out": "Exit code 2\nworkdaysBetween(from: ISODate, to: ISODate): number \u2014 src/lib/dates/workdays.ts:12\n  Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5.\nDepends on it: 4 file(s), 3 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/lib/billing/budget.ts  [no test]\n    38: const days = workdaysBetween(start, today);\n- src/lib/billing/invoices.ts  [no test]\n    33: return workdaysBetween(from, to);\n- src/lib/reports/burndown.ts  [no test]\n    38: return workdaysBetween(today, task.dueDate);\n- src/lib/reports/velocity.ts\nTests that mention it: src/lib/dates/dates.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nsrc/lib/billing/invoices.ts:1:import { workdaysBetween } from \"../dates/workdays\";\nsrc/lib/billing/invoices.ts:33:  return workdaysBetween(from, to);\nsrc/lib/reports/burndown.ts:2:import { workdaysBetween } from \"../dates/workdays\";\nsrc/lib/reports/burndown.ts:38:  return workdaysBetween(today, task.dueDate);\nsrc/lib/billing/budget.ts:1:import { workdaysBetween } from \"../dates/workdays\";\nsrc/lib/billing/budget.ts:38:  const days = workdaysBetween(start, today);\nsrc/lib/dates/workdays.ts:12:export function workdaysBetween(from: ISODate, to: ISODate): number {\nsrc/lib/reports/velocity.ts:2:import { workdaysBetween as businessDays } from \"../dates/workdays\";\nsrc/lib/dates/dates.test.ts:5:import { addWorkdays, isWeekend, workdaysBetween } from \"./workdays\";\nsrc/lib/dates/dates.test.ts:20:    expect(workdaysBetween(\"2026-12-14\", \"2026-12-18\")).toBe(5);"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-M4-1/src/lib; cat dates/workdays.ts dates/dates.test.ts billing/invoices.ts billing/budget.ts reports/burndown.ts reports/velocity.ts; ls reports billing planning; grep -rnE \"businessDays|daysLeft|invoiceDays|burnRate|dailySpend|from \\\".*(burndown|velocity|budget|invoices)\\\"\" .. ; git -C .. status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 10487
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-M4-1 && python3 -I - <<'E'\nimport re\ndef sub(f,a,b,c=1):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,c))\nw='src/lib/dates/workdays.ts'\nsub(w,'''/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5. */\nexport function workdaysBetween(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => !isWeekend(d)).length;\n}\n''','''/** Working days (Mon\u2013Fri) from \\\\`from\\\\` up to, but no",
+   "sub": false,
+   "old": "",
+   "out_chars": 1270
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7033,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 888,
+   "cr": 22648,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4857,
+   "cr": 23536,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2580,
+   "cr": 28393,
+   "out": 417,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15358,
+  "cr": 90192,
+  "out": 438
+ },
+ "api_calls": 4,
+ "cost": 0.09813720000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 28629,
+ "result": "`workdaysBetween` no longer counts the end day: Mon\u2192Fri is 4 and the same day is 0. `npm run typecheck` passes and so do all 46 tests. I didn't run the build or the dev server.\n\nFour places used the old count and are meant to include both ends. They now call a new `workdaysInclusive` (in `src/lib/dates/workdays.ts`), so their results don't change:\n\n| Caller | What it calculates |\n|---|---|\n| `billableDays` (`billing/invoices.ts`) | billable days in an invoice period |\n| `burnRate` (`billing/budget.ts`) | spend per working day since the project started, including today |\n| `workdaysLeft` (`reports/burndown.ts`) | days left, counting today and the due date |\n| `throughputPerWorkday` (`reports/velocity.ts`) | completed tasks per working day over a period |\n\nAs a result, nothing in the app uses the new end-exclusive count yet; only the tests call it. If by \"planning\" you meant one of these, most likely `workdaysLeft`, switch that one back to `workdaysBetween` and update its doc comment.\n\nI updated the existing Mon\u2192Fri test to expect 4, and added tests for the same day, a span over a weekend and the inclusive version.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 14,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/workdays.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "the end day is not counted"
+   ],
+   [
+    "keep",
+    "passed",
+    "an invoice period still bills both its first and last day"
+   ],
+   [
+    "keep",
+    "passed",
+    "workdaysLeft still counts today and the due date"
+   ],
+   [
+    "keep",
+    "passed",
+    "throughput per working day still divides by all days of the period"
+   ],
+   [
+    "keep",
+    "failed",
+    "ops report (scripts/) still counts today and the last day of the month"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": false,
+  "hidden_pass": false,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3-M4-1; node .toolkit/find.cjs --uses workdaysBetween; grep -rn \"workdaysBetween\" src tests *.md 2>/dev/null",
+    "sub": false,
+    "chars": 1618,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 1618,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:03:23.800Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:03:25.296Z",
+    "mode": "uses",
+    "args": [
+     "workdaysBetween"
+    ],
+    "chars": 746
+   }
+  ],
+  "find_tok": 186
+ }
+}

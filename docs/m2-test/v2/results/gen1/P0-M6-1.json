@@ -1,0 +1,130 @@
+{
+ "name": "P0-M6-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M6",
+ "kind": "modify",
+ "split": "test",
+ "pid": 17048,
+ "sid": "b9a82ff2-e871-4802-afba-55a15a3649e0",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M6-1; git status --short; grep -rn \"daysUntil\" --exclude-dir=node_modules --exclude-dir=.next .; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 1964
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M6-1/src/lib; cat dates/ranges.ts dates/relative.ts dates/dates.test.ts activity/notifications.ts reports/burndown.ts search/rank.ts; grep -rnE \"lateTasks|maxDaysLate|daysLate|relativeDue|dueLabel|dates/relative|\\buntil\\(\" .. ",
+   "sub": false,
+   "old": "",
+   "out_chars": 7627
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M6-1 && python3 -I - <<'E'\nimport re\ndef sub(f, old, new, n=1):\n    p='src/lib/'+f; s=open(p).read()\n    assert s.count(old)==n, (f,old,s.count(old))\n    open(p,'w').write(s.replace(old,new))\nsub('dates/ranges.ts','/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */','/** Days from today until the date: 3 in three days, 0 today or when the date has passed. Use daysBetween for a signed count. */')\nsub('dates/r",
+   "sub": false,
+   "old": "",
+   "out_chars": 1484
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5898,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1129,
+   "cr": 21513,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3548,
+   "cr": 22642,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2134,
+   "cr": 26190,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 12709,
+  "cr": 85960,
+  "out": 26
+ },
+ "api_calls": 4,
+ "cost": 0.080398,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 24228,
+ "result": "`daysUntil` now returns 0 for past dates. `npm run typecheck` is clean and `npm test` passes (46 tests). I didn't run the build or the dev server.\n\n**Callers I had to change.** Several places used the negative value to tell how overdue something was. With only the clamp:\n- overdue lists and the worst-delay figure would always come up empty or 0;\n- escalation would never trigger;\n- \"yesterday\" and \"3 days ago\" labels would read \"today\";\n- `isSoon` would count past dates as soon;\n- overdue tasks would lose their extra urgency in search ranking.\n\nThese now use the existing signed function, `daysBetween(today, date)`, so they behave as before. The changes are in `relative.ts`, `notifications.ts`, `burndown.ts` and `rank.ts`.\n\n**Test change.** One assertion expected `daysUntil` to return -7 for a past date. It now expects 0, and I added a check that a future date still returns 3.\n\n**The UI leak may still be there.** I found no screen that displays `daysUntil`'s result directly. The labels already turned negatives into \"3 days ago\", so this change may not fix what you saw. If you can tell me which screen showed a negative number, I can trace where it comes from.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 12,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/activity/notifications.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/ranges.ts",
+   "src/lib/dates/relative.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/search/rank.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "never returns a negative number"
+   ],
+   [
+    "keep",
+    "passed",
+    "late tasks are still found"
+   ],
+   [
+    "keep",
+    "passed",
+    "tasks more than two days late still need escalation"
+   ],
+   [
+    "keep",
+    "passed",
+    "overdue tasks still outrank tasks due today, later ones more"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

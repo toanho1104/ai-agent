@@ -1,0 +1,178 @@
+{
+ "name": "P3-M1-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "M1",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 4604,
+ "sid": "6166efbb-17e6-4388-9720-cae9ade20049",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses utilization; grep -rnE \"utilization\" src tests scripts 2>/dev/null; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1465,
+   "out": "utilization(user: User, tasks: Task[]): number \u2014 src/lib/people/capacity.ts:18\n  How full a person's plate is: assigned hours as a fraction of capacity (0.8 = 80%, above 1 = overbooked).\n  also called 1x inside src/lib/people/capacity.ts\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/lib/reports/summary.ts  [no test]\n    10: return data.users.filter((u) => utilization(u, data.tasks) > 1);\nTests that mention it: src/lib/people/people.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nsrc/lib/reports/summary.ts:4:import { capacityRows, utilization } from \"../people/capacity\";\nsrc/lib/reports/summary.ts:10:  return data.users.filter((u) => utilization(u, data.tasks) > 1);\nsrc/lib/people/people.test.ts:3:import { capacityRows, utilization } from \"./capacity\";\nsrc/lib/people/people.test.ts:20:  it(\"computes utilization as a fraction\", () => {\nsrc/lib/people/people.test.ts:22:    expect(utilization(u, [])).toBe(0);\nsrc/lib/people/capacity.ts:18:export function utilization(user: User, tasks: Task[]): number {\nsrc/lib/people/capacity.ts:27:    .map((user) => ({ user, assigned: assignedHours(user, data.tasks), load: utilization(user, data.tasks) }))\nscripts/weekly-report.ts:9:import { utilization } from \"../src/lib/people/capacity\";\nscripts/weekly-report.ts:22:    const load = utilization(u, data.tasks);"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/people/capacity.ts src/lib/people/people.test.ts scripts/weekly-report.ts src/lib/reports/summary.ts; grep -rnE \"capacityRows|\\bload\\b|overbooked|weekly-report\" src scripts package.json README* docs 2>/dev/null | grep -v \"^src/lib/people/capacity.ts\"; grep -rn \"percent\\|formatPercent\" src/lib --include=*.ts | grep export",
+   "sub": false,
+   "old": "",
+   "out_chars": 7971
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/util/num.ts src/lib/reports/digest.ts src/components/app/CapacityCard.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 3946
+  },
+  {
+   "name": "Bash",
+   "arg": "npx --no-install tsx scripts/weekly-report.ts > /tmp/report.before; echo \"exit $?\"\npython3 - <<'E'\ndef sub(p,a,b):\n    s=open(p).read(); assert s.count(a)==1,(p,a); open(p,'w').write(s.replace(a,b))\nc='src/lib/people/capacity.ts'\nsub(c,\"assigned hours as a fraction of capacity (0.8 = 80%, above 1 = overbooked).\",\"assigned hours as a whole-number percentage of capacity (80 = 80%, above 100 = overbooked).\")\nsub(c,\"return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\",\"return Math.round((as",
+   "sub": false,
+   "old": "",
+   "out_chars": 1345
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7026,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 766,
+   "cr": 22641,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3591,
+   "cr": 23407,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2355,
+   "cr": 26998,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1948,
+   "cr": 29353,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 15686,
+  "cr": 118014,
+  "out": 41
+ },
+ "api_calls": 5,
+ "cost": 0.10161540000000001,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 30441,
+ "result": "`utilization()` now returns a whole-number percentage (80 for 80%). `npm run typecheck` passes, and `npm test` passes all 46 tests. I didn't run the build or the dev server.\n\n**What changed**\n- `src/lib/people/capacity.ts`: the function returns the percentage, and its doc comment says so.\n- `src/lib/reports/summary.ts`: `overloaded()` now compares against 100 instead of 1.\n- `scripts/weekly-report.ts`: it no longer multiplies by 100, and \"OVER\" now triggers above 100. The test suite doesn't cover this script, so I ran it before and after; the output is identical.\n- `src/lib/people/people.test.ts`: added a check that 5.6 of 7 hours gives 80.\n\n**One thing to check:** `capacityRows()` also gets its `load` field from `utilization()`. I kept `load` as a fraction by dividing by 100, so the capacity card, weekly digest and busy-names list work as before. If the other teams read `load` too and expect a percentage there, that's a separate small change.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 5,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/people/capacity.ts",
+   "src/lib/people/people.test.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "utilization is a whole-number percentage"
+   ],
+   [
+    "keep",
+    "passed",
+    "overloaded() still lists only the overbooked person"
+   ],
+   [
+    "keep",
+    "passed",
+    "busyNames() still lists the people at 80% or more"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest line still shows the same average"
+   ],
+   [
+    "keep",
+    "passed",
+    "capacity card shows the same states, percentages and bars"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still prints the same percentages"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs --uses utilization; grep -rnE \"utilization\" src tests scripts 2>/dev/null; git status --short",
+    "sub": false,
+    "chars": 1465,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 1465,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:03:19.458Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:03:21.287Z",
+    "mode": "uses",
+    "args": [
+     "utilization"
+    ],
+    "chars": 637
+   }
+  ],
+  "find_tok": 159
+ }
+}

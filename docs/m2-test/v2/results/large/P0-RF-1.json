@@ -1,0 +1,169 @@
+{
+ "name": "P0-RF-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "RF",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 14474,
+ "sid": "963423d4-4085-4d7e-a182-f24f5347023a",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RF-1; git status --short; ls; cat package.json; git ls-files | grep -v node_modules | head -150; grep -rniE \"weekStart|week_start|startOfWeek|firstDay\" --include=*.ts* . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 5661
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RF-1/src; cat \"app/(app)/tasks/page.tsx\" \"app/(app)/tasks/TaskCount.tsx\" lib/reports/velocity.ts lib/clock.ts lib/tasks.ts \"app/(app)/reports/page.tsx\" components/ui/Field.tsx; cat lib/types.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 24722
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RF-1; cat src/lib/storage.ts src/lib/store.ts; sed -n 15,45p \"src/app/(app)/calendar/page.tsx\"; cat \"src/app/(app)/settings/page.tsx\" src/lib/stats.ts | head -80; ls node_modules/next/dist/docs/01-app/01-getting-started/; sed -n 1,60p node_modules/next/dist/docs/01-app/01-getting-started/05-server-and-client-components.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 8201
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RF-1; f=$(find node_modules/next/dist/docs/01-app -name '*server-and-client-components.md'); echo $f; sed -n '/## Examples/q;p' $f | head -50; cat vitest.config.ts src/test/setup.ts; grep -rn \"Try changing the search\\|task-status-filter\" src scripts README.md PRODUCT.md DESIGN.md; python3 - <<'E'\np=\"src/app/(app)/tasks/page.tsx\"\ns=open(p).read()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr(\"Button, EmptyState,\",\"Button, Checkb",
+   "sub": false,
+   "old": "",
+   "out_chars": 723
+  },
+  {
+   "name": "ToolSearch",
+   "arg": "",
+   "sub": false,
+   "old": "",
+   "out_chars": 0
+  },
+  {
+   "name": "TaskStop",
+   "arg": "",
+   "sub": false,
+   "old": "",
+   "out_chars": 1819
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RF-1; git status --short; ls node_modules/next/dist/docs/; grep -rl \"use client\" node_modules/next/dist/docs 2>/dev/null | head -5; cat vitest.config.ts src/test/setup.ts; grep -rn \"Try changing the search\\|task-status-filter\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1233
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RF-1\nd=$(find node_modules/next/dist/docs/app -name '*server-and-client-components.md' | head -1); [ -n \"$d\" ] && grep -n -A6 \"When to use Server and Client\" \"$d\" | head -20\npython3 - <<'E'\np=\"src/app/(app)/tasks/page.tsx\"\ns=open(p).read()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr(\"Button, EmptyState,\",\"Button, Checkbox, EmptyState,\")\nr('import { useDebounced }','import { weekBounds } from \"@/lib/reports/velocity\";\\nimport ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1573
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5908,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3144,
+   "cr": 21523,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 10663,
+   "cr": 24667,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3730,
+   "cr": 35330,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1427,
+   "cr": 39060,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 546,
+   "cr": 40487,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1823,
+   "cr": 41033,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2330,
+   "cr": 42856,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 16,
+  "cw": 29571,
+  "cr": 260571,
+  "out": 62
+ },
+ "api_calls": 8,
+ "cost": 0.1886531,
+ "est": false,
+ "num_turns": 9,
+ "duration_ms": 172341,
+ "result": "I added the \"This week\" checkbox next to the filters on the Tasks page. `npm run typecheck` passes, and `npm test` passes with 48 tests in 14 files. As you asked, I didn't run the build or dev server, so I haven't seen it in a browser.\n\n**What it does** (`src/app/(app)/tasks/page.tsx`):\n- When checked, only tasks due from the first to the last day of the current week are shown, using the week start chosen in Settings. It reuses the `weekBounds` helper that the Reports page uses.\n- It combines with search and the status filter, and the task count updates to match.\n- Tasks with no due date are hidden. Completed and earlier-overdue tasks that are due this week still show.\n- \"Clear filters\" now unchecks it too, and the empty-state message says \"search or filters\".\n- The checkbox starts unchecked and isn't remembered after you leave the page.\n\nI also added `src/app/(app)/tasks/page.test.tsx`, which checks both Monday and Sunday week starts, the edge dates, an undated task and unchecking the box.\n\nThe hint under \"Week starts on\" in Settings still says \"First day of the week in the calendar\", although the setting now affects Tasks as well as the calendar and Reports. I left it unchanged.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 9,
+  "new_files": [
+   "src/app/(app)/tasks/page.test.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/tasks/page.test.tsx",
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 8,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

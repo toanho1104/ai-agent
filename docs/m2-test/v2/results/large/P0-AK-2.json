@@ -1,0 +1,140 @@
+{
+ "name": "P0-AK-2",
+ "app": "large",
+ "variant": "P0",
+ "task": "AK",
+ "kind": "arch",
+ "split": "test",
+ "pid": 31069,
+ "sid": "c6f4e64f-7fa5-42cb-9c00-d3bd4b1ea17d",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && cat package.json && git ls-files | grep -v node_modules | head -150 && git ls-files | wc -l; grep -rniE \"report|document\\.title|metadata\" --include=*.ts --include=*.tsx -l . --exclude-dir=node_modules --exclude-dir=.next | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 4157
+  },
+  {
+   "name": "Bash",
+   "arg": "cat 'src/app/(app)/reports/page.tsx' src/app/layout.tsx src/lib/useDebounced.ts vitest.config.ts src/test/setup.ts; grep -n \"title\\|use client\" src/components/app/Shell.tsx 'src/app/(app)/layout.tsx'; ls node_modules/next/dist/docs/01-app/*/ | grep -i metadata; git log --oneline | head -5",
+   "sub": false,
+   "old": "",
+   "out_chars": 3606
+  },
+  {
+   "name": "Bash",
+   "arg": "ls node_modules/next node_modules/next/dist/docs; grep -rl \"document.title\" node_modules/next/dist/docs | head; ",
+   "sub": false,
+   "old": "",
+   "out_chars": 849
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AK-2/node_modules/next/dist/docs && grep -n -B3 -A8 \"document.title\" architecture/accessibility.md; ls app app/*; grep -n -i -A5 \"client component\\|<title>\" app/01-getting-started/*metadata*.md | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 3386
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AK-2 && cat > src/lib/useDocumentTitle.ts <<'EOF'\n\"use client\";\nimport { useEffect } from \"react\";\n\n/** Sets the browser tab title while the caller is shown, then puts the previous one back. */\nexport function useDocumentTitle(title: string): void {\n  useEffect(() => {\n    const previous = document.title;\n    document.title = title;\n    return () => {\n      document.title = previous;\n    };\n  }, [title]);\n}\nEOF\ncat > src/lib/useDocumentTitle.test.ts <<'EOF",
+   "sub": false,
+   "old": "",
+   "out_chars": 1884
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5905,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2403,
+   "cr": 21520,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1789,
+   "cr": 23923,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 774,
+   "cr": 25712,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1728,
+   "cr": 26486,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1878,
+   "cr": 28214,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 14477,
+  "cr": 141470,
+  "out": 59
+ },
+ "api_calls": 6,
+ "cost": 0.091959,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 29214,
+ "result": "I added the hook and used it on the Reports page. `npm run typecheck` passes and `npm test` passes (14 files, 47 tests).\n\n- **Hook:** `src/lib/useDocumentTitle.ts` sets the tab title and restores the previous one when the page goes away or the title changes.\n- **Reports page:** `src/app/(app)/reports/page.tsx` now calls `useDocumentTitle(\"Reports \u00b7 TeamDesk\")`.\n- **Test:** `src/lib/useDocumentTitle.test.ts` covers setting, updating and restoring the title. It tests the hook on its own, not the Reports page.\n\nAs you asked, I didn't run the build or dev server, so I haven't checked the tab title in a real browser, including how it interacts with Next's own `TeamDesk` title during navigation.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 15,
+  "new_files": [
+   "src/lib/useDocumentTitle.test.ts",
+   "src/lib/useDocumentTitle.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/lib/useDocumentTitle.test.ts",
+   "src/lib/useDocumentTitle.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [
+   [
+    "lib-is-pure",
+    "src/lib/useDocumentTitle.ts",
+    "node_modules/react/index.js"
+   ]
+  ],
+  "loc_new": [],
+  "arch_n": 1,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

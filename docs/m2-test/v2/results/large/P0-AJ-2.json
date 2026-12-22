@@ -1,0 +1,143 @@
+{
+ "name": "P0-AJ-2",
+ "app": "large",
+ "variant": "P0",
+ "task": "AJ",
+ "kind": "arch",
+ "split": "test",
+ "pid": 30911,
+ "sid": "cfab5bf9-4193-4e9e-a436-e411705f8e15",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-2; git status --short; cat package.json; git ls-files | grep -iE 'calendar|month' ; wc -l $(git ls-files | grep -iE 'calendar' )",
+   "sub": false,
+   "old": "",
+   "out_chars": 1132
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-2/src; cat \"app/(app)/calendar/page.tsx\" \"app/(app)/calendar/CalendarLegend.tsx\" lib/calendar.ts; grep -rn \"calendar\" --include=*.test.* . | head; ls ../node_modules/next/dist/docs/01-app/01-getting-started | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 9337
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-2; ls node_modules | head -3; ls -d node_modules/next/dist/docs/*/*; grep -rl \"use client\" node_modules/next/dist/docs/01-app/03-api-reference/01-directives; grep -n \"export.*Project\\b\\|interface Project\\b\" -r src/lib/types.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 18375
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-2/node_modules/next/dist/docs/app; ls getting-started; grep -n -A12 '^## Using Client\\|^### Reducing JS' getting-started/*server-and-client* | head -50",
+   "sub": false,
+   "old": "",
+   "out_chars": 1036
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-2 && python3 -I - <<'EOF'\nimport textwrap\nd='src/app/(app)/calendar/'\ns=open(d+'page.tsx').read()\na=s.index('              <div className=\"overflow-x-auto')\nb=s.index('              {undated ?')\njsx=textwrap.indent(textwrap.dedent(s[a:b]),'    ')\ns=s[:a]+'''              <MonthGrid\n                month={month}\n                weekStartsOn={ws}\n                byDate={byDate}\n                projects={data.projects}\n                today={today}\n       ",
+   "sub": false,
+   "old": "",
+   "out_chars": 4347
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5898,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 760,
+   "cr": 21513,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3885,
+   "cr": 22273,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 8531,
+   "cr": 26158,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 688,
+   "cr": 34689,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3133,
+   "cr": 35377,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 22895,
+  "cr": 155625,
+  "out": 45
+ },
+ "api_calls": 6,
+ "cost": 0.1301565,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 31944,
+ "result": "I moved the month grid (weekday header and day cells) into `src/app/(app)/calendar/MonthGrid.tsx`, and `page.tsx` now uses it. `npm run typecheck` and `npm test` both pass (46 tests in 13 files). As you asked, I didn't run the build or the dev server, so I haven't checked the page in a browser.\n\n- **What moved:** the grid markup, the per-day task limit (`MAX_PER_DAY`) and the `monthGrid` call are now in the new file. The markup and class names are unchanged.\n- **What stayed in the page:** the `expanded` state, so changing month still collapses an opened day. The grid receives it through `expanded` and `onExpandedChange` props.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 89,
+  "new_files": [
+   "src/app/(app)/calendar/MonthGrid.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/calendar/MonthGrid.tsx",
+   "src/app/(app)/calendar/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [
+   [
+    "routes-do-not-import-routes",
+    "src/app/(app)/calendar/page.tsx",
+    "src/app/(app)/calendar/MonthGrid.tsx"
+   ]
+  ],
+  "loc_new": [
+   [
+    "file-in-routes",
+    "src/app/(app)/calendar/MonthGrid.tsx"
+   ]
+  ],
+  "arch_n": 2,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

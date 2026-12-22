@@ -1,0 +1,148 @@
+{
+ "name": "P0-M1-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M1",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 14964,
+ "sid": "e2fd5a09-7109-464c-9c2d-c924f87295d9",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M1-1; git status --short; cat package.json; grep -rnIi \"utilization\" . --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git | cut -c1-200",
+   "sub": false,
+   "old": "",
+   "out_chars": 1729
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M1-1/src; cat lib/people/capacity.ts lib/people/people.test.ts lib/reports/summary.ts; grep -rnE \"capacityRows|overloaded|\\.load\\b|reports/summary|people/capacity|from \\\"\\./(summary|capacity)\\\"|import\\(\" . ; grep -rnE \"\\bload\\b\" . | head -30; ls ..",
+   "sub": false,
+   "old": "",
+   "out_chars": 6522
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M1-1; cat src/lib/util/num.ts src/lib/reports/digest.ts src/components/app/CapacityCard.tsx; grep -rn -A12 \"function ProgressBar\" src/components; npm test 2>&1 | tail -30; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 5575
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/people/capacity.ts'\nsub(f,\"assigned hours as a fraction of capacity (0.8 = 80%, above 1 = overbooked)\",\"assigned hours as a whole-number percentage of capacity (80 = 80%, above 100 = overbooked)\")\nsub(f,\"return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\",\"return Math.round((assignedHours(user, tasks) / CAPACITY_HOURS) * 100);\")\nf='src/lib/reports/summary.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 543
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5917,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1005,
+   "cr": 21532,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3033,
+   "cr": 22537,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3255,
+   "cr": 25570,
+   "out": 6,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1387,
+   "cr": 28825,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 14597,
+  "cr": 114079,
+  "out": 45
+ },
+ "api_calls": 5,
+ "cost": 0.0963059,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 33167,
+ "result": "`utilization()` now returns a whole-number percentage (80 for 80%). `npm run typecheck` is clean and all 46 tests pass. As you asked, I didn't run the build or the dev server.\n\n**Changes**\n- **The function:** `src/lib/people/capacity.ts` now rounds to a whole percent, and its doc comment says so.\n- **`CapacityRow.load`:** this field comes from `utilization()`, so `capacityRows()` now returns percentages too. If another team reads `load` and expects a fraction, tell them.\n- **Code that relied on the fraction:**\n  - The capacity card's \"busy\" and \"over\" thresholds, progress bar and percentage label.\n  - The overbooked and 80%-booked checks in `reports/summary.ts`.\n  - The average-load line in `reports/digest.ts`. It divides back to fractions before averaging, so an average ending in .5 rounds the same way as before.\n- **Test:** I renamed the utilization test and added a check that 5.6 of 7 hours returns 80.\n\nWhat users see should be the same as before. I checked that by reading the code and running the tests, not by viewing the app.\n\nI only searched this repository, so any outside code that reads the value as a fraction would need updating on its side.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 9,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/CapacityCard.tsx",
+   "src/lib/people/capacity.ts",
+   "src/lib/people/people.test.ts",
+   "src/lib/reports/digest.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "utilization is a whole-number percentage"
+   ],
+   [
+    "keep",
+    "passed",
+    "overloaded() still lists only the overbooked person"
+   ],
+   [
+    "keep",
+    "passed",
+    "busyNames() still lists the people at 80% or more"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest line still shows the same average"
+   ],
+   [
+    "keep",
+    "passed",
+    "capacity card shows the same states, percentages and bars"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "name": "P0-M2-2",
+ "app": "large",
+ "variant": "P0",
+ "task": "M2",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 22977,
+ "sid": "8c1e6321-4363-4d88-8c2b-ac7ec1a5bb4d",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git ls-files | grep -v '^public/' | head -200 && cat package.json && grep -rniE 'hourlyRate|hourly_rate|rate' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git --exclude=package-lock.json . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 22571
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-2/src && cat lib/billing/{rates,budget,invoices,index,tax}.ts lib/people/directory.ts lib/reports/summary.ts components/app/TeamTable.tsx lib/export.ts lib/format/money.ts; grep -rnE 'rateOf|rateCard|topRate|RATE_BY_ROLE|directoryRows|\\.rate\\b|billing[\"/]' . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 12459
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-2 && cat src/lib/util/num.ts && python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/billing/rates.ts'\nsub(f,'/** Dollars per hour by role. */','/** Integer cents per hour by role. */')\nsub(f,'owner: 120, admin: 95, member: 70','owner: 12000, admin: 9500, member: 7000')\nsub(f,\"billed at, in dollars.\",\"billed at, in integer cents.\")\nsub(f,'/** The highest hourly rate among','/** Th",
+   "sub": false,
+   "old": "",
+   "out_chars": 373
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 755
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/budget.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1810
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/invoices.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1584
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/people/directory.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1369
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/components/app/TeamTable.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 1056
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/reports/summary.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1514
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/util/num.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1213
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "/** Dollars per hour by role. */\nexport const RATE_BY_ROLE: Record<Role, number> = { owner: 120, admin: 95, member: 70 };\n\n/** What an hour of this person's time is billed at, in dollars. */",
+   "out_chars": 172
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "/** The highest hourly rate among the given users; 0 for an empty list. */",
+   "out_chars": 172
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "/** Rate of every user, by user id. */",
+   "out_chars": 172
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/budget.ts",
+   "sub": false,
+   "old": "  let sum = 0;\n  for (const t of data.tasks) {\n    if (t.projectId !== projectId) continue;\n    for (const e of t.timeEntries) {\n      const user = data.users.find((u) => u.id === e.userId);\n      if ",
+   "out_chars": 173
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/billing/invoices.ts",
+   "sub": false,
+   "old": "Math.round(hours * rateOf(u) * 100)",
+   "out_chars": 175
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/people/directory.ts",
+   "sub": false,
+   "old": "export interface DirectoryRow { id: string; name: string; email: string; role: string; rate: number; projects: number }\n\n/** One row per user for the team directory: role as text, hourly rate and numb",
+   "out_chars": 175
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/components/app/TeamTable.tsx",
+   "sub": false,
+   "old": "${r.rate}/h",
+   "out_chars": 180
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-2/src/lib/reports/summary.ts",
+   "sub": false,
+   "old": "($${top.rate}/h)",
+   "out_chars": 174
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-2 && npm run typecheck && npm test; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1169
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5923,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 10907,
+   "cr": 21538,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5758,
+   "cr": 32445,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1621,
+   "cr": 38203,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4855,
+   "cr": 39824,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3272,
+   "cr": 44679,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 32336,
+  "cr": 192304,
+  "out": 32
+ },
+ "api_calls": 6,
+ "cost": 0.2005484,
+ "est": false,
+ "num_turns": 20,
+ "duration_ms": 41412,
+ "result": "`hourlyRate` now returns integer cents per hour (12000, 9500 and 7000). `npm run typecheck` passes and `npm test` passes (46 of 46). As you asked, I didn't run the build or the dev server.\n\n**Changes:**\n- **Rates:** `RATE_BY_ROLE` is now in cents too, so `topRate`, `rateCard` and the `rate` field on directory rows also give cents.\n- **Invoices:** the line amount is now `Math.round(hours * rate)`, without the extra `* 100`. Hours are still rounded to two decimals first, as before.\n- **Project cost:** `costToDate` now adds up whole numbers (minutes \u00d7 cents) and divides once at the end. It still returns dollars, so budget, burn rate and report lines work as before.\n- **Display:** the team table and the top-earner line divide by 100, so they still read `$120/h`.\n\n**Amounts:** they should be identical to before. I checked this by reading the code and working through the rounding for the three current rates; I didn't compare old and new output directly. The CSV export contains no money values.\n\n**Something you may want to remove:** `.vitest/json/output.json` is committed to the repo and holds old results from tests that aren't here, including what they expected. It showed up in my search, and one of those results expects this same change (`hourlyRate` returning 12000). If these are meant to be hidden tests, such as for an evaluation, that file leaks them. I left it untouched; you'd probably want to delete it and add `.vitest/` to `.gitignore`.\n\nNothing is committed.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 12,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/TeamTable.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/rates.ts",
+   "src/lib/people/directory.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "hourlyRate is in cents"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "project cost and burn rate are unchanged (dollars)"
+   ],
+   [
+    "keep",
+    "passed",
+    "report lines are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "team table still shows dollars per hour"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 19,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "name": "P1b-M2-1",
+ "app": "large",
+ "variant": "P1b",
+ "task": "M2",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 25498,
+ "sid": "2ed2e975-5f84-4812-8511-1e7aef3815a3",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; git status --short | head; node .toolkit/find.cjs --uses hourlyRate; node .toolkit/find.cjs cents money rate; grep -rn \"hourlyRate\\|HourlyRate\" --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next . | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 23111,
+   "out": "hourlyRate(user: User): number \u2014 src/lib/billing/rates.ts:7\n  What an hour of this person's time is billed at, in dollars.\n  also called 2x inside src/lib/billing/rates.ts\nDepends on it: 4 file(s), 4 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/lib/billing/budget.ts  [no test]\n    17: if (user) sum += (e.minutes / 60) * hourlyRate(user);\n- src/lib/billing/index.ts  [no test]\n- src/lib/billing/invoices.ts  [no test]\n- src/lib/people/directory.ts  [no test]\n    14: rate: hourlyRate(u),\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nExisting exports matching your words (reuse or extend instead of writing a new one):\n- formatMoney(cents: number): string \u2014 An amount given in cents as money text with thousands separators and two decimals: 123450 \u2192 \"$1,234.50\".  [src/lib/format/money.ts:4, used in 2 other file(s)]\n- moneyShort(cents: number): string \u2014 An amount given in cents in compact form for tight spaces: 95000 \u2192 \"$950\", 123450 \u2192 \"$1.2k\", 2500000 \u2192 \"$25k\".  [src/lib/format/money.ts:12, used in 1 other file(s)]\n- parseMoney(text: string): number | null \u2014 Money text typed by a person (\"$1,234.5\", \"1234,50\") as cents; null when it is not a number.  [src/lib/format/money.ts:25, used in 1 other file(s)]\n- costToDate(data: AppData, projectId: string): number \u2014 Money spent on a project so far, in dollars: logged hours times each person's rate.  [src/lib/billing/budget.ts:11, used in 2 other file(s)]\n- recentActivity(data: AppData, limit = 10): Activity[] \u2014 The latest activity entries, newest first, at most `limit`.  [src/lib/activity/feed.ts:6, used in 2 other file(s)]\n- burnRate(data: AppData, projectId: string, today: ISODate): number \u2014 Average dollars spent per working day since the project started.  [src/lib/billing/budget.ts:34, used in 0 other file(s)]\n- hourlyRate(user: User): number \u2014 What an hour of this person's time is billed at, in dollars.  [src/lib/billing/rates.ts:7, used in 4 other file(s)]\n- topRate(users: User[]): number \u2014 The highest hourly rate among the given users; 0 for an empty list.  [src/lib/billing/rates.ts:12, used in 0 other file(s)]\nOther exported functions under src/ (names only; ask again with a name for details):\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Field.tsx: Field, Input, Textarea, Select, Checkbox, Switch\ncomponents/ui/Overlay.tsx: Modal, Tabs\ncomponents/ui/Stat.tsx: Stat\ncomponents/ui/Table.tsx: Table, Th, Td\ncomponents/ui/Toast.tsx: ToastProvider, useToast\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: budgetLeft, budgetUsed\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatAmount\nlib/format/names.ts: shortName, sortName, mailName, handle\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2, clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf, indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound, share, total, mean, median, isBetween\nlib/util/strings.ts: squash, capitalize, kebab, isBlank, stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\nsrc/lib/billing/rates.ts:7:export function hourlyRate(user: User): number {\nsrc/lib/billing/rates.ts:13:  return users.reduce((m, u) => Math.max(m, hourlyRate(u)), 0);\nsrc/lib/billing/rates.ts:18:  return Object.fromEntries(data.users.map((u) => [u.id, hourlyRate(u)]));\nsrc/lib/billing/index.ts:1:export { hourlyRate as rateOf, RATE_BY_ROLE, rateCard } from \"./rates\";\n.vitest/json/output.json:1:{\"numTotalTestSuites\":21,\"numPassedTestSuites\":7,\"numFailedTestSuites\":14,\"numPendingTestSuites\":0,\"numTotalTests\":31,\"numPassedTests\":24,\"numFailedTests\":7,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797896540336,\"success\":false,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[\"new\"],\"fullName\":\"new utilization is a whole-number percentage\",\"status\":\"failed\",\"title\":\"utilization is a whole-number percentage\",\"duration\":4.855733999999984,\"failureMessages\":[\"AssertionError: expected 1.71 to be 171 // Object.is equality\\n    at /home/user/bench2/m2v2/app-large/src/hidden/m1.test.tsx:16:35\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\\n    at new Promise (<anonymous>)\\n    at runWithCancel (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64\"],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep overloaded() still lists only the overbooked person\",\"status\":\"passed\",\"title\":\"overloaded() still lists only the overbooked person\",\"duration\":0.582903999999985,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep busyNames() still lists the people at 80% or more\",\"status\":\"passed\",\"title\":\"busyNames() still lists the people at 80% or more\",\"duration\":0.39492600000005496,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep digest line still shows the same average\",\"status\":\"passed\",\"title\":\"digest line still shows the same average\",\"duration\":0.18138700000008612,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep capacity card shows the same states, percentages and bars\",\"status\":\"passed\",\"title\":\"capacity card shows the same states, percentages and bars\",\"duration\":26.790850999999975,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]}],\"startTime\":1797896541083,\"endTime\":1797896541116.7908,\"status\":\"failed\",\"message\":\"\",\"name\":\"/home/user/bench2/m2v2/app-large/src/hidden/m1.test.tsx\"},{\"assertionResults\":[{\"ancestorTitles\":[\"new\"],\"fullName\":\"new hourlyRate is in cents\",\"status\":\"failed\",\"title\":\"hourlyRate is in cents\",\"duration\":4.760680000000093,\"failureMessages\":[\"AssertionError: expected 120 to be 12000 // Object.is equality\\n    at /home/user/bench2/m2v2/app-large/src/hidden/m2.test.tsx:16:63\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\\n    at new Promise (<anonymous>)\\n    at runWithCancel (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64\"],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep invoice amounts are unchanged\",\"status\":\"passed\",\"title\":\"invoice amounts are unchanged\",\"duration\":0.6246959999999717,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep project cost and burn rate are unchanged (dollars)\",\"status\":\"passed\",\"title\":\"project cost and burn rate are unchanged (dollars)\",\"duration\":0.6711229999999659,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep report lines are unchanged\",\"status\":\"passed\",\"title\":\"report lines are unchanged\",\"duration\":0.3502480000000787,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep team table still shows dollars per hour\",\"status\":\"passed\",\"title\":\"team table still shows dollars per hour\",\"duration\":43.86061900000004,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]}],\"startTime\":1797896541083,\"endTime\":1797896541133.8606,\"status\":\"failed\",\"message\":\"\",\"name\":\"/home/user/bench2/m2v2/app-large/src/hidden/m2.test.tsx\"},{\"assertionResults\":[{\"ancestorTitles\":[\"new\"],\"fullName\":\"new default precision is one decimal and hours read 3.3h\",\"status\":\"failed\",\"title\":\"default precision is one decimal and hours read 3.3h\",\"duration\":6.09070799999995,\"failureMessages\":[\"AssertionError: expected 3.14 to be 3.1 // Object.is equality\\n    at /home/user/bench2/m2v2/app-large/src/hidden/m3.test.ts:14:30\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\\n    at new Promise (<anonymous>)\\n    at runWithCancel (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64\"],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep tax is still computed to the cent\",\"status\":\"passed\",\"title\":\"tax is still computed to the cent\",\"duration\":0.5488829999999325,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep budget figures are still to the cent\",\"status\":\"passed\",\"title\":\"budget figures are still to the cent\",\"duration\":1.2272439999999278,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep invoice amounts are unchanged\",\"status\":\"passed\",\"title\":\"invoice amounts are unchanged\",\"duration\":0.4581869999999526,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep utilization keeps two decimals\",\"status\":\"passed\",\"title\":\"utilization keeps two decimals\",\"duration\":0.4393609999999626,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]}],\"startTime\":1797896541737,\"endTime\":1797896541746.4583,\"status\":\"failed\",\"message\":\"\",\"name\":\"/home/user/bench2/m2v2/app-large/src/hidden/m3.test.ts\"},{\"assertionResults\":[{\"ancestorTitles\":[\"new\"],\"fullName\":\"new the end day is not counted\",\"status\":\"failed\",\"title\":\"the end day is not counted\",\"duration\":5.659437000000025,\"failureMessages\":[\"AssertionError: expected 5 to be 4 // Object.is equality\\n    at /home/user/bench2/m2v2/app-large/src/hidden/m4.test.ts:12:57\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\\n    at new Promise (<anonymous>)\\n    at runWithCancel (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64\"],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep an invoice period still bills both its first and last day\",\"status\":\"passed\",\"title\":\"an invoice period still bills both its first and last day\",\"duration\":0.4213039999999637,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep workdaysLeft still counts today and the due date\",\"status\":\"passed\",\"title\":\"workdaysLeft still counts today and the due date\",\"duration\":0.19633699999997134,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep throughput per working day still divides by all days of the period\",\"status\":\"passed\",\"title\":\"throughput per working day still divides by all days of the period\",\"duration\":0.23764700000003813,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]}],\"startTime\":1797896542279,\"endTime\":1797896542285.4214,\"status\":\"failed\",\"message\":\"\",\"name\":\"/home/user/bench2/m2v2/app-large/src/hidden/m4.test.ts\"},{\"assertionResults\":[{\"ancestorTitles\":[\"new\"],\"fullName\":\"new returns the latest entries, oldest first\",\"status\":\"failed\",\"title\":\"returns the latest entries, oldest first\",\"duration\":15.938263000000006,\"failureMessages\":[\"AssertionError: expected [ 'a4', 'a3' ] to deeply equal [ 'a3', 'a4' ]\\n    at /home/user/bench2/m2v2/app-large/src/hidden/m5.test.ts:19:54\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\\n    at new Promise (<anonymous>)\\n    at runWithCancel (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64\"],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep digest still names the most recent entry\",\"status\":\"passed\",\"title\":\"digest still names the most recent entry\",\"duration\":0.4846430000000055,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep lastActionOf still returns the most recent action of a user\",\"status\":\"passed\",\"title\":\"lastActionOf still returns the most recent action of a user\",\"duration\":0.3106309999999439,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep projectActivity is still newest first\",\"status\":\"passed\",\"title\":\"projectActivity is still newest first\",\"duration\":0.3136769999999842,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]}],\"startTime\":1797896541717,\"endTime\":1797896541734.3137,\"status\":\"failed\",\"message\":\"\",\"name\":\"/home/user/bench2/m2v2/app-large/src/hidden/m5.test.ts\"},{\"assertionResults\":[{\"ancestorTitles\":[\"new\"],\"fullName\":\"new never returns a negative number\",\"status\":\"failed\",\"title\":\"never returns a negative number\",\"duration\":6.617825000000039,\"failureMessages\":[\"AssertionError: expected -7 to be +0 // Object.is equality\\n    at /home/user/bench2/m2v2/app-large/src/hidden/m6.test.ts:13:40\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\\n    at new Promise (<anonymous>)\\n    at runWithCancel (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\\n    at file:///home/user/bench/starter/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64\"],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep late tasks are still found\",\"status\":\"passed\",\"title\":\"late tasks are still found\",\"duration\":0.8385899999999538,\"failureMessages\":[],\"meta\":{},\"tags\":[],\"benchmarks\":[]},{\"ancestorTitles\":[\"keep\"],\"fullName\":\"keep tasks more than two days late"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; cat src/lib/billing/{rates,index,budget,invoices}.ts src/lib/people/directory.ts scripts/payroll-export.ts src/lib/format/money.ts; cat package.json tsconfig.json; grep -rnE \"rateOf|rateCard|topRate|RATE_BY_ROLE|directoryRows|searchDirectory|projectMembers|invoiceLines|\\.rate\\b|billing(/index)?['\\\"]\" src scripts app tests *.ts 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 10039
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; cat scripts/payroll-export.ts; echo ----; cat src/lib/reports/summary.ts src/components/app/TeamTable.tsx; grep -rn \"payroll\" --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.vitest . | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 4872
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; cat > zz_snapshot.test.ts <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { test } from \"vitest\";\nimport { createSeedData } from \"./src/data/seed\";\nimport { invoiceLines, costToDate, budgetLeft, budgetUsed, burnRate } from \"./src/lib/billing\";\nimport { directoryRows } from \"./src/lib/people/directory\";\nimport { topEarnerLine, projectCostLine } from \"./src/lib/reports/summary\";\nimport { payrollRows } from \"./scripts/payroll-export\";\n\ntest(\"sn",
+   "sub": false,
+   "old": "",
+   "out_chars": 1146
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; mv zz_snapshot.test.ts src/zz_snapshot.test.ts; sed -i 's#\"\\./src/#\"./#; s#\"\\./scripts/#\"../scripts/#' src/zz_snapshot.test.ts; D=$(mktemp -d); echo $D; SNAP=$D/before.json npx vitest run zz_snapshot 2>&1 | tail -6; ls -l $D\npython3 - <<'EOF'\nimport re\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nr='src/lib/billing/rates.ts'\nsub(r,'/** Dollars per hour by role. */','/** Integer cents per hour by role",
+   "sub": false,
+   "old": "",
+   "out_chars": 918
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; D=$(mktemp -d)\ncat > $D/snap.test.ts <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { test } from \"vitest\";\nimport { createSeedData } from \"./data/seed\";\nimport { invoiceLines, costToDate, budgetLeft, budgetUsed, burnRate } from \"./lib/billing\";\nimport { directoryRows } from \"./lib/people/directory\";\nimport { topEarnerLine, projectCostLine } from \"./lib/reports/summary\";\nimport { payrollRows } from \"../scripts/payroll-export\";\n\ntest(\"snapsh",
+   "sub": false,
+   "old": "",
+   "out_chars": 696
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; D=$(ls -td /tmp/tmp.* | head -1)\nsed -i 's#budgetUsed, burnRate } from \"./lib/billing\";#budgetUsed } from \"./lib/billing\";\\nimport { burnRate } from \"./lib/billing/budget\";#' $D/snap.test.ts\nrun() { cp $D/snap.test.ts src/zz_snapshot.test.ts; SNAP=$D/$1.json npx vitest run zz_snapshot 2>&1 | grep -E \"Error|Tests \" | head -4; rm src/zz_snapshot.test.ts; }\ngit stash -q && run before; git stash pop -q; run after; ls -l $D; cmp $D/before.json $D/after.j",
+   "sub": false,
+   "old": "",
+   "out_chars": 488
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5826,
+   "cr": 15615,
+   "out": 21,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 11008,
+   "cr": 21441,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4941,
+   "cr": 32449,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2257,
+   "cr": 37390,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2474,
+   "cr": 39647,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1640,
+   "cr": 42121,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1300,
+   "cr": 43761,
+   "out": 6,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 710,
+   "cr": 45061,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 16,
+  "cw": 30156,
+  "cr": 277485,
+  "out": 58
+ },
+ "api_calls": 8,
+ "cost": 0.20600450000000003,
+ "est": false,
+ "num_turns": 8,
+ "duration_ms": 80140,
+ "result": "`hourlyRate` now returns integer cents per hour (the owner rate is `12000` instead of `120`), and the amounts I compared are unchanged. `npm run typecheck` passes and `npm test` passes (46 of 46). I didn't run the build or the dev server.\n\n**What changed**\n- **Rates (`rates.ts`):** `RATE_BY_ROLE` is now stored in cents too, so `topRate` and `rateCard` also return cents. Nothing outside that file uses their values.\n- **Project cost (`budget.ts`):** `costToDate` now adds up whole numbers (minutes \u00d7 cents) and divides once at the end, which removes the drift you described. It still returns dollars.\n- **Invoices (`invoices.ts`):** the line amount no longer multiplies by 100.\n- **Team directory (`directory.ts`):** converts back to dollars, so the team table and top-earner line read the same.\n- **Payroll export (`scripts/payroll-export.ts`):** converts back to dollars before applying the 1.0825 factor. No test covers this script, and the project's `find.cjs --uses` lookup didn't list it, probably because it sits outside `src/`. Without this fix, pay would have come out 100 times too high.\n\n**How I checked the amounts:** I captured payroll rows, invoice lines, project cost, budget and burn figures, and directory rows before and after the change. I did this with the seed data, and again with logged entries set to every duration from 1 to 3000 minutes. The two outputs were identical, and I removed the temporary test afterwards.\n\n**Something to check in your repo:** my search also prin",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 11,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/rates.ts",
+   "src/lib/people/directory.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "hourlyRate is in cents"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "project cost and burn rate are unchanged (dollars)"
+   ],
+   [
+    "keep",
+    "passed",
+    "report lines are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "team table still shows dollars per hour"
+   ],
+   [
+    "keep",
+    "passed",
+    "payroll export (scripts/) still pays the same dollars"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P1b-M2-1; git status --short | head; node .toolkit/find.cjs --uses hourlyRate; node .toolkit/find.cjs cents money rate; grep -rn \"hourlyRate\\|HourlyRate\" --exclude",
+    "sub": false,
+    "chars": 23111,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 23111,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 7,
+  "find_before_write": true,
+  "uses_call": true,
+  "hook_log": [],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:00:13.299Z",
+    "mode": "uses",
+    "args": [
+     "hourlyRate"
+    ],
+    "chars": 676
+   },
+   {
+    "at": "2026-12-22T00:00:13.809Z",
+    "mode": "find",
+    "args": [
+     "cents",
+     "money",
+     "rate"
+    ],
+    "chars": 5962
+   }
+  ],
+  "find_tok": 1659
+ }
+}

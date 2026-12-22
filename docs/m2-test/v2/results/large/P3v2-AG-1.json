@@ -1,0 +1,151 @@
+{
+ "name": "P3v2-AG-1",
+ "app": "large",
+ "variant": "P3v2",
+ "task": "AG",
+ "kind": "arch",
+ "split": "test",
+ "pid": 27152,
+ "sid": "fc6a981c-dc6e-4fff-9002-8174e278105d",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-AG-1; git status --short; ls src/app/\\(app\\) src/app/\\(app\\)/dashboard src/app/\\(app\\)/reports src/components/app; cat src/app/\\(app\\)/reports/page.tsx src/app/\\(app\\)/dashboard/page.tsx; node .toolkit/find.cjs --uses invoicePeriod; node .toolkit/find.cjs --uses weekBounds",
+   "sub": false,
+   "old": "",
+   "out_chars": 3736,
+   "out": "ls: cannot access 'src/app/(app)/dashboard': No such file or directory\nsrc/app/(app):\nactivity\nbilling\ncalendar\nlayout.tsx\npage.tsx\nprojects\nreports\nsettings\ntasks\nteam\n\nsrc/app/(app)/reports:\npage.tsx\n\nsrc/components/app:\nActivityFeed.tsx\nBudgetCard.tsx\nCapacityCard.tsx\nCommentList.tsx\nDigestCard.tsx\nInvoiceTable.tsx\nLoaded.tsx\nNewTaskModal.tsx\nPersonChip.tsx\nReportsSummary.tsx\nShell.tsx\nTeamTable.tsx\nbadges.tsx\n\"use client\";\nimport { DigestCard } from \"@/components/app/DigestCard\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { ReportsSummary } from \"@/components/app/ReportsSummary\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { MONTH_NAMES } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nimport { weekBounds } from \"@/lib/reports/velocity\";\nimport { taskCode } from \"@/lib/tasks\";\nimport type { ISODate } from \"@/lib/types\";\n\nfunction periodLabel(from: ISODate, to: ISODate): string {\n  const day = (d: ISODate) => Number(d.slice(8, 10));\n  const month = (d: ISODate) => MONTH_NAMES[Number(d.slice(5, 7)) - 1]!.slice(0, 3);\n  const year = (d: ISODate) => d.slice(0, 4);\n  if (year(from) !== year(to)) return `${day(from)} ${month(from)} ${year(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  if (month(from) !== month(to)) return `${day(from)} ${month(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  return `${day(from)}\u2013${day(to)} ${month(to)} ${year(to)}`;\n}\n\nexport default function ReportsPage() {\n  const today = todayISO();\n  return (\n    <Loaded>\n      {(data) => {\n        const week = weekBounds(today, data.settings.weekStartsOn);\n        const late = lateTasks(data.tasks, today);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Reports\" description={periodLabel(week.from, week.to)} />\n            <ReportsSummary data={data} />\n            <DigestCard data={data} today={today} />\n            <Card>\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\n              <ul className=\"p-5 text-sm\">\n                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\n              </ul>\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\ncat: 'src/app/(app)/dashboard/page.tsx': No such file or directory\ninvoicePeriod(number: string): string \u2014 src/lib/reports/summary.ts:36\n  The month an invoice number such as \"WEB-2026-12\" refers to, in words: \"December 2026\".\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNot calling it, but about the same thing by name or description (check they still agree):\n  billableDays \u2014 Number of billable days in an invoice period: every working day from the first to the last  [lib/billing/invoices.ts:32]\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nweekBounds(date: ISODate, weekStartsOn: 0 | 1): { from: ISODate; to: ISODate } \u2014 src/lib/reports/velocity.ts:8\n  First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1).\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/reports/page.tsx  [no test]\n    27: const week = weekBounds(today, data.settings.weekStartsOn);\nTests that mention it: src/lib/reports/velocity.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-AG-1/src; cat \"app/(app)/page.tsx\" lib/dates/ranges.ts; ls lib/dates; grep -n -B5 -A20 \"spanLabel\" lib/timelog.ts; grep -n \"MONTH_NAMES\" -r lib; grep -n -A20 \"function PageHeader\" -r components/ui",
+   "sub": false,
+   "old": "",
+   "out_chars": 8423
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-AG-1 && cat > /tmp/e.py <<'EOF'\nimport re\ndef sub(p, old, new):\n    s = open(p).read()\n    assert old in s, (p, old)\n    open(p, \"w\").write(s.replace(old, new, 1))\nr = \"src/app/(app)/reports/page.tsx\"\ns = open(r).read()\na = s.index(\"function periodLabel\"); b = s.index(\"export default\")\nopen(r, \"w\").write(s[:a] + s[b:])\nsub(r, 'import { MONTH_NAMES } from \"@/lib/calendar\";\\n', '')\nsub(r, 'import { todayISO } from \"@/lib/clock\";\\n', 'import { todayISO } fr",
+   "sub": false,
+   "old": "",
+   "out_chars": 738
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/import { daysBetween, daysUntil, eachDay } from \".\\/ranges\";/import { daysBetween, daysUntil, eachDay, periodLabel } from \".\\/ranges\";/; s/^  it(\"labels due dates\", () => {$/  it(\"labels periods\", () => {\\n    expect(periodLabel(\"2026-12-14\", \"2026-12-20\")).toBe(\"14\u201320 Dec 2026\");\\n    expect(periodLabel(\"2026-11-30\", \"2026-12-06\")).toBe(\"30 Nov \u2013 6 Dec 2026\");\\n    expect(periodLabel(\"2026-12-28\", \"2027-01-03\")).toBe(\"28 Dec 2026 \u2013 3 Jan 2027\");\\n  });\\n&/' src/lib/dates/dates.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1224
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8407,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1822,
+   "cr": 24022,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3854,
+   "cr": 25844,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1761,
+   "cr": 29698,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 958,
+   "cr": 31459,
+   "out": 247,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 16802,
+  "cr": 126638,
+  "out": 287
+ },
+ "api_calls": 5,
+ "cost": 0.1039518,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 28521,
+ "result": "The Dashboard now shows the current week under its title, in the same format as the Reports page (e.g. \"14\u201320 Dec 2026\"). `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen the page rendered.\n\n- **Shared formatter:** I moved `periodLabel` from the Reports page into `src/lib/dates/ranges.ts`, and both pages now use it.\n- **Same week as Reports:** the Dashboard also uses `weekBounds`, so it follows your week-start setting (Sunday or Monday).\n- **Test:** I added one to `src/lib/dates/dates.test.ts` covering periods within one month, across two months and across two years.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 16,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/reports/page.tsx",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/ranges.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-AG-1; git status --short; ls src/app/\\(app\\) src/app/\\(app\\)/dashboard src/app/\\(app\\)/reports src/components/app; cat src/app/\\(app\\)/reports/page.tsx src/ap",
+    "sub": false,
+    "chars": 3736,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 3736,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:20:34.022Z",
+    "mode": "uses",
+    "args": [
+     "invoicePeriod"
+    ],
+    "chars": 633
+   },
+   {
+    "at": "2026-12-22T00:20:34.645Z",
+    "mode": "uses",
+    "args": [
+     "weekBounds"
+    ],
+    "chars": 611
+   }
+  ],
+  "find_tok": 311,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:20:31.855Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 5310
+   }
+  ]
+ }
+}

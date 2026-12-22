@@ -1,0 +1,218 @@
+{
+ "name": "V2-M3-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "M3",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 18630,
+ "sid": "0217ff68-9e1a-4803-89f3-b5253b11b870",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M3-1; node .toolkit/find.cjs round hours format; echo ---; node .toolkit/find.cjs --uses round; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 6181,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- formatHours(hours: number): string \u2014 Hours with the unit: 3.25 \u2192 \"3.25h\".  [lib/format/numbers.ts:9, used in 1 file(s)]\n- minutesToHours(minutes: number): number \u2014 Minutes as decimal hours for tables: 75 \u2192 1.25.  [lib/format/durations.ts:15, used in 0 file(s)]\n- hoursToWorkdays(hours: number): number \u2014 Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5.  [lib/format/durations.ts:20, used in 0 file(s)]\n- loggedHours(task: Task): number \u2014 Hours logged on a task (sum of its time entries), rounded to 2 decimals.  [lib/timelog.ts:4, used in 3 file(s)]\n- formatClock(minutes: number): string \u2014 Minutes as a clock reading \"HH:MM\": 90 \u2192 \"01:30\".  [lib/format/durations.ts:9, used in 0 file(s)]\n- formatMoney(cents: number): string \u2014 An amount given in cents as money text with thousands separators and two decimals: 123450 \u2192 \"$1,234.50\".  [lib/format/money.ts:4, used in 3 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Shell.tsx: Shell\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Field.tsx: Field, Input, Textarea, Select, Checkbox, Switch\nNot listed (ask with other words): app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 8, components/ui/ 8\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n---\nround: no export with this name. Try: node .toolkit/find.cjs round"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M3-1; cat src/lib/util/num.ts src/lib/format/numbers.ts; node .toolkit/find.cjs --uses roundTo; grep -rnE \"roundTo|toFixed|Math\\.round|maximumFractionDigits\" src scripts --include=*.ts --include=*.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 8696,
+   "out": "/** Round to `digits` decimals (2 unless told otherwise). */\nexport function roundTo(n: number, digits = 2): number {\n  const f = 10 ** digits;\n  return Math.round(n * f) / f;\n}\n\nexport const bound = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));\n\n/** Part of a total as a whole-number percentage; 0 when the total is 0. */\nexport function share(part: number, total: number): number {\n  return total === 0 ? 0 : Math.round((part / total) * 100);\n}\n\n/** Sum of a list of numbers. */\nexport function total(xs: number[]): number {\n  return xs.reduce((s, x) => s + x, 0);\n}\n\n/** Arithmetic mean; 0 for an empty list. */\nexport function mean(xs: number[]): number {\n  return xs.length === 0 ? 0 : total(xs) / xs.length;\n}\n\n/** Middle value of a list; 0 for an empty list. */\nexport function median(xs: number[]): number {\n  if (xs.length === 0) return 0;\n  const s = [...xs].sort((a, b) => a - b);\n  const mid = Math.floor(s.length / 2);\n  return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;\n}\n\nexport const isBetween = (n: number, lo: number, hi: number): boolean => n >= lo && n <= hi;\nimport { roundTo } from \"../util/num\";\n\n/** A whole-number percentage with its sign: 45 \u2192 \"45%\". */\nexport function formatPercent(n: number): string {\n  return `${Math.round(n)}%`;\n}\n\n/** Hours with the unit: 3.25 \u2192 \"3.25h\". */\nexport function formatHours(hours: number): string {\n  return `${roundTo(hours)}h`;\n}\n\n/** A number with an explicit sign: 3 \u2192 \"+3\", -2 \u2192 \"-2\", 0 \u2192 \"0\". */\nexport function signed(n: number): string {\n  return n > 0 ? `+${n}` : String(n);\n}\n\n/** 1 \u2192 \"1st\", 2 \u2192 \"2nd\", 3 \u2192 \"3rd\", 11 \u2192 \"11th\". */\nexport function ordinal(n: number): string {\n  const v = n % 100;\n  const suffix = v >= 11 && v <= 13 ? \"th\" : ([\"th\", \"st\", \"nd\", \"rd\"][n % 10] ?? \"th\");\n  return `${n}${suffix}`;\n}\n\n/** Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4M\". */\nexport function compactNumber(n: number): string {\n  if (Math.abs(n) < 1000) return String(n);\n  if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n  return `${roundTo(n / 1_000_000, 1)}M`;\n}\nroundTo(n: number, digits = 2): number \u2014 src/lib/util/num.ts:2\n  Round to `digits` decimals (2 unless told otherwise).\nUsed in 8 other file(s); 7 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  [no test]\n    18: const pay = roundTo(hours * rate(u) * 1.0825);\n- src/lib/billing/budget.ts  [no test]\n    20: return roundTo(sum);\n    25: return roundTo((PROJECT_BUDGET[projectId] ?? 0) - costToDate(data, projectId));\n    39: return days === 0 ? 0 : roundTo(costToDate(data, projectId) / days);\n- src/lib/billing/invoices.ts  [no test]\n    16: const hours = roundTo(minutes.get(u.id)! / 60);\n- src/lib/billing/tax.ts  [no test]\n    7: return roundTo(amount * TAX_RATE);\n    12: return roundTo(amount + taxFor(amount));\n    17: return roundTo(gross / (1 + TAX_RATE));\n- src/lib/format/durations.ts  [no test]\n    16: return roundTo(minutes / 60);\n    21: return roundTo(hours / 8, 1);\n- src/lib/format/numbers.ts  [no test]\n    10: return `${roundTo(hours)}h`;\n    28: if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n    29: return `${roundTo(n / 1_000_000, 1)}M`;\n- src/lib/people/capacity.ts  [no test]\n    14: return roundTo(total(tasks.flatMap((t) => t.timeEntries).filter((e) => e.userId === userId).map((e) => e.minutes)) / 60)\n    19: return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\n- src/lib/reports/velocity.ts\n    27: return roundTo(mean(spans), 1);\n    49: return days === 0 ? 0 : roundTo(done / days, 2);\nIts value travels on through these exports (their users see the change too):\n  costToDate \u2192 lib/reports/summary.ts\n  budgetLeft \u2192 components/app/BudgetCard.tsx\n  invoiceLines \u2192 components/app/InvoiceTable.tsx\n  formatHours \u2192 components/app/InvoiceTable.tsx\n  loggedHoursBy \u2192 scripts/payroll-export.ts\n  utilization \u2192 scripts/weekly-report.ts, lib/reports/summary.ts\n  cycleTime \u2192 scripts/weekly-report.ts, lib/reports/registry.ts\nTests that mention it: src/lib/util/num.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsrc/lib/format/money.ts:6:  const abs = Math.abs(Math.round(cents));\nsrc/lib/format/money.ts:13:  const d = Math.round(cents / 100);\nsrc/lib/format/money.ts:15:  const k = Math.round(d / 100) / 10;\nsrc/lib/format/money.ts:21:  return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nsrc/lib/format/money.ts:28:  return Math.round(Number(t) * 100);\nsrc/lib/billing/budget.ts:4:import { roundTo, share } from \"../util/num\";\nsrc/lib/billing/budget.ts:20:  return roundTo(sum);\nsrc/lib/billing/budget.ts:25:  return roundTo((PROJECT_BUDGET[projectId] ?? 0) - costToDate(data, projectId));\nsrc/lib/billing/budget.ts:39:  return days === 0 ? 0 : roundTo(costToDate(data, projectId) / days);\nsrc/lib/reports/velocity.ts:5:import { mean, roundTo } from \"../util/num\";\nsrc/lib/reports/velocity.ts:27:  return roundTo(mean(spans), 1);\nsrc/lib/reports/velocity.ts:49:  return days === 0 ? 0 : roundTo(done / days, 2);\nsrc/lib/reports/summary.ts:26:  return `${project?.name ?? \"Unknown\"}: ${money(Math.round(costToDate(data, projectId) * 100))} spent`;\nscripts/weekly-report.ts:23:    return `${u.name}: ${Math.round(load * 100)}% booked${load > 1 ? \" (OVER)\" : \"\"}`;\nsrc/components/ui/Display.tsx:46:      style={{ background: color, width: size, height: size, fontSize: Math.round(size * 0.4) }}\nsrc/components/ui/Display.tsx:84:  const v = Math.max(0, Math.min(100, Math.round(value)));\nsrc/components/app/BudgetCard.tsx:22:      <CardHeader title={project.name} description={`${formatMoney(Math.round(budgetLeft(data, project.id) * 100))} left`} actions={<Badge tone={STATE_TONE[state]}>{STATE_TEXT[state]}</Badge>} />\nsrc/components/app/CapacityCard.tsx:24:              <span data-testid=\"capacity-pct\" className={STATE_CLASS[state]}>{Math.round(row.load * 100)}%</span>\nsrc/lib/workload.ts:12:  return Math.max(0, Math.round((task.estimateHours - loggedHours(task)) * 100) / 100);\nsrc/lib/workload.ts:18:  return Math.round(sum * 100) / 100;\nsrc/lib/timelog.ts:6:  return Math.round((minutes / 60) * 100) / 100;\nsrc/lib/timelog.ts:11:  const total = Math.max(0, Math.round(minutes));\nsrc/lib/util/num.ts:2:export function roundTo(n: number, digits = 2): number {\nsrc/lib/util/num.ts:4:  return Math.round(n * f) / f;\nsrc/lib/util/num.ts:11:  return total === 0 ? 0 : Math.round((part / total) * 100);\nsrc/lib/util/num.test.ts:2:import { mean, median, roundTo, share } from \"./num\";\nsrc/lib/util/num.test.ts:6:    expect(roundTo(1.005, 1)).toBe(1);\nsrc/lib/util/num.test.ts:7:    expect(roundTo(2.345, 0)).toBe(2);\nsrc/lib/util/num.test.ts:8:    expect(roundTo(3.14159, 3)).toBe(3.142);\nsrc/lib/format/durations.ts:1:import { roundTo } from \"../util/num\";\nsrc/lib/format/durations.ts:10:  const m = Math.max(0, Math.round(minutes));\nsrc/lib/format/durations.ts:16:  return roundTo(minutes / 60);\nsrc/lib/format/durations.ts:21:  return roundTo(hours / 8, 1);\nsrc/lib/format/numbers.ts:1:import { roundTo } from \"../util/num\";\nsrc/lib/format/numbers.ts:5:  return `${Math.round(n)}%`;\nsrc/lib/format/numbers.ts:10:  return `${roundTo(hours)}h`;\nsrc/lib/format/numbers.ts:28:  if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\nsrc/lib/format/numbers.ts:29:  return `${roundTo(n / 1_000_000, 1)}M`;\nsrc/lib/billing/tax.ts:1:import { roundTo } from \"../util/num\";\nsrc/lib/billing/tax.ts:7:  return roundTo(amount * TAX_RATE);\nsrc/lib/billing/tax.ts:12:  return roundTo(amount + taxFor(amount));\nsrc/lib/billing/tax.ts:17:  return roundTo(gross / (1 + TAX_RATE));\nsrc/lib/billing/invoices.ts:3:import { roundTo } from \"../util/num\";\nsrc/lib/billing/invoices.ts:16:    const hours = roundTo(minutes.get(u.id)! / 60);\nsrc/lib/billing/invoices.ts:17:    return { userId: u.id, name: u.name, hours, amount: Math.round(hours * rateOf(u) * 100) };\nsrc/lib/reports/digest.ts:19:  return `Average load: ${Math.round(mean(loads) * 100)}%`;\nsrc/lib/dates/ranges.ts:11:  return Math.round((utc(b) - utc(a)) / DAY_MS);\nsrc/lib/people/capacity.ts:1:import { roundTo, total } from \"../util/num\";\nsrc/lib/people/capacity.ts:14:  return roundTo(total(tasks.flatMap((t) => t.timeEntries).filter((e) => e.userId === userId).map((e) => e.minutes)) / 60);\nsrc/lib/people/capacity.ts:19:  return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\nscripts/payroll-export.ts:12:import { roundTo } from \"../src/lib/util/num\";\nscripts/payroll-export.ts:18:    const pay = roundTo(hours * rate(u) * 1.0825);\nscripts/payroll-export.ts:19:    return `${u.name},${hours},${pay.toFixed(2)}`;"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M3-1; grep -rnE \"formatHours|[Hh]ours\\}|\\}h\\b|loggedHours|remainingHours|projectLoggedHours|assignedHours|freeHours|remainingEstimate|estimateHours\\}|spanLabel|\\.hours\\b\" src scripts --include=*.ts --include=*.tsx | grep -v \"\\.test\\.\" ; ls src/lib/format src/lib/billing src/lib/people; cat src/lib/people/capacity.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 4752
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M3-1; cat > /tmp/e.py <<'EOF'\nimport re\ndef sub(f, a, b, n=1):\n    s=open(f).read(); assert s.count(a)==n,(f,a,s.count(a)); open(f,'w').write(s.replace(a,b))\nu='src/lib/util/num.ts'\nsub(u,'(2 unless told otherwise)','(1 unless told otherwise)'); sub(u,'digits = 2)','digits = 1)')\nsub('scripts/payroll-export.ts','* 1.0825);','* 1.0825, 2);')\nb='src/lib/billing/budget.ts'\nsub(b,'roundTo(sum)','roundTo(sum, 2)')\nsub(b,'costToDate(data, projectId));\\n','costTo",
+   "sub": false,
+   "old": "",
+   "out_chars": 2223
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M3-1; sed -i '8s/3\\.25 \u2192 \"3\\.25h\"/3.25 \u2192 \"3.3h\"/' src/lib/format/numbers.ts && sed -n 8p src/lib/format/numbers.ts && npm run typecheck >/dev/null && npm test 2>&1 | grep -E \"Test Files|Tests \"",
+   "sub": false,
+   "old": "",
+   "out_chars": 98
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5764,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3093,
+   "cr": 21379,
+   "out": 18,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4397,
+   "cr": 24472,
+   "out": 5,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3174,
+   "cr": 28869,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3076,
+   "cr": 32043,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 312,
+   "cr": 35119,
+   "out": 394,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 19816,
+  "cr": 157497,
+  "out": 440
+ },
+ "api_calls": 6,
+ "cost": 0.1327777,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 50448,
+ "result": "The shared rounding helper `roundTo` now defaults to one decimal, so hour figures shown with \"h\" read like `3.3h`. `npm run typecheck` passes and `npm test` passes (46 tests). I didn't run the build or dev server.\n\n**Kept at two decimals.** These relied on the old default, so they now pass `2` explicitly and their results don't change:\n- payroll pay\n- budget figures\n- tax\n- invoice hours, which the invoice amount is calculated from\n- logged hours used by payroll\n- utilization (otherwise 85% would become 90%)\n- `minutesToHours`\n\n**Hour labels.** The project page and task detail page built their own `\u2026h` text, so changing the default alone wouldn't have affected them. They now use `formatHours`. I also updated its example comment and added a test for the new default.\n\n**What you might notice**\n- **Invoices:** a line can show `3.3h` while its amount is still charged on 3.25h, so hours \u00d7 rate may not exactly match the amount on screen. If the invoice should show exact billed hours, that column needs its own two-decimal format.\n- **Exports:** the CSV exports still give hours to two decimals, since they are data rather than `h` labels.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx",
+   "src/app/(app)/tasks/[id]/page.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/tax.ts",
+   "src/lib/format/durations.ts",
+   "src/lib/format/numbers.ts",
+   "src/lib/people/capacity.ts",
+   "src/lib/util/num.test.ts",
+   "src/lib/util/num.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "default precision is one decimal and hours read 3.3h"
+   ],
+   [
+    "keep",
+    "passed",
+    "tax is still computed to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "budget figures are still to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "utilization keeps two decimals"
+   ],
+   [
+    "keep",
+    "passed",
+    "payroll export (scripts/) still pays to the cent"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M3-1; node .toolkit/find.cjs round hours format; echo ---; node .toolkit/find.cjs --uses round; git status --short",
+    "sub": false,
+    "chars": 6181,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M3-1; cat src/lib/util/num.ts src/lib/format/numbers.ts; node .toolkit/find.cjs --uses roundTo; grep -rnE \"roundTo|toFixed|Math\\.round|maximumFractionDigits\" sr",
+    "sub": false,
+    "chars": 8696,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 14877,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:07:06.804Z",
+    "mode": "find",
+    "args": [
+     "round",
+     "hours",
+     "format"
+    ],
+    "chars": 6111
+   },
+   {
+    "at": "2026-12-22T00:07:07.432Z",
+    "mode": "uses",
+    "args": [
+     "round"
+    ],
+    "chars": 67
+   },
+   {
+    "at": "2026-12-22T00:07:09.524Z",
+    "mode": "uses",
+    "args": [
+     "roundTo"
+    ],
+    "chars": 2098
+   }
+  ],
+  "find_tok": 2069,
+  "hook_log": []
+ }
+}

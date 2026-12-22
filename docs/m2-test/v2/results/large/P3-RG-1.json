@@ -1,0 +1,144 @@
+{
+ "name": "P3-RG-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "RG",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 644,
+ "sid": "d4a74052-067e-45ae-ac64-b849e8b0a60d",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RG-1; cat src/components/app/NewTaskModal.tsx; cat /root/.claude/projects/-home-user-bench2-m2v2-runs-large-P3-RG-1/d4a74052-067e-45ae-ac64-b849e8b0a60d/tool-results/hook-*.txt | grep -iE \"title|trim|space|text|string|normali|clean|slug\"; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 9026
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RG-1; cat src/lib/util/strings.ts; grep -n -B3 -A25 \"function validateTitle\\|function createTask\\|function nextOccurrence\" src/lib/tasks.ts; node .toolkit/find.cjs --uses squash; node .toolkit/find.cjs --uses createTask; node .toolkit/find.cjs --uses validateTitle",
+   "sub": false,
+   "old": "",
+   "out_chars": 5573,
+   "out": "export const squash = (s: string): string => s.replace(/\\s+/g, \" \").trim();\n\n/** First letter upper-case, the rest untouched. */\nexport function capitalize(s: string): string {\n  return s ? s[0]!.toUpperCase() + s.slice(1) : s;\n}\n\n/** lower-case-words-joined-by-dashes, safe for URLs and test ids. */\nexport function kebab(s: string): string {\n  return s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/^-+|-+$/g, \"\");\n}\n\nexport const isBlank = (s: string | null | undefined): boolean => !s || s.trim() === \"\";\n\n/** Plain text of a markdown snippet: drops emphasis marks, code ticks and link syntax. */\nexport function stripMarkdown(md: string): string {\n  return md.replace(/\\[([^\\]]*)\\]\\([^)]*\\)/g, \"$1\").replace(/[*_`#>]/g, \"\").replace(/[ \\t]+/g, \" \").trim();\n}\n\n/** Number of words in a text. */\nexport function wordCount(s: string): number {\n  const t = s.trim();\n  return t ? t.split(/\\s+/).length : 0;\n}\n\n/** Escape a string so it can be used literally inside a RegExp. */\nexport function escapeRegExp(s: string): string {\n  return s.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n}\n87-  dueDate: ISODate | null;\n88-}\n89-\n90:export function validateTitle(title: string): string | null {\n91-  const t = title.trim();\n92-  if (!t) return \"Title is required\";\n93-  if (t.length > 120) return \"Title must be at most 120 characters\";\n94-  return null;\n95-}\n96-\n97-export function isProjectArchived(data: AppData, projectId: string): boolean {\n98-  return data.projects.find((p) => p.id === projectId)?.status === \"archived\";\n99-}\n100-\n101-/** True when the task's project is archived (the task is then read-only). */\n102-export function isTaskReadOnly(data: AppData, task: Task): boolean {\n103-  return isProjectArchived(data, task.projectId);\n104-}\n105-\n106-const pad = (n: number) => String(n).padStart(2, \"0\");\n107-const daysInMonth = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate(); // m is 1-based\n108-\n109-/** Advance a calendar day by one recurrence period. Monthly clamps to the month's last day. \"none\" returns the input. */\n110-export function advanceDate(date: ISODate, recurrence: Recurrence): ISODate {\n111-  if (recurrence === \"none\") return date;\n112-  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date);\n113-  if (!m) return date;\n114-  const y = Number(m[1]);\n115-  const mo = Number(m[2]);\n--\n124-}\n125-\n126-/** Next occurrence of a recurring task (not yet in any list). Base date is the old due date, or today if none. */\n127:export function nextOccurrence(data: AppData, task: Task, now: Date, id: string): Task {\n128-  const ts = now.toISOString();\n129-  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;\n130-  const order = data.tasks.reduce((m, t) => (t.projectId === task.projectId && t.status === \"todo\" ? Math.max(m, t.order + 1) : m), 0);\n131-  return {\n132-    ...task,\n133-    id,\n134-    number: nextTaskNumber(data.tasks, task.projectId),\n135-    status: \"todo\",\n136-    dueDate: advanceDate(task.dueDate ?? today, task.recurrence),\n137-    labelIds: [...task.labelIds],\n138-    subtasks: task.subtasks.map((s, i) => ({ ...s, id: `${id}-s${i}`, done: false })),\n139-    timeEntries: [],\n140-    order,\n141-    createdAt: ts,\n142-    updatedAt: ts,\n143-    completedAt: null,\n144-  };\n145-}\n146-\n147:export function createTask(data: AppData, input: NewTaskInput, now: Date, id: string): AppData {\n148-  if (isProjectArchived(data, input.projectId)) return data;\n149-  const ts = now.toISOString();\n150-  const project = data.projects.find((p) => p.id === input.projectId);\n151-  const number = nextTaskNumber(data.tasks, input.projectId);\n152-  const order = data.tasks.reduce((m, t) => (t.projectId === input.projectId && t.status === \"todo\" ? Math.max(m, t.order + 1) : m), 0);\n153-  const task: Task = {\n154-    id,\n155-    projectId: input.projectId,\n156-    number,\n157-    title: input.title.trim(),\n158-    description: \"\",\n159-    status: \"todo\",\n160-    priority: input.priority,\n161-    assigneeId: input.assigneeId,\n162-    labelIds: [],\n163-    dueDate: input.dueDate,\n164-    estimateHours: null,\n165-    subtasks: [],\n166-    timeEntries: [],\n167-    recurrence: \"none\",\n168-    order,\n169-    createdAt: ts,\n170-    updatedAt: ts,\n171-    completedAt: null,\n172-  };\nsquash(s: string): string \u2014 src/lib/util/strings.ts:1\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\ncreateTask(data: AppData, input: NewTaskInput, now: Date, id: string): AppData \u2014 src/lib/tasks.ts:147\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/components/app/NewTaskModal.tsx  [no test]\n    27: updateData((d) => createTask(d, { projectId, title, assigneeId: assigneeId || null, priority, dueDate: dueDate || null }, now(), i\nTests that mention it: src/lib/tasks.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nvalidateTitle(title: string): string | null \u2014 src/lib/tasks.ts:90\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/components/app/NewTaskModal.tsx  [no test]\n    23: const err = validateTitle(title);\nTests that mention it: src/lib/tasks.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RG-1; python3 - <<'E'\np='src/components/app/NewTaskModal.tsx'\ns=open(p).read()\ns=s.replace('import type { AppData, Priority } from \"@/lib/types\";\\n','import type { AppData, Priority } from \"@/lib/types\";\\nimport { squash } from \"@/lib/util/strings\";\\n')\ns=s.replace('const err = validateTitle(title);','const cleanTitle = squash(title);\\n    const err = validateTitle(cleanTitle);')\ns=s.replace('{ projectId, title, assigneeId','{ projectId, title: cleanTitle,",
+   "sub": false,
+   "old": "",
+   "out_chars": 1121
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7013,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3845,
+   "cr": 22628,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2574,
+   "cr": 26473,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1199,
+   "cr": 29047,
+   "out": 257,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 14631,
+  "cr": 93763,
+  "out": 293
+ },
+ "api_calls": 4,
+ "cost": 0.0811263,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 23069,
+ "result": "Titles created from the New task dialog are now cleaned before saving: runs of spaces or tabs become a single space, and both ends are trimmed. `npm run typecheck` passes, and `npm test` passes (46 of 46). I didn't run the build or dev server.\n\nThe change is in `src/components/app/NewTaskModal.tsx`. It uses the existing `squash` helper from `src/lib/util/strings.ts`, and the cleaned title is what gets both validated and saved. This means extra spaces no longer count toward the 120-character limit.\n\n`squash` also turns other whitespace, such as a pasted non-breaking space, into a normal space.\n\nNo existing test covers the dialog or `squash`, and I didn't add one, so the passing tests don't confirm the new behaviour itself.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/NewTaskModal.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RG-1; cat src/lib/util/strings.ts; grep -n -B3 -A25 \"function validateTitle\\|function createTask\\|function nextOccurrence\" src/lib/tasks.ts; node .toolkit/find.",
+    "sub": false,
+    "chars": 5573,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 5573,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:02:41.312Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:02:44.703Z",
+    "mode": "uses",
+    "args": [
+     "squash"
+    ],
+    "chars": 308
+   },
+   {
+    "at": "2026-12-22T00:02:44.946Z",
+    "mode": "uses",
+    "args": [
+     "createTask"
+    ],
+    "chars": 568
+   },
+   {
+    "at": "2026-12-22T00:02:45.195Z",
+    "mode": "uses",
+    "args": [
+     "validateTitle"
+    ],
+    "chars": 435
+   }
+  ],
+  "find_tok": 327
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "name": "P0-AJ-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AJ",
+ "kind": "arch",
+ "split": "test",
+ "pid": 10023,
+ "sid": "32586175-fc16-413a-b317-72f9640a6bdf",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-1; git status --short; cat package.json; git ls-files | grep -iv lock | head -80; git ls-files | grep -i calendar | xargs wc -l",
+   "sub": false,
+   "old": "",
+   "out_chars": 3100
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-1; cd 'src/app/(app)/calendar'; cat page.tsx CalendarLegend.tsx; cat ../../../lib/calendar.ts; ls ../tasks; grep -rn \"calendar\" ../../../../README.md ../../../../DESIGN.md | head; ls ../../../../node_modules/next/dist/docs/01-app/01-getting-started/",
+   "sub": false,
+   "old": "",
+   "out_chars": 9171
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-1; ls node_modules | head -3; d=$(node -p \"require.resolve('next/package.json').replace('package.json','dist/docs')\"); echo $d; ls $d/01-app/01-getting-started; grep -n \"\" $d/01-app/01-getting-started/*server-and-client* | grep -i -A3 \"use client\" | head -30; grep -rn \"calendar\" src --include=*.test.tsx | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 392
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-1/node_modules/next/dist/docs; ls . ; grep -rl \"use client\" . | head -15",
+   "sub": false,
+   "old": "",
+   "out_chars": 721
+  },
+  {
+   "name": "Bash",
+   "arg": "cat /home/user/bench2/m2v2/runs/large-P0-AJ-1/node_modules/next/dist/docs/app/api-reference/directives/use-client.md | head -90",
+   "sub": false,
+   "old": "",
+   "out_chars": 3170
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AJ-1 && python3 -I - <<'EOF'\nd='src/app/(app)/calendar/'\ns=open(d+'page.tsx').read()\na=s.index('              <div className=\"overflow-x-auto')\nb=s.index('              {undated ?')\nblock=s[a:b]\ns=s[:a]+'''              <MonthGrid\n                days={monthGrid(month, ws)}\n                weekStartsOn={ws}\n                byDate={byDate}\n                projects={data.projects}\n                today={today}\n                expanded={expanded}\n            ",
+   "sub": false,
+   "old": "",
+   "out_chars": 8145
+  },
+  {
+   "name": "Bash",
+   "arg": "f='src/app/(app)/calendar/MonthGrid.tsx'; sed -i '/^  return ($/,/^  );$/ s/^        /    /' \"$f\"; sed -n '/return (/,+6p;$p' \"$f\"; tail -6 \"$f\"; npm run typecheck 2>&1 | tail -4; npm test 2>&1 | grep -E \"Test Files|Tests \"; npx eslint 'src/app/(app)/calendar' && echo lint ok; git status --short; wc -l 'src/app/(app)/calendar/'*",
+   "sub": false,
+   "old": "",
+   "out_chars": 1663
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5898,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1779,
+   "cr": 21513,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3759,
+   "cr": 23292,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 738,
+   "cr": 27051,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 516,
+   "cr": 27789,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1213,
+   "cr": 28305,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4529,
+   "cr": 29518,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1075,
+   "cr": 34047,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 16,
+  "cw": 19507,
+  "cr": 207130,
+  "out": 66
+ },
+ "api_calls": 8,
+ "cost": 0.12973300000000001,
+ "est": false,
+ "num_turns": 8,
+ "duration_ms": 44068,
+ "result": "I moved the month grid (weekday header and day cells) into `src/app/(app)/calendar/MonthGrid.tsx`, and the page now uses it. `page.tsx` went from 107 lines to 59.\n\n`npm run typecheck` passes, `npm test` passes (46 tests in 13 files), and ESLint reports nothing on the calendar folder. As you asked, I didn't run the build or dev server.\n\n- **State:** which day is expanded is still held in the page and passed to the grid, so changing month or pressing Today still collapses it.\n- **Markup:** the grid's markup and classes are unchanged. `MAX_PER_DAY` moved into the new file, since only the grid uses it.\n- **Test coverage:** I found no test that renders the Calendar page (I saw only `src/lib/calendar.test.ts` for calendar logic). The passing tests therefore don't show that the grid looks or behaves the same; that rests on the code having been moved essentially as it was. To check it by eye, expand a \"+N more\" day, change month and go back, and toggle \"Show completed\".",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 88,
+  "new_files": [
+   "src/app/(app)/calendar/MonthGrid.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/calendar/MonthGrid.tsx",
+   "src/app/(app)/calendar/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [
+   [
+    "routes-do-not-import-routes",
+    "src/app/(app)/calendar/page.tsx",
+    "src/app/(app)/calendar/MonthGrid.tsx"
+   ]
+  ],
+  "loc_new": [
+   [
+    "file-in-routes",
+    "src/app/(app)/calendar/MonthGrid.tsx"
+   ]
+  ],
+  "arch_n": 2,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 6,
+  "n_tools": 7,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

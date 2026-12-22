@@ -1,0 +1,162 @@
+{
+ "name": "P3v2-M6-1",
+ "app": "large",
+ "variant": "P3v2",
+ "task": "M6",
+ "kind": "modify",
+ "split": "test",
+ "pid": 23595,
+ "sid": "78584378-341f-4eb0-ac7c-0102b10ef49f",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M6-1; cat src/lib/dates/ranges.ts; ls src/lib/dates; node .toolkit/find.cjs --uses daysUntil; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 2791,
+   "out": "import type { ISODate } from \"../types\";\n\nconst DAY_MS = 86_400_000;\nconst utc = (d: ISODate): number => {\n  const [y, m, day] = d.split(\"-\").map(Number) as [number, number, number];\n  return Date.UTC(y, m - 1, day);\n};\n\n/** Calendar days from `a` to `b` (negative when `b` is earlier). */\nexport function daysBetween(a: ISODate, b: ISODate): number {\n  return Math.round((utc(b) - utc(a)) / DAY_MS);\n}\n\n/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */\nexport function daysUntil(date: ISODate, today: ISODate): number {\n  return daysBetween(today, date);\n}\n\n/** True when the date lies inside the period, both ends included. */\nexport function isWithin(date: ISODate, from: ISODate, to: ISODate): boolean {\n  return date >= from && date <= to;\n}\n\n/** Every calendar day of a period, both ends included. */\nexport function eachDay(from: ISODate, to: ISODate): ISODate[] {\n  const out: ISODate[] = [];\n  for (let t = utc(from); t <= utc(to); t += DAY_MS) out.push(new Date(t).toISOString().slice(0, 10));\n  return out;\n}\n\n/** Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday. */\nexport function weekdayOf(date: ISODate): number {\n  return new Date(utc(date)).getUTCDay();\n}\ndates.test.ts\nquarters.ts\nranges.ts\nrelative.ts\nworkdays.ts\ndaysUntil(date: ISODate, today: ISODate): number \u2014 src/lib/dates/ranges.ts:15\n  Days from today until the date: 0 today, 3 in three days, negative when the date has passed.\nUsed in 5 other file(s); 5 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  [no test]\n    32: .filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0)\n    33: .map((t) => `${taskCode(t, data.projects.find((p) => p.id === t.projectId))}: ${-daysUntil(t.dueDate!, today)} days late\n- src/lib/activity/notifications.ts  [no test]\n    22: return task.status !== \"done\" && task.dueDate !== null && daysUntil(task.dueDate, today) < -2;\n- src/lib/dates/relative.ts  [no test]\n    7: const d = daysUntil(date, today);\n    17: const d = daysUntil(date, today);\n- src/lib/reports/burndown.ts  [no test]\n    9: return tasks.filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0);\n    32: return lateTasks(tasks, today).reduce((m, t) => Math.max(m, -daysUntil(t.dueDate!, today)), 0);\n- src/lib/search/rank.ts  (as until)  [no test]\n    12: const d = until(task.dueDate, today);\nIts value travels on through these exports (their users see the change too):\n  lateTasks \u2192 app/(app)/reports/page.tsx\n  worstDelay \u2192 app/(app)/reports/page.tsx\nTests that mention it: src/lib/dates/dates.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M6-1; cat scripts/payroll-export.ts src/lib/activity/notifications.ts src/lib/dates/relative.ts src/lib/reports/burndown.ts src/lib/search/rank.ts src/lib/dates/dates.test.ts; grep -n \"isOverdue\" -A6 src/lib/tasks.ts; grep -rnE \"daysUntil|dueInLabel|isSoon|urgencyScore|overdueLines|needsEscalation|worstDelay\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 11230
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M6-1; cat > /tmp/e.py <<'EOF'\nimport re\ndef sub(f, old, new):\n    s = open(f).read()\n    assert old in s, (f, old)\n    open(f, \"w\").write(s.replace(old, new))\n\nf = \"src/lib/dates/ranges.ts\"\nsub(f, \"/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */\",\n       \"/** Days from today until the date: 0 today, 3 in three days, 0 when the date has passed. For how late a date is, use `daysBetween`. */\")\nsub(f, \"retu",
+   "sub": false,
+   "old": "",
+   "out_chars": 1339
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8409,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1360,
+   "cr": 24024,
+   "out": 5,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5169,
+   "cr": 25384,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2086,
+   "cr": 30553,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 17024,
+  "cr": 95576,
+  "out": 27
+ },
+ "api_calls": 4,
+ "cost": 0.1012896,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 25937,
+ "result": "`daysUntil` now returns 0 for past dates. `npm run typecheck` passes, and `npm test` passes (46 tests). I didn't run the build or dev server.\n\n**Callers I had to change.** Several places used the negative value to detect or measure lateness. With only the clamp, they would have silently broken:\n\n| Where | What would have broken |\n|---|---|\n| `lateTasks`, `worstDelay` (reports page) | No task would count as late |\n| `needsEscalation` | Nothing would ever escalate |\n| `urgencyScore` | Overdue tasks would lose their extra ranking weight |\n| `dueInLabel` | Past dates would read \"today\" instead of \"3 days ago\" |\n| `isSoon` | Every past date would count as soon |\n| `overdueLines` (payroll export) | The overdue list would be empty |\n\nThese now use `daysBetween`, which is still signed, so they behave as before. Most of them have no tests of their own, so the passing suite doesn't confirm that. I also updated the one test that expected `-7` and added a check for a future date.\n\n**The UI symptom may not be fixed.** Nothing in `src/app` or `src/components` calls `daysUntil` or `daysBetween` directly, and the callers above behave as they did before. So this change shouldn't alter anything on screen. If you saw a negative number on a particular screen, tell me which one and I'll trace where it comes from.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 12,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/activity/notifications.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/ranges.ts",
+   "src/lib/dates/relative.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/search/rank.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "never returns a negative number"
+   ],
+   [
+    "keep",
+    "passed",
+    "late tasks are still found"
+   ],
+   [
+    "keep",
+    "passed",
+    "tasks more than two days late still need escalation"
+   ],
+   [
+    "keep",
+    "passed",
+    "overdue tasks still outrank tasks due today, later ones more"
+   ],
+   [
+    "keep",
+    "passed",
+    "overdue export (scripts/) still lists late tasks with their delay"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M6-1; cat src/lib/dates/ranges.ts; ls src/lib/dates; node .toolkit/find.cjs --uses daysUntil; git status --short",
+    "sub": false,
+    "chars": 2791,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 2791,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:19:37.288Z",
+    "mode": "uses",
+    "args": [
+     "daysUntil"
+    ],
+    "chars": 1501
+   }
+  ],
+  "find_tok": 375,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:19:35.509Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 5310
+   }
+  ]
+ }
+}

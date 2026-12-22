@@ -1,0 +1,126 @@
+{
+ "name": "V3-R7-1",
+ "app": "small",
+ "variant": "V3",
+ "task": "R7",
+ "kind": "reuse",
+ "split": null,
+ "pid": 9023,
+ "sid": "682e58a0-6221-4cbf-b90d-f0e05d8e4f53",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short; git ls-files | grep -v lock | head -80; cat package.json; node .toolkit/find.cjs hours remaining estimate left task format",
+   "sub": false,
+   "old": "",
+   "out_chars": 4935,
+   "out": ".gitignore\n.toolkit/architecture.md\n.toolkit/find.cjs\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\npackage.json\npublic/file.svg\npublic/globe.svg\npublic/next.svg\npublic/vercel.svg\npublic/window.svg\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/badges.tsx\nsrc/components/ui/Button.tsx\nsrc/components/ui/Display.tsx\nsrc/components/ui/Field.tsx\nsrc/components/ui/Overlay.tsx\nsrc/components/ui/Table.tsx\nsrc/components/ui/Toast.tsx\nsrc/components/ui/cn.ts\nsrc/components/ui/index.ts\nsrc/data/seed.test.ts\nsrc/data/seed.ts\nsrc/lib/calendar.test.ts\nsrc/lib/calendar.ts\nsrc/lib/export.ts\nsrc/lib/insights.ts\nsrc/lib/stats.test.ts\nsrc/lib/stats.ts\nsrc/lib/storage.ts\nsrc/lib/store.ts\nsrc/lib/tasks.test.ts\nsrc/lib/tasks.ts\nsrc/lib/text.ts\nsrc/lib/timelog.test.ts\nsrc/lib/timelog.ts\nsrc/lib/types.ts\nsrc/lib/workload.ts\nsrc/test/setup.ts\ntsconfig.json\nvitest.config.ts\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}\nBest matches (reuse or extend instead of writing a new one):\n- remainingHours(task: Task): number | null \u2014 Hours left before the estimate is used up (never negative); null when the task has no estimate.  [lib/workload.ts:10, used in 1 file(s)]\n- isOverEstimate(task: Task): boolean \u2014 True when more time is logged on the task than was estimated. Tasks without an estimate are never over.  [lib/workload.ts:5, used in 1 file(s)]\n- loggedHours(task: Task): number \u2014 Hours logged on a task (sum of its time entries), rounded to 2 decimals.  [lib/timelog.ts:4, used in 3 file(s)]\n- projectLoggedHours(tasks: Task[], projectId: string): number \u2014 Total hours logged across a project's tasks.  [lib/workload.ts:16, used in 1 file(s)]\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 4 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/export.ts: exportRows, toCsv\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\ncomponents/app/: Loaded, NewTaskModal, Shell, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/lib/`: framework-free logic, tested next to the file; extend an existing module before adding a file.\n- Imports point downward: app \u2192 components \u2192 lib. Nothing imports from `src/app`."
+  },
+  {
+   "name": "Bash",
+   "arg": "cat 'src/app/(app)/tasks/page.tsx' src/lib/workload.ts; cat src/components/ui/Table.tsx; grep -n \"Est\\|logged\\|remaining\\|Hours\" -ri src/app src/components src/lib/export.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 19452
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\np='src/app/(app)/tasks/page.tsx'\ns=open(p).read()\ns=s.replace('import type { TaskStatus } from \"@/lib/types\";','import type { TaskStatus } from \"@/lib/types\";\\nimport { remainingHours } from \"@/lib/workload\";')\ns=s.replace('<Th>Due</Th></tr>','<Th>Due</Th><Th>Left</Th></tr>')\ns=s.replace('const assignee = data.users.find((u) => u.id === t.assigneeId);\\n','const assignee = data.users.find((u) => u.id === t.assigneeId);\\n                      const left = remainingHours(t);\\n')\ns=s",
+   "sub": false,
+   "old": "",
+   "out_chars": 2050
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6106,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2562,
+   "cr": 21721,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 8480,
+   "cr": 24283,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1597,
+   "cr": 32763,
+   "out": 226,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 18745,
+  "cr": 94382,
+  "out": 263
+ },
+ "api_calls": 4,
+ "cost": 0.0958442,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 14375,
+ "result": "I added a \"Left\" column to the Tasks page, after \"Due\". It shows the hours remaining on each task's estimate (for example `3.5h`) and is blank when the task has no estimate. `npm run typecheck` passes and all 28 tests pass. I didn't run the build or dev server, so I haven't seen the column on screen, and no test covers it.\n\nThe change is in `src/app/(app)/tasks/page.tsx`. It uses the existing `remainingHours` function, so the numbers match the \"h left\" shown on the task detail page. As there, a task that has used up or exceeded its estimate shows `0h`, not a negative number. Completed tasks with an estimate also show their remaining hours.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "git status --short; git ls-files | grep -v lock | head -80; cat package.json; node .toolkit/find.cjs hours remaining estimate left task format",
+    "sub": false,
+    "chars": 4935,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 4935,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:27:55.167Z",
+    "mode": "find",
+    "args": [
+     "hours",
+     "remaining",
+     "estimate",
+     "left",
+     "task",
+     "format"
+    ],
+    "chars": 2784
+   }
+  ],
+  "find_tok": 696,
+  "hook_log": []
+ }
+}

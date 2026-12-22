@@ -1,0 +1,101 @@
+{
+ "name": "P0-AF-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AF",
+ "kind": "arch",
+ "split": "test",
+ "pid": 20963,
+ "sid": "f0c50dd7-fe2d-4097-b69c-9aa1300301a7",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AF-1; git status --short; cat package.json; git ls-files | grep -v '^node_modules' | head -150; grep -rniE 'calendar' --include=*.ts --include=*.tsx -l . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 4171
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AF-1; cat 'src/app/(app)/calendar/page.tsx' src/lib/calendar.ts src/lib/calendar.test.ts src/lib/dates/*.ts src/lib/clock.ts; git log --oneline | head -5",
+   "sub": false,
+   "old": "",
+   "out_chars": 15308
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AF-1; f=$(find node_modules/next/dist/docs -name '*server-and-client-components.md' | head -1); echo $f; head -40 \"$f\"\npython3 - <<'E'\ndef sub(path, old, new):\n    s = open(path).read()\n    assert s.count(old) == 1, (path, old)\n    open(path, \"w\").write(s.replace(old, new))\nr = \"src/lib/dates/ranges.ts\"\nsub(r, \"/** Day of the week of a calendar day\", '''/** Last day of the month a date falls in: \"2028-02-10\" \u2192 \"2028-02-29\". */\nexport function lastDayOfMont",
+   "sub": false,
+   "old": "",
+   "out_chars": 3575
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5928,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2408,
+   "cr": 21543,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6505,
+   "cr": 23951,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2862,
+   "cr": 30456,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 17703,
+  "cr": 91565,
+  "out": 40
+ },
+ "api_calls": 4,
+ "cost": 0.10093450000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 23665,
+ "result": "The Calendar page now shows the visible month's range under the month heading, e.g. \"1\u201331 December 2026\", and it updates as you move between months. `npm run typecheck` passes, and so does `npm test` (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen it rendered.\n\n- **Helper:** `lastDayOfMonth(date)` is in `src/lib/dates/ranges.ts`. It takes and returns `YYYY-MM-DD`. I added a test to `dates.test.ts` covering 30- and 31-day months and February in normal and leap years.\n- **Placement:** I read \"the title\" as the \"December 2026\" heading, not the \"Calendar\" page title. I also moved `aria-live` to a wrapper, so screen readers announce the heading and range together when the month changes.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 12,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/calendar/page.tsx",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/ranges.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

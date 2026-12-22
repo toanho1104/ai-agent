@@ -1,0 +1,117 @@
+{
+ "name": "P0-RB-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "RB",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 18979,
+ "sid": "e7994162-935f-482e-93fe-77b76b00e5f6",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RB-1; git status --short | head; cat package.json; git ls-files | grep -iE 'task|comment|date|time|format|util' | grep -v node_modules | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 1644
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RB-1/src; cat components/app/CommentList.tsx lib/dates/relative.ts lib/comments/comments.ts 'app/(app)/tasks/[id]/page.tsx' lib/format/index.ts lib/format/durations.ts lib/dates/dates.test.ts; grep -rnE \"relative|CommentList|timeAgo|formatRelative|ago\\b\" --include=*.ts* . | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 10516
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RB-1/src; cat lib/reports/digest.ts lib/clock.ts; ls lib/reports; grep -rn \"digest\\|timeAgo\\|comment-time\" --include=*.ts* . ../tests ../e2e 2>/dev/null | head -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 3002
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RB-1; f=src/components/app/CommentList.tsx\nsed -i 's#^import { commentsFor } from \"@/lib/comments/comments\";#import { now } from \"@/lib/clock\";\\n&#; s#^import { formatTimestampWith } from \"@/lib/tasks\";#import { sinceLabel } from \"@/lib/reports/digest\";#; s#{formatTimestampWith(c.createdAt, data.settings.dateFormat)}#{sinceLabel(c.createdAt, now())}#' $f\ngit diff; npm run typecheck && npm test 2>&1 | tail -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 2304
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5902,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1036,
+   "cr": 21517,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4735,
+   "cr": 22553,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1530,
+   "cr": 27288,
+   "out": 6,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1554,
+   "cr": 28818,
+   "out": 288,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 14757,
+  "cr": 115791,
+  "out": 330
+ },
+ "api_calls": 5,
+ "cost": 0.08363709999999999,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 21585,
+ "result": "Task detail comments now show how long ago they were posted (\"5 min ago\", \"3 h ago\", \"2 d ago\") instead of the full timestamp. `npm run typecheck` passes and `npm test` passes (46 tests). I didn't run the build or dev server, so I haven't seen it in the browser.\n\nThe change is in `src/components/app/CommentList.tsx`. It reuses the existing `sinceLabel` helper in `lib/reports/digest.ts`, which already produced these formats.\n\n- **Under a minute:** comments show \"just now\".\n- **Older comments:** they stay in days, however old (e.g. \"400 d ago\").\n- **Refreshing:** the label is worked out when the page renders, so it doesn't tick forward while the page just sits open.\n- **Exact time:** it's no longer visible on comments. If you want it back on hover, I can add it as a tooltip.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/CommentList.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

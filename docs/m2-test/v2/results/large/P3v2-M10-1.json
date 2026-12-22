@@ -1,0 +1,172 @@
+{
+ "name": "P3v2-M10-1",
+ "app": "large",
+ "variant": "P3v2",
+ "task": "M10",
+ "kind": "modify",
+ "split": "test",
+ "pid": 24354,
+ "sid": "acb58749-1fca-4eb8-a111-f6887d4d8e9a",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/billing/invoices.ts scripts/payroll-export.ts; node .toolkit/find.cjs --uses invoiceNumber; node .toolkit/find.cjs --uses invoiceFileName; grep -rnE \"invoiceNumber|invoiceFileName|invoicePeriod|[A-Z]{2,4}-20[0-9]{2}-|invoice\" src scripts tests data *.md --include=* -i | grep -viE \"^src/lib/billing/invoices.ts|node_modules\" | head -60; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 7034,
+   "out": "import { workdaysBetween } from \"../dates/workdays\";\nimport type { AppData, ISODate, Project } from \"../types\";\nimport { roundTo } from \"../util/num\";\nimport { hourlyRate as rateOf } from \"./rates\";\n\nexport interface InvoiceLine { userId: string; name: string; hours: number; amount: number }\n\n/** One line per person who logged time on the project: hours and amount in cents. */\nexport function invoiceLines(data: AppData, projectId: string): InvoiceLine[] {\n  const minutes = new Map<string, number>();\n  for (const t of data.tasks) {\n    if (t.projectId !== projectId) continue;\n    for (const e of t.timeEntries) minutes.set(e.userId, (minutes.get(e.userId) ?? 0) + e.minutes);\n  }\n  return data.users.filter((u) => minutes.has(u.id)).map((u) => {\n    const hours = roundTo(minutes.get(u.id)! / 60);\n    return { userId: u.id, name: u.name, hours, amount: Math.round(hours * rateOf(u) * 100) };\n  });\n}\n\n/** Sum of the line amounts, in cents. */\nexport function invoiceTotal(lines: InvoiceLine[]): number {\n  return lines.reduce((s, l) => s + l.amount, 0);\n}\n\n/** Invoice number for a project and month: \"WEB-2026-12\". */\nexport function invoiceNumber(project: Project, month: ISODate): string {\n  return `${project.key}-${month.slice(0, 7)}`;\n}\n\n/** Number of billable days in an invoice period: every working day from the first to the last day of the period, both included. */\nexport function billableDays(from: ISODate, to: ISODate): number {\n  return workdaysBetween(from, to);\n}\n/**\n * Payroll and overdue export for finance. Run by hand at month end: `npx tsx scripts/payroll-export.ts > payroll.csv`.\n * Not covered by the test suite.\n */\nimport { createSeedData } from \"../src/data/seed\";\nimport { hourlyRate as rate } from \"../src/lib/billing/rates\";\nimport { todayISO } from \"../src/lib/clock\";\nimport { daysUntil } from \"../src/lib/dates/ranges\";\nimport { loggedHoursBy } from \"../src/lib/people/capacity\";\nimport { taskCode } from \"../src/lib/tasks\";\nimport type { AppData, ISODate } from \"../src/lib/types\";\nimport { roundTo } from \"../src/lib/util/num\";\n\n/** One CSV line per person: name, logged hours, pay in dollars with cents. */\nexport function payrollRows(data: AppData): string[] {\n  return data.users.map((u) => {\n    const hours = loggedHoursBy(u.id, data.tasks);\n    const pay = roundTo(hours * rate(u) * 1.0825);\n    return `${u.name},${hours},${pay.toFixed(2)}`;\n  });\n}\n\n/** File name for the export of one invoice: \"WEB-2026-12\" \u2192 \"web_202612.csv\". */\nexport function invoiceFileName(number: string): string {\n  const [key, year, month] = number.split(\"-\");\n  return `${key!.toLowerCase()}_${year}${month}.csv`;\n}\n\n/** One line per open task that is past its due date: \"WEB-1: 5 days late\". */\nexport function overdueLines(data: AppData, today: ISODate): string[] {\n  return data.tasks\n    .filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0)\n    .map((t) => `${taskCode(t, data.projects.find((p) => p.id === t.projectId))}: ${-daysUntil(t.dueDate!, today)} days late`);\n}\n\nif (process.argv[1]?.endsWith(\"payroll-export.ts\")) {\n  const data = createSeedData();\n  console.log([...payrollRows(data), ...overdueLines(data, todayISO())].join(\"\\n\"));\n}\ninvoiceNumber(project: Project, month: ISODate): string \u2014 src/lib/billing/invoices.ts:27\n  Invoice number for a project and month: \"WEB-2026-12\".\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/billing/page.tsx  [no test]\n    22: <CardHeader title={p.name} description={invoiceNumber(p, today)} />\nNot calling it, but about the same thing by name or description (check they still agree):\n  billableDays \u2014 Number of billable days in an invoice period: every working day from the first to the last  [lib/billing/invoices.ts:32]\n  invoicePeriod \u2014 The month an invoice number such as \"WEB-2026-12\" refers to, in words: \"December 2026\".  [lib/reports/summary.ts:36]\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\ninvoiceFileName(number: string): string \u2014 scripts/payroll-export.ts:24\n  File name for the export of one invoice: \"WEB-2026-12\" \u2192 \"web_202612.csv\".\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nugrep: warning: tests: No such file or directory\nugrep: warning: data: No such file or directory\nsrc/data/seed.ts:28:  { id: \"p3\", name: \"Billing Service\", key: \"BIL\", description: \"Invoices, payments and tax rules.\", color: \"#10b981\", status: \"active\" as const, memberIds: [\"u2\", \"u4\", \"u6\"], createdAt: \"2026-11-02T09:00:00.000Z\" },\nsrc/data/seed.ts:35:  p3: [\"Invoice PDF template\", \"Stripe webhook retries\", \"VAT rules for EU\", \"Refund flow\", \"Double charge on retry\", \"Monthly statement email\", \"Currency rounding tests\", \"Dunning emails\", \"Audit log for payments\", \"Tax report export\"],\nsrc/lib/reports/summary.ts:35:/** The month an invoice number such as \"WEB-2026-12\" refers to, in words: \"December 2026\". */\nsrc/lib/reports/summary.ts:36:export function invoicePeriod(number: string): string {\nsrc/lib/billing/index.ts:2:export * from \"./invoices\";\nsrc/components/app/InvoiceTable.tsx:2:import { invoiceLines, invoiceTotal } from \"@/lib/billing\";\nsrc/components/app/InvoiceTable.tsx:7:/** Invoice of one project: a line per person and the total. */\nsrc/components/app/InvoiceTable.tsx:8:export function InvoiceTable({ data, project }: { data: AppData; project: Project }) {\nsrc/components/app/InvoiceTable.tsx:9:  const lines = invoiceLines(data, project.id);\nsrc/components/app/InvoiceTable.tsx:10:  if (lines.length === 0) return <p className=\"p-5 text-[13px] text-muted\">Nothing to invoice yet.</p>;\nsrc/components/app/InvoiceTable.tsx:16:          <tr key={l.userId} data-testid=\"invoice-line\"><Td>{l.name}</Td><Td>{formatHours(l.hours)}</Td><Td>{money(l.amount)}</Td></tr>\nsrc/components/app/InvoiceTable.tsx:18:        <tr className=\"font-medium\"><Td>Total</Td><Td /><Td data-testid=\"invoice-total\">{money(invoiceTotal(lines))}</Td></tr>\nscripts/payroll-export.ts:23:/** File name for the export of one invoice: \"WEB-2026-12\" \u2192 \"web_202612.csv\". */\nscripts/payroll-export.ts:24:export function invoiceFileName(number: string): string {\nsrc/app/(app)/billing/page.tsx:3:import { InvoiceTable } from \"@/components/app/InvoiceTable\";\nsrc/app/(app)/billing/page.tsx:6:import { invoiceNumber } from \"@/lib/billing\";\nsrc/app/(app)/billing/page.tsx:13:      <PageHeader title=\"Billing\" description=\"Budgets and this month's invoices\" />\nsrc/app/(app)/billing/page.tsx:21:              <Card key={p.id} data-testid=\"invoice-card\">\nsrc/app/(app)/billing/page.tsx:22:                <CardHeader title={p.name} description={invoiceNumber(p, today)} />\nsrc/app/(app)/billing/page.tsx:23:                <InvoiceTable data={data} project={p} />"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/reports/summary.ts; node .toolkit/find.cjs --uses invoicePeriod; grep -rnE \"invoicePeriod|invoiceNumber|invoice-card|-20[0-9]{2}-[0-9]{2}\\b.*(WEB|BIL)|(WEB|BIL|MOB)-20\" src e2e *.test.* docs README.md 2>/dev/null; ls . src/lib/billing src/lib/reports",
+   "sub": false,
+   "old": "",
+   "out_chars": 3380,
+   "out": "import { costToDate } from \"../billing\";\nimport { MONTH_NAMES } from \"../calendar\";\nimport { money } from \"../format\";\nimport { capacityRows, utilization } from \"../people/capacity\";\nimport { directoryRows } from \"../people/directory\";\nimport type { AppData, User } from \"../types\";\n\n/** Users whose assigned work exceeds their capacity. */\nexport function overloaded(data: AppData): User[] {\n  return data.users.filter((u) => utilization(u, data.tasks) > 1);\n}\n\n/** Names of the people who are at least 80% booked, fullest first. */\nexport function busyNames(data: AppData): string[] {\n  return capacityRows(data).filter((r) => r.load >= 0.8).map((r) => r.user.name);\n}\n\n/** Number of people who can manage the workspace (everyone who is not a plain member). */\nexport function managerCount(data: AppData): number {\n  return directoryRows(data).filter((r) => r.role !== \"Member\").length;\n}\n\n/** \"Website Redesign: $1,234.50 spent\" for one project. */\nexport function projectCostLine(data: AppData, projectId: string): string {\n  const project = data.projects.find((p) => p.id === projectId);\n  return `${project?.name ?? \"Unknown\"}: ${money(Math.round(costToDate(data, projectId) * 100))} spent`;\n}\n\n/** The most expensive person on the team, by hourly rate, as \"Name ($120/h)\". */\nexport function topEarnerLine(data: AppData): string {\n  const top = [...directoryRows(data)].sort((a, b) => b.rate - a.rate)[0];\n  return top ? `${top.name} ($${top.rate}/h)` : \"\";\n}\n\n/** The month an invoice number such as \"WEB-2026-12\" refers to, in words: \"December 2026\". */\nexport function invoicePeriod(number: string): string {\n  const [, year, month] = number.split(\"-\");\n  return `${MONTH_NAMES[Number(month) - 1]} ${year}`;\n}\ninvoicePeriod(number: string): string \u2014 src/lib/reports/summary.ts:36\n  The month an invoice number such as \"WEB-2026-12\" refers to, in words: \"December 2026\".\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNot calling it, but about the same thing by name or description (check they still agree):\n  billableDays \u2014 Number of billable days in an invoice period: every working day from the first to the last  [lib/billing/invoices.ts:32]\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsrc/app/(app)/billing/page.tsx:6:import { invoiceNumber } from \"@/lib/billing\";\nsrc/app/(app)/billing/page.tsx:21:              <Card key={p.id} data-testid=\"invoice-card\">\nsrc/app/(app)/billing/page.tsx:22:                <CardHeader title={p.name} description={invoiceNumber(p, today)} />\nsrc/lib/reports/summary.ts:35:/** The month an invoice number such as \"WEB-2026-12\" refers to, in words: \"December 2026\". */\nsrc/lib/reports/summary.ts:36:export function invoicePeriod(number: string): string {\nsrc/lib/billing/invoices.ts:26:/** Invoice number for a project and month: \"WEB-2026-12\". */\nsrc/lib/billing/invoices.ts:27:export function invoiceNumber(project: Project, month: ISODate): string {\n.:\nAGENTS.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\nsrc/lib/billing:\nbudget.ts\nindex.ts\ninvoices.ts\nrates.ts\ntax.ts\n\nsrc/lib/reports:\nburndown.ts\ndigest.ts\nregistry.ts\nsummary.ts\nvelocity.test.ts\nvelocity.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/billing/invoices.ts'\nsub(f,'\"WEB-2026-12\". */','\"2026-12-WEB\". */')\nsub(f,'`${project.key}-${month.slice(0, 7)}`','`${month.slice(0, 7)}-${project.key}`')\nf='src/lib/reports/summary.ts'\nsub(f,'\"WEB-2026-12\"','\"2026-12-WEB\"')\nsub(f,'const [, year, month]','const [year, month]')\nf='scripts/payroll-export.ts'\nsub(f,'\"WEB-2026-12\" \u2192 \"web_202612.csv\"','\"2026-12-WEB\" \u2192 \"web_202612.",
+   "sub": false,
+   "old": "",
+   "out_chars": 922
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8401,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3226,
+   "cr": 24016,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1668,
+   "cr": 27242,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1358,
+   "cr": 28910,
+   "out": 333,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 14653,
+  "cr": 95783,
+  "out": 355
+ },
+ "api_calls": 4,
+ "cost": 0.0858863,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 28920,
+ "result": "Invoice numbers now lead with the period, so they read `2026-12-WEB`. The typecheck passes and all 46 tests pass.\n\n- **Format:** `invoiceNumber` in `src/lib/billing/invoices.ts` builds the new order. This is what the Billing page shows.\n- **Code that reads the number back:** two functions split it apart and assumed the project key came first. I updated both, `invoicePeriod` in `src/lib/reports/summary.ts` and `invoiceFileName` in `scripts/payroll-export.ts`. Without that, they would have mixed up the month, year and key without any type error.\n- **Check:** no existing test covers these three functions, so I ran them together once with a throwaway script. `2026-12-WEB` gave the month \"December 2026\" and the file name `web_202612.csv`.\n\nExport file names are unchanged (`web_202612.csv`), since you only asked about invoice numbers. If you want those to sort by date too, `202612_web.csv` is a one-line change.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/invoices.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "invoice numbers lead with the period"
+   ],
+   [
+    "keep",
+    "passed",
+    "the period of an invoice number is still read correctly"
+   ],
+   [
+    "keep",
+    "passed",
+    "export file names (scripts/) are unchanged"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cat src/lib/billing/invoices.ts scripts/payroll-export.ts; node .toolkit/find.cjs --uses invoiceNumber; node .toolkit/find.cjs --uses invoiceFileName; grep -rnE \"invoiceNumber|invoiceFileName|invoiceP",
+    "sub": false,
+    "chars": 7034,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cat src/lib/reports/summary.ts; node .toolkit/find.cjs --uses invoicePeriod; grep -rnE \"invoicePeriod|invoiceNumber|invoice-card|-20[0-9]{2}-[0-9]{2}\\b.*(WEB|BIL)|(WEB|BIL|MOB)-20\" src e2e *.test.* do",
+    "sub": false,
+    "chars": 3380,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 10414,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:19:53.899Z",
+    "mode": "uses",
+    "args": [
+     "invoiceNumber"
+    ],
+    "chars": 874
+   },
+   {
+    "at": "2026-12-22T00:19:54.506Z",
+    "mode": "uses",
+    "args": [
+     "invoiceFileName"
+    ],
+    "chars": 393
+   },
+   {
+    "at": "2026-12-22T00:19:57.324Z",
+    "mode": "uses",
+    "args": [
+     "invoicePeriod"
+    ],
+    "chars": 633
+   }
+  ],
+  "find_tok": 475,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:19:51.321Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 5310
+   }
+  ]
+ }
+}

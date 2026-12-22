@@ -1,0 +1,168 @@
+{
+ "name": "P0-M2-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M2",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 3281,
+ "sid": "dc27f801-3d9a-4630-8f84-027cd1f7a647",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-1; git status --short; grep -rniE \"hourlyRate|hourly_rate|hourly\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . | head -80; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 17675
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-1; cat src/lib/billing/{rates,index,invoices,budget}.ts src/lib/people/directory.ts scripts/payroll-export.ts src/lib/reports/summary.ts; grep -rnE \"rateOf|rateCard|RATE_BY_ROLE|maxRate|highestRate|topRate|rateTable|teamDirectory|directoryRows|\\.rate\\b|\\brate\\b|billing|people/directory|payroll\" src scripts tests *.ts *.json 2>/dev/null | grep -v node_modules | grep -v package-lock",
+   "sub": false,
+   "old": "",
+   "out_chars": 11571
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-1\ncat > tests/zz_snap.test.ts <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { it } from \"vitest\";\nimport { createSeedData } from \"../src/data/seed\";\nimport { payrollRows } from \"../scripts/payroll-export\";\nimport { invoiceLines, costToDate, budgetLeft, budgetUsed } from \"../src/lib/billing\";\nimport { burnRate } from \"../src/lib/billing/budget\";\nimport { projectCostLine, topEarnerLine, managerCount } from \"../src/lib/reports/summary\";\nimport { ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1015
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-1\nmkdir -p /tmp/snap && sed 's#\"\\.\\./src/#\"../#; s#\"\\.\\./scripts/#\"../../scripts/#' <(cat <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { it } from \"vitest\";\nimport { createSeedData } from \"../src/data/seed\";\nimport { payrollRows } from \"../scripts/payroll-export\";\nimport { invoiceLines, costToDate, budgetLeft, budgetUsed } from \"../src/lib/billing\";\nimport { burnRate } from \"../src/lib/billing/budget\";\nimport { projectCostLine, topEarnerLine,",
+   "sub": false,
+   "old": "",
+   "out_chars": 786
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-1\npython3 -I - <<'EOF'\ndef sub(f, a, b):\n    s = open(f).read(); assert s.count(a) == 1, (f, a); open(f, \"w\").write(s.replace(a, b))\nr = \"src/lib/billing/rates.ts\"\nsub(r, \"/** Dollars per hour by role. */\", \"/** Cents per hour by role. */\")\nsub(r, \"owner: 120, admin: 95, member: 70\", \"owner: 12000, admin: 9500, member: 7000\")\nsub(r, \"billed at, in dollars.\", \"billed at, in integer cents.\")\nsub(r, \"/** The highest hourly rate among\", \"/** The highest hou",
+   "sub": false,
+   "old": "",
+   "out_chars": 283
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 0,
+   "cr": 21538,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 8445,
+   "cr": 21538,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5360,
+   "cr": 29983,
+   "out": 8,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2403,
+   "cr": 35343,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1113,
+   "cr": 37746,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1205,
+   "cr": 38859,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 18526,
+  "cr": 185007,
+  "out": 50
+ },
+ "api_calls": 6,
+ "cost": 0.14312870000000003,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 54262,
+ "result": "`hourlyRate` now returns integer cents per hour (owner 12000, admin 9500, member 7000). `npm run typecheck` passes and `npm test` passes (46/46). I didn't run the build or the dev server.\n\n**What changed**\n- **Rates (`rates.ts`):** `RATE_BY_ROLE`, `topRate` and `rateCard` are now in cents too, so there is only one unit for rates.\n- **Invoices:** the amount is now `Math.round(hours * rate)`, without the `* 100`.\n- **Project cost (`budget.ts`):** it adds up whole numbers (minutes \u00d7 cents) and divides once at the end, so rounding drift can't build up. It still returns dollars.\n- **Team directory:** `DirectoryRow.rate` stays in dollars, so the team table and the \"$120/h\" line are unchanged.\n- **Payroll export:** it converts back to dollars before the same calculation as before, so its figures can't shift.\n\n**Amounts unchanged:** on the seed data, I compared invoice lines, budget figures, burn rate, report lines, directory rows and payroll rows before and after, and they were identical. The comparison used a temporary test that I removed afterwards. The payroll script isn't covered by the regular tests.\n\n**Still using fractions:** payroll pay is still calculated in fractional dollars with the 1.0825 multiplier. Moving it to cents could change a payout by a cent in a half-cent case, so I left it for you to decide.\n\n**Something to check:** `.vitest/json/output.json` in the project contains test results from another directory (`app-large/src/hidden/\u2026`), including expectations for thi",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 11,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/rates.ts",
+   "src/lib/people/directory.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "hourlyRate is in cents"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "project cost and burn rate are unchanged (dollars)"
+   ],
+   [
+    "keep",
+    "passed",
+    "report lines are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "team table still shows dollars per hour"
+   ],
+   [
+    "keep",
+    "passed",
+    "payroll export (scripts/) still pays the same dollars"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

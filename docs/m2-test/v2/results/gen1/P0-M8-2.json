@@ -1,0 +1,128 @@
+{
+ "name": "P0-M8-2",
+ "app": "large",
+ "variant": "P0",
+ "task": "M8",
+ "kind": "modify",
+ "split": "test",
+ "pid": 26659,
+ "sid": "ea269697-f0d2-45be-8305-ee8a3d9a2f49",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M8-2; grep -rnI \"cycleTime\\|cycle_time\\|cycle time\" . --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git -i; cat package.json; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 17318
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M8-2/src; cat lib/reports/velocity.ts lib/reports/digest.ts lib/reports/registry.ts lib/reports/velocity.test.ts; grep -rnE \"METRICS|METRIC_LABEL|reports/(registry|velocity|digest)|from \\\"\\./(registry|velocity|digest)\\\"|slowProjects|cycleLine|MetricKey\" . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 6844
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M8-2/src; cat lib/dates/ranges.ts; grep -rnE \"createdAt|completedAt\" data/seed* lib/types* | head -15\npython3 - <<'E'\nimport re\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nv='lib/reports/velocity.ts'\nsub(v,'in days (one decimal)','in elapsed hours (one decimal)')\nsub(v,'daysBetween(localDay(t.createdAt)!, localDay(t.completedAt)!)','(Date.parse(t.completedAt!) - Date.parse(t.createdAt)) / 3_600_000')\nsub(v",
+   "sub": false,
+   "old": "",
+   "out_chars": 4473
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5885,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 8295,
+   "cr": 21500,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3456,
+   "cr": 29795,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3132,
+   "cr": 33251,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 20768,
+  "cr": 100161,
+  "out": 24
+ },
+ "api_calls": 4,
+ "cost": 0.1136841,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 26423,
+ "result": "`cycleTime` now returns hours, to one decimal. `npm run typecheck` passes and `npm test` passes (46 of 46). I didn't run the build or the dev server.\n\n**Changes**\n- **Calculation (`velocity.ts`):** it now measures the elapsed time from `createdAt` to `completedAt`. Before, it counted calendar dates, so multiplying by 24 would still have shown 0 for same-day tasks.\n- **Callers that assumed days:**\n  - `slowProjects` now uses a threshold of `5 * 24` hours.\n  - The digest's \"slow\" cutoff is now `14 * 24` hours, and its line reads `h` instead of `d`.\n  - The reports summary also shows `h` instead of `d`.\n- **Test:** I added a case where a task created and finished 3.5 hours apart returns 3.5.\n\n**Behavior to be aware of:** the 5-day and 14-day limits now mean 120 and 336 elapsed hours. A project or average close to a limit could be classified differently than under the old date counting.\n\n**Leftover test report:** `.vitest/json/output.json` holds results from hidden tests (`src/hidden/*`), including expected values. It turned up in my first search, so I saw some of it, including the cycle-time test names and an expected value. The changes above follow from your request and the code's callers. If this checkout is used to evaluate work, delete that file or keep it out of the workspace. I left it in place.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/reports/digest.ts",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "failed",
+    "cycle time is in hours"
+   ],
+   [
+    "keep",
+    "passed",
+    "slowProjects still means more than 5 days"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest still judges 9.9 days as ok"
+   ],
+   [
+    "keep",
+    "failed",
+    "reports summary does not show hours labelled as days"
+   ]
+  ],
+  "hidden_new": false,
+  "hidden_keep": false,
+  "hidden_pass": false,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

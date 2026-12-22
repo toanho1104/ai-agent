@@ -1,0 +1,159 @@
+{
+ "name": "S-sub-V3-3",
+ "scen": "sub",
+ "variant": "V3",
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "git status --short && node .toolkit/find.cjs title whitespace trim normalize; cat package.json; ls . node_modules/next/dist/docs; grep -rniE \"new ?task\" --include=*.ts --include=*.tsx . --exclude-dir=",
+    "sub": true,
+    "chars": 8619,
+    "has_answer": true
+   },
+   {
+    "i": 2,
+    "arg": "cat src/components/app/NewTaskModal.tsx; cat src/lib/util/strings.ts; sed -n 80,185p src/lib/tasks.ts; node .toolkit/find.cjs --uses squash; node .toolkit/find.cjs --uses createTask; ls src/lib src/li",
+    "sub": true,
+    "chars": 15247,
+    "has_answer": true
+   },
+   {
+    "i": 3,
+    "arg": "cat node_modules/next/dist/docs/app/guides/forms.md | head -60; node .toolkit/find.cjs --uses validateTitle; head -30 src/lib/tasks.ts; grep -n -B3 -A20 \"createTask\\|validateTitle\" src/lib/tasks.test.",
+    "sub": true,
+    "chars": 7772,
+    "has_answer": false
+   }
+  ],
+  "find_chars": 31638,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 6,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:25:11.669Z",
+    "mode": "find",
+    "args": [
+     "title",
+     "whitespace",
+     "trim",
+     "normalize"
+    ],
+    "chars": 6032
+   },
+   {
+    "at": "2026-12-22T00:25:14.637Z",
+    "mode": "uses",
+    "args": [
+     "squash"
+    ],
+    "chars": 299
+   },
+   {
+    "at": "2026-12-22T00:25:15.005Z",
+    "mode": "uses",
+    "args": [
+     "createTask"
+    ],
+    "chars": 549
+   },
+   {
+    "at": "2026-12-22T00:25:21.474Z",
+    "mode": "uses",
+    "args": [
+     "validateTitle"
+    ],
+    "chars": 426
+   }
+  ],
+  "find_tok": 1826,
+  "hook_log": []
+ },
+ "verdict": "reused",
+ "sub_lookups": 3,
+ "sub_tools": 4,
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.1452444,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 7,
+   "tok": {
+    "inp": 14,
+    "cw": 29149,
+    "cr": 121917,
+    "out": 48
+   },
+   "first": {
+    "inp": 2,
+    "cw": 6172,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "tools": [
+    {
+     "name": "Agent",
+     "arg": "Clean up new task titles",
+     "sub": false,
+     "old": "",
+     "out_chars": 2435
+    },
+    {
+     "name": "Bash",
+     "arg": "git status --short && node .toolkit/find.cjs title whitespace trim normalize; cat package.json; ls . node_modules/next/dist/docs; grep -rniE \"new ?task\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next | head -30",
+     "sub": true,
+     "old": "",
+     "out_chars": 8619
+    },
+    {
+     "name": "Bash",
+     "arg": "cat src/components/app/NewTaskModal.tsx; cat src/lib/util/strings.ts; sed -n 80,185p src/lib/tasks.ts; node .toolkit/find.cjs --uses squash; node .toolkit/find.cjs --uses createTask; ls src/lib src/lib/util src/components/app; grep -n \"squash\" -r src; cat src/components/ui/Field.tsx | head -60; ls node_modules/next/dist/docs/app node_modules/next/dist/docs/app/*",
+     "sub": true,
+     "old": "",
+     "out_chars": 15247
+    },
+    {
+     "name": "Bash",
+     "arg": "cat node_modules/next/dist/docs/app/guides/forms.md | head -60; node .toolkit/find.cjs --uses validateTitle; head -30 src/lib/tasks.ts; grep -n -B3 -A20 \"createTask\\|validateTitle\" src/lib/tasks.test.ts | head -80",
+     "sub": true,
+     "old": "",
+     "out_chars": 7772
+    },
+    {
+     "name": "Bash",
+     "arg": "python3 -I - <<'E'\np='src/lib/tasks.ts'; s=open(p).read()\ns=s.replace('  const t = title.trim();\\n  if (!t) return \"Title is required\";','  const t = squash(title);\\n  if (!t) return \"Title is required\";')\ns=s.replace('    title: input.title.trim(),','    title: squash(input.title),')\ns=s.replace('from \"./types\";\\n','from \"./types\";\\nimport { squash } from \"./util/strings\";\\n',1)\nopen(p,'w').write(s)\np='src/lib/tasks.test.ts'; s=open(p).read()\ns=s.replace('  it(\"sets and clears completedAt\"','''",
+     "sub": true,
+     "old": "",
+     "out_chars": 1150
+    },
+    {
+     "name": "Bash",
+     "arg": "git status --short && git diff && grep -n \"validateTitle\\|createTask\\|title\" src/lib/tasks.ts; grep -n -A4 \"function squash\" src/lib/util/strings.ts",
+     "sub": false,
+     "old": "",
+     "out_chars": 2531
+    }
+   ],
+   "result": "A task created from the New task dialog now has runs of spaces or tabs in its title collapsed to one space and both ends trimmed before it's saved. The subagent reports that `npm run typecheck` passes and `npm test` passes (13 files, 48 tests), with a Vitest config-loader deprecation warning. I checked its diff but didn't rerun those commands.\n\n**Changes**\n- **`src/lib/tasks.ts`:** `createTask` now cleans the title with the existing `squash` helper from `src/lib/util/strings.ts`.\n- **`src/lib/ta"
+  }
+ ]
+}

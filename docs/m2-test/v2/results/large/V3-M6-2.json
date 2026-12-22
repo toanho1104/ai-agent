@@ -1,0 +1,179 @@
+{
+ "name": "V3-M6-2",
+ "app": "large",
+ "variant": "V3",
+ "task": "M6",
+ "kind": "modify",
+ "split": "test",
+ "pid": 28492,
+ "sid": "9abd3b76-3a73-4db5-8de4-b4f47cb4a58d",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses daysUntil; node .toolkit/find.cjs days until date; grep -rn \"daysUntil\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git .",
+   "sub": false,
+   "old": "",
+   "out_chars": 5059,
+   "out": "daysUntil(date: ISODate, today: ISODate): number \u2014 src/lib/dates/ranges.ts:15\n  Days from today until the date: 0 today, 3 in three days, negative when the date has passed.\nUsed in 5 other file(s); 5 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  [no test]\n    32: .filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0)\n    33: .map((t) => `${taskCode(t, data.projects.find((p) => p.id === t.projectId))}: ${-daysUntil(t.dueDate!, today)} days late\n- src/lib/activity/notifications.ts  [no test]\n    22: return task.status !== \"done\" && task.dueDate !== null && daysUntil(task.dueDate, today) < -2;\n- src/lib/dates/relative.ts  [no test]\n    7: const d = daysUntil(date, today);\n    17: const d = daysUntil(date, today);\n- src/lib/reports/burndown.ts  [no test]\n    9: return tasks.filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0);\n    32: return lateTasks(tasks, today).reduce((m, t) => Math.max(m, -daysUntil(t.dueDate!, today)), 0);\n- src/lib/search/rank.ts  (as until)  [no test]\n    12: const d = until(task.dueDate, today);\nIts value travels on through these exports (their users see the change too):\n  lateTasks \u2192 app/(app)/reports/page.tsx\n  worstDelay \u2192 app/(app)/reports/page.tsx\nTests that mention it: src/lib/dates/dates.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nBest matches (reuse or extend instead of writing a new one):\n- daysUntil(date: ISODate, today: ISODate): number \u2014 Days from today until the date: 0 today, 3 in three days, negative when the date has passed.  [lib/dates/ranges.ts:15, used in 5 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- advanceDate(date: ISODate, recurrence: Recurrence): ISODate \u2014 Advance a calendar day by one recurrence period. Monthly clamps to the month's last day. \"none\" returns the input.  [lib/tasks.ts:110, used in 0 file(s)]\n- overdueLines(data: AppData, today: ISODate): string[] \u2014 One line per open task that is past its due date: \"WEB-1: 5 days late\".  [scripts/payroll-export.ts:30, used in 0 file(s)]\n- needsEscalation(task: Task, today: ISODate): boolean \u2014 True when an open task is more than two days past its due date and should be escalated.  [lib/activity/notifications.ts:21, used in 0 file(s)]\n- dueInLabel(date: ISODate, today: ISODate): string \u2014 Where a due date stands relative to today, in words: \"today\", \"tomorrow\", \"in 3 days\", \"3 days ago\".  [lib/dates/relative.ts:6, used in 0 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/lib/search/rank.ts:1:import { daysUntil as until } from \"../dates/ranges\";\nsrc/lib/activity/notifications.ts:1:import { daysUntil } from \"../dates/ranges\";\nsrc/lib/activity/notifications.ts:22:  return task.status !== \"done\" && task.dueDate !== null && daysUntil(task.dueDate, today) < -2;\nsrc/lib/reports/burndown.ts:1:import { daysUntil } from \"../dates/ranges\";\nsrc/lib/reports/burndown.ts:9:  return tasks.filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0);\nsrc/lib/reports/burndown.ts:32:  return lateTasks(tasks, today).reduce((m, t) => Math.max(m, -daysUntil(t.dueDate!, today)), 0);\nsrc/lib/dates/relative.ts:3:import { daysUntil } from \"./ranges\";\nsrc/lib/dates/relative.ts:7:  const d = daysUntil(date, today);\nsrc/lib/dates/relative.ts:17:  const d = daysUntil(date, today);\nsrc/lib/dates/ranges.ts:15:export function daysUntil(date: ISODate, today: ISODate): number {\nsrc/lib/dates/dates.test.ts:3:import { daysBetween, daysUntil, eachDay } from \"./ranges\";\nsrc/lib/dates/dates.test.ts:10:    expect(daysUntil(\"2026-12-10\", \"2026-12-17\")).toBe(-7);\nscripts/payroll-export.ts:8:import { daysUntil } from \"../src/lib/dates/ranges\";\nscripts/payroll-export.ts:32:    .filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0)\nscripts/payroll-export.ts:33:    .map((t) => `${taskCode(t, data.projects.find((p) => p.id === t.projectId))}: ${-daysUntil(t.dueDate!, today)} days late`);"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/dates/ranges.ts src/lib/dates/relative.ts src/lib/search/rank.ts src/lib/activity/notifications.ts src/lib/reports/burndown.ts scripts/payroll-export.ts src/lib/dates/dates.test.ts; grep -rnE \"dueInLabel|dueTone|overdueLines|needsEscalation|lateTasks|worstDelay\" src scripts; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 10654
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > /tmp/clamp.py <<'EOF'\nimport re\ndef sub(f, a, b, n=1):\n    s = open(f).read()\n    assert s.count(a) == n, (f, a, s.count(a))\n    open(f, \"w\").write(s.replace(a, b))\nf = \"src/lib/dates/ranges.ts\"\nsub(f, \"3 in three days, negative when the date has passed. */\", \"3 in three days, never negative: a passed date counts as 0. Use daysBetween for how late something is. */\")\nsub(f, \"return daysBetween(today, date);\", \"return Math.max(0, daysBetween(today, date));\")\nf = \"src/lib/dates/relative.ts\"\ns",
+   "sub": false,
+   "old": "",
+   "out_chars": 1713
+  },
+  {
+   "name": "Bash",
+   "arg": "npx --no-install tsc --noEmit --listFilesOnly | grep -c 'scripts/payroll-export.ts'",
+   "sub": false,
+   "old": "",
+   "out_chars": 1
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6114,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2406,
+   "cr": 21729,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4838,
+   "cr": 24135,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2152,
+   "cr": 28973,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 270,
+   "cr": 31125,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 15780,
+  "cr": 121577,
+  "out": 27
+ },
+ "api_calls": 5,
+ "cost": 0.1004477,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 29553,
+ "result": "`daysUntil` now returns 0 for any past date. `npm run typecheck` passes and `npm test` passes (46 tests). I didn't run the build or the dev server.\n\n**Callers I had to change.** Several places used the negative value to detect or measure lateness. With only the clamp, they would have broken without any error. They now use `daysBetween(today, date)`, which keeps the sign, so they behave as before:\n\n| Where | What the clamp alone would have broken |\n|---|---|\n| `dueInLabel` and `isSoon` (`relative.ts`) | Past dates would read \"today\" and count as due soon |\n| `urgencyScore` (`rank.ts`) | Overdue tasks would lose their extra urgency |\n| `needsEscalation` (`notifications.ts`) | Nothing would ever escalate |\n| `lateTasks` and `worstDelay` (`burndown.ts`) | The reports page would show nothing as late |\n| `overdueLines` (`scripts/payroll-export.ts`) | The finance export would list no overdue tasks |\n\nI also updated the doc comment on `daysUntil`, changed the test that expected `-7` to expect `0`, and added a check for a future date. The other changed callers mostly have no tests of their own; the type check covers them, including the export script, but it doesn't check behaviour.\n\n**The UI symptom may still be there.** I didn't find a place in the current code where a negative day count from `daysUntil` reaches the screen. The labels say \"3 days ago\", and the reports page flips the sign before showing the delay. If you saw a negative number on a particular screen, tell me which one,",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 12,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/activity/notifications.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/ranges.ts",
+   "src/lib/dates/relative.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/search/rank.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "never returns a negative number"
+   ],
+   [
+    "keep",
+    "passed",
+    "late tasks are still found"
+   ],
+   [
+    "keep",
+    "passed",
+    "tasks more than two days late still need escalation"
+   ],
+   [
+    "keep",
+    "passed",
+    "overdue tasks still outrank tasks due today, later ones more"
+   ],
+   [
+    "keep",
+    "passed",
+    "overdue export (scripts/) still lists late tasks with their delay"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs --uses daysUntil; node .toolkit/find.cjs days until date; grep -rn \"daysUntil\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git .",
+    "sub": false,
+    "chars": 5059,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 5059,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:21:01.403Z",
+    "mode": "uses",
+    "args": [
+     "daysUntil"
+    ],
+    "chars": 1501
+   },
+   {
+    "at": "2026-12-22T00:21:01.860Z",
+    "mode": "find",
+    "args": [
+     "days",
+     "until",
+     "date"
+    ],
+    "chars": 2089
+   }
+  ],
+  "find_tok": 897,
+  "hook_log": []
+ }
+}

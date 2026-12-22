@@ -1,0 +1,163 @@
+{
+ "name": "V3-M5-2",
+ "app": "large",
+ "variant": "V3",
+ "task": "M5",
+ "kind": "modify",
+ "split": "test",
+ "pid": 28227,
+ "sid": "bce0e313-6959-46e0-96a8-a48dc8e9ec9b",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && node .toolkit/find.cjs --uses recentActivity; node .toolkit/find.cjs recent activity chronological; grep -rn \"recentActivity\" --exclude-dir={node_modules,.next,.git} .",
+   "sub": false,
+   "old": "",
+   "out_chars": 8159,
+   "out": "recentActivity(data: AppData, limit = 10): Activity[] \u2014 src/lib/activity/feed.ts:6\n  The latest activity entries, newest first, at most `limit`.\nUsed in 3 other file(s); 3 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/weekly-report.ts  [no test]\n    25: const latest = recentActivity(data, 3)[0];\n- src/lib/activity/notifications.ts  [no test]\n    17: return recentActivity(data, data.activity.length).find((a) => a.actorId === userId);\n- src/lib/reports/digest.ts  [no test]\n    30: const latest = recentActivity(data, 1)[0];\n- src/lib/activity/feed.ts itself, lines 14, 29\nIts value travels on through these exports (their users see the change too):\n  feedGroups \u2192 components/app/ActivityFeed.tsx\nNot calling it, but about the same thing by name or description (check they still agree):\n  ActivityFeed \u2014 Recent activity, grouped by day, newest day first.  [components/app/ActivityFeed.tsx:6]\nTests that mention it: src/lib/activity/feed.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nBest matches (reuse or extend instead of writing a new one):\n- recentActivity(data: AppData, limit = 10): Activity[] \u2014 The latest activity entries, newest first, at most `limit`.  [lib/activity/feed.ts:6, used in 3 file(s)]\n- ActivityFeed({ data }: { data: AppData }) \u2014 Recent activity, grouped by day, newest day first.  [components/app/ActivityFeed.tsx:6, used in 1 file(s)]\n- projectActivity(data: AppData, projectId: string): Activity[] \u2014 Activity of one project, newest first.  [lib/activity/feed.ts:28, used in 0 file(s)]\n- feedGroups(data: AppData, limit = 20): FeedGroup[] \u2014 Recent activity grouped by calendar day; the first group is the most recent day.  [lib/activity/feed.ts:13, used in 1 file(s)]\n- activityVerb(type: ActivityType): string \u2014 Short verb for an activity type: \"created\", \"commented\", \"moved\"\u2026  [lib/activity/feed.ts:19, used in 0 file(s)]\n- lastActionOf(data: AppData, userId: string): Activity | undefined \u2014 The most recent thing a user did, if anything.  [lib/activity/notifications.ts:16, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/notifications.ts: unreadCount, notificationsFor, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/lib/activity/feed.test.ts:3:import { activityVerb, recentActivity } from \"./feed\";\nsrc/lib/activity/feed.test.ts:8:    expect(recentActivity(data, 2)).toHaveLength(2);\nsrc/lib/activity/notifications.ts:3:import { recentActivity } from \"./feed\";\nsrc/lib/activity/notifications.ts:17:  return recentActivity(data, data.activity.length).find((a) => a.actorId === userId);\nsrc/lib/activity/feed.ts:6:export function recentActivity(data: AppData, limit = 10): Activity[] {\nsrc/lib/activity/feed.ts:14:  const groups = bucketBy(recentActivity(data, limit), (a) => localDay(a.at) ?? \"\");\nsrc/lib/activity/feed.ts:29:  return recentActivity(data, data.activity.length).filter((a) => a.projectId === projectId);\nsrc/lib/reports/digest.ts:1:import { recentActivity } from \"../activity/feed\";\nsrc/lib/reports/digest.ts:30:  const latest = recentActivity(data, 1)[0];\nscripts/weekly-report.ts:6:import { recentActivity } from \"../src/lib/activity/feed\";\nscripts/weekly-report.ts:25:  const latest = recentActivity(data, 3)[0];"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M5-2/src && cat lib/activity/feed.ts lib/activity/feed.test.ts lib/activity/notifications.ts lib/reports/digest.ts ../scripts/weekly-report.ts components/app/ActivityFeed.tsx; grep -n \"lastOf\" -B3 -A3 lib/util/collections.ts; grep -rnE \"feedGroups|projectActivity|lastActionOf|\\.activity\\b\" . ../scripts; ls ../node_modules/.bin | grep -E \"vitest|tsc\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 8379
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M5-2 && python3 -I - <<'E'\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\nf='src/lib/activity/feed.ts'\nsub(f,'entries, newest first, at most `limit`. */','entries in chronological order (oldest first), at most `limit`. */')\nsub(f,'.slice(0, limit);','.slice(0, limit).reverse();')\nsub(f,'the first group is the most recent day.','oldest day first, oldest entry first within a day.')\nsub(f,'recentActivity(data, d",
+   "sub": false,
+   "old": "",
+   "out_chars": 17583
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6122,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3935,
+   "cr": 21737,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3773,
+   "cr": 25672,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 9693,
+   "cr": 29445,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 23523,
+  "cr": 92469,
+  "out": 40
+ },
+ "api_calls": 4,
+ "cost": 0.1286749,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 26733,
+ "result": "`recentActivity` now returns the latest entries oldest first. `npm run typecheck` passes and `npm test` passes (47 tests, including a new one for the order). I didn't run the build or dev server, so I haven't seen the activity page itself.\n\nThe limit still picks the newest entries; only their order changed. I also checked everything that uses the function:\n\n| Where | What I did |\n|---|---|\n| Activity page (`feedGroups`) | Now reads oldest at the top: oldest day first, and oldest entry first within a day. |\n| `lastActionOf` | Updated so it still returns the user's most recent action, not their first. |\n| `scripts/weekly-report.ts` | Updated so \"Latest:\" still shows the newest entry. No test covers that line. |\n| `projectActivity` | Still newest first, as its description says. Nothing calls it at the moment. |\n| Weekly digest | No change needed: it asks for only one entry, which is still the newest. |\n\nIf you want project activity to read like a log too, remove the `.reverse()` in `projectActivity` and update its comment.\n\n**Test results from elsewhere in your repo folder:** a search of mine also printed `.vitest/json/output.json`. It holds results from tests in another directory (`app-large/src/hidden/`), including names and assertion failures for a test of this same change. It appeared after my edits had been applied, and I didn't change anything because of it. If those tests are meant to be hidden from whoever works in this folder, such as in an evaluation, remove that file ",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 7,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ActivityFeed.tsx",
+   "src/lib/activity/feed.test.ts",
+   "src/lib/activity/feed.ts",
+   "src/lib/activity/notifications.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "returns the latest entries, oldest first"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest still names the most recent entry"
+   ],
+   [
+    "keep",
+    "passed",
+    "lastActionOf still returns the most recent action of a user"
+   ],
+   [
+    "keep",
+    "passed",
+    "projectActivity is still newest first"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still names the most recent entry"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "git status --short && node .toolkit/find.cjs --uses recentActivity; node .toolkit/find.cjs recent activity chronological; grep -rn \"recentActivity\" --exclude-dir={node_modules,.next,.git} .",
+    "sub": false,
+    "chars": 8159,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 8159,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:20:56.515Z",
+    "mode": "uses",
+    "args": [
+     "recentActivity"
+    ],
+    "chars": 1108
+   },
+   {
+    "at": "2026-12-22T00:20:57.117Z",
+    "mode": "find",
+    "args": [
+     "recent",
+     "activity",
+     "chronological"
+    ],
+    "chars": 6033
+   }
+  ],
+  "find_tok": 1785,
+  "hook_log": []
+ }
+}

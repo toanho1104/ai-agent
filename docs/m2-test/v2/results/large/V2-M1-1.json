@@ -1,0 +1,204 @@
+{
+ "name": "V2-M1-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "M1",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 16921,
+ "sid": "5efeda65-9828-4c81-811d-7440938e8dae",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses utilization; node .toolkit/find.cjs percent format; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 6980,
+   "out": "utilization(user: User, tasks: Task[]): number \u2014 src/lib/people/capacity.ts:18\n  How full a person's plate is: assigned hours as a fraction of capacity (0.8 = 80%, above 1 = overbooked).\nUsed in 2 other file(s); 2 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/weekly-report.ts  [no test]\n    22: const load = utilization(u, data.tasks);\n- src/lib/reports/summary.ts  [no test]\n    10: return data.users.filter((u) => utilization(u, data.tasks) > 1);\n- src/lib/people/capacity.ts itself, lines 27\nIts value travels on through these exports (their users see the change too):\n  capacityRows \u2192 components/app/CapacityCard.tsx, lib/reports/digest.ts, lib/reports/summary.ts\nTests that mention it: src/lib/people/people.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nBest matches (reuse or extend instead of writing a new one):\n- formatPercent(n: number): string \u2014 A whole-number percentage with its sign: 45 \u2192 \"45%\".  [lib/format/numbers.ts:4, used in 0 file(s)]\n- formatClock(minutes: number): string \u2014 Minutes as a clock reading \"HH:MM\": 90 \u2192 \"01:30\".  [lib/format/durations.ts:9, used in 0 file(s)]\n- formatMoney(cents: number): string \u2014 An amount given in cents as money text with thousands separators and two decimals: 123450 \u2192 \"$1,234.50\".  [lib/format/money.ts:4, used in 3 file(s)]\n- formatAmount(n: number): string \u2014 A plain number with thousands separators, no currency sign: 1234567 \u2192 \"1,234,567\".  [lib/format/money.ts:20, used in 0 file(s)]\n- formatHours(hours: number): string \u2014 Hours with the unit: 3.25 \u2192 \"3.25h\".  [lib/format/numbers.ts:9, used in 1 file(s)]\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: moneyShort, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\nNot listed (ask with other words): components/app/ 5, components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M1-1/src && cat lib/people/capacity.ts lib/reports/summary.ts; cat ../scripts/weekly-report.ts components/app/CapacityCard.tsx; cat lib/reports/digest.ts; grep -n -B3 -A8 'utilization\\|capacityRows' lib/people/people.test.ts; grep -rnE 'utilization|capacityRows|\\.load\\b|metricValue' --include=*.ts* . ../scripts | grep -v '\\.test\\.'",
+   "sub": false,
+   "old": "",
+   "out_chars": 10390
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -n -A6 'function roundTo\\|function mean' lib/util/num.ts; cat components/ui/ProgressBar.tsx; grep -n 'capacity\\|load' lib/reports/registry.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 551
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -rn -A14 'function ProgressBar' components/ui",
+   "sub": false,
+   "old": "",
+   "out_chars": 656
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-M1-1 && cat > /tmp/edit.py <<'EOF'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nc='src/lib/people/capacity.ts'\nsub(c,\"assigned hours as a fraction of capacity (0.8 = 80%, above 1 = overbooked).\",\"assigned hours as a whole-number percentage of capacity (80 = 80%, above 100 = overbooked).\")\nsub(c,\"return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\",\"return Math.round((assignedHours(user, tasks)",
+   "sub": false,
+   "old": "",
+   "out_chars": 1627
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5777,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3400,
+   "cr": 21392,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4670,
+   "cr": 24792,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 824,
+   "cr": 29462,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 883,
+   "cr": 30286,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2366,
+   "cr": 31169,
+   "out": 462,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 17920,
+  "cr": 152716,
+  "out": 503
+ },
+ "api_calls": 6,
+ "cost": 0.1206856,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 36973,
+ "result": "`utilization()` is changed and checks pass; I'm writing up the result now.\n\n`utilization()` now returns a whole-number percentage (80 for 80%). `npm run typecheck` and `npm test` pass (46 tests). The weekly report lines, digest load line, busy names and overloaded list were identical before and after on the seed data. I didn't run the build or the dev server, so the capacity card wasn't checked on screen.\n\nI updated everything that reads the value, including `capacityRows().load`, which now uses the same percentage scale:\n\n- **`src/lib/people/capacity.ts`:** new return value and doc comment.\n- **`src/lib/reports/summary.ts`:** the thresholds are now `> 100` and `>= 80`.\n- **`src/components/app/CapacityCard.tsx`:** the thresholds are now 100 and 85, and it no longer multiplies by 100.\n- **`scripts/weekly-report.ts`:** same adjustment. The test suite doesn't cover this script.\n- **`src/lib/reports/digest.ts`:** it converts back to fractions before averaging, so an average ending in exactly .5 rounds as it did before.\n- **`src/lib/people/people.test.ts`:** now checks that 80% of capacity returns 80.\n\nOther teams that read `capacityRows().load`, not just `utilization()`, will also see percentages now. Nothing is committed.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/CapacityCard.tsx",
+   "src/lib/people/capacity.ts",
+   "src/lib/people/people.test.ts",
+   "src/lib/reports/digest.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "utilization is a whole-number percentage"
+   ],
+   [
+    "keep",
+    "passed",
+    "overloaded() still lists only the overbooked person"
+   ],
+   [
+    "keep",
+    "passed",
+    "busyNames() still lists the people at 80% or more"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest line still shows the same average"
+   ],
+   [
+    "keep",
+    "passed",
+    "capacity card shows the same states, percentages and bars"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still prints the same percentages"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs --uses utilization; node .toolkit/find.cjs percent format; git status --short",
+    "sub": false,
+    "chars": 6980,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 6980,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:06:42.003Z",
+    "mode": "uses",
+    "args": [
+     "utilization"
+    ],
+    "chars": 883
+   },
+   {
+    "at": "2026-12-22T00:06:42.361Z",
+    "mode": "find",
+    "args": [
+     "percent",
+     "format"
+    ],
+    "chars": 6098
+   },
+   {
+    "at": "2026-12-22T00:07:14.547Z",
+    "mode": "uses",
+    "args": [
+     "utilization"
+    ],
+    "chars": 901
+   }
+  ],
+  "find_tok": 1970,
+  "hook_log": []
+ }
+}

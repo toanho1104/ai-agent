@@ -1,0 +1,113 @@
+{
+ "name": "V2-C2-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "C2",
+ "kind": "control",
+ "split": "dev",
+ "pid": 28987,
+ "sid": "5d1b17e7-8fbd-4dbb-bf2c-231aacb87233",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git ls-files | grep -iE 'dashboard' | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 31
+  },
+  {
+   "name": "Bash",
+   "arg": "ls; git ls-files | wc -l; grep -rniI 'dashboard' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.toolkit . | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 455
+  },
+  {
+   "name": "Bash",
+   "arg": "cat 'src/app/(app)/page.tsx'; ls 'src/app/(app)' src/components src/components/*",
+   "sub": false,
+   "old": "",
+   "out_chars": 5287
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -nE -A14 'function (computeKpis|upcomingTasks|completionsPerDay|streak|weekTrend)\\b' src/lib/stats.ts src/lib/insights.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 3971
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5701,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 142,
+   "cr": 21316,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 430,
+   "cr": 21458,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2299,
+   "cr": 21888,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2150,
+   "cr": 24187,
+   "out": 127,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 10722,
+  "cr": 104464,
+  "out": 181
+ },
+ "api_calls": 5,
+ "cost": 0.05994440000000001,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 6252,
+ "result": "The dashboard shows four headline counts (open tasks, overdue, done in the last 7 days and active projects), with the overdue number highlighted in red when it's above zero. Below them are a list of your own open tasks due in the next 7 days, each linking to the task, and a bar chart of tasks completed per day over the last 14 days, captioned with the current completion streak and the week-over-week trend.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 0,
+  "new_files": [],
+  "changed_files": [],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

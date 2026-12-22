@@ -1,0 +1,166 @@
+{
+ "name": "P3-AC-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "AC",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 8705,
+ "sid": "480387e3-6ed6-48c9-a7a4-c5517377bb26",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cat /root/.claude/projects/-home-user-bench2-m2v2-runs-large-P3-AC-1/480387e3-6ed6-48c9-a7a4-c5517377bb26/tool-results/hook-779c2e43-2bf5-4a86-a3e5-deb178435cd5-SessionStart-2c20a57c472ffa115b916f4bb682a0ac-additionalContext.txt; cd /home/user/bench2/m2v2/runs/large-P3-AC-1; cat src/components/app/ReportsSummary.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 16469
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AC-1; cat src/lib/reports/registry.ts src/lib/reports/velocity.ts src/lib/dates/ranges.ts src/lib/calendar.ts src/lib/util/collections.ts; cat src/lib/stats.ts | head -90; node .toolkit/find.cjs --uses METRICS; node .toolkit/find.cjs --uses ReportsSummary; grep -rnE \"MetricKey|metric-|Sunday|Monday|WEEKDAY\" src tests* --include=*.ts* | head -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 13643,
+   "out": "import { todayISO } from \"../clock\";\nimport type { AppData } from \"../types\";\nimport { cycleTime, weeklyThroughput, wipCount } from \"./velocity\";\n\nexport type MetricKey = \"cycle\" | \"throughput\" | \"wip\";\n\nexport const METRIC_LABEL: Record<MetricKey, string> = { cycle: \"Cycle time\", throughput: \"Done this week\", wip: \"In progress\" };\n\n/** The number behind each headline metric, by key. */\nexport const METRICS: Record<MetricKey, (data: AppData) => number> = {\n  cycle: (data) => cycleTime(data.tasks),\n  throughput: (data) => weeklyThroughput(data.tasks, todayISO()),\n  wip: (data) => wipCount(data.tasks),\n};\n\n/** Value of one headline metric. */\nexport function metricValue(key: MetricKey, data: AppData): number {\n  return METRICS[key](data);\n}\nimport { daysBetween } from \"../dates/ranges\";\nimport { workdaysBetween as businessDays } from \"../dates/workdays\";\nimport { addDays, localDay } from \"../stats\";\nimport type { AppData, ISODate, Task } from \"../types\";\nimport { mean, roundTo } from \"../util/num\";\n\n/** First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1). */\nexport function weekBounds(date: ISODate, weekStartsOn: 0 | 1): { from: ISODate; to: ISODate } {\n  const [y, m, d] = date.split(\"-\").map(Number) as [number, number, number];\n  const back = (new Date(y, m - 1, d).getDay() - weekStartsOn + 7) % 7;\n  const from = addDays(date, -back);\n  return { from, to: addDays(from, 6) };\n}\n\n/** Tasks completed in the 7 days ending today. */\nexport function weeklyThroughput(tasks: Task[], today: ISODate): number {\n  const from = addDays(today, -6);\n  return tasks.filter((t) => {\n    const day = localDay(t.completedAt);\n    return day !== null && day >= from && day <= today;\n  }).length;\n}\n\n/** Average time from creation to completion of the finished tasks, in days (one decimal); 0 when none are finished. */\nexport function cycleTime(tasks: Task[]): number {\n  const spans = tasks.filter((t) => t.completedAt).map((t) => daysBetween(localDay(t.createdAt)!, localDay(t.completedAt)!));\n  return roundTo(mean(spans), 1);\n}\n\n/** Tasks being worked on right now (in progress or in review). */\nexport function wipCount(tasks: Task[]): number {\n  return tasks.filter((t) => t.status === \"in_progress\" || t.status === \"review\").length;\n}\n\n/** Ids of the active projects whose finished tasks took more than 5 days on average. */\nexport function slowProjects(data: AppData): string[] {\n  return data.projects\n    .filter((p) => p.status === \"active\" && cycleTime(data.tasks.filter((t) => t.projectId === p.id)) > 5)\n    .map((p) => p.id);\n}\n\n/** Completed tasks per working day over a period, first and last day both included. */\nexport function throughputPerWorkday(tasks: Task[], from: ISODate, to: ISODate): number {\n  const done = tasks.filter((t) => {\n    const day = localDay(t.completedAt);\n    return day !== null && day >= from && day <= to;\n  }).length;\n  const days = businessDays(from, to);\n  return days === 0 ? 0 : roundTo(done / days, 2);\n}\nimport type { ISODate } from \"../types\";\n\nconst DAY_MS = 86_400_000;\nconst utc = (d: ISODate): number => {\n  const [y, m, day] = d.split(\"-\").map(Number) as [number, number, number];\n  return Date.UTC(y, m - 1, day);\n};\n\n/** Calendar days from `a` to `b` (negative when `b` is earlier). */\nexport function daysBetween(a: ISODate, b: ISODate): number {\n  return Math.round((utc(b) - utc(a)) / DAY_MS);\n}\n\n/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */\nexport function daysUntil(date: ISODate, today: ISODate): number {\n  return daysBetween(today, date);\n}\n\n/** True when the date lies inside the period, both ends included. */\nexport function isWithin(date: ISODate, from: ISODate, to: ISODate): boolean {\n  return date >= from && date <= to;\n}\n\n/** Every calendar day of a period, both ends included. */\nexport function eachDay(from: ISODate, to: ISODate): ISODate[] {\n  const out: ISODate[] = [];\n  for (let t = utc(from); t <= utc(to); t += DAY_MS) out.push(new Date(t).toISOString().slice(0, 10));\n  return out;\n}\n\n/** Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday. */\nexport function weekdayOf(date: ISODate): number {\n  return new Date(utc(date)).getUTCDay();\n}\nimport type { ISODate, Task } from \"./types\";\n\nconst p = (n: number) => String(n).padStart(2, \"0\");\nconst iso = (y: number, m0: number, d: number): ISODate => `${y}-${p(m0 + 1)}-${p(d)}`;\n\nexport const MONTH_NAMES = [\"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\", \"September\", \"October\", \"November\", \"December\"];\n\nexport interface MonthRef { year: number; month: number } // month 0-11\n\nexport function monthOf(date: ISODate): MonthRef {\n  return { year: Number(date.slice(0, 4)), month: Number(date.slice(5, 7)) - 1 };\n}\n\nexport function addMonths(ref: MonthRef, delta: number): MonthRef {\n  const t = ref.year * 12 + ref.month + delta;\n  return { year: Math.floor(t / 12), month: ((t % 12) + 12) % 12 };\n}\n\nexport interface CalendarDay { date: ISODate; inMonth: boolean }\n\n/** Full weeks covering the month, starting on `weekStartsOn` (0 = Sunday, 1 = Monday). Pure calendar math (UTC, no DST). */\nexport function monthGrid(ref: MonthRef, weekStartsOn: 0 | 1): CalendarDay[] {\n  const first = new Date(Date.UTC(ref.year, ref.month, 1));\n  const lead = (first.getUTCDay() - weekStartsOn + 7) % 7;\n  const daysInMonth = new Date(Date.UTC(ref.year, ref.month + 1, 0)).getUTCDate();\n  const total = Math.ceil((lead + daysInMonth) / 7) * 7;\n  const days: CalendarDay[] = [];\n  for (let i = 0; i < total; i++) {\n    const d = new Date(Date.UTC(ref.year, ref.month, 1 - lead + i));\n    const date = iso(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());\n    days.push({ date, inMonth: d.getUTCMonth() === ref.month });\n  }\n  return days;\n}\n\nexport function weekdayLabels(weekStartsOn: 0 | 1): string[] {\n  const all = [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"];\n  return [...all.slice(weekStartsOn), ...all.slice(0, weekStartsOn)];\n}\n\n/** Group tasks with a valid due date by that date. Tasks without a due date are skipped. */\nexport function tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> {\n  const map = new Map<ISODate, Task[]>();\n  for (const t of tasks) {\n    if (!t.dueDate) continue;\n    const key = t.dueDate.slice(0, 10);\n    const list = map.get(key);\n    if (list) list.push(t); else map.set(key, [t]);\n  }\n  return map;\n}\n/** Count items per key: tally([\"a\",\"b\",\"a\"], x => x) \u2192 { a: 2, b: 1 }. */\nexport function tally<T>(items: T[], key: (item: T) => string): Record<string, number> {\n  const out: Record<string, number> = {};\n  for (const it of items) out[key(it)] = (out[key(it)] ?? 0) + 1;\n  return out;\n}\n\n/** Put items into lists by key, keeping the order in which keys first appear. */\nexport function bucketBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {\n  const out = new Map<string, T[]>();\n  for (const it of items) {\n    const k = key(it);\n    const list = out.get(k);\n    if (list) list.push(it);\n    else out.set(k, [it]);\n  }\n  return out;\n}\n\n/** The list without repeated values, first occurrence wins. */\nexport function uniq<T>(items: T[]): T[] {\n  return [...new Set(items)];\n}\n\n/** A sorted copy, ascending by the given key. */\nexport function sortBy<T>(items: T[], key: (item: T) => number | string): T[] {\n  return [...items].sort((a, b) => {\n    const ka = key(a), kb = key(b);\n    return ka < kb ? -1 : ka > kb ? 1 : 0;\n  });\n}\n\n/** Split a list into pieces of at most `size` items. */\nexport function chunk<T>(items: T[], size: number): T[][] {\n  const out: T[][] = [];\n  for (let i = 0; i < items.length; i += Math.max(1, size)) out.push(items.slice(i, i + Math.max(1, size)));\n  return out;\n}\n\nexport const lastOf = <T>(items: T[]): T | undefined => items[items.length - 1];\n\n/** Look-up table from id to item. */\nexport function indexById<T extends { id: string }>(items: T[]): Map<string, T> {\n  return new Map(items.map((it) => [it.id, it]));\n}\n\n/** Two lists: the items that pass the test and the ones that do not. */\nexport function partition<T>(items: T[], test: (item: T) => boolean): [T[], T[]] {\n  const yes: T[] = [], no: T[] = [];\n  for (const it of items) (test(it) ? yes : no).push(it);\n  return [yes, no];\n}\nimport { todayISO } from \"./clock\";\nimport type { AppData, ISODate, Task } from \"./types\";\n\n/** Add `n` calendar days to a YYYY-MM-DD string (local calendar, DST-safe). */\nexport function addDays(date: ISODate, n: number): ISODate {\n  const [y, m, d] = date.split(\"-\").map(Number) as [number, number, number];\n  return todayISO(new Date(y, m - 1, d + n));\n}\n\n/** Local calendar day of an ISO timestamp; null if missing/invalid. */\nexport function localDay(ts: string | null): ISODate | null {\n  if (!ts) return null;\n  const d = new Date(ts);\n  return Number.isNaN(d.getTime()) ? null : todayISO(d);\n}\n\nexport interface Kpis { open: number; overdue: number; done7d: number; activeProjects: number }\n\nexport function computeKpis(data: AppData, today: ISODate): Kpis {\n  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\n  const start = addDays(today, -6);\n  let open = 0, overdue = 0, done7d = 0;\n  for (const t of data.tasks) {\n    if (active.has(t.projectId) && t.status !== \"done\") {\n      open++;\n      if (t.dueDate !== null && t.dueDate < today) overdue++;\n    }\n    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\n    if (day && day >= start && day <= today) done7d++;\n  }\n  return { open, overdue, done7d, activeProjects: active.size };\n}\n\n/** Current user's open tasks in active projects due today..today+6, by due date (then code order). */\nexport function upcomingTasks(data: AppData, today: ISODate): Task[] {\n  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\n  const end = addDays(today, 6);\n  return data.tasks\n    .filter((t) => t.assigneeId === data.settings.currentUserId && active.has(t.projectId) && t.status !== \"done\"\n      && t.dueDate !== null && t.dueDate >= today && t.dueDate <= end)\n    .sort((a, b) => a.dueDate!.localeCompare(b.dueDate!) || a.projectId.localeCompare(b.projectId) || a.number - b.number);\n}\n\nexport interface DayCount { date: ISODate; count: number }\n\n/** Completions per local day for the last `days` days, today included, oldest first. */\nexport function completionsPerDay(tasks: Task[], today: ISODate, days = 14): DayCount[] {\n  const out: DayCount[] = Array.from({ length: days }, (_, i) => ({ date: addDays(today, i - days + 1), count: 0 }));\n  const idx = new Map(out.map((d, i) => [d.date, i]));\n  for (const t of tasks) {\n    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\n    const i = day ? idx.get(day) : undefined;\n    if (i !== undefined) out[i]!.count++;\n  }\n  return out;\n}\nMETRICS \u2014 src/lib/reports/registry.ts:10\n  The number behind each headline metric, by key.\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nReportsSummary({ data }: { data: AppData }) \u2014 src/components/app/ReportsSummary.tsx:10\n  Headline numbers of the reports page.\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/app/(app)/reports/page.tsx  [no test]\n    32: <ReportsSummary data={data} />\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nugrep: warning: tests*: No such file or directory\nsrc/components/app/DigestCard.tsx:9:      <CardHeader title=\"Weekly digest\" description=\"What the Monday e-mail will say\" />\nsrc/lib/calendar.test.ts:6:  it(\"builds full weeks, Sunday start\", () => {\nsrc/lib/calendar.test.ts:12:  it(\"Monday start\", () => {\nsrc/lib/calendar.ts:21:/** Full weeks covering the month, starting on `weekStartsOn` (0 = Sunday, 1 = Monday). Pure calendar math (UTC, no DST). */\nsrc/components/app/ReportsSummary.tsx:3:import { METRIC_LABEL, metricValue, type MetricKey } from \"@/lib/reports/registry\";\nsrc/components/app/ReportsSummary.tsx:6:const UNIT: Record<MetricKey, string> = { cycle: \" d\", throughput: \"\", wip: \"\" };\nsrc/components/app/ReportsSummary.tsx:7:const KEYS: MetricKey[] = [\"cycle\", \"throughput\", \"wip\"];\nsrc/components/app/ReportsSummary.tsx:13:      {KEYS.map((k) => <Stat key={k} label={METRIC_LABEL[k]} value={<span data-testid={`metric-${k}`}>{metricValue(k, data)}{UNIT[k]}</span>} />)}\nsrc/app/(app)/settings/page.tsx:27:                  <option value=\"1\">Monday</option>\nsrc/app/(app)/settings/page.tsx:28:                  <option value=\"0\">Sunday</option>\nsrc/lib/dates/workdays.ts:5:/** True on Saturday and Sunday. */\nsrc/lib/dates/workdays.ts:26:/** The date itself when it is a working day, otherwise the Monday after. */\nsrc/lib/reports/velocity.ts:7:/** First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1). */\nsrc/lib/reports/registry.ts:5:export type MetricKey = \"cycle\" | \"throughput\" | \"wip\";\nsrc/lib/reports/registry.ts:7:export const METRIC_LABEL: Record<MetricKey, string> = { cycle: \"Cycle time\", throughput: \"Done this week\", wip: \"In progress\" };\nsrc/lib/reports/registry.ts:10:export const METRICS: Record<MetricKey, (data: AppData) => number> = {\nsrc/lib/reports/registry.ts:17:export function metricValue(key: MetricKey, data: AppData): number {\nsrc/lib/dates/ranges.ts:31:/** Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday. */"
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": "",
+   "out_chars": 29,
+   "out": "Launching skill: architecture"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AC-1; python3 - <<'E'\nimport re\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\np='src/lib/calendar.ts'\nsub(p,'export interface MonthRef','/** Full weekday names, Monday first. */\\nexport const WEEKDAY_NAMES = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"];\\n\\nexport interface MonthRef')\np='src/lib/reports/velocity.ts'\nsub(p,'import { daysBetween }','import { WEEKDAY_NAMES } fro",
+   "sub": false,
+   "old": "",
+   "out_chars": 641
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AC-1; python3 - <<'E'\np='src/lib/reports/velocity.test.ts'\ns=open(p).read()\ns=s.replace('import { cycleTime, ','import { busiestWeekday, cycleTime, ')\ns=s.rstrip()\nassert s.endswith('});')\ns=s[:-3]+'''  it(\"finds the busiest weekday, earlier one (Monday first) on a tie\", () => {\n    const done = (...days: string[]) => days.map((d) => ({ ...data.tasks[0]!, completedAt: `${d}T12:00:00` }));\n    expect(busiestWeekday([])).toBeNull();\n    expect(busiestWeekday",
+   "sub": false,
+   "old": "",
+   "out_chars": 918
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7026,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6937,
+   "cr": 22641,
+   "out": 21,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 7007,
+   "cr": 29578,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1483,
+   "cr": 36585,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 947,
+   "cr": 38068,
+   "out": 292,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 23400,
+  "cr": 142487,
+  "out": 337
+ },
+ "api_calls": 5,
+ "cost": 0.1323987,
+ "est": false,
+ "num_turns": 7,
+ "duration_ms": 27268,
+ "result": "I added the \"Busiest day\" stat to the Reports page. `npm run typecheck` and `npm test` both pass (47 of 47 tests). As you asked, I didn't run the build or dev server, so I haven't seen it rendered.\n\n- **Calculation:** `busiestWeekday` in `src/lib/reports/velocity.ts` counts every task with a completion time, across all projects (archived ones too) and all time. It uses your local day, and a tie goes to the earlier weekday, Monday first.\n- **Display:** it's a fourth stat in `ReportsSummary.tsx`, showing \"\u2014\" when nothing is completed. The row now has four columns on wider screens instead of three.\n- **Supporting changes:** I added a list of full weekday names, `WEEKDAY_NAMES`, to `src/lib/calendar.ts`. I also added a test for the empty case and for ties.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 19,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/calendar.ts",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AC-1; cat src/lib/reports/registry.ts src/lib/reports/velocity.ts src/lib/dates/ranges.ts src/lib/calendar.ts src/lib/util/collections.ts; cat src/lib/stats.ts ",
+    "sub": false,
+    "chars": 13643,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 13643,
+  "skill_calls": [
+   {
+    "i": 2,
+    "arg": "architecture",
+    "sub": false,
+    "chars": 29
+   }
+  ],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:04:11.959Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:04:15.923Z",
+    "mode": "uses",
+    "args": [
+     "METRICS"
+    ],
+    "chars": 345
+   },
+   {
+    "at": "2026-12-22T00:04:16.181Z",
+    "mode": "uses",
+    "args": [
+     "ReportsSummary"
+    ],
+    "chars": 464
+   }
+  ],
+  "find_tok": 202
+ }
+}

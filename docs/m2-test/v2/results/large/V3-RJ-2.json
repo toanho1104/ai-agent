@@ -1,0 +1,124 @@
+{
+ "name": "V3-RJ-2",
+ "app": "large",
+ "variant": "V3",
+ "task": "RJ",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 7295,
+ "sid": "6b17839c-76a8-41d2-a458-5a5a381969c7",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs quarter date format due; git ls-files | grep -iE 'task|date|format' | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 6535,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> \u2014 Group tasks with a valid due date by that date. Tasks without a due date are skipped.  [lib/calendar.ts:42, used in 1 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- quarterOf(date: ISODate): number \u2014 Quarter of the year a date falls in: 1 to 4.  [lib/dates/quarters.ts:4, used in 0 file(s)]\n- quarterLabel(date: ISODate): string \u2014 Quarter and year of a date as text: \"2026-12-17\" \u2192 \"Q4 2026\".  [lib/dates/quarters.ts:9, used in 0 file(s)]\n- quarterStart(date: ISODate): ISODate \u2014 First day of the quarter a date falls in.  [lib/dates/quarters.ts:14, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/lib/dates/dates.test.ts\nsrc/lib/dates/quarters.ts\nsrc/lib/dates/ranges.ts\nsrc/lib/dates/relative.ts\nsrc/lib/dates/workdays.ts\nsrc/lib/format/durations.ts\nsrc/lib/format/index.ts\nsrc/lib/format/lists.ts\nsrc/lib/format/money.test.ts\nsrc/lib/format/money.ts\nsrc/lib/format/names.ts\nsrc/lib/format/numbers.ts\nsrc/lib/tasks.test.ts\nsrc/lib/tasks.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat 'src/app/(app)/tasks/[id]/page.tsx' src/lib/dates/quarters.ts; sed -n 1,45p src/lib/tasks.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 7862
+  },
+  {
+   "name": "Bash",
+   "arg": "f='src/app/(app)/tasks/[id]/page.tsx' && sed -i 's|{formatDateWith(task.dueDate, data.settings.dateFormat)}{overdue|{formatDateWith(task.dueDate, data.settings.dateFormat)}{task.dueDate ? ` (${quarterLabel(task.dueDate)})` : \"\"}{overdue|; s|^import { now, todayISO } from \"@/lib/clock\";|&\\nimport { quarterLabel } from \"@/lib/dates/quarters\";|' \"$f\" && git diff --stat && npm run typecheck && npm test 2>&1 | tail -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 1064
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6112,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3351,
+   "cr": 21727,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3541,
+   "cr": 25078,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 919,
+   "cr": 28619,
+   "out": 207,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 13923,
+  "cr": 91039,
+  "out": 228
+ },
+ "api_calls": 4,
+ "cost": 0.07370190000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 20805,
+ "result": "The task detail page now shows the quarter after the due date, before any \"(overdue)\" marker: for example, \"24/12/2026 (Q4 2026)\", with the date in your chosen format. A task with no due date still shows just \"\u2014\".\n\nI reused the existing `quarterLabel` helper in `src/lib/dates/quarters.ts`, so the only file changed is `src/app/(app)/tasks/[id]/page.tsx`.\n\n`npm run typecheck` passes and `npm test` passes (46 tests). I didn't add a test for the page, and as you asked, I didn't run the build or dev server, so I haven't seen it on screen.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs quarter date format due; git ls-files | grep -iE 'task|date|format' | head -60",
+    "sub": false,
+    "chars": 6535,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 6535,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:27:11.233Z",
+    "mode": "find",
+    "args": [
+     "quarter",
+     "date",
+     "format",
+     "due"
+    ],
+    "chars": 6055
+   }
+  ],
+  "find_tok": 1513,
+  "hook_log": []
+ }
+}

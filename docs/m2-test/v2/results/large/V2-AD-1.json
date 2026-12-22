@@ -1,0 +1,136 @@
+{
+ "name": "V2-AD-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "AD",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 22944,
+ "sid": "e3564597-b83e-4b27-9b88-a86cb4069e47",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AD-1; node .toolkit/find.cjs today date todayISO hook interval; node .toolkit/find.cjs --uses todayISO; cat package.json; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 8811,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- todayISO(d: Date = now()): string \u2014 Today's calendar day in the user's local time zone, as YYYY-MM-DD.  [lib/clock.ts:7, used in 10 file(s)]\n- daysUntil(date: ISODate, today: ISODate): number \u2014 Days from today until the date: 0 today, 3 in three days, negative when the date has passed.  [lib/dates/ranges.ts:15, used in 5 file(s)]\n- dueInLabel(date: ISODate, today: ISODate): string \u2014 Where a due date stands relative to today, in words: \"today\", \"tomorrow\", \"in 3 days\", \"3 days ago\".  [lib/dates/relative.ts:6, used in 0 file(s)]\n- isSoon(date: ISODate | null, today: ISODate, days = 3): boolean \u2014 True when the date is today or one of the next `days` days.  [lib/dates/relative.ts:15, used in 0 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- upcomingTasks(data: AppData, today: ISODate): Task[] \u2014 Current user's open tasks in active projects due today..today+6, by due date (then code order).  [lib/stats.ts:35, used in 1 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, isWithin, eachDay, weekdayOf\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/ui/Toast.tsx: ToastProvider, useToast\nNot listed (ask with other words): components/app/ 6, components/ui/ 23\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\ntodayISO(d: Date = now()): string \u2014 src/lib/clock.ts:7\n  Today's calendar day in the user's local time zone, as YYYY-MM-DD.\nUsed in 10 other file(s); 9 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  [no test]\n    38: console.log([...payrollRows(data), ...overdueLines(data, todayISO())].join(\"\\n\"));\n- scripts/weekly-report.ts  [no test]\n    35: if (process.argv[1]?.endsWith(\"weekly-report.ts\")) console.log(reportLines(createSeedData(), todayISO()).join(\"\\n\"));\n- src/app/(app)/billing/page.tsx  [no test]\n    10: const today = todayISO();\n- src/app/(app)/calendar/page.tsx  [no test]\n    14: const today = todayISO();\n- src/app/(app)/page.tsx  [no test]\n    14: const today = todayISO();\n- src/app/(app)/reports/page.tsx  [no test]\n    23: const today = todayISO();\n- src/app/(app)/tasks/[id]/page.tsx  [no test]\n    27: const overdue = isOverdue(task, todayISO());\n- src/app/(app)/tasks/page.tsx  [no test]\n    25: const today = todayISO();\n- src/lib/reports/registry.ts  [no test]\n    12: throughput: (data) => weeklyThroughput(data.tasks, todayISO()),\n- src/lib/stats.ts\n    7: return todayISO(new Date(y, m - 1, d + n));\n    14: return Number.isNaN(d.getTime()) ? null : todayISO(d);\nIts value travels on through these exports (their users see the change too):\n  addDays \u2192 lib/dates/workdays.ts, lib/reports/burndown.ts, lib/reports/velocity.ts\n  localDay \u2192 lib/activity/feed.ts, lib/billing/budget.ts, lib/reports/burndown.ts, lib/reports/velocity.ts\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AD-1/src; cat lib/clock.ts lib/useDebounced.ts; cat 'app/(app)/page.tsx'; ls hooks; cat ../vitest.config.*; ls lib/*.test.* ; cat components/app/Loaded.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 6579
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AD-1 && mkdir src/hooks && cat > src/hooks/useToday.ts <<'EOF'\n\"use client\";\nimport { useSyncExternalStore } from \"react\";\nimport { todayISO } from \"@/lib/clock\";\n\nfunction subscribe(onChange: () => void) {\n  const id = setInterval(onChange, 60_000);\n  return () => clearInterval(id);\n}\n\nconst snapshot = () => todayISO();\n\n/** Today's date (YYYY-MM-DD); re-renders the caller within a minute of the day changing. */\nexport function useToday(): string {\n  retu",
+   "sub": false,
+   "old": "",
+   "out_chars": 1958
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5788,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4284,
+   "cr": 21403,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2875,
+   "cr": 25687,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2133,
+   "cr": 28562,
+   "out": 310,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15080,
+  "cr": 91267,
+  "out": 347
+ },
+ "api_calls": 4,
+ "cost": 0.0869727,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 26818,
+ "result": "I added `useToday()` in `src/hooks/useToday.ts`, and the Dashboard now uses it instead of calling `todayISO()` itself. `npm run typecheck` passes, and `npm test` passes (47 tests in 14 files). As you asked, I didn't run the build or the dev server.\n\n- **How it works:** it checks once a minute and only re-renders when the date string changes. It reads the date through `todayISO()`, so it uses the user's local time zone.\n- **Test:** `src/hooks/useToday.test.ts` covers the rollover over midnight and checks that the timer is cleared on unmount.\n- **Background tabs:** browsers can slow down timers in hidden tabs, so after midnight a background tab may take a bit longer than a minute to update.\n\nOther pages, such as Tasks, Calendar, Billing and Reports, still call `todayISO()` directly. They could use the hook too if you want them to update at midnight.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [
+   "src/hooks/useToday.test.ts",
+   "src/hooks/useToday.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/hooks/useToday.test.ts",
+   "src/hooks/useToday.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AD-1; node .toolkit/find.cjs today date todayISO hook interval; node .toolkit/find.cjs --uses todayISO; cat package.json; git status --short",
+    "sub": false,
+    "chars": 8811,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 8811,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:08:12.337Z",
+    "mode": "find",
+    "args": [
+     "today",
+     "date",
+     "todayISO",
+     "hook",
+     "interval"
+    ],
+    "chars": 6294
+   },
+   {
+    "at": "2026-12-22T00:08:13.049Z",
+    "mode": "uses",
+    "args": [
+     "todayISO"
+    ],
+    "chars": 1659
+   }
+  ],
+  "find_tok": 1988,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "name": "P0-M5-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M5",
+ "kind": "modify",
+ "split": "test",
+ "pid": 16545,
+ "sid": "be1ba885-91f4-40f5-9822-2eb00c53f9f9",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M5-1; git status --short; grep -rn \"recentActivity\" --exclude-dir=node_modules --exclude-dir=.next .; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 1718
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M5-1/src/lib; cat activity/feed.ts activity/feed.test.ts activity/notifications.ts reports/digest.ts; ls activity reports; grep -rnE \"activity/(feed|notifications)|from \\\"\\./(feed|notifications)\\\"|activityByDay|projectActivity|lastActivityBy|activityFor|buildDigest|\\.activity\\b\" .. ",
+   "sub": false,
+   "old": "",
+   "out_chars": 5886
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M5-1/src; cat components/app/ActivityFeed.tsx; grep -rnE \"ActivityFeed|feedGroups|projectActivity|lastActionOf|lastActiveLine|weeklyDigest\" . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 2066
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M5-1 && python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/activity/feed.ts'\nsub(f,\"latest activity entries, newest first, at most `limit`.\",\"latest activity entries, at most `limit`, in chronological order (oldest first).\")\nsub(f,\".slice(0, limit);\",\".slice(0, limit).reverse();\")\nsub(f,\"the first group is the most recent day.\",\"days and their entries run oldest first.\")\nsub(f,\"ret",
+   "sub": false,
+   "old": "",
+   "out_chars": 1218
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5906,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 976,
+   "cr": 21521,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2686,
+   "cr": 22497,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1402,
+   "cr": 25183,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1640,
+   "cr": 26585,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 12610,
+  "cr": 111401,
+  "out": 42
+ },
+ "api_calls": 5,
+ "cost": 0.0819101,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 20009,
+ "result": "`recentActivity` now returns the latest entries oldest first, so the activity page reads like a log. Day groups and the entries within each day both run oldest to newest. `npm run typecheck` passes, and `npm test` passes (47 tests). I didn't run the build or dev server, so I haven't checked the page in a browser.\n\nIt still picks the same latest `limit` entries; only their order changes.\n\nOther code relied on the old newest-first order:\n\n- **`lastActionOf`** (`notifications.ts`): it would have returned a user's oldest action, so it now searches from the end.\n- **`projectActivity`** (`feed.ts`): it reverses the result, so it's still newest first as documented. I found nothing that calls it.\n- **Weekly digest \"Latest:\" line** (`digest.ts`): it asks for only one entry, so it needed no change.\n\nI also updated the related doc comments and added a test for the new order in `feed.test.ts`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ActivityFeed.tsx",
+   "src/lib/activity/feed.test.ts",
+   "src/lib/activity/feed.ts",
+   "src/lib/activity/notifications.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "returns the latest entries, oldest first"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest still names the most recent entry"
+   ],
+   [
+    "keep",
+    "passed",
+    "lastActionOf still returns the most recent action of a user"
+   ],
+   [
+    "keep",
+    "passed",
+    "projectActivity is still newest first"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

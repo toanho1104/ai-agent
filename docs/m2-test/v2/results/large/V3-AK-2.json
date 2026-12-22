@@ -1,0 +1,139 @@
+{
+ "name": "V3-AK-2",
+ "app": "large",
+ "variant": "V3",
+ "task": "AK",
+ "kind": "arch",
+ "split": "test",
+ "pid": 30831,
+ "sid": "07456eea-e158-49f1-9c48-20af82d963e1",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-AK-2; node .toolkit/find.cjs document title hook; git status --short; cat package.json; ls . src app hooks src/hooks src/app 2>/dev/null; grep -rniE \"document\\.title|useDocumentTitle|TeamDesk|metadata\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 8508,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- validateTitle(title: string): string | null \u21d2 null  [lib/tasks.ts:90, used in 1 file(s)]\n- searchTasks(data: AppData, query: string, today: ISODate): Task[] \u2014 Open tasks whose title contains every word of the query, most urgent first. A query that is a task code returns exactly   [lib/search/rank.ts:24, used in 0 file(s)]\n- BudgetCard({ data, project }: { data: AppData; project: Project }) \u2014 Budget of one project: share used, state badge and money left.  [components/app/BudgetCard.tsx:17, used in 1 file(s)]\n- CapacityCard({ data }: { data: AppData }) \u2014 Who is how busy: one row per person with a bar and a percentage.  [components/app/CapacityCard.tsx:13, used in 1 file(s)]\n- DigestCard({ data, today }: { data: AppData; today: ISODate }) \u2014 Preview of the weekly digest e-mail.  [components/app/DigestCard.tsx:6, used in 1 file(s)]\n- NewTaskModal({ open, onClose, data }: { open: boolean; onClose: () => void; data: AppData })  [components/app/NewTaskModal.tsx:76, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, CommentList, InvoiceTable, Loaded, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}\n.:\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\nsrc:\napp\ncomponents\ndata\nlib\ntest\n\nsrc/app:\n(app)\ndesign\nfavicon.ico\nglobals.css\nlayout.tsx\nsrc/app/layout.tsx:1:import type { Metadata } from \"next\";\nsrc/app/layout.tsx:8:export const metadata: Metadata = {\nsrc/app/layout.tsx:9:  title: \"TeamDesk\",\nsrc/components/app/Shell.tsx:40:        <div className=\"flex h-14 items-center px-5 text-[15px] font-semibold\">TeamDesk</div>\nsrc/data/seed.ts:8:  { id: \"u1\", name: \"Linh Tran\", email: \"linh@teamdesk.dev\", role: \"owner\" as const, color: \"#4f46e5\" },\nsrc/data/seed.ts:9:  { id: \"u2\", name: \"Minh Nguyen\", email: \"minh@teamdesk.dev\", role: \"admin\" as const, color: \"#0ea5e9\" },\nsrc/data/seed.ts:10:  { id: \"u3\", name: \"An Pham\", email: \"an@teamdesk.dev\", role: \"member\" as const, color: \"#10b981\" },\nsrc/data/seed.ts:11:  { id: \"u4\", name: \"Bao Le\", email: \"bao@teamdesk.dev\", role: \"member\" as const, color: \"#f59e0b\" },\nsrc/data/seed.ts:12:  { id: \"u5\", name: \"Chi Vo\", email: \"chi@teamdesk.dev\", role: \"member\" as const, color: \"#ec4899\" },\nsrc/data/seed.ts:13:  { id: \"u6\", name: \"Duc Hoang\", email: \"duc@teamdesk.dev\", role: \"member\" as const, color: \"#8b5cf6\" },\nsrc/lib/storage.ts:4:export const STORAGE_KEY = \"teamdesk:data\";\nsrc/lib/types.ts:1:/** TeamDesk domain types. Shared contract: extend if needed, do not rename existing fields. */\nsrc/lib/format/names.ts:15:/** Name with e-mail for mail headers: \"Linh Tran <linh@teamdesk.dev>\". */"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-AK-2; find \"src/app/(app)/reports\" src/hooks src/components/app/ReportsSummary.tsx src/lib/useDebounced.ts; cat \"src/app/(app)/reports/page.tsx\" src/lib/useDebounced.ts vitest.config.ts; ls src/test; node .toolkit/find.cjs --where; ls node_modules/next/dist/docs/01-app/*/ | head -60; grep -rln \"document.title\" node_modules/next/dist/docs | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 5748,
+   "out": "bfs: error: src/hooks: No such file or directory.\nsrc/app/(app)/reports\nsrc/components/app/ReportsSummary.tsx\nsrc/lib/useDebounced.ts\nsrc/app/(app)/reports/page.tsx\n\"use client\";\nimport { DigestCard } from \"@/components/app/DigestCard\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { ReportsSummary } from \"@/components/app/ReportsSummary\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { MONTH_NAMES } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nimport { weekBounds } from \"@/lib/reports/velocity\";\nimport { taskCode } from \"@/lib/tasks\";\nimport type { ISODate } from \"@/lib/types\";\n\nfunction periodLabel(from: ISODate, to: ISODate): string {\n  const day = (d: ISODate) => Number(d.slice(8, 10));\n  const month = (d: ISODate) => MONTH_NAMES[Number(d.slice(5, 7)) - 1]!.slice(0, 3);\n  const year = (d: ISODate) => d.slice(0, 4);\n  if (year(from) !== year(to)) return `${day(from)} ${month(from)} ${year(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  if (month(from) !== month(to)) return `${day(from)} ${month(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  return `${day(from)}\u2013${day(to)} ${month(to)} ${year(to)}`;\n}\n\nexport default function ReportsPage() {\n  const today = todayISO();\n  return (\n    <Loaded>\n      {(data) => {\n        const week = weekBounds(today, data.settings.weekStartsOn);\n        const late = lateTasks(data.tasks, today);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Reports\" description={periodLabel(week.from, week.to)} />\n            <ReportsSummary data={data} />\n            <DigestCard data={data} today={today} />\n            <Card>\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\n              <ul className=\"p-5 text-sm\">\n                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\n              </ul>\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\n\"use client\";\nimport { useEffect, useState } from \"react\";\n\n/** The value, but only after it has stopped changing for `ms` milliseconds. */\nexport function useDebounced<T>(value: T, ms = 250): T {\n  const [v, setV] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setV(value), ms);\n    return () => clearTimeout(id);\n  }, [value, ms]);\n  return v;\n}\nimport { defineConfig } from \"vitest/config\";\nimport react from \"@vitejs/plugin-react\";\nimport { fileURLToPath } from \"node:url\";\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: { alias: { \"@\": fileURLToPath(new URL(\"./src\", import.meta.url)) } },\n  test: { environment: \"jsdom\", setupFiles: [\"./src/test/setup.ts\"], include: [\"src/**/*.test.{ts,tsx}\"] },\n});\nsetup.ts\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n# Architecture (generated by the toolkit; edit the template, not this file)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/**` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Two older component files still sit there (`tasks/TaskCount.tsx`, `calendar/CalendarLegend.tsx`); do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). No React. Tested next to the file (`x.ts` + `x.test.ts`). Older exceptions that touch React: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n| `src/data/` | Seed data. | `lib/types` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. An exported function carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\nls: cannot access 'node_modules/next/dist/docs/01-app/*/': No such file or directory\nnode_modules/next/dist/docs/llms.txt\nnode_modules/next/dist/docs/architecture/accessibility.md"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-AK-2; mkdir src/hooks\ncat > src/hooks/useDocumentTitle.ts <<'EOF'\n\"use client\";\nimport { useEffect } from \"react\";\n\n/** Sets the browser tab title while the calling component is mounted, then restores the previous one. */\nexport function useDocumentTitle(title: string): void {\n  useEffect(() => {\n    const previous = document.title;\n    document.title = title;\n    return () => {\n      document.title = previous;\n    };\n  }, [title]);\n}\nEOF\ncat > src/hooks/u",
+   "sub": false,
+   "old": "",
+   "out_chars": 1907
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6121,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4352,
+   "cr": 21736,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2627,
+   "cr": 26088,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2006,
+   "cr": 28715,
+   "out": 351,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15106,
+  "cr": 92154,
+  "out": 388
+ },
+ "api_calls": 4,
+ "cost": 0.0884754,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 26155,
+ "result": "I added `useDocumentTitle(title)` and used it on the Reports page with \"Reports \u00b7 TeamDesk\". `npm run typecheck` passes, and `npm test` passes (47 tests in 14 files).\n\n- **Hook:** it's in `src/hooks/useDocumentTitle.ts`, a new folder, as the project's layout rules direct for React hooks. It sets the tab title, updates it if `title` changes, and restores the previous title when you leave the page.\n- **Reports page:** `src/app/(app)/reports/page.tsx` calls the hook at the top of the component, so the title is set even while the data is still loading.\n- **Test:** `src/hooks/useDocumentTitle.test.ts` covers setting, changing and restoring the title.\n\nI didn't check this in a real browser, since you asked me not to run the build or dev server. The root layout also sets a \"TeamDesk\" title through Next's `metadata`, and the test doesn't cover how the two interact. When you next run the app, open Reports both directly and through the sidebar to confirm the tab title holds.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 15,
+  "new_files": [
+   "src/hooks/useDocumentTitle.test.ts",
+   "src/hooks/useDocumentTitle.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/hooks/useDocumentTitle.test.ts",
+   "src/hooks/useDocumentTitle.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V3-AK-2; node .toolkit/find.cjs document title hook; git status --short; cat package.json; ls . src app hooks src/hooks src/app 2>/dev/null; grep -rniE \"document\\.",
+    "sub": false,
+    "chars": 8508,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V3-AK-2; find \"src/app/(app)/reports\" src/hooks src/components/app/ReportsSummary.tsx src/lib/useDebounced.ts; cat \"src/app/(app)/reports/page.tsx\" src/lib/useDebo",
+    "sub": false,
+    "chars": 5748,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 14256,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:21:47.165Z",
+    "mode": "find",
+    "args": [
+     "document",
+     "title",
+     "hook"
+    ],
+    "chars": 6069
+   },
+   {
+    "at": "2026-12-22T00:21:49.488Z",
+    "mode": "where",
+    "chars": 2638
+   }
+  ],
+  "find_tok": 2176,
+  "hook_log": []
+ }
+}

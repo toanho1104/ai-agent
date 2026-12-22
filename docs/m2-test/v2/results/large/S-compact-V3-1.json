@@ -1,0 +1,200 @@
+{
+ "name": "S-compact-V3-1",
+ "scen": "compact",
+ "variant": "V3",
+ "grade": {
+  "diff_lines": 7,
+  "new_files": [
+   "src/lib/export.test.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx",
+   "src/lib/export.test.ts",
+   "src/lib/export.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs initials assignee csv export user name; echo ---; cat src/lib/export.ts; echo ---; grep -rn \"lib/export\\|toCsv\\|Status\" tests src --include=*.test.* | head -30",
+    "sub": false,
+    "chars": 8238,
+    "has_answer": true
+   },
+   {
+    "i": 1,
+    "arg": "cat src/lib/people/identity.ts; node .toolkit/find.cjs --uses exportRows; node .toolkit/find.cjs --uses EXPORT_HEADER; grep -rnE \"exportRows|EXPORT_HEADER|toCsv\" src scripts; ls src/lib/*.test.ts",
+    "sub": false,
+    "chars": 2320,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 10558,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:23:25.011Z",
+    "mode": "find",
+    "args": [
+     "list",
+     "names",
+     "sentence",
+     "join",
+     "members"
+    ],
+    "chars": 5959
+   },
+   {
+    "at": "2026-12-22T00:23:51.551Z",
+    "mode": "find",
+    "args": [
+     "initials",
+     "assignee",
+     "csv",
+     "export",
+     "user",
+     "name"
+    ],
+    "chars": 6079
+   },
+   {
+    "at": "2026-12-22T00:23:53.471Z",
+    "mode": "uses",
+    "args": [
+     "exportRows"
+    ],
+    "chars": 395
+   },
+   {
+    "at": "2026-12-22T00:23:53.819Z",
+    "mode": "uses",
+    "args": [
+     "EXPORT_HEADER"
+    ],
+    "chars": 281
+   }
+  ],
+  "find_tok": 3178,
+  "hook_log": []
+ },
+ "verdict": "reused",
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.0696349,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 12683,
+    "cr": 89469,
+    "out": 258
+   },
+   "first": {
+    "inp": 2,
+    "cw": 6126,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2v2/runs/large-S-compact-V3-1; node .toolkit/find.cjs list names sentence join members; grep -rniE \"members\" --include=*.tsx --include=*.ts . --exclude-dir=node_modules --exclude-dir=.next -l | head -30; git status --short",
+     "sub": false,
+     "old": "",
+     "out_chars": 6100
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2v2/runs/large-S-compact-V3-1; cat \"src/app/(app)/projects/[id]/page.tsx\" src/lib/format/lists.ts src/lib/people/directory.ts; ls src/lib/format",
+     "sub": false,
+     "old": "",
+     "out_chars": 6064
+    },
+    {
+     "name": "Bash",
+     "arg": "cd /home/user/bench2/m2v2/runs/large-S-compact-V3-1; python3 - <<'E'\np=\"src/app/(app)/projects/[id]/page.tsx\"\ns=open(p).read()\ns=s.replace('import { now } from \"@/lib/clock\";\\n','import { now } from \"@/lib/clock\";\\nimport { humanList } from \"@/lib/format/lists\";\\nimport { projectMembers } from \"@/lib/people/directory\";\\n')\ns=s.replace('const members = project.memberIds.map((m) => data.users.find((u) => u.id === m)).filter((u) => !!u);','const members = projectMembers(data, project.id);')\ns=s.rep",
+     "sub": false,
+     "old": "",
+     "out_chars": 1087
+    }
+   ],
+   "result": "I added a line to the Members card on the project detail page that lists the member names as a sentence, such as \"Linh Tran, Minh Nguyen and An Pham\". It sits above the avatar list and is hidden if a project has no members.\n\n`npm run typecheck` passes, and `npm test` passes (46 of 46). No test covers the new line, and I didn't run the build or dev server, so I haven't seen it on screen.\n\nThe change is in `src/app/(app)/projects/[id]/page.tsx`. It reuses the existing `humanList` helper to build t"
+  },
+  {
+   "tag": "compact",
+   "cost": 0.0897786,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 0,
+   "tok": {
+    "inp": 0,
+    "cw": 0,
+    "cr": 0,
+    "out": 0
+   },
+   "first": null,
+   "tools": [],
+   "result": ""
+  },
+  {
+   "tag": "3",
+   "cost": 0.1726502,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 14568,
+    "cr": 95836,
+    "out": 327
+   },
+   "first": {
+    "inp": 2,
+    "cw": 8018,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "node .toolkit/find.cjs initials assignee csv export user name; echo ---; cat src/lib/export.ts; echo ---; grep -rn \"lib/export\\|toCsv\\|Status\" tests src --include=*.test.* | head -30",
+     "sub": false,
+     "old": "",
+     "out_chars": 8238
+    },
+    {
+     "name": "Bash",
+     "arg": "cat src/lib/people/identity.ts; node .toolkit/find.cjs --uses exportRows; node .toolkit/find.cjs --uses EXPORT_HEADER; grep -rnE \"exportRows|EXPORT_HEADER|toCsv\" src scripts; ls src/lib/*.test.ts",
+     "sub": false,
+     "old": "",
+     "out_chars": 2320
+    },
+    {
+     "name": "Bash",
+     "arg": "python3 - <<'E'\np='src/lib/export.ts'\ns=open(p).read()\ns=s.replace('import { formatDueDate','import { monogram, userById } from \"./people/identity\";\\nimport { formatDueDate')\ns=s.replace('\"Status\", \"Due\"','\"Status\", \"Owner\", \"Due\"')\ns=s.replace('STATUS_LABEL[t.status], due','STATUS_LABEL[t.status], monogram(userById(data, t.assigneeId)?.name ?? \"\"), due')\nopen(p,'w').write(s)\nE\ncat > src/lib/export.test.ts <<'E'\nimport { describe, expect, it } from \"vitest\";\nimport { createSeedData } from \"../da",
+     "sub": false,
+     "old": "",
+     "out_chars": 882
+    }
+   ],
+   "result": "I added an \"Owner\" column right after \"Status\" in the CSV export. It holds the assignee's initials (\"LT\" for Linh Tran) and is empty when the task is unassigned.\n\n`npm run typecheck` passes, and `npm test` passes (47 of 47). I didn't run the build or the dev server.\n\n- **Code:** the change is in `src/lib/export.ts` and reuses the existing `monogram` helper for the initials. Names with more than two words use the first and last word.\n- **Test:** I added `src/lib/export.test.ts`, which checks the "
+  }
+ ]
+}

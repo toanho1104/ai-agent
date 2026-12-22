@@ -1,0 +1,128 @@
+{
+ "name": "P3-RD-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "RD",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 573,
+ "sid": "8bb7f695-e8e7-42d2-aa78-756d6e6e3a58",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RD-1; grep -iE 'money|currency|compact|format|invoice' /root/.claude/projects/-home-user-bench2-m2v2-runs-large-P3-RD-1/8bb7f695-e8e7-42d2-aa78-756d6e6e3a58/tool-results/hook-*-additionalContext.txt; grep -rn \"InvoiceTable\\|invoice\\.number\\|\\.number}\" src --include=*.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 4509
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RD-1; cat src/components/app/InvoiceTable.tsx \"src/app/(app)/billing/page.tsx\" src/lib/format/money.ts src/lib/billing/invoices.ts; cat src/lib/format/numbers.ts; node .toolkit/find.cjs --uses moneyShort; ls tests src/**/*.test.* 2>/dev/null; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 6578,
+   "out": "import { Table, Td, Th } from \"@/components/ui\";\nimport { invoiceLines, invoiceTotal } from \"@/lib/billing\";\nimport { money } from \"@/lib/format\";\nimport { formatHours } from \"@/lib/format/numbers\";\nimport type { AppData, Project } from \"@/lib/types\";\n\n/** Invoice of one project: a line per person and the total. */\nexport function InvoiceTable({ data, project }: { data: AppData; project: Project }) {\n  const lines = invoiceLines(data, project.id);\n  if (lines.length === 0) return <p className=\"p-5 text-[13px] text-muted\">Nothing to invoice yet.</p>;\n  return (\n    <Table>\n      <thead><tr><Th>Person</Th><Th>Hours</Th><Th>Amount</Th></tr></thead>\n      <tbody>\n        {lines.map((l) => (\n          <tr key={l.userId} data-testid=\"invoice-line\"><Td>{l.name}</Td><Td>{formatHours(l.hours)}</Td><Td>{money(l.amount)}</Td></tr>\n        ))}\n        <tr className=\"font-medium\"><Td>Total</Td><Td /><Td data-testid=\"invoice-total\">{money(invoiceTotal(lines))}</Td></tr>\n      </tbody>\n    </Table>\n  );\n}\n\"use client\";\nimport { BudgetCard } from \"@/components/app/BudgetCard\";\nimport { InvoiceTable } from \"@/components/app/InvoiceTable\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { invoiceNumber } from \"@/lib/billing\";\nimport { todayISO } from \"@/lib/clock\";\n\nexport default function BillingPage() {\n  const today = todayISO();\n  return (\n    <>\n      <PageHeader title=\"Billing\" description=\"Budgets and this month's invoices\" />\n      <Loaded>\n        {(data) => (\n          <div className=\"space-y-6\">\n            <div className=\"grid gap-4 md:grid-cols-2\">\n              {data.projects.filter((p) => p.status === \"active\").map((p) => <BudgetCard key={p.id} data={data} project={p} />)}\n            </div>\n            {data.projects.filter((p) => p.status === \"active\").map((p) => (\n              <Card key={p.id} data-testid=\"invoice-card\">\n                <CardHeader title={p.name} description={invoiceNumber(p, today)} />\n                <InvoiceTable data={data} project={p} />\n              </Card>\n            ))}\n          </div>\n        )}\n      </Loaded>\n    </>\n  );\n}\nexport const CURRENCY = \"$\";\n\n/** An amount given in cents as money text with thousands separators and two decimals: 123450 \u2192 \"$1,234.50\". */\nexport function formatMoney(cents: number): string {\n  const sign = cents < 0 ? \"-\" : \"\";\n  const abs = Math.abs(Math.round(cents));\n  const whole = Math.floor(abs / 100).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n  return `${sign}${CURRENCY}${whole}.${String(abs % 100).padStart(2, \"0\")}`;\n}\n\n/** An amount given in cents in compact form for tight spaces: 95000 \u2192 \"$950\", 123450 \u2192 \"$1.2k\", 2500000 \u2192 \"$25k\". */\nexport function moneyShort(cents: number): string {\n  const d = Math.round(cents / 100);\n  if (Math.abs(d) < 1000) return `${CURRENCY}${d}`;\n  const k = Math.round(d / 100) / 10;\n  return `${CURRENCY}${k}k`;\n}\n\n/** A plain number with thousands separators, no currency sign: 1234567 \u2192 \"1,234,567\". */\nexport function formatAmount(n: number): string {\n  return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n\n/** Money text typed by a person (\"$1,234.5\", \"1234,50\") as cents; null when it is not a number. */\nexport function parseMoney(text: string): number | null {\n  const t = text.replace(/[$\\s]/g, \"\").replace(/,(\\d{1,2})$/, \".$1\").replace(/,/g, \"\");\n  if (!/^-?\\d+(\\.\\d+)?$/.test(t)) return null;\n  return Math.round(Number(t) * 100);\n}\nimport { workdaysBetween } from \"../dates/workdays\";\nimport type { AppData, ISODate, Project } from \"../types\";\nimport { roundTo } from \"../util/num\";\nimport { hourlyRate as rateOf } from \"./rates\";\n\nexport interface InvoiceLine { userId: string; name: string; hours: number; amount: number }\n\n/** One line per person who logged time on the project: hours and amount in cents. */\nexport function invoiceLines(data: AppData, projectId: string): InvoiceLine[] {\n  const minutes = new Map<string, number>();\n  for (const t of data.tasks) {\n    if (t.projectId !== projectId) continue;\n    for (const e of t.timeEntries) minutes.set(e.userId, (minutes.get(e.userId) ?? 0) + e.minutes);\n  }\n  return data.users.filter((u) => minutes.has(u.id)).map((u) => {\n    const hours = roundTo(minutes.get(u.id)! / 60);\n    return { userId: u.id, name: u.name, hours, amount: Math.round(hours * rateOf(u) * 100) };\n  });\n}\n\n/** Sum of the line amounts, in cents. */\nexport function invoiceTotal(lines: InvoiceLine[]): number {\n  return lines.reduce((s, l) => s + l.amount, 0);\n}\n\n/** Invoice number for a project and month: \"WEB-2026-12\". */\nexport function invoiceNumber(project: Project, month: ISODate): string {\n  return `${project.key}-${month.slice(0, 7)}`;\n}\n\n/** Number of billable days in an invoice period: every working day from the first to the last day of the period, both included. */\nexport function billableDays(from: ISODate, to: ISODate): number {\n  return workdaysBetween(from, to);\n}\nimport { roundTo } from \"../util/num\";\n\n/** A whole-number percentage with its sign: 45 \u2192 \"45%\". */\nexport function formatPercent(n: number): string {\n  return `${Math.round(n)}%`;\n}\n\n/** Hours with the unit: 3.25 \u2192 \"3.25h\". */\nexport function formatHours(hours: number): string {\n  return `${roundTo(hours)}h`;\n}\n\n/** A number with an explicit sign: 3 \u2192 \"+3\", -2 \u2192 \"-2\", 0 \u2192 \"0\". */\nexport function signed(n: number): string {\n  return n > 0 ? `+${n}` : String(n);\n}\n\n/** 1 \u2192 \"1st\", 2 \u2192 \"2nd\", 3 \u2192 \"3rd\", 11 \u2192 \"11th\". */\nexport function ordinal(n: number): string {\n  const v = n % 100;\n  const suffix = v >= 11 && v <= 13 ? \"th\" : ([\"th\", \"st\", \"nd\", \"rd\"][n % 10] ?? \"th\");\n  return `${n}${suffix}`;\n}\n\n/** Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4M\". */\nexport function compactNumber(n: number): string {\n  if (Math.abs(n) < 1000) return String(n);\n  if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n  return `${roundTo(n / 1_000_000, 1)}M`;\n}\nmoneyShort(cents: number): string \u2014 src/lib/format/money.ts:12\n  An amount given in cents in compact form for tight spaces: 95000 \u2192 \"$950\", 123450 \u2192 \"$1.2k\", 2500000 \u2192 \"$25k\".\nDepends on it: 1 file(s), 1 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/lib/format/index.ts  [no test]\nTests that mention it: src/lib/format/money.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nsrc/data/seed.test.ts\nsrc/lib/calendar.test.ts\nsrc/lib/stats.test.ts\nsrc/lib/tasks.test.ts\nsrc/lib/timelog.test.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RD-1; cat src/lib/format/index.ts src/lib/billing/index.ts\npython3 - <<'E'\np=\"src/app/(app)/billing/page.tsx\"\ns=open(p).read()\ns=s.replace('import { invoiceNumber } from \"@/lib/billing\";','import { invoiceLines, invoiceNumber, invoiceTotal } from \"@/lib/billing\";')\ns=s.replace('import { todayISO } from \"@/lib/clock\";\\n','import { todayISO } from \"@/lib/clock\";\\nimport { moneyShort } from \"@/lib/format/money\";\\n')\ns=s.replace('description={invoiceNumber(p, ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1532
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7017,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2118,
+   "cr": 22632,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3102,
+   "cr": 24750,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1298,
+   "cr": 27852,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 13535,
+  "cr": 90849,
+  "out": 24
+ },
+ "api_calls": 4,
+ "cost": 0.07667089999999999,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 22031,
+ "result": "Each invoice card header on the Billing page now shows the compact total right after the invoice number, for example \"WEB-2026-12 \u00b7 $1.2k\". `npm run typecheck` passes and `npm test` passes (46 tests). As you asked, I didn't run the build or dev server, so I haven't seen it rendered, and no test covers the header text.\n\nThe change is in `src/app/(app)/billing/page.tsx`. It reuses the existing `moneyShort` formatter and the same invoice calculation as the table, so the header matches the table's total, just rounded. A project with nothing to invoice yet will show \"\u00b7 $0\" in its header.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/billing/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RD-1; cat src/components/app/InvoiceTable.tsx \"src/app/(app)/billing/page.tsx\" src/lib/format/money.ts src/lib/billing/invoices.ts; cat src/lib/format/numbers.t",
+    "sub": false,
+    "chars": 6578,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 6578,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:02:40.672Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:02:44.352Z",
+    "mode": "uses",
+    "args": [
+     "moneyShort"
+    ],
+    "chars": 498
+   }
+  ],
+  "find_tok": 124
+ }
+}

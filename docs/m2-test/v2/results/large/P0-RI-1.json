@@ -1,0 +1,120 @@
+{
+ "name": "P0-RI-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "RI",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 19913,
+ "sid": "215500e0-7237-4fd1-ad53-e706cb91b6f3",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RI-1; git status --short; git ls-files | grep -v '^node_modules' | head -150; cat package.json; grep -rniI \"reports\" --include=*.ts* . --exclude-dir=node_modules --exclude-dir=.next | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 5119
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RI-1/src; cat \"app/(app)/reports/page.tsx\" components/app/ReportsSummary.tsx components/app/CapacityCard.tsx components/app/badges.tsx lib/types.ts lib/tasks.ts lib/stats.ts; grep -rn \"priority\\|PRIORIT\" --include=*.ts* lib components | grep -v test | head -40; cat ../DESIGN.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 24613
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RI-1/src; cat lib/reports/registry.ts lib/reports/burndown.ts lib/reports/summary.ts lib/reports/digest.ts lib/insights.ts lib/workload.ts lib/people/capacity.ts; ls components/app/*.test* app/\\(app\\)/reports",
+   "sub": false,
+   "old": "",
+   "out_chars": 9817
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RI-1 && cat > src/components/app/PriorityCard.tsx <<'EOF'\nimport { Card, CardHeader } from \"@/components/ui\";\nimport { PRIORITIES, PRIORITY_LABEL } from \"@/lib/tasks\";\nimport type { Task } from \"@/lib/types\";\n\n/** Open (not done) tasks per priority, most urgent first. */\nexport function PriorityCard({ tasks }: { tasks: Task[] }) {\n  const open = tasks.filter((t) => t.status !== \"done\");\n  return (\n    <Card>\n      <CardHeader title=\"Open tasks by priority\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 2126
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5895,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2813,
+   "cr": 21510,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 11000,
+   "cr": 24323,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4254,
+   "cr": 35323,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1673,
+   "cr": 39577,
+   "out": 286,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 25635,
+  "cr": 136348,
+  "out": 327
+ },
+ "api_calls": 5,
+ "cost": 0.1314848,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 23158,
+ "result": "I added the \"Open tasks by priority\" card to the Reports page, between the headline numbers and the digest. `npm run typecheck` passes and `npm test` passes (46 of 46). I didn't write a new test for the card, and as you asked I didn't run the build or dev server, so I haven't seen it rendered.\n\nThe card is in `src/components/app/PriorityCard.tsx`. It lists Urgent, High, Medium and Low in that order, each as label and count (e.g. \"High 5\"), and shows 0 for a priority with no open tasks.\n\nIt counts open tasks from **all projects, including archived ones**, like the \"In progress\" figure and \"Late tasks\" list on the same page. The open-task count in `computeKpis` (`src/lib/stats.ts`) leaves archived projects out, so the two totals can differ. If you want the card to match that one, it's a small filter change.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 20,
+  "new_files": [
+   "src/components/app/PriorityCard.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/components/app/PriorityCard.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "rewrote",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

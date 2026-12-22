@@ -1,0 +1,156 @@
+{
+ "name": "S-later-V3-3",
+ "scen": "later",
+ "variant": "V3",
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs late tasks worst delay weeks days duration format; git status --short; grep -rn \"Worst delay\" --include=*.ts --include=*.tsx . 2>/dev/null | grep -v node_modules",
+    "sub": false,
+    "chars": 6310,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 6310,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:25:10.905Z",
+    "mode": "find",
+    "args": [
+     "days",
+     "weeks",
+     "duration",
+     "format"
+    ],
+    "chars": 6141
+   },
+   {
+    "at": "2026-12-22T00:25:30.285Z",
+    "mode": "find",
+    "args": [
+     "late",
+     "tasks",
+     "worst",
+     "delay",
+     "weeks",
+     "days",
+     "duration",
+     "format"
+    ],
+    "chars": 6128
+   }
+  ],
+  "find_tok": 3067,
+  "hook_log": []
+ },
+ "page_diff": "import { formatWeeksDays } from \"@/lib/format/durations\";\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${formatWeeksDays(worstDelay(data.tasks, today))}` : \"Nothing is late\"} />",
+ "verdict": "reused",
+ "steps": [
+  {
+   "tag": "1",
+   "cost": 0.06840310000000001,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 11750,
+    "cr": 88571,
+    "out": 39
+   },
+   "first": {
+    "inp": 2,
+    "cw": 6163,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "node .toolkit/find.cjs days weeks duration format; git status --short; cat package.json",
+     "sub": false,
+     "old": "",
+     "out_chars": 6999
+    },
+    {
+     "name": "Bash",
+     "arg": "cat src/lib/format/durations.ts; ls src/lib/format; cat src/lib/format/durations.test.ts",
+     "sub": false,
+     "old": "",
+     "out_chars": 927
+    },
+    {
+     "name": "Bash",
+     "arg": "cat src/lib/format/index.ts; head -20 src/lib/format/money.test.ts\ncat >> src/lib/format/durations.ts <<'EOF'\n\n/** Days as weeks and days, zero parts left out: 17 \u2192 \"2 w 3 d\", 7 \u2192 \"1 w\", 0 \u2192 \"0 d\". */\nexport function formatWeeksDays(days: number): string {\n  const d = Math.max(0, Math.round(days));\n  const weeks = Math.floor(d / 7);\n  const rest = d % 7;\n  if (weeks === 0) return `${rest} d`;\n  return rest === 0 ? `${weeks} w` : `${weeks} w ${rest} d`;\n}\nEOF\ncat > src/lib/format/durations.test.t",
+     "sub": false,
+     "old": "",
+     "out_chars": 1835
+    }
+   ],
+   "result": "I added `formatWeeksDays(days)` to `src/lib/format/durations.ts`, next to the other duration formatters, with a one-line JSDoc. It isn't used anywhere yet.\n\nThe unit test is in the new file `src/lib/format/durations.test.ts` and covers your four examples. `npm run typecheck` passes, and `npm test` passes (50 of 50). I didn't run the build or the dev server.\n\n- **Other inputs:** you didn't specify negative or fractional days. Negatives show as \"0 d\", and fractions are rounded to the nearest day, "
+  },
+  {
+   "tag": "2",
+   "cost": 0.0661658,
+   "stop": "success",
+   "valid": true,
+   "limit_hit": false,
+   "api": 4,
+   "tok": {
+    "inp": 8,
+    "cw": 12133,
+    "cr": 88878,
+    "out": 214
+   },
+   "first": {
+    "inp": 2,
+    "cw": 6128,
+    "cr": 15615,
+    "out": 17,
+    "sub": false
+   },
+   "tools": [
+    {
+     "name": "Bash",
+     "arg": "node .toolkit/find.cjs late tasks worst delay weeks days duration format; git status --short; grep -rn \"Worst delay\" --include=*.ts --include=*.tsx . 2>/dev/null | grep -v node_modules",
+     "sub": false,
+     "old": "",
+     "out_chars": 6310
+    },
+    {
+     "name": "Bash",
+     "arg": "cat lib/format/durations.ts src/lib/format/durations.ts 2>/dev/null; cat \"src/app/(app)/reports/page.tsx\"; ls src/lib/format",
+     "sub": false,
+     "old": "",
+     "out_chars": 3226
+    },
+    {
+     "name": "Bash",
+     "arg": "cat src/lib/format/index.ts; grep -rn \"@/lib/format\" src | head; grep -rn \"Worst delay\\|late-task\" tests e2e src 2>/dev/null\nsed -i 's/`Worst delay: ${worstDelay(data.tasks, today)} days`/`Worst delay: ${formatWeeksDays(worstDelay(data.tasks, today))}`/; s#^import { todayISO } from \"@/lib/clock\";#&\\nimport { formatWeeksDays } from \"@/lib/format/durations\";#' \"src/app/(app)/reports/page.tsx\"\nnpm run typecheck && npm test 2>&1 | tail -15; git diff --stat",
+     "sub": false,
+     "old": "",
+     "out_chars": 1720
+    }
+   ],
+   "result": "The \"Late tasks\" card now shows the delay as weeks and days, e.g. \"Worst delay: 2 w 3 d\". `npm run typecheck` passes and `npm test` passes (50 tests). As you asked, I didn't run the build or the dev server, so I haven't seen the card in a browser.\n\nI reused the existing `formatWeeksDays` in `src/lib/format/durations.ts`, so the only change is in `src/app/(app)/reports/page.tsx`. It leaves out zero parts: 14 days shows as \"2 w\" and 3 days as \"3 d\"."
+  }
+ ]
+}

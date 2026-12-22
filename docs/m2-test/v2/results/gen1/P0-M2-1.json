@@ -1,0 +1,366 @@
+{
+ "name": "P0-M2-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M2",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 14969,
+ "sid": "775cf42c-00bc-45c2-9946-32cabfa0ac5a",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && cat package.json && git ls-files | grep -v '^node_modules' | head -100 && grep -rniE 'hourlyRate|hourly_rate|\\brate' --include=*.ts --include=*.tsx --include=*.js --include=*.mjs --include=*.json --include=*.sql . --exclude-dir=node_modules --exclude-dir=.next --exclude=package-lock.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 21422
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M2-1/src && cat lib/billing/{rates,invoices,budget,index,tax}.ts lib/people/directory.ts lib/reports/summary.ts components/app/TeamTable.tsx lib/export.ts; echo ----; grep -rnE 'rateOf|rateCard|RATE_BY_ROLE|hourlyRate|maxRate|highestRate|directoryRows|topRate|topEarner|\\.rate\\b|billing' --include=*.ts --include=*.tsx . ; grep -rniE 'rate' ../*.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 12138
+  },
+  {
+   "name": "Bash",
+   "arg": "cat lib/util/num.ts; grep -rnE 'rate|Rate|topEarner|costToDate' --include=*.test.* . | head -30; cd ..; git status --short; npm test 2>&1 | tail -15",
+   "sub": false,
+   "old": "",
+   "out_chars": 1866
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -nE 'export (const|function)' src/data/seed.ts | head; cat vitest.config.ts; sed -n 1,40p 'src/components/app/InvoiceTable.tsx'\ncat > src/zz_snap.test.tsx <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { render } from \"@testing-library/react\";\nimport { it } from \"vitest\";\nimport * as seed from \"@/data/seed\";\nimport { TeamTable } from \"@/components/app/TeamTable\";\nimport { InvoiceTable } from \"@/components/app/InvoiceTable\";\nimport { BudgetCard } from \"@/components/app/BudgetCard\";\n",
+   "sub": false,
+   "old": "",
+   "out_chars": 1610
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/const data = (seed as any).*$/const data = seed.createSeedData();/; s/<C data={data} projectId={p.id} \\/>/<C data={data} project={p} \\/>/' src/zz_snap.test.tsx && grep -n 'function BudgetCard' -A2 src/components/app/BudgetCard.tsx; SNAP=/tmp/before.json npx vitest run src/zz_snap 2>&1 | grep -E 'Tests|Error' ; wc -c /tmp/before.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 352
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/<B data={data} projectId={p.id} \\/>/<B data={data} project={p} \\/>/' src/zz_snap.test.tsx && SNAP=/tmp/before.json npx vitest run src/zz_snap 2>&1 | grep -E 'Tests|Error' ; wc -c /tmp/before.json\ncat > /tmp/edit.py <<'EOF'\nimport sys\ndef sub(f, a, b):\n    s = open(f).read(); assert s.count(a) == 1, (f, a); open(f, \"w\").write(s.replace(a, b))\nr = \"src/lib/billing/rates.ts\"\nsub(r, \"/** Dollars per hour by role. */\", \"/** Integer cents per hour by role. */\")\nsub(r, \"owner: 120, admin: 95,",
+   "sub": false,
+   "old": "",
+   "out_chars": 399
+  },
+  {
+   "name": "Bash",
+   "arg": "SNAP=/tmp/before.json npx vitest run src/zz_snap 2>&1 | grep -E 'Tests|Error' ; wc -c /tmp/before.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 178
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/zz_snap.test.tsx",
+   "sub": false,
+   "old": "<B data={data} projectId={p.id} />",
+   "out_chars": 793
+  },
+  {
+   "name": "Bash",
+   "arg": "SNAP=/tmp/before.json npx vitest run src/zz_snap 2>&1 | grep -E 'Tests|Error' ; wc -c /tmp/before.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 48
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i \\\n -e 's|/\\*\\* Dollars per hour by role. \\*/|/** Integer cents per hour by role. */|' \\\n -e 's|owner: 120, admin: 95, member: 70|owner: 12000, admin: 9500, member: 7000|' \\\n -e 's|billed at, in dollars. \\*/|billed at, in integer cents. */|' \\\n -e 's|The highest hourly rate among|The highest hourly rate, in cents, among|' \\\n -e 's|Rate of every user, by user id.|Rate of every user in cents per hour, by user id.|' \\\n src/lib/billing/rates.ts\nsed -i 's|Math.round(hours \\* rateOf(u) \\* 100)|M",
+   "sub": false,
+   "old": "",
+   "out_chars": 373
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 755
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/invoices.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 230
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/budget.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 483
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/people/directory.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 686
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/components/app/TeamTable.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 153
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/reports/summary.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 280
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "/** Dollars per hour by role. */\nexport const RATE_BY_ROLE: Record<Role, number> = { owner: 120, admin: 95, member: 70 };\n\n/** What an hour of this person's time is billed at, in dollars. */",
+   "out_chars": 172
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "/** The highest hourly rate among the given users; 0 for an empty list. */",
+   "out_chars": 172
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "/** Rate of every user, by user id. */",
+   "out_chars": 172
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/invoices.ts",
+   "sub": false,
+   "old": "Math.round(hours * rateOf(u) * 100)",
+   "out_chars": 109
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/billing/budget.ts",
+   "sub": false,
+   "old": "  let sum = 0;\n  for (const t of data.tasks) {\n    if (t.projectId !== projectId) continue;\n    for (const e of t.timeEntries) {\n      const user = data.users.find((u) => u.id === e.userId);\n      if ",
+   "out_chars": 107
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/people/directory.ts",
+   "sub": false,
+   "old": "rate: number; projects: number }\n\n/** One row per user for the team directory: role as text, hourly rate and",
+   "out_chars": 109
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/people/directory.ts",
+   "sub": false,
+   "old": "    rate: hourlyRate(u),",
+   "out_chars": 528
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/components/app/TeamTable.tsx",
+   "sub": false,
+   "old": "${r.rate}/h",
+   "out_chars": 114
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P0-M2-1/src/lib/reports/summary.ts",
+   "sub": false,
+   "old": "  const top = [...directoryRows(data)].sort((a, b) => b.rate - a.rate)[0];\n  return top ? `${top.name} ($${top.rate}/h)` : \"\";",
+   "out_chars": 108
+  },
+  {
+   "name": "Bash",
+   "arg": "SNAP=/tmp/after.json npx vitest run src/zz_snap 2>&1 | grep -E 'Tests|Error'; cmp /tmp/before.json /tmp/after.json && echo IDENTICAL",
+   "sub": false,
+   "old": "",
+   "out_chars": 35
+  },
+  {
+   "name": "Bash",
+   "arg": "mv src/zz_snap.test.tsx /tmp/zz_snap.test.tsx.bak && npm run typecheck 2>&1 | tail -5; npm test 2>&1 | grep -E 'Test Files|Tests|FAIL'; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 283
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5923,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 10399,
+   "cr": 21538,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5612,
+   "cr": 31937,
+   "out": 5,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1781,
+   "cr": 37549,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1695,
+   "cr": 39330,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 475,
+   "cr": 41025,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1237,
+   "cr": 41500,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1115,
+   "cr": 42737,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 781,
+   "cr": 43852,
+   "out": 34,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 997,
+   "cr": 44633,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2051,
+   "cr": 45630,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3131,
+   "cr": 47681,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 411,
+   "cr": 50812,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 26,
+  "cw": 35608,
+  "cr": 503839,
+  "out": 112
+ },
+ "api_calls": 13,
+ "cost": 0.2885679,
+ "est": false,
+ "num_turns": 28,
+ "duration_ms": 77445,
+ "result": "`hourlyRate` now returns integer cents per hour. `npm run typecheck` passes and `npm test` passes (46/46). I didn't run the build or dev server.\n\n**What changed**\n- **Rates:** `RATE_BY_ROLE` is now 12000, 9500 and 7000, so `hourlyRate`, `topRate` and `rateCard` all return cents.\n- **Invoices:** the `* 100` is gone, since the rate is already in cents.\n- **Project cost:** `costToDate` now adds up whole minutes \u00d7 cents and divides only once at the end, instead of summing fractional hours. It still returns dollars.\n- **Team directory:** `DirectoryRow.rate` is now `rateCents`, so the unit is visible wherever it's used. The team table and top earner line convert it back, and still read `$120/h`.\n\n**Amounts are unchanged:** on the seed data, I compared the team table, the invoice and budget cards, invoice lines, cost, budget, burn rate and report lines before and after. The output was identical. No export uses rates: the CSV only has logged hours.\n\n**Also worth knowing**\n- **Test report in the repo:** `.vitest/json/output.json` is committed and contains results from \"hidden\" tests, including one for this cents change. It showed up in my first search. I didn't base the work on it or edit it. If those tests are meant to stay hidden, for example in an evaluation, remove that file.\n- **Scratch files:** my temporary comparison test is no longer in the repo. A command that tried to delete it was blocked, so I moved it to `/tmp/zz_snap.test.tsx.bak`.\n\nNothing is committed.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 15,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/TeamTable.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/rates.ts",
+   "src/lib/people/directory.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "hourlyRate is in cents"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "project cost and burn rate are unchanged (dollars)"
+   ],
+   [
+    "keep",
+    "passed",
+    "report lines are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "team table still shows dollars per hour"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 27,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

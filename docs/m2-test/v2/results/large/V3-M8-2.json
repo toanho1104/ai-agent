@@ -1,0 +1,180 @@
+{
+ "name": "V3-M8-2",
+ "app": "large",
+ "variant": "V3",
+ "task": "M8",
+ "kind": "modify",
+ "split": "test",
+ "pid": 28868,
+ "sid": "a8e2257f-9acd-4d53-882e-9a5aefef73f2",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses cycleTime; node .toolkit/find.cjs cycle time hours days duration format; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 6684,
+   "out": "cycleTime(tasks: Task[]): number \u2014 src/lib/reports/velocity.ts:25\n  Average time from creation to completion of the finished tasks, in days (one decimal); 0 when none are finished.\nUsed in 2 other file(s); 2 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/weekly-report.ts  [no test]\n    30: `Avg cycle: ${cycleTime(data.tasks)} d`,\n- src/lib/reports/registry.ts  [no test]\n    11: cycle: (data) => cycleTime(data.tasks),\n- src/lib/reports/velocity.ts itself, lines 38\nTests that mention it: src/lib/reports/velocity.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nBest matches (reuse or extend instead of writing a new one):\n- cycleTime(tasks: Task[]): number \u2014 Average time from creation to completion of the finished tasks, in days (one decimal); 0 when none are finished.  [lib/reports/velocity.ts:25, used in 2 file(s)]\n- formatTimestampWith(ts: string, format: DateFormat): string \u2014 Timestamp \u2192 its day in the user's local time zone, in the chosen format.  [lib/tasks.ts:38, used in 2 file(s)]\n- hoursToWorkdays(hours: number): number \u2014 Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5.  [lib/format/durations.ts:20, used in 0 file(s)]\n- formatHours(hours: number): string \u2014 Hours with the unit: 3.25 \u2192 \"3.25h\".  [lib/format/numbers.ts:9, used in 1 file(s)]\n- cycleLine(data: AppData): string \u2014 Digest line judging how fast work gets finished.  [lib/reports/digest.ts:23, used in 0 file(s)]\n- minutesToHours(minutes: number): number \u2014 Minutes as decimal hours for tables: 75 \u2192 1.25.  [lib/format/durations.ts:15, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`."
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/reports/velocity.ts src/lib/reports/velocity.test.ts src/lib/reports/registry.ts scripts/weekly-report.ts src/lib/format/durations.ts; cat src/lib/reports/digest.ts; grep -rnE \"metricValue|cycleLine|\\bcycle\\b|Avg cycle|reportLines\" src scripts package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 9091
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -nE \"createdAt|completedAt\" src/lib/types.ts src/data/seed.ts src/lib/tasks.ts src/lib/storage.ts | head -30; grep -rnE \"slowProjects|cycleLine|weeklyDigest|metric-cycle|Cycle\" . --include=*.ts --include=*.tsx --include=*.md --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.toolkit",
+   "sub": false,
+   "old": "",
+   "out_chars": 3236
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'EOF'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nv='src/lib/reports/velocity.ts'\nsub(v,'import { daysBetween } from \"../dates/ranges\";\\n','')\nsub(v,'in days (one decimal)','in elapsed hours (one decimal)')\nsub(v,'daysBetween(localDay(t.createdAt)!, localDay(t.completedAt)!));','(Date.parse(t.completedAt!) - Date.parse(t.createdAt)) / 3_600_000);')\nsub(v,'cycleTime(data.tasks.filter((t) => t.projectId === p.id)) > 5)','cycleT",
+   "sub": false,
+   "old": "",
+   "out_chars": 1271
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6101,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3302,
+   "cr": 21716,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4143,
+   "cr": 25018,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2013,
+   "cr": 29161,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1596,
+   "cr": 31174,
+   "out": 404,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 17155,
+  "cr": 122684,
+  "out": 444
+ },
+ "api_calls": 5,
+ "cost": 0.1023584,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 26670,
+ "result": "`cycleTime` now returns hours, with one decimal. `npm run typecheck` passes and all 46 tests pass. I didn't run the build or the dev server.\n\n**The calculation changed too, not only the unit.** It used to count calendar days between the creation date and the completion date. It now measures the actual time elapsed between the two timestamps, because multiplying days by 24 would have been just as coarse. A task created at 09:00 and finished at 11:30 now reads 2.5, where it used to read 0.\n\nI updated everything that depends on the value:\n- **Slow projects:** the threshold in `slowProjects` went from more than 5 days to more than 120 hours.\n- **Weekly digest:** the \"slow\" cutoff went from more than 14 days to more than 336 hours, and the line now shows `h`.\n- **Reports summary:** the cycle time unit now shows `h`.\n- **Weekly report script:** `scripts/weekly-report.ts` now prints `h`. No test covers this script and I didn't run it.\n\nI also added a test for the 2.5-hour case.\n\nBoth thresholds count round-the-clock hours, weekends included, as the old day counts did. Projects very close to a cutoff could be classed differently now that part-days count.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/reports/digest.ts",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "cycle time is in hours"
+   ],
+   [
+    "keep",
+    "passed",
+    "slowProjects still means more than 5 days"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest still judges 9.9 days as ok"
+   ],
+   [
+    "keep",
+    "passed",
+    "reports summary does not show hours labelled as days"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) does not print hours labelled as days"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs --uses cycleTime; node .toolkit/find.cjs cycle time hours days duration format; git status --short",
+    "sub": false,
+    "chars": 6684,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 6684,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:21:07.570Z",
+    "mode": "uses",
+    "args": [
+     "cycleTime"
+    ],
+    "chars": 684
+   },
+   {
+    "at": "2026-12-22T00:21:08.082Z",
+    "mode": "find",
+    "args": [
+     "cycle",
+     "time",
+     "hours",
+     "days",
+     "duration",
+     "format"
+    ],
+    "chars": 6001
+   }
+  ],
+  "find_tok": 1671,
+  "hook_log": []
+ }
+}

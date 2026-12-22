@@ -1,0 +1,127 @@
+{
+ "name": "P3v2-RB-1",
+ "app": "large",
+ "variant": "P3v2",
+ "task": "RB",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 21719,
+ "sid": "415c8133-f6f9-45de-861d-d6ed83796863",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RB-1; cat src/components/app/*omment*List*.tsx src/lib/dates/relative.ts src/lib/clock.ts src/lib/reports/digest.ts src/lib/timelog.ts; cat src/lib/activity/feed.ts; grep -rnE \"ago|formatTimestamp|CommentList|timeAgo\" src scripts --include=*.ts* | grep -v seed; node .toolkit/find.cjs --where",
+   "sub": false,
+   "old": "",
+   "out_chars": 10567,
+   "out": "import { commentsFor } from \"@/lib/comments/comments\";\nimport { userName } from \"@/lib/people/identity\";\nimport { formatTimestampWith } from \"@/lib/tasks\";\nimport type { AppData } from \"@/lib/types\";\n\n/** Comments of a task, oldest first, with author and time. */\nexport function CommentList({ data, taskId }: { data: AppData; taskId: string }) {\n  const comments = commentsFor(data, taskId);\n  if (comments.length === 0) return <p className=\"text-[13px] text-muted\">No comments yet.</p>;\n  return (\n    <ul className=\"space-y-3\">\n      {comments.map((c) => (\n        <li key={c.id} data-testid=\"comment\" className=\"text-sm\">\n          <p className=\"text-[13px] text-muted\"><span className=\"font-medium text-text\">{userName(data, c.authorId)}</span> \u00b7 <span data-testid=\"comment-time\">{formatTimestampWith(c.createdAt, data.settings.dateFormat)}</span></p>\n          <p className=\"whitespace-pre-wrap\">{c.body}</p>\n        </li>\n      ))}\n    </ul>\n  );\n}\nimport { daysLabel } from \"../format/durations\";\nimport type { ISODate } from \"../types\";\nimport { daysUntil } from \"./ranges\";\n\n/** Where a due date stands relative to today, in words: \"today\", \"tomorrow\", \"in 3 days\", \"3 days ago\". */\nexport function dueInLabel(date: ISODate, today: ISODate): string {\n  const d = daysUntil(date, today);\n  if (d === 0) return \"today\";\n  if (d === 1) return \"tomorrow\";\n  if (d === -1) return \"yesterday\";\n  return d > 0 ? `in ${daysLabel(d)}` : `${daysLabel(-d)} ago`;\n}\n\n/** True when the date is today or one of the next `days` days. */\nexport function isSoon(date: ISODate | null, today: ISODate, days = 3): boolean {\n  if (!date) return false;\n  const d = daysUntil(date, today);\n  return d >= 0 && d <= days;\n}\n/** The single place where \"now\" is read, so tests can mock it. */\nexport function now(): Date {\n  return new Date();\n}\n\n/** Today's calendar day in the user's local time zone, as YYYY-MM-DD. */\nexport function todayISO(d: Date = now()): string {\n  const p = (n: number) => String(n).padStart(2, \"0\");\n  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;\n}\nimport { recentActivity } from \"../activity/feed\";\nimport { capacityRows } from \"../people/capacity\";\nimport type { AppData, ISODate, ISODateTime } from \"../types\";\nimport { mean } from \"../util/num\";\nimport { metricValue } from \"./registry\";\n\n/** How long ago a moment was, in words: \"just now\", \"5 min ago\", \"3 h ago\", \"2 d ago\". */\nexport function sinceLabel(ts: ISODateTime, now: Date): string {\n  const min = Math.floor((now.getTime() - new Date(ts).getTime()) / 60_000);\n  if (min < 1) return \"just now\";\n  if (min < 60) return `${min} min ago`;\n  if (min < 60 * 24) return `${Math.floor(min / 60)} h ago`;\n  return `${Math.floor(min / (60 * 24))} d ago`;\n}\n\n/** Digest line with the team's average load. */\nexport function teamLoadLine(data: AppData): string {\n  const loads = capacityRows(data).map((r) => r.load);\n  return `Average load: ${Math.round(mean(loads) * 100)}%`;\n}\n\n/** Digest line judging how fast work gets finished. */\nexport function cycleLine(data: AppData): string {\n  const days = metricValue(\"cycle\", data);\n  return `Cycle time: ${days > 14 ? \"slow\" : \"ok\"} (${days} d)`;\n}\n\n/** Digest line with the most recent thing that happened in the workspace. */\nexport function lastActiveLine(data: AppData): string {\n  const latest = recentActivity(data, 1)[0];\n  return latest ? `Latest: ${latest.message}` : \"No activity yet\";\n}\n\n/** All lines of the weekly digest e-mail. */\nexport function weeklyDigest(data: AppData, today: ISODate): string[] {\n  return [`Week of ${today}`, teamLoadLine(data), cycleLine(data), lastActiveLine(data)];\n}\nimport type { Task } from \"./types\";\n\n/** Hours logged on a task (sum of its time entries), rounded to 2 decimals. */\nexport function loggedHours(task: Task): number {\n  const minutes = task.timeEntries.reduce((sum, e) => sum + e.minutes, 0);\n  return Math.round((minutes / 60) * 100) / 100;\n}\n\n/** A length of time given in minutes, as \"45m\", \"2h\" or \"1h 30m\". */\nexport function spanLabel(minutes: number): string {\n  const total = Math.max(0, Math.round(minutes));\n  const h = Math.floor(total / 60);\n  const m = total % 60;\n  if (h === 0) return `${m}m`;\n  return m === 0 ? `${h}h` : `${h}h ${m}m`;\n}\nimport { localDay } from \"../stats\";\nimport type { Activity, ActivityType, AppData, ISODate } from \"../types\";\nimport { bucketBy } from \"../util/collections\";\n\n/** The latest activity entries, newest first, at most `limit`. */\nexport function recentActivity(data: AppData, limit = 10): Activity[] {\n  return [...data.activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);\n}\n\nexport interface FeedGroup { day: ISODate; items: Activity[] }\n\n/** Recent activity grouped by calendar day; the first group is the most recent day. */\nexport function feedGroups(data: AppData, limit = 20): FeedGroup[] {\n  const groups = bucketBy(recentActivity(data, limit), (a) => localDay(a.at) ?? \"\");\n  return [...groups.entries()].map(([day, items]) => ({ day, items }));\n}\n\n/** Short verb for an activity type: \"created\", \"commented\", \"moved\"\u2026 */\nexport function activityVerb(type: ActivityType): string {\n  if (type.endsWith(\".created\")) return type === \"comment.created\" ? \"commented\" : \"created\";\n  if (type === \"task.status\") return \"moved\";\n  if (type.endsWith(\".archived\")) return \"archived\";\n  if (type.endsWith(\".deleted\") || type.endsWith(\".removed\")) return \"removed\";\n  return \"updated\";\n}\n\n/** Activity of one project, newest first. */\nexport function projectActivity(data: AppData, projectId: string): Activity[] {\n  return recentActivity(data, data.activity.length).filter((a) => a.projectId === projectId);\n}\nsrc/components/app/CommentList.tsx:3:import { formatTimestampWith } from \"@/lib/tasks\";\nsrc/components/app/CommentList.tsx:7:export function CommentList({ data, taskId }: { data: AppData; taskId: string }) {\nsrc/components/app/CommentList.tsx:14:          <p className=\"text-[13px] text-muted\"><span className=\"font-medium text-text\">{userName(data, c.authorId)}</span> \u00b7 <span data-testid=\"comment-time\">{formatTimestampWith(c.createdAt, data.settings.dateFormat)}</span></p>\nsrc/app/(app)/tasks/[id]/page.tsx:4:import { CommentList } from \"@/components/app/CommentList\";\nsrc/app/(app)/tasks/[id]/page.tsx:10:import { formatDateWith, formatTimestampWith, isOverdue, isTaskReadOnly, RECURRENCE_LABEL, RECURRENCES, setTaskRecurrence, setTaskStatus, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/tasks/[id]/page.tsx:51:              <Row label=\"Created\"><span data-testid=\"task-detail-created\">{formatTimestampWith(task.createdAt, data.settings.dateFormat)}</span></Row>\nsrc/app/(app)/tasks/[id]/page.tsx:59:              <CommentList data={data} taskId={task.id} />\nsrc/lib/tasks.test.ts:4:import { createTask, filterTasks, formatDateWith, formatDueDate, formatTimestampWith, nextTaskNumber, openTaskCount, setTaskStatus, sortTasks, validateTitle } from \"./tasks\";\nsrc/lib/tasks.test.ts:59:    expect(formatTimestampWith(ts, \"dd/MM/yyyy\")).toBe(\"05/12/2026\");\nsrc/lib/tasks.test.ts:60:    expect(formatTimestampWith(\"nope\", \"dd/MM/yyyy\")).toBe(\"\u2014\");\nsrc/lib/tasks.ts:38:export function formatTimestampWith(ts: string, format: DateFormat): string {\nsrc/lib/dates/relative.ts:5:/** Where a due date stands relative to today, in words: \"today\", \"tomorrow\", \"in 3 days\", \"3 days ago\". */\nsrc/lib/dates/relative.ts:11:  return d > 0 ? `in ${daysLabel(d)}` : `${daysLabel(-d)} ago`;\nsrc/lib/reports/digest.ts:7:/** How long ago a moment was, in words: \"just now\", \"5 min ago\", \"3 h ago\", \"2 d ago\". */\nsrc/lib/reports/digest.ts:11:  if (min < 60) return `${min} min ago`;\nsrc/lib/reports/digest.ts:12:  if (min < 60 * 24) return `${Math.floor(min / 60)} h ago`;\nsrc/lib/reports/digest.ts:13:  return `${Math.floor(min / (60 * 24))} d ago`;\nsrc/lib/dates/dates.test.ts:16:    expect(dueInLabel(\"2026-12-14\", \"2026-12-17\")).toBe(\"3 days ago\");\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n# Architecture (generated by the toolkit; edit the template, not this file)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/**` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Two older component files still sit there (`tasks/TaskCount.tsx`, `calendar/CalendarLegend.tsx`); do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). No React. Tested next to the file (`x.ts` + `x.test.ts`). Older exceptions that touch React: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n| `src/data/` | Seed data. | `lib/types` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. An exported function carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RB-1; node .toolkit/find.cjs --uses sinceLabel; grep -rn \"comment-time\\|sinceLabel\" src e2e tests 2>/dev/null\npython3 - <<'E'\np='src/components/app/CommentList.tsx'\ns=open(p).read()\ns=s.replace('import { userName } from \"@/lib/people/identity\";\\nimport { formatTimestampWith } from \"@/lib/tasks\";','import { now } from \"@/lib/clock\";\\nimport { userName } from \"@/lib/people/identity\";\\nimport { sinceLabel } from \"@/lib/reports/digest\";')\ns=s.replace('{forma",
+   "sub": false,
+   "old": "",
+   "out_chars": 1795,
+   "out": "sinceLabel(ts: ISODateTime, now: Date): string \u2014 src/lib/reports/digest.ts:8\n  How long ago a moment was, in words: \"just now\", \"5 min ago\", \"3 h ago\", \"2 d ago\".\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsrc/components/app/CommentList.tsx:14:          <p className=\"text-[13px] text-muted\"><span className=\"font-medium text-text\">{userName(data, c.authorId)}</span> \u00b7 <span data-testid=\"comment-time\">{formatTimestampWith(c.createdAt, data.settings.dateFormat)}</span></p>\nsrc/lib/reports/digest.ts:8:export function sinceLabel(ts: ISODateTime, now: Date): string {\n\n> teamdesk@0.1.0 typecheck\n> tsc --noEmit\n\n\n> teamdesk@0.1.0 test\n> vitest run\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m2v2/runs/large-P3v2-RB-1\n\n\n Test Files  13 passed (13)\n      Tests  46 passed (46)\n   Start at  00:19:08\n   Duration  7.24s (environment 73%, setup 18%, transform 6%, import 1%, tests 1%, worker 1%)\n\nEnvironment  jsdom was created 13 times \u00b7 12.25s total, 73% of tracked time\n             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)\n             learn more: https://vitest.dev/guide/improving-performance#test-environments\n\n M src/components/app/CommentList.tsx"
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8413,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4677,
+   "cr": 24028,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1310,
+   "cr": 28705,
+   "out": 291,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 6,
+  "cw": 14400,
+  "cr": 68348,
+  "out": 310
+ },
+ "api_calls": 3,
+ "cost": 0.0747968,
+ "est": false,
+ "num_turns": 3,
+ "duration_ms": 21226,
+ "result": "Each comment on the task detail page now shows its age (\"5 min ago\", \"3 h ago\", \"2 d ago\") instead of the full timestamp. `npm run typecheck` passes, and `npm test` passes (46 tests). I didn't run the build or dev server, so I haven't seen it on screen.\n\nThe only file changed is `src/components/app/CommentList.tsx`. It reuses the existing `sinceLabel` helper from `src/lib/reports/digest.ts` and reads the current time from `lib/clock`.\n\n- **Under a minute:** a comment that new shows \"just now\".\n- **Old comments:** they stay in days however old they are, such as \"400 d ago\".\n- **Refreshing:** the age is worked out when the list renders, so it doesn't tick forward on its own while the page sits open.\n\nNo existing test covers the comment time or `sinceLabel`, and I didn't add one.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/CommentList.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RB-1; cat src/components/app/*omment*List*.tsx src/lib/dates/relative.ts src/lib/clock.ts src/lib/reports/digest.ts src/lib/timelog.ts; cat src/lib/activity/f",
+    "sub": false,
+    "chars": 10567,
+    "has_answer": true
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-RB-1; node .toolkit/find.cjs --uses sinceLabel; grep -rn \"comment-time\\|sinceLabel\" src e2e tests 2>/dev/null\npython3 - <<'E'\np='src/components/app/CommentLis",
+    "sub": false,
+    "chars": 1795,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 12362,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 2,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:18:58.558Z",
+    "mode": "where",
+    "chars": 2638
+   },
+   {
+    "at": "2026-12-22T00:19:02.309Z",
+    "mode": "uses",
+    "args": [
+     "sinceLabel"
+    ],
+    "chars": 408
+   }
+  ],
+  "find_tok": 761,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:18:56.044Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 5310
+   }
+  ]
+ }
+}

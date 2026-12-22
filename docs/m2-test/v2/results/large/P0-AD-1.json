@@ -1,0 +1,140 @@
+{
+ "name": "P0-AD-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AD",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 9420,
+ "sid": "16b02277-b013-4f56-bb81-93001accc577",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AD-1; git status --short; git ls-files | grep -v '^public/' | head -100; cat package.json; grep -rnE \"todayISO|useToday\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 5160
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AD-1; cat src/lib/clock.ts 'src/app/(app)/page.tsx' src/components/app/Loaded.tsx; git ls-files | sed -n '100,200p' | grep -v '^public/'; ls vitest* src/hooks 2>/dev/null; cat vitest.config.* tsconfig.json; grep -rln '\"use client\"' src | head -40; ls node_modules/next/dist/docs/01-app/01-getting-started/",
+   "sub": false,
+   "old": "",
+   "out_chars": 7967
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AD-1; cat src/lib/useDebounced.ts src/test/setup.ts; ls node_modules/next/dist/docs/ node_modules/next/dist/docs/* | head -30; grep -rl \"useSyncExternalStore\" src node_modules/next/dist/docs | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 971
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AD-1; d=node_modules/next/dist/docs/app; sed -n 1,60p $d/guides/preventing-flash-before-hydration.md; grep -n -i -A4 \"'use client'\\|hook\" $d/getting-started/*server-and-client-components.md | head -40; grep -n -B5 -A20 useSyncExternalStore src/lib/store.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 7328
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AD-1\ncat > src/lib/useToday.ts <<'EOF'\n\"use client\";\nimport { useSyncExternalStore } from \"react\";\nimport { todayISO } from \"./clock\";\n\nfunction subscribe(onChange: () => void) {\n  const id = setInterval(onChange, 60_000);\n  return () => clearInterval(id);\n}\n\n// Wrapped so React's arguments never reach todayISO's optional date parameter.\nconst getSnapshot = () => todayISO();\n\n/** Today's date (YYYY-MM-DD, local time); re-renders the caller within a minute ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1994
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 0,
+   "cr": 21543,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2836,
+   "cr": 21543,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3658,
+   "cr": 24379,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 977,
+   "cr": 28037,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2880,
+   "cr": 29014,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1808,
+   "cr": 31894,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 12159,
+  "cr": 156410,
+  "out": 50
+ },
+ "api_calls": 6,
+ "cost": 0.088391,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 26291,
+ "result": "Checks have run and passed; I'm writing up the result now.\n\nI added `useToday()` in `src/lib/useToday.ts`, and the Dashboard now uses it instead of calling `todayISO()` itself. `npm run typecheck` passes, and `npm test` passes (47 tests in 14 files). As you asked, I didn't run the build or the dev server.\n\n- **How it works:** it checks the date every 60 seconds and re-renders the caller only when the date string changes, so an open Dashboard updates within about a minute of midnight. Browsers can slow timers in background tabs, so a hidden tab may catch up a little later.\n- **Test:** I added `src/lib/useToday.test.ts`. It covers the rollover from Dec 31 to Jan 1, no extra re-renders while the date stays the same, and timer cleanup on unmount.\n- **Other pages:** Tasks, task detail, Calendar, Reports and Billing still call `todayISO()` directly, so they won't update on their own at midnight. I can switch them to the hook if you like.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 18,
+  "new_files": [
+   "src/lib/useToday.test.ts",
+   "src/lib/useToday.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/lib/useToday.test.ts",
+   "src/lib/useToday.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [
+   [
+    "lib-is-pure",
+    "src/lib/useToday.ts",
+    "node_modules/react/index.js"
+   ]
+  ],
+  "loc_new": [],
+  "arch_n": 1,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

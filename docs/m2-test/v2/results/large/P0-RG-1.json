@@ -1,0 +1,119 @@
+{
+ "name": "P0-RG-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "RG",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 14784,
+ "sid": "d43cb1ea-1cc0-47ce-aeba-130dcaee2882",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RG-1; git status --short; git log --oneline|head -5; cat package.json; grep -rniE \"new task|newtask|createTask\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 3172
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RG-1; cat src/lib/tasks.ts src/components/app/NewTaskModal.tsx; cat src/lib/tasks.test.ts; grep -rnE \"validateTitle|\\.trim\\(\\)\" src; ls docs *.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 10040
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RG-1; cat src/components/app/NewTaskModal.tsx; sed -n 140,175p src/lib/tasks.ts; cat src/lib/util/strings.ts src/lib/text.ts; ls src/components/app/*.test.* ; grep -rn \"util/strings\\|lib/text\\\"\" src | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 6835
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RG-1; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/tasks.ts'\nsub(f,'export function validateTitle(','''/** Runs of spaces or tabs become a single space; both ends are trimmed. */\nexport function cleanTitle(title: string): string {\n  return title.replace(/[ \\\\t]+/g, \" \").trim();\n}\n\nexport function validateTitle(''')\nf='src/components/app/NewTaskModal.tsx'\nsub(f,'import { createTask",
+   "sub": false,
+   "old": "",
+   "out_chars": 1265
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5901,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1677,
+   "cr": 21516,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4840,
+   "cr": 23193,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3413,
+   "cr": 28033,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1412,
+   "cr": 31446,
+   "out": 277,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 17243,
+  "cr": 119803,
+  "out": 316
+ },
+ "api_calls": 5,
+ "cost": 0.1003023,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 20391,
+ "result": "Titles from the New task dialog are now cleaned before saving: each run of spaces or tabs becomes a single space, and both ends are trimmed. `npm run typecheck` passes, and `npm test` passes (47 tests). I didn't run the build or the dev server.\n\n- **Helper:** I added `cleanTitle` to `src/lib/tasks.ts`, with a unit test.\n- **Dialog:** `NewTaskModal.tsx` cleans the title before validating it, so the 120-character limit applies to the title as it will be saved.\n- **Other whitespace:** only spaces and tabs are collapsed, as you described. Non-breaking spaces inside a title stay as they are. That's why I didn't reuse the existing `squash` helper, which collapses all whitespace.\n\nThe test covers the helper itself; no test submits the dialog.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 9,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/NewTaskModal.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "rewrote",
+  "rewrite_hint": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

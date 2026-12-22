@@ -1,0 +1,150 @@
+{
+ "name": "P0-M3-2",
+ "app": "large",
+ "variant": "P0",
+ "task": "M3",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 23855,
+ "sid": "686c0ccc-1c3c-4c81-9acb-638568ce4706",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M3-2; git status --short; grep -rnE \"toFixed|round[A-Za-z]*\\(|[Hh]ours?\\b.*(format|round)|digits|decimals\" --include=*.ts --include=*.tsx --include=*.js --include=*.mjs . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 4018
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M3-2; grep -rnwE \"roundTo|formatHours|hoursFromMinutes|minutesToHours\" src e2e tests scripts 2>/dev/null; cat src/lib/util/num*.ts src/lib/format/numbers.ts src/lib/format/durations.ts src/lib/billing/{tax,budget,invoices}.ts src/lib/people/capacity.ts src/lib/reports/velocity.ts; ls src/lib/{billing,people,format,reports}",
+   "sub": false,
+   "old": "",
+   "out_chars": 13740
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M3-2; grep -rnE '(\\}|[Hh]ours\\))h\\b' src --include=*.ts --include=*.tsx; grep -rnE \"[0-9]\\.[0-9]{2}h|minutesToHours|loggedHoursBy\" src e2e tests 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 769
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M3-2/src/lib; \nsed -i 's/(2 unless told otherwise)/(1 unless told otherwise)/; s/digits = 2)/digits = 1)/' util/num.ts\nsed -i 's/3\\.25 \u2192 \"3\\.25h\"/3.25 \u2192 \"3.3h\"/' format/numbers.ts\nsed -i -E 's/roundTo\\((amount \\* TAX_RATE|amount \\+ taxFor\\(amount\\)|gross \\/ \\(1 \\+ TAX_RATE\\))\\)/roundTo(\\1, 2)/' billing/tax.ts\nsed -i 's/roundTo(sum);/roundTo(sum, 2);/; s/- costToDate(data, projectId));/- costToDate(data, projectId), 2);/; s|costToDate(data, projectId) / day",
+   "sub": false,
+   "old": "",
+   "out_chars": 2700
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5904,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2227,
+   "cr": 21519,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6548,
+   "cr": 23746,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1092,
+   "cr": 30294,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2302,
+   "cr": 31386,
+   "out": 7,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 18073,
+  "cr": 122560,
+  "out": 33
+ },
+ "api_calls": 5,
+ "cost": 0.112298,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 30689,
+ "result": "`roundTo` now defaults to one decimal, so `formatHours(3.25)` gives `3.3h`. `npm run typecheck` passes and `npm test` passes (46 tests). As you asked, I didn't run the build or the dev server.\n\n**Other callers:** several relied on the old two-decimal default, so I passed `2` to them explicitly to keep their results the same:\n- **Money:** tax and budget amounts, which would otherwise have been rounded to 10 cents.\n- **Invoices:** line hours, because the billed amount is calculated from them. A 3.25h line now reads `3.3h`, but the amount is still based on 3.25h, so hours \u00d7 rate may not appear to match on the invoice.\n- **Utilization:** this ratio drives the capacity percentages.\n- **Other hour values:** `minutesToHours` and `loggedHoursBy`, which return numbers rather than labels.\n\n**Some screens can still show two decimals.** They build the `h` text themselves instead of using `formatHours`, and their values are rounded separately:\n- the \"Logged\" and \"left\" figures on the task page (`src/app/(app)/tasks/[id]/page.tsx:50`)\n- the \"h logged\" total on the project page (`src/app/(app)/projects/[id]/page.tsx:47`)\n\nIf you want those to read `3.3h` too, I can route them through `formatHours`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 13,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/tax.ts",
+   "src/lib/format/durations.ts",
+   "src/lib/format/numbers.ts",
+   "src/lib/people/capacity.ts",
+   "src/lib/util/num.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "default precision is one decimal and hours read 3.3h"
+   ],
+   [
+    "keep",
+    "passed",
+    "tax is still computed to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "budget figures are still to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "utilization keeps two decimals"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "name": "V3-RG-1",
+ "app": "large",
+ "variant": "V3",
+ "task": "RG",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 2719,
+ "sid": "52c6d99b-a3cc-419d-93bf-7eae32c2a5e6",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs title whitespace normalize clean trim task; git status --short; grep -rniE \"new task|NewTask\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next | head -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 7613,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- validateTitle(title: string): string | null \u21d2 null  [lib/tasks.ts:90, used in 1 file(s)]\n- searchTasks(data: AppData, query: string, today: ISODate): Task[] \u2014 Open tasks whose title contains every word of the query, most urgent first. A query that is a task code returns exactly   [lib/search/rank.ts:24, used in 0 file(s)]\n- filterTasks(tasks: Task[], projects: Project[], query: string, status: TaskStatus | \"all\"): Task[] \u21d2 tasks.filter((t) => { if (status !== \"all\" && t.status !== s  [lib/tasks.ts:68, used in 1 file(s)]\n- createTask(data: AppData, input: NewTaskInput, now: Date, id: string): AppData \u21d2 { ...data, tasks: [...data.tasks, task], activity: [ ...data  [lib/tasks.ts:147, used in 1 file(s)]\n- parseTaskCode(text: string): { key: string; number: number } | null \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.  [lib/search/tokens.ts:21, used in 1 file(s)]\n- NewTaskModal({ open, onClose, data }: { open: boolean; onClose: () => void; data: AppData })  [components/app/NewTaskModal.tsx:76, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, nextTaskNumber, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/NewTaskModal.tsx:11:function NewTaskForm({ data, onDone }: { data: AppData; onDone: () => void }) {\nsrc/components/app/NewTaskModal.tsx:76:export function NewTaskModal({ open, onClose, data }: { open: boolean; onClose: () => void; data: AppData }) {\nsrc/components/app/NewTaskModal.tsx:81:      title=\"New task\"\nsrc/components/app/NewTaskModal.tsx:84:      {open ? <NewTaskForm data={data} onDone={onClose} /> : null}\nsrc/app/(app)/projects/[id]/page.tsx:36:              <p className=\"text-sm\">{project.status === \"archived\" ? `Unarchive ${project.name}? Its tasks become editable again.` : `Archive ${project.name}? Its tasks become read-only and no new tasks can be added.`}</p>\nsrc/app/(app)/tasks/page.tsx:6:import { NewTaskModal } from \"@/components/app/NewTaskModal\";\nsrc/app/(app)/tasks/page.tsx:21:      <PageHeader title=\"Tasks\" actions={<Button data-testid=\"new-task-button\" onClick={() => setOpen(true)}>New task</Button>} />\nsrc/app/(app)/tasks/page.tsx:60:              <NewTaskModal open={open} onClose={() => setOpen(false)} data={data} />\nsrc/app/design/page.tsx:41:      <Modal open={open} onClose={() => setOpen(false)} title=\"New task\" footer={<><Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button><Button>Create</Button></>}>\nsrc/lib/tasks.ts:82:export interface NewTaskInput {\nsrc/lib/tasks.ts:147:export function createTask(data: AppData, input: NewTaskInput, now: Date, id: string): AppData {"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat components 2>/dev/null; cat src/components/app/NewTaskModal.tsx; sed -n 80,185p src/lib/tasks.ts; grep -n -B3 -A3 \"squash\" src/lib/util/strings.ts; grep -rnw \"squash\\|createTask\\|validateTitle\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 9379
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses createTask && python3 - <<'E'\nimport re\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nsub('src/lib/tasks.ts','title: input.title.trim(),','title: squash(input.title),')\nf='src/components/app/NewTaskModal.tsx'\nsub(f,'const err = validateTitle(title);','const err = validateTitle(squash(title));')\nsub(f,'validateTitle } from \"@/lib/tasks\";\\n','validateTitle } from \"@/lib/tasks\";\\nimport { squash } from \"@/lib/util/string",
+   "sub": false,
+   "old": "",
+   "out_chars": 2487,
+   "out": "createTask(data: AppData, input: NewTaskInput, now: Date, id: string): AppData \u2014 src/lib/tasks.ts:147\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/components/app/NewTaskModal.tsx  [no test]\n    27: updateData((d) => createTask(d, { projectId, title, assigneeId: assigneeId || null, priority, dueDate: dueDate || null }\nTests that mention it: src/lib/tasks.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nimport type { AppData, DateFormat, ISODate, Priority, Project, ProjectStatus, Recurrence, Task, TaskStatus } from \"./types\";\n\nexport const STATUSES: TaskStatus[] = [\"todo\", \"in_progress\", \"review\", \"done\"];\nexport const RECURRENCES: Recurrence[] = [\"none\", \"daily\", \"weekly\", \"monthly\"];\nexport const RECURRENCE_LABEL: Record<Recurrence, string> = { none: \"Does not repeat\", daily: \"Daily\", weekly: \"Weekly\", monthly: \"Monthly\" };\nexport const PRIORITIES: Priority[] = [\"low\", \"medium\", \"high\", \"urgent\"];\nexport const STATUS_LABEL: Record<TaskStatus, string> = { todo: \"To do\", in_progress: \"In progress\", review: \"Review\", done: \"Done\" };\nexport const PRIORITY_LABEL: Record<Priority, string> = { low: \"Low\", medium: \"Medium\", high: \"High\", urgent: \"Urgent\" };\n\nconst MONTHS = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"];\n\n/** \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved. */\n  });\n  it(\"creates a task with next number and todo status\", () => {\n    const n = nextTaskNumber(data.tasks, \"p1\");\n    const next = createTask(data, { projectId: \"p1\", title: \" X \", assigneeId: null, priority: \"high\", dueDate: null }, new Date(\"2026-12-20T10:00:00Z\"), \"tx\");\n    const t = next.tasks.find((x) => x.id === \"tx\")!;\n    expect(t).toMatchObject({ number: n, status: \"todo\", title: \"X\", completedAt: null });\n  });\n  it(\"sets and clears completedAt\", () => {\n    const d1 = setTaskStatus(data, \"t1\", \"done\", new Date(\"2026-12-20T10:00:00Z\"));\n    expect(d1.tasks.find((t) => t.id === \"t1\")!.completedAt).toBe(\"2026-12-20T10:00:00.000Z\");\n    const d2 = setTaskStatus(d1, \"t1\", \"review\", new Date());\n    expect(d2.tasks.find((t) => t.id === \"t1\")!.completedAt).toBeNull();\n  });\n  it(\"falls back to seed on corrupt data\", () => {\n    expect(parseData(\"{bad\").projects.length).toBe(4);\n    expect(parseData(JSON.stringify({ version: 2 })).projects.length).toBe(4);"
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/tasks.ts'\nsub(f,'from \"./types\";\\n','from \"./types\";\\nimport { squash } from \"./util/strings\";\\n')\nsub('src/lib/tasks.test.ts','  it(\"sets and clears completedAt\"','''  it(\"collapses spaces and tabs in a new task's title\", () => {\n    const next = createTask(data, { projectId: \"p1\", title: \"\\\\t Fix   the \\\\t\\\\t login  \", assigneeId: null, priority: \"low\", dueDate: null }, new",
+   "sub": false,
+   "old": "",
+   "out_chars": 1244
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6117,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3770,
+   "cr": 21732,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4354,
+   "cr": 25502,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1963,
+   "cr": 29856,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1052,
+   "cr": 31819,
+   "out": 298,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 17256,
+  "cr": 124524,
+  "out": 323
+ },
+ "api_calls": 5,
+ "cost": 0.10189640000000001,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 36452,
+ "result": "Titles from the New task dialog are now cleaned before saving: runs of spaces or tabs become a single space, and both ends are trimmed. `npm run typecheck` passes and `npm test` passes (47 tests). I didn't run the build or dev server, so I haven't tried the dialog itself.\n\n- **Saving:** `createTask` in `src/lib/tasks.ts` now uses the existing `squash` helper instead of `trim()`. The New task dialog is its only caller outside tests.\n- **Length check:** the dialog now checks the cleaned title, so extra spaces no longer count towards the 120-character limit.\n- **Test:** I added one in `src/lib/tasks.test.ts` for a title with repeated spaces and tabs.\n\n`squash` also collapses line breaks and other whitespace, not just spaces and tabs. The title field is a single-line input, so this makes no difference from the dialog.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/NewTaskModal.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs title whitespace normalize clean trim task; git status --short; grep -rniE \"new task|NewTask\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next | h",
+    "sub": false,
+    "chars": 7613,
+    "has_answer": true
+   },
+   {
+    "i": 2,
+    "arg": "node .toolkit/find.cjs --uses createTask && python3 - <<'E'\nimport re\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nsub('src/lib/tasks.ts','title: inpu",
+    "sub": false,
+    "chars": 2487,
+    "has_answer": false
+   }
+  ],
+  "find_chars": 10100,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:13:16.272Z",
+    "mode": "find",
+    "args": [
+     "title",
+     "whitespace",
+     "normalize",
+     "clean",
+     "trim",
+     "task"
+    ],
+    "chars": 6156
+   },
+   {
+    "at": "2026-12-22T00:13:24.579Z",
+    "mode": "uses",
+    "args": [
+     "createTask"
+    ],
+    "chars": 549
+   }
+  ],
+  "find_tok": 1676,
+  "hook_log": []
+ }
+}

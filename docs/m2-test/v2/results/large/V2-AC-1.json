@@ -1,0 +1,175 @@
+{
+ "name": "V2-AC-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "AC",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 21816,
+ "sid": "c65626cf-8859-4b0a-b618-797afc2a88c4",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AC-1; node .toolkit/find.cjs weekday day completed tasks stat report; git status --short; grep -ril \"report\" src | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 6489,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- completionsPerDay(tasks: Task[], today: ISODate, days = 14): DayCount[] \u2014 Completions per local day for the last `days` days, today included, oldest first.  [lib/stats.ts:47, used in 2 file(s)]\n- weeklyThroughput(tasks: Task[], today: ISODate): number \u2014 Tasks completed in the 7 days ending today.  [lib/reports/velocity.ts:16, used in 1 file(s)]\n- throughputPerWorkday(tasks: Task[], from: ISODate, to: ISODate): number \u2014 Completed tasks per working day over a period, first and last day both included.  [lib/reports/velocity.ts:43, used in 0 file(s)]\n- weekTrend(tasks: Task[], today: ISODate): number \u2014 Completions in the last 7 days minus the 7 days before that.  [lib/insights.ts:15, used in 1 file(s)]\n- cycleTime(tasks: Task[]): number \u2014 Average time from creation to completion of the finished tasks, in days (one decimal); 0 when none are finished.  [lib/reports/velocity.ts:25, used in 2 file(s)]\n- burndownSeries(tasks: Task[], today: ISODate, days = 14): BurndownPoint[] \u2014 Number of tasks still open at the end of each of the last `days` days, oldest first.  [lib/reports/burndown.ts:20, used in 0 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, wipCount, slowProjects\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Stat.tsx: Stat\nNot listed (ask with other words): app/(app)/calendar/ 1, components/app/ 6, components/ui/ 14\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/Shell.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/DigestCard.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/data/seed.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AC-1/src; cat \"app/(app)/reports/page.tsx\" components/app/ReportsSummary.tsx lib/stats.ts lib/dates/ranges.ts; cat lib/reports/velocity.ts components/ui/Stat.tsx; ls lib/reports lib/dates; node ../.toolkit/find.cjs weekday name label; node ../.toolkit/find.cjs group count max",
+   "sub": false,
+   "old": "",
+   "out_chars": 21722,
+   "out": "\"use client\";\nimport { DigestCard } from \"@/components/app/DigestCard\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { ReportsSummary } from \"@/components/app/ReportsSummary\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { MONTH_NAMES } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nimport { weekBounds } from \"@/lib/reports/velocity\";\nimport { taskCode } from \"@/lib/tasks\";\nimport type { ISODate } from \"@/lib/types\";\n\nfunction periodLabel(from: ISODate, to: ISODate): string {\n  const day = (d: ISODate) => Number(d.slice(8, 10));\n  const month = (d: ISODate) => MONTH_NAMES[Number(d.slice(5, 7)) - 1]!.slice(0, 3);\n  const year = (d: ISODate) => d.slice(0, 4);\n  if (year(from) !== year(to)) return `${day(from)} ${month(from)} ${year(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  if (month(from) !== month(to)) return `${day(from)} ${month(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  return `${day(from)}\u2013${day(to)} ${month(to)} ${year(to)}`;\n}\n\nexport default function ReportsPage() {\n  const today = todayISO();\n  return (\n    <Loaded>\n      {(data) => {\n        const week = weekBounds(today, data.settings.weekStartsOn);\n        const late = lateTasks(data.tasks, today);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Reports\" description={periodLabel(week.from, week.to)} />\n            <ReportsSummary data={data} />\n            <DigestCard data={data} today={today} />\n            <Card>\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\n              <ul className=\"p-5 text-sm\">\n                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\n              </ul>\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\nimport { Card } from \"@/components/ui\";\nimport { Stat } from \"@/components/ui/Stat\";\nimport { METRIC_LABEL, metricValue, type MetricKey } from \"@/lib/reports/registry\";\nimport type { AppData } from \"@/lib/types\";\n\nconst UNIT: Record<MetricKey, string> = { cycle: \" d\", throughput: \"\", wip: \"\" };\nconst KEYS: MetricKey[] = [\"cycle\", \"throughput\", \"wip\"];\n\n/** Headline numbers of the reports page. */\nexport function ReportsSummary({ data }: { data: AppData }) {\n  return (\n    <Card className=\"grid gap-6 p-5 sm:grid-cols-3\">\n      {KEYS.map((k) => <Stat key={k} label={METRIC_LABEL[k]} value={<span data-testid={`metric-${k}`}>{metricValue(k, data)}{UNIT[k]}</span>} />)}\n    </Card>\n  );\n}\nimport { todayISO } from \"./clock\";\nimport type { AppData, ISODate, Task } from \"./types\";\n\n/** Add `n` calendar days to a YYYY-MM-DD string (local calendar, DST-safe). */\nexport function addDays(date: ISODate, n: number): ISODate {\n  const [y, m, d] = date.split(\"-\").map(Number) as [number, number, number];\n  return todayISO(new Date(y, m - 1, d + n));\n}\n\n/** Local calendar day of an ISO timestamp; null if missing/invalid. */\nexport function localDay(ts: string | null): ISODate | null {\n  if (!ts) return null;\n  const d = new Date(ts);\n  return Number.isNaN(d.getTime()) ? null : todayISO(d);\n}\n\nexport interface Kpis { open: number; overdue: number; done7d: number; activeProjects: number }\n\nexport function computeKpis(data: AppData, today: ISODate): Kpis {\n  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\n  const start = addDays(today, -6);\n  let open = 0, overdue = 0, done7d = 0;\n  for (const t of data.tasks) {\n    if (active.has(t.projectId) && t.status !== \"done\") {\n      open++;\n      if (t.dueDate !== null && t.dueDate < today) overdue++;\n    }\n    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\n    if (day && day >= start && day <= today) done7d++;\n  }\n  return { open, overdue, done7d, activeProjects: active.size };\n}\n\n/** Current user's open tasks in active projects due today..today+6, by due date (then code order). */\nexport function upcomingTasks(data: AppData, today: ISODate): Task[] {\n  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\n  const end = addDays(today, 6);\n  return data.tasks\n    .filter((t) => t.assigneeId === data.settings.currentUserId && active.has(t.projectId) && t.status !== \"done\"\n      && t.dueDate !== null && t.dueDate >= today && t.dueDate <= end)\n    .sort((a, b) => a.dueDate!.localeCompare(b.dueDate!) || a.projectId.localeCompare(b.projectId) || a.number - b.number);\n}\n\nexport interface DayCount { date: ISODate; count: number }\n\n/** Completions per local day for the last `days` days, today included, oldest first. */\nexport function completionsPerDay(tasks: Task[], today: ISODate, days = 14): DayCount[] {\n  const out: DayCount[] = Array.from({ length: days }, (_, i) => ({ date: addDays(today, i - days + 1), count: 0 }));\n  const idx = new Map(out.map((d, i) => [d.date, i]));\n  for (const t of tasks) {\n    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\n    const i = day ? idx.get(day) : undefined;\n    if (i !== undefined) out[i]!.count++;\n  }\n  return out;\n}\nimport type { ISODate } from \"../types\";\n\nconst DAY_MS = 86_400_000;\nconst utc = (d: ISODate): number => {\n  const [y, m, day] = d.split(\"-\").map(Number) as [number, number, number];\n  return Date.UTC(y, m - 1, day);\n};\n\n/** Calendar days from `a` to `b` (negative when `b` is earlier). */\nexport function daysBetween(a: ISODate, b: ISODate): number {\n  return Math.round((utc(b) - utc(a)) / DAY_MS);\n}\n\n/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */\nexport function daysUntil(date: ISODate, today: ISODate): number {\n  return daysBetween(today, date);\n}\n\n/** True when the date lies inside the period, both ends included. */\nexport function isWithin(date: ISODate, from: ISODate, to: ISODate): boolean {\n  return date >= from && date <= to;\n}\n\n/** Every calendar day of a period, both ends included. */\nexport function eachDay(from: ISODate, to: ISODate): ISODate[] {\n  const out: ISODate[] = [];\n  for (let t = utc(from); t <= utc(to); t += DAY_MS) out.push(new Date(t).toISOString().slice(0, 10));\n  return out;\n}\n\n/** Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday. */\nexport function weekdayOf(date: ISODate): number {\n  return new Date(utc(date)).getUTCDay();\n}\nimport { daysBetween } from \"../dates/ranges\";\nimport { workdaysBetween as businessDays } from \"../dates/workdays\";\nimport { addDays, localDay } from \"../stats\";\nimport type { AppData, ISODate, Task } from \"../types\";\nimport { mean, roundTo } from \"../util/num\";\n\n/** First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1). */\nexport function weekBounds(date: ISODate, weekStartsOn: 0 | 1): { from: ISODate; to: ISODate } {\n  const [y, m, d] = date.split(\"-\").map(Number) as [number, number, number];\n  const back = (new Date(y, m - 1, d).getDay() - weekStartsOn + 7) % 7;\n  const from = addDays(date, -back);\n  return { from, to: addDays(from, 6) };\n}\n\n/** Tasks completed in the 7 days ending today. */\nexport function weeklyThroughput(tasks: Task[], today: ISODate): number {\n  const from = addDays(today, -6);\n  return tasks.filter((t) => {\n    const day = localDay(t.completedAt);\n    return day !== null && day >= from && day <= today;\n  }).length;\n}\n\n/** Average time from creation to completion of the finished tasks, in days (one decimal); 0 when none are finished. */\nexport function cycleTime(tasks: Task[]): number {\n  const spans = tasks.filter((t) => t.completedAt).map((t) => daysBetween(localDay(t.createdAt)!, localDay(t.completedAt)!));\n  return roundTo(mean(spans), 1);\n}\n\n/** Tasks being worked on right now (in progress or in review). */\nexport function wipCount(tasks: Task[]): number {\n  return tasks.filter((t) => t.status === \"in_progress\" || t.status === \"review\").length;\n}\n\n/** Ids of the active projects whose finished tasks took more than 5 days on average. */\nexport function slowProjects(data: AppData): string[] {\n  return data.projects\n    .filter((p) => p.status === \"active\" && cycleTime(data.tasks.filter((t) => t.projectId === p.id)) > 5)\n    .map((p) => p.id);\n}\n\n/** Completed tasks per working day over a period, first and last day both included. */\nexport function throughputPerWorkday(tasks: Task[], from: ISODate, to: ISODate): number {\n  const done = tasks.filter((t) => {\n    const day = localDay(t.completedAt);\n    return day !== null && day >= from && day <= to;\n  }).length;\n  const days = businessDays(from, to);\n  return days === 0 ? 0 : roundTo(done / days, 2);\n}\nimport type { ReactNode } from \"react\";\n\n/** A labelled figure: small muted label above a large value. */\nexport function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {\n  return (\n    <div className=\"flex flex-col gap-1\">\n      <span className=\"text-[13px] text-muted\">{label}</span>\n      <span className=\"text-xl font-semibold tracking-tight\">{value}</span>\n      {hint ? <span className=\"text-[12px] text-muted\">{hint}</span> : null}\n    </div>\n  );\n}\nlib/dates:\ndates.test.ts\nquarters.ts\nranges.ts\nrelative.ts\nworkdays.ts\n\nlib/reports:\nburndown.ts\ndigest.ts\nregistry.ts\nsummary.ts\nvelocity.test.ts\nvelocity.ts\nBest matches (reuse or extend instead of writing a new one):\n- weekdayLabels(weekStartsOn: 0 | 1): string[] \u21d2 [...all.slice(weekStartsOn), ...all.slice(0, weekStartsOn)]  [lib/calendar.ts:36, used in 1 file(s)]\n- ColorDot({ color, className }: { color: string; className?: string }) \u2014 Label chip using one of the palette colors (LABEL_COLORS).  [components/ui/Display.tsx:35, used in 3 file(s)]\n- Field({ label, error, hint, children, className }: FieldProps) \u2014 Label + control + hint/error, with ids wired for accessibility.  [components/ui/Field.tsx:16, used in 3 file(s)]\n- Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) \u2014 A labelled figure: small muted label above a large value.  [components/ui/Stat.tsx:4, used in 1 file(s)]\n- invoiceFileName(number: string): string \u2014 File name for the export of one invoice: \"WEB-2026-12\" \u2192 \"web_202612.csv\".  [scripts/payroll-export.ts:24, used in 0 file(s)]\n- quarterLabel(date: ISODate): string \u2014 Quarter and year of a date as text: \"2026-12-17\" \u2192 \"Q4 2026\".  [lib/dates/quarters.ts:9, used in 0 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Field.tsx: Input, Textarea, Select, Checkbox, Switch\ncomponents/ui/Overlay.tsx: Modal, Tabs\ncomponents/ui/Toast.tsx: ToastProvider, useToast\nNot listed (ask with other words): app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 9, components/ui/ 4\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nBest matches (reuse or extend instead of writing a new one):\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\n- feedGroups(data: AppData, limit = 20): FeedGroup[] \u2014 Recent activity grouped by calendar day; the first group is the most recent day.  [lib/activity/feed.ts:13, used in 1 file(s)]\n- unreadCount(data: AppData, userId: string): number \u2014 Number of unread notifications of a user.  [lib/activity/notifications.ts:6, used in 0 file(s)]\n- commentCount(data: AppData, taskId: string): number \u2014 Number of comments on a task.  [lib/comments/comments.ts:11, used in 0 file(s)]\n- managerCount(data: AppData): number \u2014 Number of people who can manage the workspace (everyone who is not a plain member).  [lib/reports/summary.ts:19, used in 0 file(s)]\n- wipCount(tasks: Task[]): number \u2014 Tasks being worked on right now (in progress or in review).  [lib/reports/velocity.ts:31, used in 1 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, activityVerb, projectActivity\nlib/activity/notifications.ts: notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AC-1/src; cat lib/calendar.ts lib/util/collections.ts; grep -n \"completedAt\" -r lib/types.ts lib/reports lib/stats.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 4685
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AC-1/src; cat lib/reports/registry.ts lib/reports/velocity.test.ts; grep -rnE \"Monday|weekday: ?\\\"|METRIC_LABEL|metricValue\" --include=*.ts* . ../scripts ../tests ../e2e 2>/dev/null | grep -v node_modules",
+   "sub": false,
+   "old": "",
+   "out_chars": 2781
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AC-1/src; python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='lib/reports/velocity.ts'\nsub(f,'import { daysBetween } from \"../dates/ranges\";','import { daysBetween, weekdayOf } from \"../dates/ranges\";')\nopen(f,'a').write('''\nconst WEEKDAY_NAMES = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"];\n\n/** Name of the weekday on which most tasks were completed (a tie g",
+   "sub": false,
+   "old": "",
+   "out_chars": 1196
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5774,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3219,
+   "cr": 21389,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 12385,
+   "cr": 24608,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1631,
+   "cr": 36993,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1820,
+   "cr": 38624,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 24829,
+  "cr": 137229,
+  "out": 42
+ },
+ "api_calls": 5,
+ "cost": 0.1356389,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 26673,
+ "result": "The Reports page now has a \"Busiest day\" stat next to the three headline numbers. It shows the weekday name, such as \"Monday\", or \"\u2014\" when nothing is completed. `npm run typecheck` passes, and `npm test` passes all 47 tests, including a new one for the empty and tie cases. I didn't run the build or dev server, so I haven't seen it on screen.\n\n- **Logic:** `busiestWeekday` is in `src/lib/reports/velocity.ts`. It counts all completed tasks ever, not just this week's, using each completion's local date.\n- **Display:** it's added in `src/components/app/ReportsSummary.tsx`, and that row's grid went from three columns to four. I didn't add it to the metric registry, which only handles numbers.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AC-1; node .toolkit/find.cjs weekday day completed tasks stat report; git status --short; grep -ril \"report\" src | head -30",
+    "sub": false,
+    "chars": 6489,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V2-AC-1/src; cat \"app/(app)/reports/page.tsx\" components/app/ReportsSummary.tsx lib/stats.ts lib/dates/ranges.ts; cat lib/reports/velocity.ts components/ui/Stat.ts",
+    "sub": false,
+    "chars": 21722,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 28211,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:07:56.296Z",
+    "mode": "find",
+    "args": [
+     "weekday",
+     "day",
+     "completed",
+     "tasks",
+     "stat",
+     "report"
+    ],
+    "chars": 6341
+   },
+   {
+    "at": "2026-12-22T00:07:58.479Z",
+    "mode": "find",
+    "args": [
+     "weekday",
+     "name",
+     "label"
+    ],
+    "chars": 6263
+   },
+   {
+    "at": "2026-12-22T00:07:58.978Z",
+    "mode": "find",
+    "args": [
+     "group",
+     "count",
+     "max"
+    ],
+    "chars": 6052
+   }
+  ],
+  "find_tok": 4664,
+  "hook_log": []
+ }
+}

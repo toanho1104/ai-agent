@@ -1,0 +1,50 @@
+{
+ "P0": {
+  "what": "plain agent, nothing added"
+ },
+ "P0c": {
+  "what": "plain agent + a one-line CLAUDE.md (token baseline)",
+  "claude_md": "# Project notes\n"
+ },
+ "P1b": {
+  "what": "previous proposal: live lookup + 2 CLAUDE.md lines + architecture skill",
+  "init": "plugin-v1/scripts/init.cjs"
+ },
+ "P3": {
+  "what": "snapshot forced once at session start",
+  "init": "plugin-v1/scripts/init.cjs",
+  "init_args": [
+   "--no-claude-md"
+  ],
+  "plugin": "plugin-p3"
+ },
+ "V2": {
+  "what": "round-2 build: lookup v2 (whole project, renames, second hop, capped index, placement lines), 2 CLAUDE.md lines, no skill, no hook",
+  "init": "plugin-v2/scripts/init.cjs"
+ },
+ "P0x": {
+  "what": "plain agent with AGENTS.md removed (token baseline for the AGENTS.md question)",
+  "rm": [
+   "AGENTS.md"
+  ]
+ },
+ "P3v2": {
+  "what": "forced load once at session start, with the same lookup as V3: index + placement lines via SessionStart hook; no CLAUDE.md block, no skill",
+  "init": "plugin-v3/scripts/init.cjs",
+  "init_args": [
+   "--no-claude-md"
+  ],
+  "plugin": "plugin-p3v2"
+ },
+ "V3": {
+  "what": "round-2 final: V2 + index only when nothing fits well (or --all), shorter CLAUDE.md block, AGENTS.md kept via import",
+  "init": "plugin-v3/scripts/init.cjs"
+ },
+ "V3x": {
+  "what": "V3 in a project without AGENTS.md (token measurement only)",
+  "init": "plugin-v3/scripts/init.cjs",
+  "rm": [
+   "AGENTS.md"
+  ]
+ }
+}

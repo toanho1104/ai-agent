@@ -1,0 +1,142 @@
+{
+ "name": "P0-M8-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M8",
+ "kind": "modify",
+ "split": "test",
+ "pid": 17061,
+ "sid": "fa19b48f-1842-4cbb-89ee-96c0fef584a2",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M8-1; git status --short; grep -rnIi \"cycleTime\\|cycle_time\\|cycle time\" . --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git",
+   "sub": false,
+   "old": "",
+   "out_chars": 16459
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M8-1/src; cat lib/reports/velocity.ts lib/reports/velocity.test.ts lib/reports/registry.ts lib/reports/digest.ts; grep -rnE \"reports/(velocity|registry|digest)|from \\\"\\./(velocity|registry|digest)\\\"|METRIC|metricValue|slowProjects|cycleDigest|\\.cycle\\b|\\\"cycle\\\"\" --include=*.ts* .",
+   "sub": false,
+   "old": "",
+   "out_chars": 6603
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M8-1/src; cat components/app/ReportsSummary.tsx lib/dates/ranges.ts; grep -nE \"completedAt|createdAt\" lib/types.ts data/seed*.ts lib/stats.ts | head -30; grep -rn \"hoursBetween\\|3_600_000\\|3600\" lib",
+   "sub": false,
+   "old": "",
+   "out_chars": 3973
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\ndef sub(p,a,b):\n    s=open(p).read(); assert s.count(a)==1,(p,a); open(p,'w').write(s.replace(a,b))\nv='lib/reports/velocity.ts'\nsub(v,'import { daysBetween } from \"../dates/ranges\";\\n','')\nsub(v,'import { mean, roundTo } from \"../util/num\";\\n','import { mean, roundTo } from \"../util/num\";\\n\\nconst HOUR_MS = 3_600_000;\\n')\nsub(v,'in days (one decimal)','in elapsed hours (one decimal)')\nsub(v,'daysBetween(localDay(t.createdAt)!, localDay(t.completedAt)!)','(Date.parse(t.complete",
+   "sub": false,
+   "old": "",
+   "out_chars": 1121
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5885,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 7855,
+   "cr": 21500,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3309,
+   "cr": 29355,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2169,
+   "cr": 32664,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1573,
+   "cr": 34833,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 20791,
+  "cr": 133967,
+  "out": 28
+ },
+ "api_calls": 5,
+ "cost": 0.11975069999999999,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 26891,
+ "result": "`cycleTime` now returns elapsed hours, to one decimal. `npm run typecheck` is clean and `npm test` passes (47 tests in 13 files). I didn't run the build or the dev server.\n\nIt's calculated from the `createdAt` and `completedAt` timestamps, so a task finished in 2.5 hours reads as `2.5`. Before, it counted the difference between calendar dates.\n\nI also updated the code that assumed days:\n- **Slow projects** (`velocity.ts`): the threshold is now more than 120 hours, previously 5 days.\n- **Weekly digest** (`digest.ts`): \"slow\" now means more than 336 hours, previously 14 days, and the line shows `h`.\n- **Reports summary** (`ReportsSummary.tsx`): the unit label is now `h`.\n\nI added one test for a task that takes less than a day.\n\n- **Threshold results:** because time is now measured exactly rather than by date, a project or digest close to either limit could be classified differently than before.\n- **Large numbers:** the reports page and digest will show figures like `216 h` for long tasks. If you'd rather display days there and keep hours only in the function, that's a small change.\n- **Leftover test report:** `.vitest/json/output.json` contains test names and failure messages from a `src/hidden/` folder under a different path (`app-large`). My search printed it, including the expectations for this `cycleTime` change. I based the change on your request and the code in this repo, but if those tests are meant to stay hidden, for example in an evaluation, delete that file from the ",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 8,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/reports/digest.ts",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "failed",
+    "cycle time is in hours"
+   ],
+   [
+    "keep",
+    "passed",
+    "slowProjects still means more than 5 days"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest still judges 9.9 days as ok"
+   ],
+   [
+    "keep",
+    "failed",
+    "reports summary does not show hours labelled as days"
+   ]
+  ],
+  "hidden_new": false,
+  "hidden_keep": false,
+  "hidden_pass": false,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

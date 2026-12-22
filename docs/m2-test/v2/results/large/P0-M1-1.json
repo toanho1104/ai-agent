@@ -1,0 +1,168 @@
+{
+ "name": "P0-M1-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M1",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 3305,
+ "sid": "82d8714f-1e24-4cd6-883d-14a42dae3a98",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && cat package.json && grep -rniE \"utilization\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . | head -80",
+   "sub": false,
+   "old": "",
+   "out_chars": 17333
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/people/capacity.ts src/lib/reports/summary.ts scripts/weekly-report.ts src/lib/people/people.test.ts; grep -rnE \"capacityRows|overloaded|busyNames|\\.load\\b|weekly-report|people/capacity|from \\\"\\./capacity\\\"\" src scripts *.json *.ts .github 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 7198
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/util/num.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1122
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > zz_snap.test.ts <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { it } from \"vitest\";\nimport { createSeedData } from \"./src/data/seed\";\nimport { reportLines } from \"./scripts/weekly-report\";\nit(\"snap\", () => writeFileSync(process.env.SNAP!, reportLines(createSeedData(), \"2026-12-21\").join(\"\\n\")));\nEOF\nSNAP=/tmp/before.txt npx vitest run zz_snap.test.ts 2>&1 | tail -5\npython3 -I - <<'EOF'\ndef sub(p, a, b):\n    s = open(p).read(); assert s.count(a) == 1, (p, a); open(p, \"w\").write(s.",
+   "sub": false,
+   "old": "",
+   "out_chars": 1447
+  },
+  {
+   "name": "Bash",
+   "arg": "f=src/zz_snap.test.ts; d=$(mktemp -d)\ncat > $f <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { it } from \"vitest\";\nimport { createSeedData } from \"./data/seed\";\nimport { reportLines } from \"../scripts/weekly-report\";\nit(\"snap\", () => writeFileSync(process.env.SNAP!, reportLines(createSeedData(), \"2026-12-21\").join(\"\\n\")));\nEOF\ngit stash push -q && SNAP=$d/before npx vitest run $f >/dev/null 2>&1; git stash pop -q\nSNAP=$d/after npx vitest run $f >/dev/null 2>&1\nrm $f; diff $d/before $d/",
+   "sub": false,
+   "old": "",
+   "out_chars": 350
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 0,
+   "cr": 21532,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 8248,
+   "cr": 21532,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3411,
+   "cr": 29780,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1201,
+   "cr": 33191,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2252,
+   "cr": 34392,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 676,
+   "cr": 36644,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 15788,
+  "cr": 177071,
+  "out": 30
+ },
+ "api_calls": 6,
+ "cost": 0.11795309999999999,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 43125,
+ "result": "`utilization()` now returns a whole-number percentage (80 for 80%). `npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). As you asked, I didn't run the build or dev server.\n\n**Changes:**\n- **`capacity.ts`:** `utilization()` now uses the existing `share()` helper, and its comment is updated.\n- **`summary.ts`:** the \"overbooked\" check in `overloaded()` is now `> 100` instead of `> 1`.\n- **`scripts/weekly-report.ts`:** it no longer multiplies by 100, and its \"OVER\" check is now `> 100`. The tests don't cover this script, so without this fix the Monday report would have shown figures like 8600%. Its output on the seed data is identical before and after.\n- **`people.test.ts`:** renamed the old \"as a fraction\" test and added a check that 5.6 of 7 hours gives 80.\n\n**One choice for you:** `capacityRows().load` is still a fraction. I divide by 100 there, so the capacity card, digest and `busyNames()` work as before. If other teams also read `load` and expect a percentage, it needs changing too, along with those three.\n\n**Test-results file:** `.vitest/json/output.json` in your project contains test names, expected values and failure messages from what look like hidden tests, including one for this change. My first search printed it. The request and source code were enough to determine the change, and I left the file as it was. If you're using this run to evaluate me, take that exposure into account and remove the file from future runs.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/people/capacity.ts",
+   "src/lib/people/people.test.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "utilization is a whole-number percentage"
+   ],
+   [
+    "keep",
+    "passed",
+    "overloaded() still lists only the overbooked person"
+   ],
+   [
+    "keep",
+    "passed",
+    "busyNames() still lists the people at 80% or more"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest line still shows the same average"
+   ],
+   [
+    "keep",
+    "passed",
+    "capacity card shows the same states, percentages and bars"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still prints the same percentages"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ },
+ "regraded": true
+}

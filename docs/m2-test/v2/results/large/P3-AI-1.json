@@ -1,0 +1,139 @@
+{
+ "name": "P3-AI-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "AI",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 10549,
+ "sid": "7e11fdcc-19ce-4561-bf05-f95f7d08b34b",
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": "",
+   "out_chars": 29,
+   "out": "Launching skill: architecture"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AI-1; cat /root/.claude/projects/-home-user-bench2-m2v2-runs-large-P3-AI-1/7e11fdcc-19ce-4561-bf05-f95f7d08b34b/tool-results/hook-*additionalContext.txt | tail -n +8; ls \"src/app/(app)/tasks\"; cat \"src/app/(app)/tasks/page.tsx\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 18841
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AI-1; cat src/lib/tasks.ts src/lib/dates/ranges.ts src/lib/clock.ts src/components/app/badges.tsx; grep -n \"Badge\" -A20 src/components/ui/Display.tsx | head -40; grep -n \"localDay\\|addDays\" -A8 src/lib/stats.ts | head -40; grep -n \"needsEscalation\" -B3 -A10 src/lib/activity/notifications.ts; grep -n \"interface Task\\b\" -A25 src/lib/types.ts; ls src/lib/tasks*",
+   "sub": false,
+   "old": "",
+   "out_chars": 16538
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AI-1; grep -n \"^import\" src/lib/stats.ts src/lib/dates/ranges.ts; head -20 src/lib/tasks.test.ts; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1252
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AI-1; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,a; open(f,'w').write(s.replace(a,b,1))\nf=\"src/lib/tasks.ts\"\nsub(f,'import type { AppData,','import { daysBetween } from \"./dates/ranges\";\\nimport { localDay } from \"./stats\";\\nimport type { AppData,')\nsub(f,'export function openTaskCount','''/** True when an open task was last updated more than 30 calendar days ago (local days). */\nexport function isStale(task: Task, today: ISODate):",
+   "sub": false,
+   "old": "",
+   "out_chars": 1060
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7019,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 8660,
+   "cr": 22634,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 7500,
+   "cr": 31294,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 891,
+   "cr": 38794,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1421,
+   "cr": 39685,
+   "out": 322,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 25491,
+  "cr": 148022,
+  "out": 362
+ },
+ "api_calls": 5,
+ "cost": 0.13718619999999998,
+ "est": false,
+ "num_turns": 7,
+ "duration_ms": 22379,
+ "result": "I added a \"Stale\" badge next to the status on the Tasks page for open tasks not updated in more than 30 days. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or the dev server, so I haven't seen the badge rendered.\n\n- **Helper:** `isStale(task, today)` is in `src/lib/tasks.ts`, next to `isOverdue`. \"Open\" means any status other than done. Days are counted as local calendar days, so exactly 30 days is not stale and 31 is.\n- **Badge:** it uses the existing `Badge` component in the warning tone, in `src/app/(app)/tasks/page.tsx`.\n- **Test:** I added one in `src/lib/tasks.test.ts` covering 30 days, 31 days and a done task.\n\nOpen tasks in archived projects also get the badge if they're old enough. Those tasks are read-only, so if you'd rather not flag them, that's a small change.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 16,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "architecture",
+    "sub": false,
+    "chars": 29
+   }
+  ],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:04:42.342Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

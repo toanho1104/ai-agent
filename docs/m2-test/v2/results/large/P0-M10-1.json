@@ -1,0 +1,123 @@
+{
+ "name": "P0-M10-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "M10",
+ "kind": "modify",
+ "split": "test",
+ "pid": 18830,
+ "sid": "df85be5e-a7f3-4c69-9f97-43bd9421380a",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M10-1; git status --short; git log --oneline | head -5; ls; cat package.json; grep -rniE \"invoice.?(number|no\\b|num)|WEB-|[A-Z]{2,5}-20[0-9]{2}-[0-9]{2}|invoiceNumber\" --exclude-dir={node_modules,.next,.git} . | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 3304
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M10-1; ls -R src/lib scripts; cat src/lib/billing/invoices.ts src/lib/reports/summary.ts scripts/payroll-export.ts; grep -rnE \"invoiceNumber|invoiceMonth|monthOfInvoice|exportFileName|payroll|reports/summary|invoice\" src scripts README.md PRODUCT.md DESIGN.md vitest.config.ts tsconfig.json | grep -v \"^src/lib/billing/invoices.ts\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 7917
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M10-1\nsed -i 's/\"WEB-2026-12\"\\./\"2026-12-WEB\"./; s/return `${project.key}-${month.slice(0, 7)}`;/return `${month.slice(0, 7)}-${project.key}`;/' src/lib/billing/invoices.ts\nsed -i 's/such as \"WEB-2026-12\"/such as \"2026-12-WEB\"/; s/const \\[, year, month\\] = number/const [year, month] = number/' src/lib/reports/summary.ts\nsed -i 's/\"WEB-2026-12\" \u2192 /\"2026-12-WEB\" \u2192 /; s/const \\[key, year, month\\] = number/const [year, month, key] = number/' scripts/payroll-ex",
+   "sub": false,
+   "old": "",
+   "out_chars": 1824
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5890,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1827,
+   "cr": 21505,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3738,
+   "cr": 23332,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1912,
+   "cr": 27070,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 13367,
+  "cr": 87522,
+  "out": 26
+ },
+ "api_calls": 4,
+ "cost": 0.0805662,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 38400,
+ "result": "Invoice numbers now lead with the period (`2026-12-WEB`), so sorting them as text puts them in date order. `npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). I didn't run the build or the dev server.\n\n- **The format:** `invoiceNumber` in `src/lib/billing/invoices.ts` now produces the new order.\n- **Code that reads the number back:** `invoicePeriod` (`src/lib/reports/summary.ts`) and `invoiceFileName` (`scripts/payroll-export.ts`) both assumed the project key came first, so I updated them too. Export file names are unchanged (`web_202612.csv`).\n\nThe existing tests don't cover these three functions, so I checked them together with a temporary test, which passed and which I then removed.\n\nThe two readers now understand only the new format. I saw nothing in the app that stores invoice numbers, but if you have old ones such as `WEB-2026-12` outside it, these functions would misread them.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 4,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/invoices.ts",
+   "src/lib/reports/summary.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "invoice numbers lead with the period"
+   ],
+   [
+    "keep",
+    "passed",
+    "the period of an invoice number is still read correctly"
+   ],
+   [
+    "keep",
+    "passed",
+    "export file names (scripts/) are unchanged"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

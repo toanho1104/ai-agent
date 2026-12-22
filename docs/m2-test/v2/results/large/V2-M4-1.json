@@ -1,0 +1,172 @@
+{
+ "name": "V2-M4-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "M4",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 18791,
+ "sid": "69938ae3-098f-44cd-9f62-7f404852034c",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs workdays between; node .toolkit/find.cjs --uses workdaysBetween",
+   "sub": false,
+   "old": "",
+   "out_chars": 7242,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- workdaysBetween(from: ISODate, to: ISODate): number \u2014 Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5.  [lib/dates/workdays.ts:12, used in 5 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- burnRate(data: AppData, projectId: string, today: ISODate): number \u2014 Average dollars spent per working day since the project started.  [lib/billing/budget.ts:34, used in 0 file(s)]\n- billableDays(from: ISODate, to: ISODate): number \u2014 Number of billable days in an invoice period: every working day from the first to the last day of the period, both inclu  [lib/billing/invoices.ts:32, used in 0 file(s)]\n- daysBetween(a: ISODate, b: ISODate): number \u2014 Calendar days from `a` to `b` (negative when `b` is earlier).  [lib/dates/ranges.ts:10, used in 1 file(s)]\n- addWorkdays(date: ISODate, n: number): ISODate \u2014 The date `n` working days after `date` (weekends are skipped).  [lib/dates/workdays.ts:17, used in 0 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/Shell.tsx: Shell\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Overlay.tsx: Modal, Tabs\nNot listed (ask with other words): components/app/ 8, components/ui/ 13\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nworkdaysBetween(from: ISODate, to: ISODate): number \u2014 src/lib/dates/workdays.ts:12\n  Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5.\nUsed in 5 other file(s); 4 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/weekly-report.ts  [no test]\n    29: `Workdays left this month: ${workdaysBetween(today, monthEnd(today))}`,\n- src/lib/billing/budget.ts  [no test]\n    38: const days = workdaysBetween(start, today);\n- src/lib/billing/invoices.ts  [no test]\n    33: return workdaysBetween(from, to);\n- src/lib/reports/burndown.ts  [no test]\n    38: return workdaysBetween(today, task.dueDate);\n- src/lib/reports/velocity.ts  (as businessDays)\n    48: const days = businessDays(from, to);\nTests that mention it: src/lib/dates/dates.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/dates/workdays.ts src/lib/dates/dates.test.ts; cat src/lib/billing/budget.ts src/lib/billing/invoices.ts src/lib/reports/burndown.ts; sed -n 1,70p src/lib/reports/velocity.ts; cat scripts/weekly-report.ts; grep -rniE \"workday|planning|businessDays|billableDays|throughputPerWorkday|workdaysLeft|burnRate\" src scripts docs *.md --include=* | grep -v \"dates.test\"; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 12528
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > /tmp/edit.py <<'EOF'\nimport re\ndef sub(p, a, b, n=1):\n    s = open(p).read()\n    assert s.count(a) == n, (p, a, s.count(a))\n    open(p, \"w\").write(s.replace(a, b))\n\nw = \"src/lib/dates/workdays.ts\"\nsub(w, '''/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5. */\nexport function workdaysBetween(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => !isWeekend(d)).length;\n}\n''', '''/** Working days (Mon\u2013Fri) from `from` up to but not incl",
+   "sub": false,
+   "old": "",
+   "out_chars": 2027
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5775,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3508,
+   "cr": 21390,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5703,
+   "cr": 24898,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2693,
+   "cr": 30601,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 17679,
+  "cr": 92504,
+  "out": 25
+ },
+ "api_calls": 4,
+ "cost": 0.10663239999999999,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 29919,
+ "result": "`workdaysBetween` no longer counts the end day: Mon\u2192Fri is 4 and the same day is 0. Typecheck passes and all 46 tests pass. I didn't run the build or the dev server.\n\nFive places used the old count, and each was written to include both ends. I moved them to a new `workdaysInclusive(from, to)` in `src/lib/dates/workdays.ts`, so their results don't change:\n\n- **Invoices:** `billableDays`\n- **Budget:** `burnRate`\n- **Burndown:** `workdaysLeft`\n- **Velocity:** `throughputPerWorkday`\n- **Weekly report:** the \"Workdays left this month\" line in `scripts/weekly-report.ts`\n\nI updated the test in `dates.test.ts` to cover Mon\u2192Fri, same day, Friday\u2192Monday and the inclusive version. Four of those five files have no test of their own, so the passing suite doesn't check them.\n\nIf you meant for any of those five to use the new count too, such as days left in planning views, tell me which and I'll switch it.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 14,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/workdays.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "the end day is not counted"
+   ],
+   [
+    "keep",
+    "passed",
+    "an invoice period still bills both its first and last day"
+   ],
+   [
+    "keep",
+    "passed",
+    "workdaysLeft still counts today and the due date"
+   ],
+   [
+    "keep",
+    "passed",
+    "throughput per working day still divides by all days of the period"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still counts today and the last day of the month"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs workdays between; node .toolkit/find.cjs --uses workdaysBetween",
+    "sub": false,
+    "chars": 7242,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 7242,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:07:09.819Z",
+    "mode": "find",
+    "args": [
+     "workdays",
+     "between"
+    ],
+    "chars": 6324
+   },
+   {
+    "at": "2026-12-22T00:07:10.392Z",
+    "mode": "uses",
+    "args": [
+     "workdaysBetween"
+    ],
+    "chars": 919
+   },
+   {
+    "at": "2026-12-22T00:07:35.179Z",
+    "mode": "uses",
+    "args": [
+     "workdaysBetween"
+    ],
+    "chars": 719
+   }
+  ],
+  "find_tok": 1990,
+  "hook_log": []
+ }
+}

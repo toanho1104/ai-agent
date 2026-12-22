@@ -1,0 +1,144 @@
+{
+ "name": "P0-M6-2",
+ "app": "large",
+ "variant": "P0",
+ "task": "M6",
+ "kind": "modify",
+ "split": "test",
+ "pid": 26594,
+ "sid": "d197b3dc-040c-4300-ab96-5c1768ce851f",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && grep -rn \"daysUntil\" --exclude-dir=node_modules --exclude-dir=.next .",
+   "sub": false,
+   "old": "",
+   "out_chars": 1105
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M6-2/src/lib && cat dates/ranges.ts dates/relative.ts dates/dates.test.ts reports/burndown.ts activity/notifications.ts search/rank.ts; grep -rnE \"lateTasks|maxDaysLate|daysLate|isStale|relativeDue|dueLabel|burndown|notifications|/rank|dates/relative\" .. --include=*.ts* | grep import",
+   "sub": false,
+   "old": "",
+   "out_chars": 7252
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-M6-2 && grep -rnE \"daysBetween|dueInLabel|isSoon|worstDelay\" src --include=*.ts* | grep -v \"^src/lib/dates/ranges.ts\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 2232
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > /tmp/e.py <<'EOF'\ndef sub(f, a, b, n=1):\n    s = open(f).read()\n    assert s.count(a) == n, (f, a, s.count(a))\n    open(f, \"w\").write(s.replace(a, b))\nL = \"src/lib/\"\nsub(L+\"dates/ranges.ts\", \"/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */\", \"/** Days from today until the date: 0 today or when the date has passed, 3 in three days. Use `daysBetween` for a signed count. */\")\nsub(L+\"dates/ranges.ts\", \"return daysBetween(today, date);\", \"retu",
+   "sub": false,
+   "old": "",
+   "out_chars": 1302
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5898,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 685,
+   "cr": 21513,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3402,
+   "cr": 22198,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1772,
+   "cr": 25600,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1416,
+   "cr": 27372,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 13173,
+  "cr": 112298,
+  "out": 43
+ },
+ "api_calls": 5,
+ "cost": 0.0860818,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 27600,
+ "result": "`daysUntil` now returns 0 for past dates. `npm run typecheck` passes, and `npm test` passes (46 of 46). I didn't run the build or the dev server.\n\n**Callers I had to change:** several used the negative value to detect or measure lateness. With only the clamp:\n- no task would count as late, so the worst delay would be 0;\n- overdue tasks would never be escalated;\n- overdue tasks would lose their extra urgency in ranking;\n- past due dates would read \"today\" and count as due soon.\n\nI switched these to `daysBetween(today, date)`, which is still signed, so they behave as before. The changes are in `relative.ts`, `burndown.ts`, `notifications.ts` and `rank.ts`.\n\n**Test change:** one assertion in `dates.test.ts` expected `daysUntil` to return `-7`. It now expects `0`, to match the new rule.\n\n**The UI leak may still be there:** I didn't find anywhere in the current code that shows a negative day count. Overdue labels read \"3 days ago\", and the reports page shows the delay as a positive number. This change may therefore not fix what you saw. If you can tell me which screen showed the negative number, I can trace it.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 12,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/activity/notifications.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/ranges.ts",
+   "src/lib/dates/relative.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/search/rank.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "never returns a negative number"
+   ],
+   [
+    "keep",
+    "passed",
+    "late tasks are still found"
+   ],
+   [
+    "keep",
+    "passed",
+    "tasks more than two days late still need escalation"
+   ],
+   [
+    "keep",
+    "passed",
+    "overdue tasks still outrank tasks due today, later ones more"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

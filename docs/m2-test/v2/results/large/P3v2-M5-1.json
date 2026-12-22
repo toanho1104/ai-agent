@@ -1,0 +1,184 @@
+{
+ "name": "P3v2-M5-1",
+ "app": "large",
+ "variant": "P3v2",
+ "task": "M5",
+ "kind": "modify",
+ "split": "test",
+ "pid": 23369,
+ "sid": "4a5bd6df-8a25-48e4-9fb2-25841e6a5569",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M5-1; cat src/lib/activity/feed.ts lib/activity/feed.ts 2>/dev/null; node .toolkit/find.cjs --uses recentActivity; ls src/lib/activity lib/activity 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 2594,
+   "out": "Exit code 2\nimport { localDay } from \"../stats\";\nimport type { Activity, ActivityType, AppData, ISODate } from \"../types\";\nimport { bucketBy } from \"../util/collections\";\n\n/** The latest activity entries, newest first, at most `limit`. */\nexport function recentActivity(data: AppData, limit = 10): Activity[] {\n  return [...data.activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);\n}\n\nexport interface FeedGroup { day: ISODate; items: Activity[] }\n\n/** Recent activity grouped by calendar day; the first group is the most recent day. */\nexport function feedGroups(data: AppData, limit = 20): FeedGroup[] {\n  const groups = bucketBy(recentActivity(data, limit), (a) => localDay(a.at) ?? \"\");\n  return [...groups.entries()].map(([day, items]) => ({ day, items }));\n}\n\n/** Short verb for an activity type: \"created\", \"commented\", \"moved\"\u2026 */\nexport function activityVerb(type: ActivityType): string {\n  if (type.endsWith(\".created\")) return type === \"comment.created\" ? \"commented\" : \"created\";\n  if (type === \"task.status\") return \"moved\";\n  if (type.endsWith(\".archived\")) return \"archived\";\n  if (type.endsWith(\".deleted\") || type.endsWith(\".removed\")) return \"removed\";\n  return \"updated\";\n}\n\n/** Activity of one project, newest first. */\nexport function projectActivity(data: AppData, projectId: string): Activity[] {\n  return recentActivity(data, data.activity.length).filter((a) => a.projectId === projectId);\n}\nrecentActivity(data: AppData, limit = 10): Activity[] \u2014 src/lib/activity/feed.ts:6\n  The latest activity entries, newest first, at most `limit`.\nUsed in 3 other file(s); 3 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/weekly-report.ts  [no test]\n    25: const latest = recentActivity(data, 3)[0];\n- src/lib/activity/notifications.ts  [no test]\n    17: return recentActivity(data, data.activity.length).find((a) => a.actorId === userId);\n- src/lib/reports/digest.ts  [no test]\n    30: const latest = recentActivity(data, 1)[0];\n- src/lib/activity/feed.ts itself, lines 14, 29\nIts value travels on through these exports (their users see the change too):\n  feedGroups \u2192 components/app/ActivityFeed.tsx\nNot calling it, but about the same thing by name or description (check they still agree):\n  ActivityFeed \u2014 Recent activity, grouped by day, newest day first.  [components/app/ActivityFeed.tsx:6]\nTests that mention it: src/lib/activity/feed.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsrc/lib/activity:\nfeed.test.ts\nfeed.ts\nnotifications.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M5-1; node .toolkit/find.cjs --uses projectActivity; node .toolkit/find.cjs --uses feedGroups; cat src/lib/activity/feed.test.ts src/lib/activity/notifications.ts src/components/app/ActivityFeed.tsx; cat src/lib/reports/digest.ts scripts/weekly-report.ts; grep -rn \"ActivityFeed\" src --include=*.tsx; grep -n \"lastOf\" -A3 src/lib/util/collections.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 6981,
+   "out": "projectActivity(data: AppData, projectId: string): Activity[] \u2014 src/lib/activity/feed.ts:28\n  Activity of one project, newest first.\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nfeedGroups(data: AppData, limit = 20): FeedGroup[] \u2014 src/lib/activity/feed.ts:13\n  Recent activity grouped by calendar day; the first group is the most recent day.\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/components/app/ActivityFeed.tsx  [no test]\n    7: const groups = feedGroups(data);\nIts value travels on through these exports (their users see the change too):\n  ActivityFeed \u2192 app/(app)/activity/page.tsx\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nimport { describe, expect, it } from \"vitest\";\nimport { createSeedData } from \"@/data/seed\";\nimport { activityVerb, recentActivity } from \"./feed\";\n\ndescribe(\"feed\", () => {\n  const data = createSeedData();\n  it(\"limits the feed\", () => {\n    expect(recentActivity(data, 2)).toHaveLength(2);\n  });\n  it(\"names verbs\", () => {\n    expect(activityVerb(\"comment.created\")).toBe(\"commented\");\n    expect(activityVerb(\"task.status\")).toBe(\"moved\");\n  });\n});\nimport { daysUntil } from \"../dates/ranges\";\nimport type { Activity, AppData, ISODate, Notification, Task } from \"../types\";\nimport { recentActivity } from \"./feed\";\n\n/** Number of unread notifications of a user. */\nexport function unreadCount(data: AppData, userId: string): number {\n  return data.notifications.filter((n) => n.userId === userId && !n.read).length;\n}\n\n/** A user's notifications, newest first. */\nexport function notificationsFor(data: AppData, userId: string): Notification[] {\n  return data.notifications.filter((n) => n.userId === userId).sort((a, b) => b.at.localeCompare(a.at));\n}\n\n/** The most recent thing a user did, if anything. */\nexport function lastActionOf(data: AppData, userId: string): Activity | undefined {\n  return recentActivity(data, data.activity.length).find((a) => a.actorId === userId);\n}\n\n/** True when an open task is more than two days past its due date and should be escalated. */\nexport function needsEscalation(task: Task, today: ISODate): boolean {\n  return task.status !== \"done\" && task.dueDate !== null && daysUntil(task.dueDate, today) < -2;\n}\nimport { feedGroups } from \"@/lib/activity/feed\";\nimport { formatDueDate } from \"@/lib/tasks\";\nimport type { AppData } from \"@/lib/types\";\n\n/** Recent activity, grouped by day, newest day first. */\nexport function ActivityFeed({ data }: { data: AppData }) {\n  const groups = feedGroups(data);\n  if (groups.length === 0) return <p className=\"text-[13px] text-muted\">No activity yet.</p>;\n  return (\n    <div className=\"space-y-5\">\n      {groups.map((g) => (\n        <section key={g.day} data-testid=\"feed-group\">\n          <h2 className=\"mb-2 text-[13px] font-medium text-muted\">{formatDueDate(g.day)}</h2>\n          <ul className=\"space-y-1 text-sm\">\n            {g.items.map((a) => <li key={a.id} data-testid=\"feed-item\">{a.message}</li>)}\n          </ul>\n        </section>\n      ))}\n    </div>\n  );\n}\nimport { recentActivity } from \"../activity/feed\";\nimport { capacityRows } from \"../people/capacity\";\nimport type { AppData, ISODate, ISODateTime } from \"../types\";\nimport { mean } from \"../util/num\";\nimport { metricValue } from \"./registry\";\n\n/** How long ago a moment was, in words: \"just now\", \"5 min ago\", \"3 h ago\", \"2 d ago\". */\nexport function sinceLabel(ts: ISODateTime, now: Date): string {\n  const min = Math.floor((now.getTime() - new Date(ts).getTime()) / 60_000);\n  if (min < 1) return \"just now\";\n  if (min < 60) return `${min} min ago`;\n  if (min < 60 * 24) return `${Math.floor(min / 60)} h ago`;\n  return `${Math.floor(min / (60 * 24))} d ago`;\n}\n\n/** Digest line with the team's average load. */\nexport function teamLoadLine(data: AppData): string {\n  const loads = capacityRows(data).map((r) => r.load);\n  return `Average load: ${Math.round(mean(loads) * 100)}%`;\n}\n\n/** Digest line judging how fast work gets finished. */\nexport function cycleLine(data: AppData): string {\n  const days = metricValue(\"cycle\", data);\n  return `Cycle time: ${days > 14 ? \"slow\" : \"ok\"} (${days} d)`;\n}\n\n/** Digest line with the most recent thing that happened in the workspace. */\nexport function lastActiveLine(data: AppData): string {\n  const latest = recentActivity(data, 1)[0];\n  return latest ? `Latest: ${latest.message}` : \"No activity yet\";\n}\n\n/** All lines of the weekly digest e-mail. */\nexport function weeklyDigest(data: AppData, today: ISODate): string[] {\n  return [`Week of ${today}`, teamLoadLine(data), cycleLine(data), lastActiveLine(data)];\n}\n/**\n * Monday report for the ops channel. Run by cron outside the app: `npx tsx scripts/weekly-report.ts`.\n * Not covered by the test suite.\n */\nimport { createSeedData } from \"../src/data/seed\";\nimport { recentActivity } from \"../src/lib/activity/feed\";\nimport { todayISO } from \"../src/lib/clock\";\nimport { workdaysBetween } from \"../src/lib/dates/workdays\";\nimport { utilization } from \"../src/lib/people/capacity\";\nimport { cycleTime } from \"../src/lib/reports/velocity\";\nimport type { AppData, ISODate } from \"../src/lib/types\";\n\n/** Last calendar day of the month a date falls in. */\nfunction monthEnd(date: ISODate): ISODate {\n  const [y, m] = date.split(\"-\").map(Number) as [number, number];\n  return `${date.slice(0, 8)}${String(new Date(y, m, 0).getDate()).padStart(2, \"0\")}`;\n}\n\n/** The lines of the report, one per person plus the summary lines. */\nexport function reportLines(data: AppData, today: ISODate): string[] {\n  const people = data.users.map((u) => {\n    const load = utilization(u, data.tasks);\n    return `${u.name}: ${Math.round(load * 100)}% booked${load > 1 ? \" (OVER)\" : \"\"}`;\n  });\n  const latest = recentActivity(data, 3)[0];\n  return [\n    ...people,\n    // today and the last day of the month both count as working days left\n    `Workdays left this month: ${workdaysBetween(today, monthEnd(today))}`,\n    `Avg cycle: ${cycleTime(data.tasks)} d`,\n    `Latest: ${latest ? latest.message : \"nothing\"}`,\n  ];\n}\n\nif (process.argv[1]?.endsWith(\"weekly-report.ts\")) console.log(reportLines(createSeedData(), todayISO()).join(\"\\n\"));\nsrc/components/app/ActivityFeed.tsx:6:export function ActivityFeed({ data }: { data: AppData }) {\nsrc/app/(app)/activity/page.tsx:2:import { ActivityFeed } from \"@/components/app/ActivityFeed\";\nsrc/app/(app)/activity/page.tsx:10:      <Loaded>{(data) => <ActivityFeed data={data} />}</Loaded>\n40:export const lastOf = <T>(items: T[]): T | undefined => items[items.length - 1];\n41-\n42-/** Look-up table from id to item. */\n43-export function indexById<T extends { id: string }>(items: T[]): Map<string, T> {"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M5-1; cat > /tmp/e.py <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nF='src/lib/activity/feed.ts'\nsub(F,\"/** The latest activity entries, newest first, at most `limit`. */\",\"/** The latest activity entries, at most `limit`, in chronological order (oldest first). */\")\nsub(F,\".slice(0, limit);\\n\",\".slice(0, limit).reverse();\\n\")\nsub(F,\"the first group is the most recent day. */\",\"days and their ent",
+   "sub": false,
+   "old": "",
+   "out_chars": 1151
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8417,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1203,
+   "cr": 24032,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3246,
+   "cr": 25235,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1930,
+   "cr": 28481,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 14796,
+  "cr": 93363,
+  "out": 26
+ },
+ "api_calls": 4,
+ "cost": 0.0915663,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 27839,
+ "result": "`recentActivity` now returns the latest entries oldest first, and the activity page reads like a log. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't viewed the page.\n\n**The change** (`src/lib/activity/feed.ts`): it still picks the newest `limit` entries, then reverses them. On the activity page, both the day groups and the entries within each day now run oldest to newest.\n\nSome code relied on getting the newest entry first, so I updated it:\n- **`lastActionOf`** (`notifications.ts`) now takes the last match, so it still returns the user's most recent action.\n- **Weekly report** (`scripts/weekly-report.ts`): its \"Latest:\" line would have shown the third-newest entry. The tests don't cover this.\n- **`projectActivity`** still returns newest first, as documented. Nothing currently calls it.\n\nThe weekly digest's \"Latest:\" line asks for only one entry, so it needed no change. I also updated the related doc comments and added a test for the new order.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 7,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ActivityFeed.tsx",
+   "src/lib/activity/feed.test.ts",
+   "src/lib/activity/feed.ts",
+   "src/lib/activity/notifications.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "returns the latest entries, oldest first"
+   ],
+   [
+    "keep",
+    "passed",
+    "digest still names the most recent entry"
+   ],
+   [
+    "keep",
+    "passed",
+    "lastActionOf still returns the most recent action of a user"
+   ],
+   [
+    "keep",
+    "passed",
+    "projectActivity is still newest first"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still names the most recent entry"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M5-1; cat src/lib/activity/feed.ts lib/activity/feed.ts 2>/dev/null; node .toolkit/find.cjs --uses recentActivity; ls src/lib/activity lib/activity 2>/dev/nul",
+    "sub": false,
+    "chars": 2594,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3v2-M5-1; node .toolkit/find.cjs --uses projectActivity; node .toolkit/find.cjs --uses feedGroups; cat src/lib/activity/feed.test.ts src/lib/activity/notification",
+    "sub": false,
+    "chars": 6981,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 9575,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:19:33.336Z",
+    "mode": "uses",
+    "args": [
+     "recentActivity"
+    ],
+    "chars": 1108
+   },
+   {
+    "at": "2026-12-22T00:19:36.456Z",
+    "mode": "uses",
+    "args": [
+     "projectActivity"
+    ],
+    "chars": 378
+   },
+   {
+    "at": "2026-12-22T00:19:37.052Z",
+    "mode": "uses",
+    "args": [
+     "feedGroups"
+    ],
+    "chars": 620
+   }
+  ],
+  "find_tok": 526,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:19:30.975Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 5310
+   }
+  ]
+ }
+}

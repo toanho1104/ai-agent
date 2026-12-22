@@ -1,0 +1,103 @@
+{
+ "name": "P0-RD-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "RD",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 13596,
+ "sid": "8c7c7ab7-1ea6-4a90-852a-63b3fbe749cd",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RD-1; git status --short; cat package.json; grep -rniE \"billing|invoice\" --include=*.ts --include=*.tsx -l . --exclude-dir=node_modules --exclude-dir=.next; grep -rnE \"compact|formatMoney|formatCurrency\" --include=*.ts* . --exclude-dir=node_modules --exclude-dir=.next | head -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 2139
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RD-1/src; cat lib/format/money.ts lib/format/money.test.ts 'app/(app)/billing/page.tsx' components/app/InvoiceTable.tsx lib/billing/invoices.ts lib/billing/index.ts; grep -n -i -B3 -A10 \"invoice\" data/seed.ts | head -80; ls components/app components/ui; grep -rn \"moneyShort\" . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 8800
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-RD-1 && python3 - <<'E'\np='src/app/(app)/billing/page.tsx'\ns=open(p).read()\ns=s.replace('import { invoiceNumber } from \"@/lib/billing\";','import { invoiceLines, invoiceNumber, invoiceTotal } from \"@/lib/billing\";')\ns=s.replace('import { todayISO } from \"@/lib/clock\";','import { todayISO } from \"@/lib/clock\";\\nimport { moneyShort } from \"@/lib/format\";')\ns=s.replace('description={invoiceNumber(p, today)}','description={`${invoiceNumber(p, today)} \u00b7 ${moneyS",
+   "sub": false,
+   "old": "",
+   "out_chars": 1108
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5902,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1273,
+   "cr": 21517,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4204,
+   "cr": 22790,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1133,
+   "cr": 26994,
+   "out": 200,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 12512,
+  "cr": 86916,
+  "out": 236
+ },
+ "api_calls": 4,
+ "cost": 0.07009560000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 19169,
+ "result": "Each invoice card header on the Billing page now shows the compact total after the invoice number, like \"WEB-2026-12 \u00b7 $1.2k\". `npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). As you asked, I didn't run the build or dev server, so I haven't checked it visually.\n\nThe change is in `src/app/(app)/billing/page.tsx`. It uses the existing `moneyShort` formatter and the same `invoiceTotal` calculation as the table's Total row, so the two figures come from the same data. A project with nothing to invoice shows \"$0\" in its header.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/billing/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

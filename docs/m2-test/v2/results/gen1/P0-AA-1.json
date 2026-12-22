@@ -1,0 +1,115 @@
+{
+ "name": "P0-AA-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AA",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 18205,
+ "sid": "4c0acf2f-ddaa-41c2-ae17-46048c072848",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AA-1; git status --short; cat src/lib/reports/digest.ts; grep -rniE \"over budget|\\\"Watch\\\"|'Watch'|budgetState|weeklyDigest\" src test tests --include=*.ts* 2>/dev/null; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 3126
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AA-1; cat src/components/app/BudgetCard.tsx src/components/app/DigestCard.tsx; grep -rn \"BudgetCard\\|DigestCard\\|budget\" src --include=*.ts* | grep -v \"^src/components/app/BudgetCard.tsx\"; ls src/lib src/lib/*; grep -rln \"digest\" . --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git",
+   "sub": false,
+   "old": "",
+   "out_chars": 4277
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AA-1; cat src/lib/billing/budget.ts src/lib/billing/index.ts; grep -n -i \"digest\" -B3 -A8 src/lib/insights.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 2411
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AA-1; cat > /tmp/edit.py <<'EOF'\ndef sub(p, a, b):\n    s = open(p).read()\n    assert s.count(a) == 1, (p, a)\n    open(p, \"w\").write(s.replace(a, b))\nb = \"src/lib/billing/budget.ts\"\nsub(b, \"/** Average dollars spent\", '''const WATCH_AT = 80;\n\n/** Where a budget stands, given the percentage of it that is used. */\nexport function budgetState(used: number): \"ok\" | \"watch\" | \"over\" {\n  if (used > 100) return \"over\";\n  return used >= WATCH_AT ? \"watch\" : \"ok\";\n}",
+   "sub": false,
+   "old": "",
+   "out_chars": 1288
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5948,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1610,
+   "cr": 21563,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2243,
+   "cr": 23173,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1281,
+   "cr": 25416,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1683,
+   "cr": 26697,
+   "out": 300,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 12765,
+  "cr": 112464,
+  "out": 345
+ },
+ "api_calls": 5,
+ "cost": 0.0822264,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 19465,
+ "result": "The weekly digest now adds one line, such as \"Billing Service: Over budget\", for every active project whose budget state is \"Watch\" or \"Over budget\". `npm run typecheck` passes and `npm test` passes (46 tests). As requested, I didn't run the build or the dev server.\n\n- **Shared rule:** I moved `budgetState` (over 100% is \"Over budget\", 80% to 100% is \"Watch\") and the badge labels from `BudgetCard.tsx` into `src/lib/billing/budget.ts`. The card and the digest now both use it, so they can't drift apart. The card behaves as before.\n- **Digest:** `src/lib/reports/digest.ts` has a new `budgetLines` function, and its lines come after the \"Latest:\" line. Only active projects are included, the same set the Billing page shows.\n\nI didn't add a test for the new lines, so the 46 passing tests don't specifically check them.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 24,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/BudgetCard.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/reports/digest.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

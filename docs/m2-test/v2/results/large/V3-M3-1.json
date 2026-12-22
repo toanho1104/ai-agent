@@ -1,0 +1,215 @@
+{
+ "name": "V3-M3-1",
+ "app": "large",
+ "variant": "V3",
+ "task": "M3",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 5012,
+ "sid": "6d110111-1df7-406b-bba8-2ce286f5ba71",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M3-1; node .toolkit/find.cjs round; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1858,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- roundTo(n: number, digits = 2): number \u2014 Round to `digits` decimals (2 unless told otherwise).  [lib/util/num.ts:2, used in 8 file(s)]\n- loggedHours(task: Task): number \u2014 Hours logged on a task (sum of its time entries), rounded to 2 decimals.  [lib/timelog.ts:4, used in 3 file(s)]\n- payrollRows(data: AppData): string[] \u2014 One CSV line per person: name, logged hours, pay in dollars with cents.  [scripts/payroll-export.ts:15, used in 0 file(s)]\n- reportLines(data: AppData, today: ISODate): string[] \u2014 The lines of the report, one per person plus the summary lines.  [scripts/weekly-report.ts:20, used in 0 file(s)]\n- BudgetCard({ data, project }: { data: AppData; project: Project }) \u2014 Budget of one project: share used, state badge and money left.  [components/app/BudgetCard.tsx:17, used in 1 file(s)]\n- CapacityCard({ data }: { data: AppData }) \u2014 Who is how busy: one row per person with a bar and a percentage.  [components/app/CapacityCard.tsx:13, used in 1 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M3-1; node .toolkit/find.cjs --uses roundTo; cat lib/util/num.ts; ls lib/util; node .toolkit/find.cjs --uses loggedHours",
+   "sub": false,
+   "old": "",
+   "out_chars": 4043,
+   "out": "roundTo(n: number, digits = 2): number \u2014 src/lib/util/num.ts:2\n  Round to `digits` decimals (2 unless told otherwise).\nUsed in 8 other file(s); 7 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  [no test]\n    18: const pay = roundTo(hours * rate(u) * 1.0825);\n- src/lib/billing/budget.ts  [no test]\n    20: return roundTo(sum);\n    25: return roundTo((PROJECT_BUDGET[projectId] ?? 0) - costToDate(data, projectId));\n    39: return days === 0 ? 0 : roundTo(costToDate(data, projectId) / days);\n- src/lib/billing/invoices.ts  [no test]\n    16: const hours = roundTo(minutes.get(u.id)! / 60);\n- src/lib/billing/tax.ts  [no test]\n    7: return roundTo(amount * TAX_RATE);\n    12: return roundTo(amount + taxFor(amount));\n    17: return roundTo(gross / (1 + TAX_RATE));\n- src/lib/format/durations.ts  [no test]\n    16: return roundTo(minutes / 60);\n    21: return roundTo(hours / 8, 1);\n- src/lib/format/numbers.ts  [no test]\n    10: return `${roundTo(hours)}h`;\n    28: if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n    29: return `${roundTo(n / 1_000_000, 1)}M`;\n- src/lib/people/capacity.ts  [no test]\n    14: return roundTo(total(tasks.flatMap((t) => t.timeEntries).filter((e) => e.userId === userId).map((e) => e.minutes)) / 60)\n    19: return roundTo(assignedHours(user, tasks) / CAPACITY_HOURS);\n- src/lib/reports/velocity.ts\n    27: return roundTo(mean(spans), 1);\n    49: return days === 0 ? 0 : roundTo(done / days, 2);\nIts value travels on through these exports (their users see the change too):\n  costToDate \u2192 lib/reports/summary.ts\n  budgetLeft \u2192 components/app/BudgetCard.tsx\n  invoiceLines \u2192 components/app/InvoiceTable.tsx\n  formatHours \u2192 components/app/InvoiceTable.tsx\n  loggedHoursBy \u2192 scripts/payroll-export.ts\n  utilization \u2192 scripts/weekly-report.ts, lib/reports/summary.ts\n  cycleTime \u2192 scripts/weekly-report.ts, lib/reports/registry.ts\nTests that mention it: src/lib/util/num.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\ncat: lib/util/num.ts: No such file or directory\nls: cannot access 'lib/util': No such file or directory\nloggedHours(task: Task): number \u2014 src/lib/timelog.ts:4\n  Hours logged on a task (sum of its time entries), rounded to 2 decimals.\nUsed in 3 other file(s); 3 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/tasks/[id]/page.tsx  [no test]\n    50: <Row label=\"Logged\"><span data-testid=\"task-detail-logged\">{loggedHours(task)}h{remainingHours(task) !== null ? ` (${rem\n- src/lib/export.ts  [no test]\n    13: return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(lo\n- src/lib/workload.ts  [no test]\n    6: return task.estimateHours !== null && loggedHours(task) > task.estimateHours;\n    12: return Math.max(0, Math.round((task.estimateHours - loggedHours(task)) * 100) / 100);\n    17: const sum = tasks.filter((t) => t.projectId === projectId).reduce((s, t) => s + loggedHours(t), 0);\nIts value travels on through these exports (their users see the change too):\n  isOverEstimate \u2192 app/(app)/projects/[id]/page.tsx\n  remainingHours \u2192 app/(app)/tasks/[id]/page.tsx\n  projectLoggedHours \u2192 app/(app)/projects/[id]/page.tsx\nNot calling it, but about the same thing by name or description (check they still agree):\n  payrollRows \u2014 One CSV line per person: name, logged hours, pay in dollars with cents.  [scripts/payroll-export.ts:15]\n  costToDate \u2014 Money spent on a project so far, in dollars: logged hours times each person's rate.  [lib/billing/budget.ts:11]\n  invoiceLines \u2014 One line per person who logged time on the project: hours and amount in cents.  [lib/billing/invoices.ts:9]\n  loggedHoursBy \u2014 Hours a user has logged across all tasks.  [lib/people/capacity.ts:13]\nTests that mention it: src/lib/timelog.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M3-1; cat src/lib/util/num.ts src/lib/util/num.test.ts scripts/payroll-export.ts src/lib/billing/{budget,invoices,tax}.ts src/lib/format/{durations,numbers}.ts src/lib/people/capacity.ts src/lib/reports/velocity.ts src/lib/timelog.ts src/lib/timelog.test.ts src/lib/workload.ts; grep -rnE \"formatHours|loggedHoursBy|minutesToHours|hoursToDays|utilization|assignedHours|toFixed|\\* ?100\\) ?/ ?100|\\}h\\b\" src scripts --include=*.ts* | grep -v \"^src/lib/util/num\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 17434
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M3-1; cat > /tmp/e.py <<'EOF'\nimport re\ndef sub(f, a, b, n=1):\n    s = open(f).read()\n    assert s.count(a) == n, (f, a, s.count(a))\n    open(f, \"w\").write(s.replace(a, b))\nu=\"src/lib/util/num.ts\"\nsub(u,\"(2 unless\",\"(1 unless\"); sub(u,\"digits = 2\",\"digits = 1\")\nsub(\"scripts/payroll-export.ts\",\"rate(u) * 1.0825)\",\"rate(u) * 1.0825, 2)\")\nb=\"src/lib/billing/budget.ts\"\nsub(b,\"roundTo(sum)\",\"roundTo(sum, 2)\")\nsub(b,\"costToDate(data, projectId));\\n\",\"costToDate(",
+   "sub": false,
+   "old": "",
+   "out_chars": 2617
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M3-1; cat > /tmp/f.py <<'EOF'\ndef sub(f, a, b):\n    s = open(f).read()\n    assert s.count(a) == 1, (f, a)\n    open(f, \"w\").write(s.replace(a, b))\nimp = 'import { formatHours } from \"@/lib/format/numbers\";\\n'\nt = \"src/app/(app)/tasks/[id]/page.tsx\"\nsub(t, 'import { now, todayISO } from \"@/lib/clock\";\\n', 'import { now, todayISO } from \"@/lib/clock\";\\n' + imp)\nsub(t, \"{loggedHours(task)}h{\", \"{formatHours(loggedHours(task))}{\")\nsub(t, \"${remainingHours(task)",
+   "sub": false,
+   "old": "",
+   "out_chars": 1490
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6120,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 879,
+   "cr": 21735,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1956,
+   "cr": 22614,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 7998,
+   "cr": 24570,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3284,
+   "cr": 32568,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1258,
+   "cr": 35852,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 21495,
+  "cr": 152954,
+  "out": 59
+ },
+ "api_calls": 6,
+ "cost": 0.1384294,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 43809,
+ "result": "`roundTo` now defaults to one decimal, so 3.25 hours displays as `3.3h`. `npm run typecheck` is clean and all 46 tests pass. I didn't run the build or dev server.\n\n**Kept at two decimals.** Many callers relied on the old default for things that aren't displayed hours, so they now pass `2` explicitly:\n- **Money:** tax, project cost, budget left, burn rate and payroll pay.\n- **Hours that feed money:** invoice line hours and each person's logged hours for payroll. Rounding 3.25 to 3.3 first would have changed what gets billed or paid.\n- **Over-capacity check:** at one decimal, a load of 1.04 would become 1.0 and no longer count as overbooked.\n\n**Also changed.** The task and project pages showed hours without using the helper, so changing the default alone would have left them at two decimals. They now use `formatHours`. `minutesToHours` does follow the new default (75 minutes \u2192 1.3).\n\n**What you might notice**\n- An invoice line can show `3.3h` while its amount is calculated on 3.25 hours, so hours \u00d7 rate on screen won't match exactly. If customers check that arithmetic, you may want invoices to stay at two decimals.\n- The task CSV export (`src/lib/export.ts`) and the payroll CSV still give hours to two decimals. I treated those as data rather than display.\n\nMost of these call sites have no tests, so the passing suite doesn't confirm them.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx",
+   "src/app/(app)/tasks/[id]/page.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/tax.ts",
+   "src/lib/format/durations.ts",
+   "src/lib/format/numbers.ts",
+   "src/lib/people/capacity.ts",
+   "src/lib/util/num.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "default precision is one decimal and hours read 3.3h"
+   ],
+   [
+    "keep",
+    "passed",
+    "tax is still computed to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "budget figures are still to the cent"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "utilization keeps two decimals"
+   ],
+   [
+    "keep",
+    "passed",
+    "payroll export (scripts/) still pays to the cent"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M3-1; node .toolkit/find.cjs round; git status --short",
+    "sub": false,
+    "chars": 1858,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M3-1; node .toolkit/find.cjs --uses roundTo; cat lib/util/num.ts; ls lib/util; node .toolkit/find.cjs --uses loggedHours",
+    "sub": false,
+    "chars": 4043,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 5901,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:13:56.782Z",
+    "mode": "find",
+    "args": [
+     "round"
+    ],
+    "chars": 1859
+   },
+   {
+    "at": "2026-12-22T00:13:58.370Z",
+    "mode": "uses",
+    "args": [
+     "roundTo"
+    ],
+    "chars": 2098
+   },
+   {
+    "at": "2026-12-22T00:13:58.946Z",
+    "mode": "uses",
+    "args": [
+     "loggedHours"
+    ],
+    "chars": 1842
+   }
+  ],
+  "find_tok": 1449,
+  "hook_log": []
+ }
+}

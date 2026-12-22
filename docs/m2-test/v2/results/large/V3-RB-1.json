@@ -1,0 +1,126 @@
+{
+ "name": "V3-RB-1",
+ "app": "large",
+ "variant": "V3",
+ "task": "RB",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 10168,
+ "sid": "2c7b2820-e1d3-46ad-87e6-f26f5abdfe20",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs relative time ago date format comment; git status --short; grep -rniE \"comment\" src app components lib --include=*.tsx --include=*.ts -l 2>/dev/null | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 6364,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- CommentList({ data, taskId }: { data: AppData; taskId: string }) \u2014 Comments of a task, oldest first, with author and time.  [components/app/CommentList.tsx:7, used in 1 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- dueInLabel(date: ISODate, today: ISODate): string \u2014 Where a due date stands relative to today, in words: \"today\", \"tomorrow\", \"in 3 days\", \"3 days ago\".  [lib/dates/relative.ts:6, used in 0 file(s)]\n- formatTimestampWith(ts: string, format: DateFormat): string \u2014 Timestamp \u2192 its day in the user's local time zone, in the chosen format.  [lib/tasks.ts:38, used in 2 file(s)]\n- commentsFor(data: AppData, taskId: string): Comment[] \u2014 Comments on a task, oldest first.  [lib/comments/comments.ts:6, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/CommentList.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/lib/types.ts\nsrc/lib/activity/feed.test.ts\nsrc/data/seed.ts\nsrc/lib/storage.ts\nsrc/lib/activity/feed.ts\nsrc/lib/comments/comments.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-RB-1/src && cat components/app/CommentList.tsx lib/dates/relative.ts lib/clock.ts lib/reports/digest.ts; ls lib/dates hooks 2>/dev/null; grep -rnE \"sinceLabel|[ \\`]ago\\b|timeAgo|useNow|formatTimestamp|now\\(\\)\" --include=*.ts* . ; grep -n \"createdAt\" data/seed.ts | head; grep -rn \"CommentList\" . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 8457
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-RB-1 && f=src/components/app/CommentList.tsx\nsed -i 's#^import { commentsFor } from \"@/lib/comments/comments\";#import { now } from \"@/lib/clock\";\\n&#; s#^import { formatTimestampWith } from \"@/lib/tasks\";#import { sinceLabel } from \"@/lib/reports/digest\";#; s#{formatTimestampWith(c.createdAt, data.settings.dateFormat)}#{sinceLabel(c.createdAt, now())}#' $f\ngit diff; npm run typecheck && npm test 2>&1 | tail -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 2304
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6118,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3236,
+   "cr": 21733,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4113,
+   "cr": 24969,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1703,
+   "cr": 29082,
+   "out": 291,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15170,
+  "cr": 91399,
+  "out": 327
+ },
+ "api_calls": 4,
+ "cost": 0.0825959,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 25472,
+ "result": "Comments on the task detail page now show how long ago they were posted (\"5 min ago\", \"3 h ago\", \"2 d ago\") instead of the full timestamp. `npm run typecheck` passes and `npm test` passes (46/46). I didn't run the build or the dev server, so I haven't seen it in the browser.\n\nThe change is in `src/components/app/CommentList.tsx`. It reuses the existing `sinceLabel` function from `src/lib/reports/digest.ts`, and gets the current time from `lib/clock`.\n\n- **Under a minute:** comments show \"just now\".\n- **Older comments:** they stay in days however old they are (e.g. \"90 d ago\").\n- **Refreshing:** the label is worked out when the list renders and doesn't tick on its own while the page sits open.\n- **Date format setting:** it no longer affects comment times. The task's \"Created\" field still uses it.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/CommentList.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs relative time ago date format comment; git status --short; grep -rniE \"comment\" src app components lib --include=*.tsx --include=*.ts -l 2>/dev/null | head -30",
+    "sub": false,
+    "chars": 6364,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 6364,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:16:04.367Z",
+    "mode": "find",
+    "args": [
+     "relative",
+     "time",
+     "ago",
+     "date",
+     "format",
+     "comment"
+    ],
+    "chars": 6159
+   }
+  ],
+  "find_tok": 1539,
+  "hook_log": []
+ }
+}

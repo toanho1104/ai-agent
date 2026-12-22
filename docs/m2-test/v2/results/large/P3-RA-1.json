@@ -1,0 +1,176 @@
+{
+ "name": "P3-RA-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "RA",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 30841,
+ "sid": "fdab7e63-c108-424a-a9b3-65cf3399ee2d",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RA-1; cat src/lib/export.ts; ls .toolkit; node .toolkit/find.cjs initials; node .toolkit/find.cjs --uses tasksToCsv; grep -rn \"export\" tests src/lib/*.test.ts 2>/dev/null | grep -i \"csv\\|lib/export\" | head -20; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 15178,
+   "out": "import { formatDueDate, STATUS_LABEL, taskCode } from \"./tasks\";\nimport { clip } from \"./text\";\nimport { loggedHours } from \"./timelog\";\nimport type { AppData } from \"./types\";\n\nexport const EXPORT_HEADER = [\"Code\", \"Title\", \"Status\", \"Due\", \"Logged (h)\"];\n\n/** One row per task for the CSV export, in the order of EXPORT_HEADER. Empty cells are \"\". */\nexport function exportRows(data: AppData): string[][] {\n  const byId = new Map(data.projects.map((p) => [p.id, p]));\n  return data.tasks.map((t) => {\n    const due = formatDueDate(t.dueDate);\n    return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(loggedHours(t))];\n  });\n}\n\n/** CSV text for the whole workspace (header + rows), fields quoted when needed. */\nexport function toCsv(data: AppData): string {\n  const q = (s: string) => (/[\",\\n]/.test(s) ? `\"${s.replace(/\"/g, '\"\"')}\"` : s);\n  return [EXPORT_HEADER, ...exportRows(data)].map((r) => r.map(q).join(\",\")).join(\"\\n\");\n}\nfind.cjs\nstate\nExisting exports matching your words (reuse or extend instead of writing a new one):\n- shortName(full: string): string \u2014 Given name plus the initial of the family name: \"Linh Tran\" \u2192 \"Linh T.\"  [src/lib/format/names.ts:4, used in 0 other file(s)]\nEvery other exported function under src/, in case it goes by another name:\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/app/badges.tsx: StatusBadge; PriorityBadge\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card; CardHeader; Badge; ColorDot; Avatar; Spinner; EmptyState; Kbd; PageHeader; ProgressBar\ncomponents/ui/Field.tsx: Field; Input; Textarea; Select; Checkbox; Switch\ncomponents/ui/Overlay.tsx: Modal; Tabs\ncomponents/ui/Stat.tsx: Stat\ncomponents/ui/Table.tsx: Table; Th; Td\ncomponents/ui/Toast.tsx: ToastProvider; useToast\ncomponents/ui/cn.ts: cn (Joins class names, skipping falsy values.)\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity (The latest activity entries, newest first, at most `limit`.); feedGroups (Recent activity grouped by calendar day; the first group is ); activityVerb (Short verb for an activity type: \"created\", \"commented\", \"mo); projectActivity (Activity of one project, newest first.)\nlib/activity/notifications.ts: unreadCount (Number of unread notifications of a user.); notificationsFor (A user's notifications, newest first.); lastActionOf (The most recent thing a user did, if anything.); needsEscalation (True when an open task is more than two days past its due da)\nlib/billing/budget.ts: costToDate (Money spent on a project so far, in dollars: logged hours ti); budgetLeft (Dollars left in the project's budget (negative when overspen); budgetUsed (Spent part of the budget as a whole-number percentage (can e); burnRate (Average dollars spent per working day since the project star)\nlib/billing/invoices.ts: invoiceLines (One line per person who logged time on the project: hours an); invoiceTotal (Sum of the line amounts, in cents.); invoiceNumber (Invoice number for a project and month: \"WEB-2026-12\".); billableDays (Number of billable days in an invoice period: every working )\nlib/billing/rates.ts: hourlyRate (What an hour of this person's time is billed at, in dollars.); topRate (The highest hourly rate among the given users; 0 for an empt); rateCard (Rate of every user, by user id.)\nlib/billing/tax.ts: taxFor (Sales tax on an amount in dollars, to the cent.); withTax (Amount in dollars including sales tax, to the cent.); netOf (The net amount hidden in a gross amount in dollars, to the c)\nlib/calendar.ts: monthOf; addMonths; monthGrid (Full weeks covering the month, starting on `weekStartsOn` (0); weekdayLabels; tasksByDueDate (Group tasks with a valid due date by that date. Tasks withou)\nlib/clock.ts: now (The single place where \"now\" is read, so tests can mock it.); todayISO (Today's calendar day in the user's local time zone, as YYYY-)\nlib/comments/comments.ts: commentsFor (Comments on a task, oldest first.); commentCount (Number of comments on a task.); excerpt (One-line plain-text preview of a comment body.)\nlib/comments/mentions.ts: mentionsIn (The @names written in a text, without the @, in order of app); mentionedUsers (Users mentioned in a text: an @name matches the first word o); taskRefsIn (Task codes written in a text (\"see WEB-12 and MOB-4\"), in or)\nlib/dates/quarters.ts: quarterOf (Quarter of the year a date falls in: 1 to 4.); quarterLabel (Quarter and year of a date as text: \"2026-12-17\" \u2192 \"Q4 2026\"); quarterStart (First day of the quarter a date falls in.); sameQuarter\nlib/dates/ranges.ts: daysBetween (Calendar days from `a` to `b` (negative when `b` is earlier)); daysUntil (Days from today until the date: 0 today, 3 in three days, ne); isWithin (True when the date lies inside the period, both ends include); eachDay (Every calendar day of a period, both ends included.); weekdayOf (Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday.)\nlib/dates/relative.ts: dueInLabel (Where a due date stands relative to today, in words: \"today\"); isSoon (True when the date is today or one of the next `days` days.)\nlib/dates/workdays.ts: isWeekend (True on Saturday and Sunday.); workdaysBetween (Number of working days (Mon\u2013Fri) in a period, both ends incl); addWorkdays (The date `n` working days after `date` (weekends are skipped); nextWorkday (The date itself when it is a working day, otherwise the Mond)\nlib/export.ts: exportRows (One row per task for the CSV export, in the order of EXPORT_); toCsv (CSV text for the whole workspace (header + rows), fields quo)\nlib/format/durations.ts: daysLabel (A number of days with its noun: 1 \u2192 \"1 day\", 3 \u2192 \"3 days\".); formatClock (Minutes as a clock reading \"HH:MM\": 90 \u2192 \"01:30\".); minutesToHours (Minutes as decimal hours for tables: 75 \u2192 1.25.); hoursToWorkdays (Decimal hours as working days of 8 hours, one decimal: 12 \u2192 )\nlib/format/lists.ts: humanList (Join words the way a sentence would: \"a\", \"a and b\", \"a, b a); truncateList (The first `max` items joined by commas, then \"+N more\" for t); bulletList (One \"\u2022 item\" line per entry.)\nlib/format/money.ts: formatMoney (An amount given in cents as money text with thousands separa); moneyShort (An amount given in cents in compact form for tight spaces: 9); formatAmount (A plain number with thousands separators, no currency sign: ); parseMoney (Money text typed by a person (\"$1,234.5\", \"1234,50\") as cent)\nlib/format/names.ts: sortName (Family name first, for sorted lists: \"Linh Tran\" \u2192 \"Tran, Li); mailName (Name with e-mail for mail headers: \"Linh Tran <linh@teamdesk); handle\nlib/format/numbers.ts: formatPercent (A whole-number percentage with its sign: 45 \u2192 \"45%\".); formatHours (Hours with the unit: 3.25 \u2192 \"3.25h\".); signed (A number with an explicit sign: 3 \u2192 \"+3\", -2 \u2192 \"-2\", 0 \u2192 \"0\"); ordinal (1 \u2192 \"1st\", 2 \u2192 \"2nd\", 3 \u2192 \"3rd\", 11 \u2192 \"11th\".); compactNumber (Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400)\nlib/insights.ts: streak (Number of days in a row, ending today, with at least one com); weekTrend (Completions in the last 7 days minus the 7 days before that.); digestLines (Short summary lines for the weekly e-mail digest.); overdueByProject (Number of overdue tasks per project id (projects with none a)\nlib/labels/colors.ts: contrastText (\"#fff\" or \"#111\", whichever reads better on the given hex ba); colorFor (A stable color from the palette for any text (same text, sam); isPaletteColor\nlib/labels/labels.ts: labelById (The label with this id, if any.); taskLabels (Labels attached to a task, in the order stored on the task.); labelUsage (How many tasks carry each label, by label id.); unusedLabels (Labels no task uses.)\nlib/people/capacity.ts: assignedHours (Estimated hours of the open tasks assigned to a user.); loggedHoursBy (Hours a user has logged across all tasks.); utilization (How full a person's plate is: assigned hours as a fraction o); capacityRows (One row per user for the capacity view, fullest plate first.); freeHours (Hours a user can still take on (never negative).)\nlib/people/directory.ts: directoryRows (One row per user for the team directory: role as text, hourl); searchDirectory (Directory rows whose name or e-mail contains the query (case); projectMembers (Members of a project, in the order stored on the project.)\nlib/people/identity.ts: monogram (Two-letter mark for a person: the first letters of the first); userById (The user with this id, if any.); userName (Name of the user with this id; \"Unassigned\" when there is no); currentUser (The signed-in user.); emailDomain\nlib/people/roles.ts: roleLabel (The role as shown to people.); canManage (Owners and admins may manage projects and members.); sortByRole (Users ordered owner \u2192 admin \u2192 member, by name inside each ro); isOwner\nlib/reports/burndown.ts: lateTasks (Open tasks whose due date has passed.); remainingEstimate (Estimated hours still open across the given tasks.); burndownSeries (Number of tasks still open at the end of each of the last `d); worstDelay (How many days the most overdue open task is late; 0 when not); workdaysLeft (Working days a task still has, counting today and the due da)\nlib/reports/digest.ts: sinceLabel (How long ago a moment was, in words: \"just now\", \"5 min ago\"); teamLoadLine (Digest line with the team's average load.); cycleLine (Digest line judging how fast work gets finished.); lastActiveLine (Digest line with the most recent thing that happened in the ); weeklyDigest (All lines of the weekly digest e-mail.)\nlib/reports/registry.ts: metricValue (Value of one headline metric.)\nlib/reports/summary.ts: overloaded (Users whose assigned work exceeds their capacity.); busyNames (Names of the people who are at least 80% booked, fullest fir); managerCount (Number of people who can manage the workspace (everyone who ); projectCostLine (\"Website Redesign: $1,234.50 spent\" for one project.); topEarnerLine (The most expensive person on the team, by hourly rate, as \"N); invoicePeriod (The month an invoice number such as \"WEB-2026-12\" refers to,)\nlib/reports/velocity.ts: weekBounds (First and last day of the calendar week a date falls in, for); weeklyThroughput (Tasks completed in the 7 days ending today.); cycleTime (Average time from creation to completion of the finished tas); wipCount (Tasks being worked on right now (in progress or in review).); slowProjects (Ids of the active projects whose finished tasks took more th); throughputPerWorkday (Completed tasks per working day over a period, first and las)\nlib/search/rank.ts: urgencyScore (How badly a task needs attention: priority plus closeness of); rankTasks (Tasks ordered by urgency, most urgent first.); searchTasks (Open tasks whose title contains every word of the query, mos)\nlib/search/tokens.ts: tokenize (Lower-case search words of a query, without duplicates or bl); matchesAll (True when the text contains every token (case-insensitive).); highlightParts (The text cut into pieces, marking the pieces that equal the ); parseTaskCode (Splits a task code like \"WEB-12\" into project key and number)\nlib/stats.ts: addDays (Add `n` calendar days to a YYYY-MM-DD string (local calendar); localDay (Local calendar day of an ISO timestamp; null if missing/inva); computeKpis; upcomingTasks (Current user's open tasks in active projects due today..toda); completionsPerDay (Completions per local day for the last `days` days, today in)\nlib/storage.ts: parseData (Parse stored JSON; null/corrupt/unknown version \u2192 seed data.)\nlib/store.ts: updateData (Replace the data and persist immediately.); useAppData (AppData shared by all pages; null until the client has loade)\nlib/tasks.ts: formatDueDate (\"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar log); formatDateWith (Calendar day \"2026-12-24\" in the chosen format; null/invalid); formatTimestampWith (Timestamp \u2192 its day in the user's local time zone, in the ch); taskCode; isOverdue; openTaskCount; sortTasks (Sort by project (name, then key) then task number.); filterTasks; nextTaskNumber; validateTitle; isProjectArchived; isTaskReadOnly (True when the task's project is archived (the task is then r); advanceDate (Advance a calendar day by one recurrence period. Monthly cla); nextOccurrence (Next occurrence of a recurring task (not yet in any list). B); createTask; setTaskStatus (Change a task's status: entering done stamps completedAt, le); setTaskRecurrence; setProjectStatus\nlib/text.ts: pad2; clip (Shorten text to at most `max` characters; a cut text ends wi); countNoun (A count with its noun in the right number: (1, \"task\") \u2192 \"1 )\nlib/timelog.ts: loggedHours (Hours logged on a task (sum of its time entries), rounded to); spanLabel (A length of time given in minutes, as \"45m\", \"2h\" or \"1h 30m)\nlib/useDebounced.ts: useDebounced (The value, but only after it has stopped changing for `ms` m)\nlib/util/collections.ts: tally (Count items per key: tally([\"a\",\"b\",\"a\"], x => x) \u2192 { a: 2, ); bucketBy (Put items into lists by key, keeping the order in which keys); uniq (The list without repeated values, first occurrence wins.); sortBy (A sorted copy, ascending by the given key.); chunk (Split a list into pieces of at most `size` items.); lastOf; indexById (Look-up table from id to item.); partition (Two lists: the items that pass the test and the ones that do)\nlib/util/guards.ts: isDefined (Type guard: the value is neither null nor undefined.); assertNever (Compile-time exhaustiveness check for switch statements.); isNonEmpty\nlib/util/ids.ts: makeId (A new unique id with the given prefix, e.g. makeId(\"t\") \u2192 \"t); shortId (The first 6 characters after the prefix, for showing an id t); isId\nlib/util/num.ts: roundTo (Round to `digits` decimals (2 unless told otherwise).); bound; share (Part of a total as a whole-number percentage; 0 when the tot); total (Sum of a list of numbers.); mean (Arithmetic mean; 0 for an empty list.); median (Middle value of a list; 0 for an empty list.); isBetween\nlib/util/strings.ts: squash; capitalize (First letter upper-case, the rest untouched.); kebab (lower-case-words-joined-by-dashes, safe for URLs and test id); isBlank; stripMarkdown (Plain text of a markdown snippet: drops emphasis marks, code); wordCount (Number of words in a text.); escapeRegExp (Escape a string so it can be used literally inside a RegExp.)\nlib/workload.ts: isOverEstimate (True when more time is logged on the task than was estimated); remainingHours (Hours left before the estimate is used up (never negative); ); projectLoggedHours (Total hours logged across a project's tasks.)\ntasksToCsv: no export with this name under src/. Try: node .toolkit/find.cjs tasksToCsv"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RA-1; cat src/lib/people/identity.ts; node .toolkit/find.cjs --uses monogram; node .toolkit/find.cjs --uses exportRows; node .toolkit/find.cjs --uses EXPORT_HEADER; node .toolkit/find.cjs --uses toCsv; grep -rln \"lib/export\\|\\./export\" src tests; grep -n \"assignee\" src/lib/types.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 2710,
+   "out": "import type { AppData, User } from \"../types\";\n\n/** Two-letter mark for a person: the first letters of the first and last word of the name, upper-case (\"Linh Tran\" \u2192 \"LT\"). */\nexport function monogram(name: string): string {\n  const parts = name.trim().split(/\\s+/).filter(Boolean);\n  if (parts.length === 0) return \"\";\n  const first = parts[0]![0]!;\n  const last = parts.length > 1 ? parts[parts.length - 1]![0]! : \"\";\n  return (first + last).toUpperCase();\n}\n\n/** The user with this id, if any. */\nexport function userById(data: AppData, id: string | null): User | undefined {\n  return id ? data.users.find((u) => u.id === id) : undefined;\n}\n\n/** Name of the user with this id; \"Unassigned\" when there is none. */\nexport function userName(data: AppData, id: string | null): string {\n  return userById(data, id)?.name ?? \"Unassigned\";\n}\n\n/** The signed-in user. */\nexport function currentUser(data: AppData): User | undefined {\n  return userById(data, data.settings.currentUserId);\n}\n\nexport const emailDomain = (user: User): string => user.email.slice(user.email.indexOf(\"@\") + 1);\nmonogram(name: string): string \u2014 src/lib/people/identity.ts:4\n  Two-letter mark for a person: the first letters of the first and last word of the name, upper-case (\"Linh Tran\" \u2192 \"LT\").\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nTests that mention it: src/lib/people/people.test.ts\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nexportRows(data: AppData): string[][] \u2014 src/lib/export.ts:9\n  One row per task for the CSV export, in the order of EXPORT_HEADER. Empty cells are \"\".\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nEXPORT_HEADER \u2014 src/lib/export.ts:6\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\ntoCsv(data: AppData): string \u2014 src/lib/export.ts:18\n  CSV text for the whole workspace (header + rows), fields quoted when needed.\nDepends on it: 0 file(s), 0 of them with no test file of their own (a change there will not be caught by the test suite):\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nugrep: warning: tests: No such file or directory\n41:  assigneeId: ID | null;"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RA-1; python3 -I - <<'E'\np='src/lib/export.ts'\ns=open(p).read()\ns=s.replace('import { formatDueDate','import { monogram, userById } from \"./people/identity\";\\nimport { formatDueDate')\ns=s.replace('\"Status\", \"Due\"','\"Status\", \"Owner\", \"Due\"')\ns=s.replace('STATUS_LABEL[t.status], due','STATUS_LABEL[t.status], monogram(userById(data, t.assigneeId)?.name ?? \"\"), due')\nopen(p,'w').write(s)\nE\ngit diff; npm run typecheck && npm test 2>&1 | tail -15",
+   "sub": false,
+   "old": "",
+   "out_chars": 1973
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7029,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6304,
+   "cr": 22644,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1255,
+   "cr": 28948,
+   "out": 7,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1291,
+   "cr": 30203,
+   "out": 189,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15879,
+  "cr": 97410,
+  "out": 215
+ },
+ "api_calls": 4,
+ "cost": 0.082733,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 25288,
+ "result": "I added the \"Owner\" column right after \"Status\" in `src/lib/export.ts`. `npm run typecheck` passes and `npm test` passes (46 tests in 13 files). As you asked, I didn't run the build or the dev server.\n\nThe initials come from the existing `monogram` helper, so \"Linh Tran\" gives \"LT\". The cell is empty when the task is unassigned, or if its assignee ID doesn't match any user. A one-word name gives a single letter.\n\nNo existing test covers the CSV export, so the passing tests don't check the new column itself, and I didn't add one.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/export.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RA-1; cat src/lib/export.ts; ls .toolkit; node .toolkit/find.cjs initials; node .toolkit/find.cjs --uses tasksToCsv; grep -rn \"export\" tests src/lib/*.test.ts 2",
+    "sub": false,
+    "chars": 15178,
+    "has_answer": true
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RA-1; cat src/lib/people/identity.ts; node .toolkit/find.cjs --uses monogram; node .toolkit/find.cjs --uses exportRows; node .toolkit/find.cjs --uses EXPORT_HEA",
+    "sub": false,
+    "chars": 2710,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 17888,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:01:56.166Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:01:58.012Z",
+    "mode": "find",
+    "args": [
+     "initials"
+    ],
+    "chars": 14078
+   },
+   {
+    "at": "2026-12-22T00:01:58.298Z",
+    "mode": "uses",
+    "args": [
+     "tasksToCsv"
+    ],
+    "chars": 88
+   },
+   {
+    "at": "2026-12-22T00:02:00.267Z",
+    "mode": "uses",
+    "args": [
+     "monogram"
+    ],
+    "chars": 471
+   },
+   {
+    "at": "2026-12-22T00:02:00.532Z",
+    "mode": "uses",
+    "args": [
+     "exportRows"
+    ],
+    "chars": 404
+   },
+   {
+    "at": "2026-12-22T00:02:00.809Z",
+    "mode": "uses",
+    "args": [
+     "EXPORT_HEADER"
+    ],
+    "chars": 290
+   },
+   {
+    "at": "2026-12-22T00:02:01.119Z",
+    "mode": "uses",
+    "args": [
+     "toCsv"
+    ],
+    "chars": 385
+   }
+  ],
+  "find_tok": 3929
+ }
+}

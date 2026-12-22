@@ -1,0 +1,155 @@
+{
+ "name": "P3-RC-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "RC",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 30911,
+ "sid": "e050e44b-8207-44d6-b687-851c1346ab0c",
+ "tools": [
+  {
+   "name": "Read",
+   "arg": "/root/.claude/projects/-home-user-bench2-m2v2-runs-large-P3-RC-1/e050e44b-8207-44d6-b687-851c1346ab0c/tool-results/hook-7e421cfd-7e0d-4e78-bef3-d2728a5c529a-SessionStart-560490ffea7c866c5f49ed489cf23923-additionalContext.txt",
+   "sub": false,
+   "old": "",
+   "out_chars": 15991
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RC-1; git status --short; ls \"src/app/(app)/projects\"; cat \"src/app/(app)/projects/\"*.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 2220
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RC-1; cat src/lib/util/num.ts src/lib/format/numbers.ts; grep -rnE \"done.*(share|length)|share\\(|formatPercent\" src --include=*.ts* | head -30; grep -n \"openTaskCount\" -A8 src/lib/tasks.ts | head -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 3310
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": "",
+   "out_chars": 29,
+   "out": "Launching skill: architecture"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RC-1; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf=\"src/lib/tasks.ts\"\nsub(f,\"/** Sort by project (name\",\"\"\"/** Done tasks out of all tasks of the project, as a whole-number percentage; 0 without tasks. */\nexport function projectDoneShare(tasks: Task[], projectId: string): number {\n  const own = tasks.filter((t) => t.projectId === projectId);\n  return share(own.filter((t) => t.status === \"d",
+   "sub": false,
+   "old": "",
+   "out_chars": 2154
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-RC-1; python3 - <<'E'\nf=\"src/lib/tasks.ts\"\ns=open(f).read(); i=s.index('\\n\\n'); s=s[:i]+'\\nimport { share } from \"./util/num\";'+s[i:]; open(f,'w').write(s)\nf=\"src/lib/tasks.test.ts\"\ns=open(f).read().replace(\"openTaskCount, setTaskStatus\",\"openTaskCount, projectDoneShare, setTaskStatus\")\ns=s.replace('  it(\"sorts by project then number\"','''  it(\"computes the done share of a project\", () => {\n    const base = data.tasks[0]!;\n    const tasks = ([\"done\", \"todo",
+   "sub": false,
+   "old": "",
+   "out_chars": 961
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7013,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 7728,
+   "cr": 22628,
+   "out": 5,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1756,
+   "cr": 30356,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1108,
+   "cr": 32112,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1655,
+   "cr": 33220,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 945,
+   "cr": 34875,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 20205,
+  "cr": 168806,
+  "out": 49
+ },
+ "api_calls": 6,
+ "cost": 0.1190146,
+ "est": false,
+ "num_turns": 8,
+ "duration_ms": 28406,
+ "result": "Each card on the Projects page, including archived ones, now shows the finished share after the open count, for example \"3 open tasks \u00b7 40% done\". A project with no tasks shows \"0% done\".\n\n`npm run typecheck` passes, and `npm test` passes (47 tests, including a new one for the calculation). As you asked, I didn't run the build or dev server, so I haven't seen the page rendered.\n\n- **Calculation:** it's a new `projectDoneShare` function in `src/lib/tasks.ts`, built on the existing `share` and `formatPercent` helpers.\n- **Rounding:** the percentage is rounded to the nearest whole number. On a very large project, such as 199 of 200 tasks done, it would read \"100% done\" with one task still open.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [
+   {
+    "i": 3,
+    "arg": "architecture",
+    "sub": false,
+    "chars": 29
+   }
+  ],
+  "first_src_write_idx": 4,
+  "n_tools": 6,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:01:57.468Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

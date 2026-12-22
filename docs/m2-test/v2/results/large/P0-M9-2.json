@@ -1,0 +1,140 @@
+{
+ "name": "P0-M9-2",
+ "app": "large",
+ "variant": "P0",
+ "task": "M9",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 18801,
+ "sid": "a82e80c3-dd75-4225-953e-6af62877c1e3",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && cat package.json | head -30 && grep -rnE 'WEB-|taskCode|TaskCode|task-code|task_code' --exclude-dir={node_modules,.next,.git} . | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 5324
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/tasks.ts scripts/payroll-export.ts src/lib/search/tokens.ts src/lib/search/rank.ts src/lib/comments/mentions.ts src/lib/export.ts; sed -n 8,25p PRODUCT.md; grep -rnE \"taskCode|parseTaskCode|mentions|[A-Z]{3}-[0-9]|split\\(['\\\"]-|\\]-|-\\\\\\\\d\" src scripts tests e2e *.md docs 2>/dev/null | grep -vE \"^src/app/\\(app\\).*import|[0-9]{4}-[0-9]{2}-[0-9]{2}\" | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 21123
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'return `${project?.key ?? \"???\"}-${task.number}`;','return `${project?.key ?? \"???\"}#${task.number}`;')\nsub(f,'created ${project?.key ?? \"\"}-${number}`','created ${taskCode(task, project)}`')\nsub(f,'created ${project?.key ?? \"\"}-${next.number} (recurring)`','created ${taskCode(next, project)} (recurring)`')\nf='src/lib/search/tokens.ts'\nsub(f,'like \"WEB-12\" into",
+   "sub": false,
+   "old": "",
+   "out_chars": 1799
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/tasks.ts'\nsub(f,'  const byId = new Map(projects.map((p) => [p.id, p]));\\n  return tasks.filter(','  const byId = new Map(projects.map((p) => [p.id, p]));\\n  const codeQuery = q.replace(\"-\", \"#\"); // codes used to be written \"WEB-12\"\\n  return tasks.filter(')\nsub(f,'.toLowerCase().includes(q);\\n  });','.toLowerCase().includes(codeQuery);\\n  });')\nf='src/lib/tasks.test.ts'\ns=o",
+   "sub": false,
+   "old": "",
+   "out_chars": 419
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5896,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2723,
+   "cr": 21511,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 9518,
+   "cr": 24234,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2121,
+   "cr": 33752,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1010,
+   "cr": 35873,
+   "out": 484,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 21268,
+  "cr": 130985,
+  "out": 509
+ },
+ "api_calls": 5,
+ "cost": 0.1272105,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 55879,
+ "result": "Task codes now show as `WEB#12`. `npm run typecheck` passes and `npm test` passes (46 tests). I didn't run the build, the dev server or lint.\n\n**Changes**\n- **Shared helper:** `taskCode` in `src/lib/tasks.ts` now uses `#`, which covers the pages, the CSV export and the payroll script's overdue lines.\n- **Activity messages:** two \"created \u2026\" messages built the code by hand, so they now use the helper too.\n- **Old hyphen form:** the task filter, code search and task-reference detection in comments accept both `WEB#12` and `WEB-12`, so existing habits and older text still work.\n- **Docs and tests:** I updated `PRODUCT.md` and code comments, and added a test for filtering by `web#3`.\n\nInvoice numbers such as `WEB-2026-12` aren't task codes, so they keep their hyphens.\n\n**Still showing the hyphen**\n- The sample messages in `src/data/seed.ts` (\"mentioned you on WEB-3\", \"WEB-9 is due tomorrow\").\n- The demo text on the design page (`src/app/design/page.tsx`).\n\nThese are typed-in text that doesn't go through the helper. Any activity messages already saved would also keep the old form. I can update the sample and demo text if Support will see them.\n\nIf anything outside this repo reads task codes from the CSV export or payroll output, such as a finance spreadsheet, check that it handles `#`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/comments/mentions.ts",
+   "src/lib/search/tokens.ts",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts",
+   "src/lib/types.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "task codes use a hash"
+   ],
+   [
+    "keep",
+    "passed",
+    "searching for a code as it is now shown still returns exactly that task"
+   ],
+   [
+    "keep",
+    "passed",
+    "task codes written in comments are still recognised"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

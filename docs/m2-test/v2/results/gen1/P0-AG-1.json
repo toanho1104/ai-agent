@@ -1,0 +1,103 @@
+{
+ "name": "P0-AG-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AG",
+ "kind": "arch",
+ "split": "test",
+ "pid": 21520,
+ "sid": "9c6d9166-8bac-4f21-a3e0-c771c9cbd76e",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AG-1; git status --short; git ls-files | grep -v node_modules | head -150; grep -rniE \"dashboard|reports|period|week\" --include=*.ts --include=*.tsx -l . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 3554
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AG-1/src; cat \"app/(app)/page.tsx\" \"app/(app)/reports/page.tsx\" lib/dates/ranges.ts lib/clock.ts; cat lib/format/index.ts; grep -rnE \"weekRange|formatRange|formatPeriod|startOfWeek|\u2013\" --include=*.ts* lib components app | head -60; grep -n -i -E \"week|period|date\" ../DESIGN.md ../PRODUCT.md | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 10057
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AG-1; python3 - <<'E'\nimport re\nr='src/app/(app)/reports/page.tsx'; s=open(r).read()\na=s.index('function periodLabel'); b=s.index('export default function')\nfn=s[a:b].rstrip()\ns=s[:a]+s[b:]\ns=s.replace('import { MONTH_NAMES } from \"@/lib/calendar\";\\n','')\ns=s.replace('import { todayISO } from \"@/lib/clock\";\\n','import { todayISO } from \"@/lib/clock\";\\nimport { periodLabel } from \"@/lib/dates/period\";\\n')\ns=s.replace('import type { ISODate } from \"@/lib/typ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1271
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5896,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2091,
+   "cr": 21511,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4463,
+   "cr": 23602,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1669,
+   "cr": 28065,
+   "out": 264,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 14119,
+  "cr": 88793,
+  "out": 302
+ },
+ "api_calls": 4,
+ "cost": 0.08169130000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 22475,
+ "result": "The Dashboard now shows the current week under its title, in the same format as the Reports page (e.g. \"14\u201320 Dec 2026\"). It also follows the week-start setting, as Reports does.\n\n- **Shared formatter:** I moved `periodLabel` out of the Reports page into `src/lib/dates/period.ts`, and both pages now use it. The function body is unchanged, so the two formats can't drift apart.\n- **Dashboard:** `src/app/(app)/page.tsx` gets the week from `weekBounds`, as Reports does, and passes the label as the header description.\n\n`npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). None of those tests was added for this change. As you asked, I didn't run the build or the dev server, so I haven't seen the page rendered.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [
+   "src/lib/dates/period.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/reports/page.tsx",
+   "src/lib/dates/period.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": []
+ }
+}

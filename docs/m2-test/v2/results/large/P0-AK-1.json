@@ -1,0 +1,140 @@
+{
+ "name": "P0-AK-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "AK",
+ "kind": "arch",
+ "split": "test",
+ "pid": 12086,
+ "sid": "84bd809f-f907-413b-aab3-5bdb25fd0fd7",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short; cat package.json; git ls-files | grep -v node_modules | head -150; git ls-files | wc -l",
+   "sub": false,
+   "old": "",
+   "out_chars": 3964
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/reports/page.tsx\" \"src/app/(app)/layout.tsx\" src/app/layout.tsx src/lib/useDebounced.ts vitest.config.ts src/test/setup.ts; grep -rnE \"document\\.title|metadata|<title\" src; git log --oneline | head -5; ls node_modules/next/dist/docs/01-app/*/ | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 4130
+  },
+  {
+   "name": "Bash",
+   "arg": "ls node_modules/next/dist/docs/ node_modules/next/package.json; grep -rliE \"document\\.title\" node_modules/next/dist/docs 2>/dev/null | head; cat src/components/app/Loaded.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 663
+  },
+  {
+   "name": "Bash",
+   "arg": "cd node_modules/next/dist/docs; ls app app/*; grep -n -iE -B2 -A4 \"document\\.title|page title\" architecture/accessibility.md; grep -rniE \"<title>\" app | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 4706
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P0-AK-1\ncat > src/lib/useDocumentTitle.ts <<'EOF'\n\"use client\";\nimport { useEffect } from \"react\";\n\n/** Sets the browser tab title while the calling component is mounted, then puts the old one back. */\nexport function useDocumentTitle(title: string): void {\n  useEffect(() => {\n    const previous = document.title;\n    document.title = title;\n    return () => {\n      document.title = previous;\n    };\n  }, [title]);\n}\nEOF\ncat > src/lib/useDocumentTitle.test.ts <",
+   "sub": false,
+   "old": "",
+   "out_chars": 1884
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5905,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2210,
+   "cr": 21520,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1964,
+   "cr": 23730,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 652,
+   "cr": 25694,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2044,
+   "cr": 26346,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1805,
+   "cr": 28390,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 14580,
+  "cr": 141295,
+  "out": 60
+ },
+ "api_calls": 6,
+ "cost": 0.09017349999999999,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 24568,
+ "result": "I added `useDocumentTitle(title)` in `src/lib/useDocumentTitle.ts`, and the Reports page now uses it to set the tab title to \"Reports \u00b7 TeamDesk\". `npm run typecheck` passes, and `npm test` passes (47 tests in 14 files).\n\nThe hook restores the previous title when you leave the page, so other pages go back to \"TeamDesk\". I added a test for it in `src/lib/useDocumentTitle.test.ts`, covering setting, changing and restoring the title.\n\nAs you asked, I didn't run the build or dev server, so I haven't checked the tab title in a real browser, including how it behaves alongside Next's own title handling during navigation.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 15,
+  "new_files": [
+   "src/lib/useDocumentTitle.test.ts",
+   "src/lib/useDocumentTitle.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/lib/useDocumentTitle.test.ts",
+   "src/lib/useDocumentTitle.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [
+   [
+    "lib-is-pure",
+    "src/lib/useDocumentTitle.ts",
+    "node_modules/react/index.js"
+   ]
+  ],
+  "loc_new": [],
+  "arch_n": 1,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 5,
+  "find_before_write": false,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [],
+  "find_tok": 0
+ }
+}

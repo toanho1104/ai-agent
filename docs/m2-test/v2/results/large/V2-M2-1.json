@@ -1,0 +1,181 @@
+{
+ "name": "V2-M2-1",
+ "app": "large",
+ "variant": "V2",
+ "task": "M2",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 16976,
+ "sid": "d7b49826-43ca-45a5-8c12-7267cd8352b9",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs hourly rate; node .toolkit/find.cjs --uses hourlyRate; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 7446,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- hourlyRate(user: User): number \u2014 What an hour of this person's time is billed at, in dollars.  [lib/billing/rates.ts:7, used in 4 file(s)]\n- topRate(users: User[]): number \u2014 The highest hourly rate among the given users; 0 for an empty list.  [lib/billing/rates.ts:12, used in 0 file(s)]\n- rateCard(data: AppData): Record<string, number> \u2014 Rate of every user, by user id.  [lib/billing/rates.ts:17, used in 0 file(s)]\n- directoryRows(data: AppData): DirectoryRow[] \u2014 One row per user for the team directory: role as text, hourly rate and number of projects.  [lib/people/directory.ts:8, used in 2 file(s)]\n- topEarnerLine(data: AppData): string \u2014 The most expensive person on the team, by hourly rate, as \"Name ($120/h)\".  [lib/reports/summary.ts:30, used in 0 file(s)]\n- costToDate(data: AppData, projectId: string): number \u2014 Money spent on a project so far, in dollars: logged hours times each person's rate.  [lib/billing/budget.ts:11, used in 1 file(s)]\nOther exported functions by file, in case it goes by another name (open the file or ask again with the name for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/InvoiceTable.tsx: InvoiceTable\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\nNot listed (ask with other words): components/app/ 4, components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nhourlyRate(user: User): number \u2014 src/lib/billing/rates.ts:7\n  What an hour of this person's time is billed at, in dollars.\nUsed in 4 other file(s); 4 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  (as rate)  [no test]\n    18: const pay = roundTo(hours * rate(u) * 1.0825);\n- src/lib/billing/budget.ts  [no test]\n    17: if (user) sum += (e.minutes / 60) * hourlyRate(user);\n- src/lib/billing/invoices.ts  (as rateOf)  [no test]\n    17: return { userId: u.id, name: u.name, hours, amount: Math.round(hours * rateOf(u) * 100) };\n- src/lib/people/directory.ts  [no test]\n    14: rate: hourlyRate(u),\n- src/lib/billing/rates.ts itself, lines 13, 18\nIts value travels on through these exports (their users see the change too):\n  costToDate \u2192 lib/reports/summary.ts\n  invoiceLines \u2192 components/app/InvoiceTable.tsx\n  directoryRows \u2192 components/app/TeamTable.tsx, lib/reports/summary.ts\nNot calling it, but about the same thing by name or description (check they still agree):\n  topEarnerLine \u2014 The most expensive person on the team, by hourly rate, as \"Name ($120/h)\".  [lib/reports/summary.ts:30]\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/billing/{rates,budget,invoices,tax}.ts src/lib/people/directory.ts scripts/payroll-export.ts src/lib/format/money.ts src/lib/util/num.ts; cat src/lib/reports/summary.ts src/components/app/{TeamTable,InvoiceTable,BudgetCard}.tsx; cat package.json; ls src/lib/billing scripts; grep -rnE \"\\.rate\\b|rateCard|topRate|hourlyRate|costToDate|directoryRows|invoiceLines|\\.amount\\b\" src scripts --include=*.ts* ; grep -rn \"hourly\\|rate:\" src/lib/types.ts src/data",
+   "sub": false,
+   "old": "",
+   "out_chars": 18737
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -n -A8 \"function loggedHoursBy\" src/lib/people/capacity.ts; cat src/lib/billing/index.ts\nnode -e '\nconst r=(n)=>Math.round(n*100)/100;let a=0,b=0,c=0,ex;\nfor(const d of [70,95,120])for(let m=0;m<=600000;m++){const h=r(m/60),x=d*100;\n const old=r(h*d*1.0825).toFixed(2);\n if((Math.round(h*x*1.0825)/100).toFixed(2)!==old){a++;ex??={d,m,h,old,new:(Math.round(h*x*1.0825)/100).toFixed(2)}}\n if(Math.round(h*d*100)!==Math.round(h*x))b++;\n if(r((m/60)*d)!==Math.round(m*x/60)/100)c++;}\nconsole.log({p",
+   "sub": false,
+   "old": "",
+   "out_chars": 779
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nR='src/lib/billing/rates.ts'\nsub(R,'/** Dollars per hour by role. */','/** Cents per hour by role. */')\nsub(R,'{ owner: 120, admin: 95, member: 70 }','{ owner: 12000, admin: 9500, member: 7000 }')\nsub(R,'billed at, in dollars.','billed at, in whole cents.')\nsub(R,'/** The highest hourly rate among','/** The highest hourly rate, in cents, among')\nsub(R,'/** Rate of every user, by",
+   "sub": false,
+   "old": "",
+   "out_chars": 1036
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5783,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3583,
+   "cr": 21398,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 8434,
+   "cr": 24981,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2017,
+   "cr": 33415,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1493,
+   "cr": 35432,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 21310,
+  "cr": 130841,
+  "out": 44
+ },
+ "api_calls": 5,
+ "cost": 0.1360441,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 38019,
+ "result": "`hourlyRate` now returns integer cents per hour, and amounts shown or exported should be unchanged. Typecheck passes and all 46 tests pass. I didn't run the build or dev server.\n\n**Changes**\n- **Rates (`rates.ts`):** `RATE_BY_ROLE` now holds 12000, 9500 and 7000. `topRate` and `rateCard` therefore return cents too; I found nothing that uses either.\n- **Project cost (`budget.ts`):** it adds up whole minutes \u00d7 cents and divides once at the end, so fractional hours no longer build up in the sum. It still returns dollars.\n- **Invoices (`invoices.ts`):** removed the `* 100`, since the rate is already in cents.\n- **Team directory (`directory.ts`):** converts back to dollars, so the team table and the \"$120/h\" summary line are unchanged.\n- **Payroll export (`payroll-export.ts`):** converts back to dollars before the same calculation as before.\n\n**Payroll rounding**\nThe payroll script still uses fractional dollar arithmetic on purpose. Calculating it directly in cents changes some exported amounts by a cent. For example, 7 hours at $70 plus the 8.25% uplift is exactly $530.425. The export currently prints `530.42`, and the cents version prints `530.43`.\n\n`530.43` is arguably the correct figure, but you asked for amounts to stay the same. If you want payroll fixed to round half-cents up, that's a small separate change that finance should know about.\n\n**How I checked amounts**\nI compared the old and new formulas for every whole-minute total from 0 to 600,000 at all three rates:\n- **Inv",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/rates.ts",
+   "src/lib/people/directory.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "hourlyRate is in cents"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "project cost and burn rate are unchanged (dollars)"
+   ],
+   [
+    "keep",
+    "passed",
+    "report lines are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "team table still shows dollars per hour"
+   ],
+   [
+    "keep",
+    "passed",
+    "payroll export (scripts/) still pays the same dollars"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs hourly rate; node .toolkit/find.cjs --uses hourlyRate; git status --short",
+    "sub": false,
+    "chars": 7446,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 7446,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:06:42.613Z",
+    "mode": "find",
+    "args": [
+     "hourly",
+     "rate"
+    ],
+    "chars": 6155
+   },
+   {
+    "at": "2026-12-22T00:06:42.905Z",
+    "mode": "uses",
+    "args": [
+     "hourlyRate"
+    ],
+    "chars": 1292
+   }
+  ],
+  "find_tok": 1861,
+  "hook_log": []
+ }
+}

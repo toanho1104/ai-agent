@@ -1,0 +1,146 @@
+{
+ "name": "P3-AD-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "AD",
+ "kind": "arch",
+ "split": "dev",
+ "pid": 9785,
+ "sid": "ad14bf0e-76d5-4b24-ba0e-4a667d40f3da",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AD-1; grep -rn \"todayISO\\|useToday\" src; node .toolkit/find.cjs --uses todayISO; ls src/lib src/hooks; cat package.json | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 3493,
+   "out": "src/app/(app)/reports/page.tsx:7:import { todayISO } from \"@/lib/clock\";\nsrc/app/(app)/reports/page.tsx:23:  const today = todayISO();\nsrc/lib/stats.ts:1:import { todayISO } from \"./clock\";\nsrc/lib/stats.ts:7:  return todayISO(new Date(y, m - 1, d + n));\nsrc/lib/stats.ts:14:  return Number.isNaN(d.getTime()) ? null : todayISO(d);\nsrc/app/(app)/page.tsx:5:import { todayISO } from \"@/lib/clock\";\nsrc/app/(app)/page.tsx:14:        const today = todayISO();\nsrc/app/(app)/tasks/page.tsx:8:import { todayISO } from \"@/lib/clock\";\nsrc/app/(app)/tasks/page.tsx:25:          const today = todayISO();\nsrc/app/(app)/billing/page.tsx:7:import { todayISO } from \"@/lib/clock\";\nsrc/app/(app)/billing/page.tsx:10:  const today = todayISO();\nsrc/app/(app)/tasks/[id]/page.tsx:8:import { now, todayISO } from \"@/lib/clock\";\nsrc/app/(app)/tasks/[id]/page.tsx:27:        const overdue = isOverdue(task, todayISO());\nsrc/app/(app)/calendar/page.tsx:7:import { todayISO } from \"@/lib/clock\";\nsrc/app/(app)/calendar/page.tsx:14:  const today = todayISO();\nsrc/lib/clock.ts:7:export function todayISO(d: Date = now()): string {\nsrc/lib/reports/registry.ts:1:import { todayISO } from \"../clock\";\nsrc/lib/reports/registry.ts:12:  throughput: (data) => weeklyThroughput(data.tasks, todayISO()),\ntodayISO(d: Date = now()): string \u2014 src/lib/clock.ts:7\n  Today's calendar day in the user's local time zone, as YYYY-MM-DD.\nDepends on it: 8 file(s), 7 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/app/(app)/billing/page.tsx  [no test]\n    10: const today = todayISO();\n- src/app/(app)/calendar/page.tsx  [no test]\n    14: const today = todayISO();\n- src/app/(app)/page.tsx  [no test]\n    14: const today = todayISO();\n- src/app/(app)/reports/page.tsx  [no test]\n    23: const today = todayISO();\n- src/app/(app)/tasks/[id]/page.tsx  [no test]\n    27: const overdue = isOverdue(task, todayISO());\n- src/app/(app)/tasks/page.tsx  [no test]\n    25: const today = todayISO();\n- src/lib/reports/registry.ts  [no test]\n    12: throughput: (data) => weeklyThroughput(data.tasks, todayISO()),\n- src/lib/stats.ts\n    7: return todayISO(new Date(y, m - 1, d + n));\n    14: return Number.isNaN(d.getTime()) ? null : todayISO(d);\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nls: cannot access 'src/hooks': No such file or directory\nsrc/lib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\","
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": "",
+   "out_chars": 29,
+   "out": "Launching skill: architecture"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AD-1; cat \"src/app/(app)/page.tsx\" src/lib/clock.ts src/lib/useDebounced.ts src/components/app/Loaded.tsx vitest.config.*; grep -rn \"useSyncExternalStore\" src/lib | head; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 6601
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AD-1; mkdir -p src/hooks\ncat > src/hooks/useToday.ts <<'EOF'\n\"use client\";\nimport { useSyncExternalStore } from \"react\";\nimport { todayISO } from \"@/lib/clock\";\n\nfunction subscribe(onChange: () => void): () => void {\n  const id = setInterval(onChange, 60_000);\n  return () => clearInterval(id);\n}\n\n/** Today's date (YYYY-MM-DD); re-renders the caller when the day changes, checked once a minute. */\nexport function useToday(): string {\n  return useSyncExternal",
+   "sub": false,
+   "old": "",
+   "out_chars": 1917
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7035,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2774,
+   "cr": 22650,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2844,
+   "cr": 25424,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1896,
+   "cr": 28268,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 14549,
+  "cr": 91957,
+  "out": 31
+ },
+ "api_calls": 4,
+ "cost": 0.0854077,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 21865,
+ "result": "I added `useToday()` in `src/hooks/useToday.ts`, and the Dashboard now uses it instead of calling `todayISO()` itself. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server.\n\n- **How it works:** it re-reads `todayISO()` once a minute and re-renders the caller only when the date string changes. The display can therefore lag midnight by up to a minute. Browsers may also slow timers in background tabs, which can add to the delay.\n- **Where the date is read:** the hook is called at the top of `DashboardPage`, not inside the `<Loaded>` render callback, because hooks can't be called there.\n- **Test:** `src/hooks/useToday.test.ts` covers the rollover across New Year, no extra re-renders while the date stays the same, and timer cleanup on unmount.\n\nThe Tasks, task detail, Calendar, Billing and Reports pages still call `todayISO()` directly, so they won't refresh on their own at midnight. I can switch them to the hook if you like.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 15,
+  "new_files": [
+   "src/hooks/useToday.test.ts",
+   "src/hooks/useToday.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/hooks/useToday.test.ts",
+   "src/hooks/useToday.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-P3-AD-1; grep -rn \"todayISO\\|useToday\" src; node .toolkit/find.cjs --uses todayISO; ls src/lib src/hooks; cat package.json | head -30",
+    "sub": false,
+    "chars": 3493,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 3493,
+  "skill_calls": [
+   {
+    "i": 1,
+    "arg": "architecture",
+    "sub": false,
+    "chars": 29
+   }
+  ],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:04:32.772Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:04:34.625Z",
+    "mode": "uses",
+    "args": [
+     "todayISO"
+    ],
+    "chars": 1105
+   }
+  ],
+  "find_tok": 276
+ }
+}

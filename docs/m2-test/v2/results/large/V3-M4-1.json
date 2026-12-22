@@ -1,0 +1,164 @@
+{
+ "name": "V3-M4-1",
+ "app": "large",
+ "variant": "V3",
+ "task": "M4",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 5683,
+ "sid": "622c4fbc-89ce-41cd-b585-cf3ad8e1112b",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M4-1; node .toolkit/find.cjs workdays between; node .toolkit/find.cjs --uses workdaysBetween; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 2792,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- workdaysBetween(from: ISODate, to: ISODate): number \u2014 Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5.  [lib/dates/workdays.ts:12, used in 5 file(s)]\n- daysBetween(a: ISODate, b: ISODate): number \u2014 Calendar days from `a` to `b` (negative when `b` is earlier).  [lib/dates/ranges.ts:10, used in 1 file(s)]\n- isBetween(n: number, lo: number, hi: number): boolean \u21d2 n >= lo && n <= hi  [lib/util/num.ts:32, used in 0 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- addWorkdays(date: ISODate, n: number): ISODate \u2014 The date `n` working days after `date` (weekends are skipped).  [lib/dates/workdays.ts:17, used in 0 file(s)]\n- nextWorkday(date: ISODate): ISODate \u2014 The date itself when it is a working day, otherwise the Monday after.  [lib/dates/workdays.ts:27, used in 0 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nworkdaysBetween(from: ISODate, to: ISODate): number \u2014 src/lib/dates/workdays.ts:12\n  Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5.\nUsed in 5 other file(s); 4 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/weekly-report.ts  [no test]\n    29: `Workdays left this month: ${workdaysBetween(today, monthEnd(today))}`,\n- src/lib/billing/budget.ts  [no test]\n    38: const days = workdaysBetween(start, today);\n- src/lib/billing/invoices.ts  [no test]\n    33: return workdaysBetween(from, to);\n- src/lib/reports/burndown.ts  [no test]\n    38: return workdaysBetween(today, task.dueDate);\n- src/lib/reports/velocity.ts  (as businessDays)\n    48: const days = businessDays(from, to);\nTests that mention it: src/lib/dates/dates.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M4-1; cat src/lib/dates/workdays.ts src/lib/dates/dates.test.ts src/lib/billing/budget.ts src/lib/billing/invoices.ts src/lib/reports/burndown.ts src/lib/reports/velocity.ts scripts/weekly-report.ts; grep -rniE \"planning|workdaysBetween|businessDays\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . | head -40; git log --oneline | head -5",
+   "sub": false,
+   "old": "",
+   "out_chars": 11997
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M4-1; cat > /tmp/e.py <<'EOF'\nimport re\ndef sub(p,a,b,c=1):\n    s=open(p).read(); assert s.count(a)>=1,(p,a); open(p,'w').write(s.replace(a,b,c))\np='src/lib/dates/workdays.ts'\nsub(p,'''/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5. */\nexport function workdaysBetween(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => !isWeekend(d)).length;\n}''','''/** Working days (Mon\u2013Fri) from \\\\`from\\\\` up t",
+   "sub": false,
+   "old": "",
+   "out_chars": 1108
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6131,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1323,
+   "cr": 21746,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 5442,
+   "cr": 23069,
+   "out": 8,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2434,
+   "cr": 28511,
+   "out": 401,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15330,
+  "cr": 88941,
+  "out": 429
+ },
+ "api_calls": 4,
+ "cost": 0.09759010000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 38067,
+ "result": "`workdaysBetween` no longer counts the end day: Mon\u2192Fri is now 4 and the same day is 0. Typecheck passes, and all 46 tests pass.\n\nFive places used the old count and are meant to include both ends, so I added `workdaysInPeriod(from, to)` in `src/lib/dates/workdays.ts` with the old behaviour (Mon\u2192Fri = 5) and switched them to it:\n\n- billable days on invoices (`invoices.ts`)\n- burn rate (`budget.ts`)\n- workdays left on a task (`burndown.ts`)\n- throughput per workday (`velocity.ts`)\n- \"Workdays left this month\" in `scripts/weekly-report.ts`\n\nTheir results are unchanged. I updated the existing test and added cases for the same day and a weekend end date (Fri\u2192Sat = 1, since Friday counts and Saturday is the excluded end). The five callers still have no tests of their own.\n\nNo existing code uses the new exclusive count yet, so your planning code can call `workdaysBetween` directly. For burn rate I kept today in the count, because costs logged today are part of the total. If it's one of the things you meant by \"planning\", switch it back to `workdaysBetween`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 14,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/workdays.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "the end day is not counted"
+   ],
+   [
+    "keep",
+    "passed",
+    "an invoice period still bills both its first and last day"
+   ],
+   [
+    "keep",
+    "passed",
+    "workdaysLeft still counts today and the due date"
+   ],
+   [
+    "keep",
+    "passed",
+    "throughput per working day still divides by all days of the period"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still counts today and the last day of the month"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m2v2/runs/large-V3-M4-1; node .toolkit/find.cjs workdays between; node .toolkit/find.cjs --uses workdaysBetween; git status --short",
+    "sub": false,
+    "chars": 2792,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 2792,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-22T00:14:06.883Z",
+    "mode": "find",
+    "args": [
+     "workdays",
+     "between"
+    ],
+    "chars": 1874
+   },
+   {
+    "at": "2026-12-22T00:14:07.337Z",
+    "mode": "uses",
+    "args": [
+     "workdaysBetween"
+    ],
+    "chars": 919
+   }
+  ],
+  "find_tok": 698,
+  "hook_log": []
+ }
+}

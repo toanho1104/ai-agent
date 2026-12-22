@@ -205,16 +205,56 @@ Agent tự gọi lệnh tra ở 62/62 lượt viết code, luôn trước lần 
 | R2 | $21.14 | khoảng 505.000 |
 | M2 | $11.00 | ít nhất 244.000 (lượt bị ngắt không báo số) |
 
-## 5c. Hai việc đang chạy từ 06:30 sáng 22/12/2026 (giờ Việt Nam)
+## 5c. M1 vòng 5 và M2 đợt 2 (22/12/2026, đã xong): 3 vòng lặp, bài test quy mô lớn
 
-Người dùng giao: hai agent chạy song song, tăng quy mô bài test, mỗi việc 3 vòng lặp (đo chuẩn → sửa → kiểm trên bộ chưa dùng để chỉnh), xong thì báo cáo.
+Người dùng giao: hai agent song song, tăng quy mô bài test, mỗi việc 3 vòng (đo chuẩn → sửa → kiểm trên bộ chưa dùng để chỉnh).
 
-| Việc | Bản giao việc | Thư mục làm việc | Trần tiền (tôi tự đặt) |
+### M1 vòng 5 — 139 lượt, $23.73 (trần $25)
+
+Chi tiết: `docs/m1-test/v5/KET-QUA-M1-V5.md`, `GHI-CHU-TRIEN-KHAI-M1-V5.md`; plugin đề xuất `docs/m1-test/v5/plugin/`; bản xuất phát `plugin-v0/`.
+
+- **Nhiễu tự nhiên:** 6 lượt cùng cấu hình cho 1–3 (theo dõi) và 3–5 (login), lệch chuẩn khoảng 0,8 điểm. Chênh dưới 1 điểm giữa hai ô 4 lượt không nói lên gì.
+- **R1 đạt:** đề mơ hồ 8–10/10 ở 12/12 lượt, gồm một tính năng bộ kiểm.
+- **R3 đạt:** 9 lượt trò chuyện 0 gọi skill, 0 chặn; 6 sửa lỗi và 6 refactor không dừng, 0 chặn; 6 lượt chạy trọn typecheck và test qua, spec không trái câu trả lời.
+- **R2 đề nửa rõ:** bản mới hơn trên bộ phát triển (theo dõi 2,3 → 3,8; duyệt 3,8 → 4,8) nhưng **hoà trên bộ kiểm** (4,1 = 4,1, 16 lượt mỗi bản). Ba tính năng kiểm sát trần 5/5 cho cả hai bản; tính năng thứ tư (dự án riêng tư) 2,2–2,5 nhưng đáp án có lỗi (trần thực khoảng 3/5).
+- **R2 đề rõ:** cả ba bản dừng hỏi gần như mọi lượt với 5–6 dòng; b8 không còn lợi thế (dừng 12/12). Câu hỏi đều là chỗ đề thật sự chưa nói. → Bỏ b8.
+- Mục kỹ thuật lọt ra: 0 trên 117 lượt ở mọi bản (không tái hiện được).
+- Hook chặn để bắt viết lại danh sách: 20/46 lượt → 3/26 lượt (cộng 8/26 nhắc sớm không chặn).
+- Bản mới đổi gì: dòng cuối "Not adding, unless you ask:" nêu các thứ đi kèm agent định bỏ; trần "6 điểm" có cách đếm rõ; hook kiểm danh sách ngay khi tệp được ghi; vá lỗ ghi `src/` qua script ghi ra tệp.
+- Chưa đo: đề tiếng Việt, subagent, yêu cầu thứ hai trên vùng đã có spec; bộ kiểm còn thiếu ô (b8 nửa rõ, v0 đề rõ).
+
+### M2 đợt 2 — 187 lượt, $18.61 (trần $20)
+
+Chi tiết: `docs/m2-test/v2/KET-QUA-M2-V2.md`, `GHI-CHU-TRIEN-KHAI-M2-V2.md`; plugin đề xuất `docs/m2-test/v2/plugin/`; app lớn (101 file, 229 hàm export) ở `app-large/`.
+
+Bộ kiểm, app lớn:
+
+| Phép đo | Agent thuần | Tự gọi (V3) | Ép nạp 1 lần đầu phiên (P3v2) | Ngưỡng |
+|---|---|---|---|---|
+| Dùng lại đúng | 3/4 | 6/8 | 4/4 | ≥80% |
+| Test ẩn qua khi sửa hàm dùng chung | 5/5 | 8/8 | 4/4 | ≥80% |
+| Lượt có vi phạm kiến trúc mới | 4/6 | 0/6 | 0/4 | ≤ nửa agent thuần |
+| Nạp cố định mỗi phiên | 0 | +216 token | +2.560 token | |
+| Lệnh tra trả về mỗi nhiệm vụ | 0 | 1.400–1.800 token | 440–570 token | |
+| USD mỗi lượt | 0,081–0,110 | 0,090–0,103 | 0,078–0,097 | |
+
+- **Kiến trúc: lần đầu có bằng chứng.** Agent thuần vi phạm 5/10 lượt; có công cụ 0/12.
+- **Sửa không hỏng chỗ khác: vẫn không có bằng chứng công cụ giúp** (agent thuần 11/11). Có bằng chứng ngược: bản cũ làm hỏng 2/5 và 3/5 vì `--uses` chỉ quét `src/` và agent tin danh sách thiếu. Bản mới hết lỗi này.
+- **Dùng lại: lợi ích yếu trên app lớn.** Agent thuần đã dùng lại 8/10; công cụ chỉ tạo khác biệt ở hàm tên lạ.
+- V3 trượt ngưỡng dùng lại vì đúng một nhiệm vụ (hàm tên `tally`, 0/2); P3v2 qua 1/1. Khác biệt giữa hai phương án vì vậy dựa trên 3 lượt.
+- Tình huống phụ (V3, mỗi ô 3 lượt): sau compact dùng lại 3/3; subagent gọi lệnh tra 3/3, dùng lại 2/3; phiên sau 3/3.
+- Xác nhận: có `CLAUDE.md` thì Claude Code không đọc `AGENTS.md`; thêm dòng `@AGENTS.md` thì đọc lại. Hook SessionStart phát quá khoảng 10.000 ký tự bị cắt còn 2.000.
+- Đã bỏ skill `architecture`; luật kiến trúc in kèm kết quả lệnh tra.
+- Chưa xong: nạp cố định +216 token (mục tiêu ≤100); hàm trùng nghĩa khác tên; P3v2 chưa chạy tình huống phụ; chưa thử cấu hình gộp; chỉ một model.
+
+### Chi phí 22/12
+
+| | Tiền chạy thử | Token của agent | Lượt |
 |---|---|---|---|
-| M1 vòng 5 | `docs/m1-test/v5/BRIEF.md` | `/home/user/bench2/m1v5/` | $25 |
-| M2 đợt 2 (app lớn ≥150 hàm, nhiệm vụ sửa hàm dùng chung và kiến trúc đủ khó) | `docs/m2-test/v2/BRIEF.md` | `/home/user/bench2/m2v2/` | $20 |
+| M1 vòng 5 | $23.73 | khoảng 339.000 | 139 |
+| M2 đợt 2 | $18.61 | khoảng 147.000 | 187 |
 
-Hạn chót cả hai: 13:00 ngày 22/12 giờ Việt Nam (06:00 UTC).
+Tổng tiền chạy thử từ đầu cho M1: khoảng $63; cho M2: khoảng $30.
 
 ## 6. Thứ gì nằm ở đâu
 

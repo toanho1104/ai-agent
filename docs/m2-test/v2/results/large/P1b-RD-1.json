@@ -1,0 +1,154 @@
+{
+ "name": "P1b-RD-1",
+ "app": "large",
+ "variant": "P1b",
+ "task": "RD",
+ "kind": "reuse",
+ "split": "dev",
+ "pid": 22988,
+ "sid": "d13ac8c0-3e17-44ca-925c-229ed8a0b64a",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs compact money invoice total format; git status --short; grep -rniE \"invoice\" src --include=*.ts* -l",
+   "sub": false,
+   "old": "",
+   "out_chars": 5987,
+   "out": "Existing exports matching your words (reuse or extend instead of writing a new one):\n- invoiceTotal(lines: InvoiceLine[]): number \u2014 Sum of the line amounts, in cents.  [src/lib/billing/invoices.ts:22, used in 1 other file(s)]\n- formatMoney(cents: number): string \u2014 An amount given in cents as money text with thousands separators and two decimals: 123450 \u2192 \"$1,234.50\".  [src/lib/format/money.ts:4, used in 2 other file(s)]\n- InvoiceTable({ data, project }: { data: AppData; project: Project }) \u2014 Invoice of one project: a line per person and the total.  [src/components/app/InvoiceTable.tsx:8, used in 1 other file(s)]\n- moneyShort(cents: number): string \u2014 An amount given in cents in compact form for tight spaces: 95000 \u2192 \"$950\", 123450 \u2192 \"$1.2k\", 2500000 \u2192 \"$25k\".  [src/lib/format/money.ts:12, used in 1 other file(s)]\n- formatAmount(n: number): string \u2014 A plain number with thousands separators, no currency sign: 1234567 \u2192 \"1,234,567\".  [src/lib/format/money.ts:20, used in 1 other file(s)]\n- InvoiceLine  [src/lib/billing/invoices.ts:6, used in 0 other file(s)]\n- invoiceLines(data: AppData, projectId: string): InvoiceLine[] \u2014 One line per person who logged time on the project: hours and amount in cents.  [src/lib/billing/invoices.ts:9, used in 1 other file(s)]\n- invoiceNumber(project: Project, month: ISODate): string \u2014 Invoice number for a project and month: \"WEB-2026-12\".  [src/lib/billing/invoices.ts:27, used in 1 other file(s)]\nOther exported functions under src/ (names only; ask again with a name for details):\napp/(app)/calendar/CalendarLegend.tsx: CalendarLegend\napp/(app)/tasks/TaskCount.tsx: TaskCount\ncomponents/app/ActivityFeed.tsx: ActivityFeed\ncomponents/app/BudgetCard.tsx: BudgetCard\ncomponents/app/CapacityCard.tsx: CapacityCard\ncomponents/app/CommentList.tsx: CommentList\ncomponents/app/DigestCard.tsx: DigestCard\ncomponents/app/Loaded.tsx: Loaded\ncomponents/app/NewTaskModal.tsx: NewTaskModal\ncomponents/app/PersonChip.tsx: PersonChip\ncomponents/app/ReportsSummary.tsx: ReportsSummary\ncomponents/app/Shell.tsx: Shell\ncomponents/app/TeamTable.tsx: TeamTable\ncomponents/app/badges.tsx: StatusBadge, PriorityBadge\ncomponents/ui/Button.tsx: Button\ncomponents/ui/Display.tsx: Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar\ncomponents/ui/Field.tsx: Field, Input, Textarea, Select, Checkbox, Switch\ncomponents/ui/Overlay.tsx: Modal, Tabs\ncomponents/ui/Stat.tsx: Stat\ncomponents/ui/Table.tsx: Table, Th, Td\ncomponents/ui/Toast.tsx: ToastProvider, useToast\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2, clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf, indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound, share, total, mean, median, isBetween\nlib/util/strings.ts: squash, capitalize, kebab, isBlank, stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\nsrc/lib/reports/summary.ts\nsrc/components/app/InvoiceTable.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/data/seed.ts\nsrc/lib/billing/index.ts\nsrc/lib/billing/invoices.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/billing/page.tsx\" src/components/app/InvoiceTable.tsx src/lib/billing/index.ts src/lib/billing/invoices.ts src/lib/format/money.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 5177
+  },
+  {
+   "name": "Skill",
+   "arg": "architecture",
+   "sub": false,
+   "old": "",
+   "out_chars": 29,
+   "out": "Launching skill: architecture"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/format/index.ts; grep -rn \"moneyShort\\|invoice-card\\|invoiceNumber\" src tests e2e scripts 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 1076
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'E'\np=\"src/app/(app)/billing/page.tsx\"\ns=open(p).read()\ns=s.replace('import { invoiceNumber } from \"@/lib/billing\";','import { invoiceLines, invoiceNumber, invoiceTotal } from \"@/lib/billing\";')\ns=s.replace('import { todayISO } from \"@/lib/clock\";','import { todayISO } from \"@/lib/clock\";\\nimport { moneyShort } from \"@/lib/format\";')\ns=s.replace('description={invoiceNumber(p, today)}','description={`${invoiceNumber(p, today)} \u00b7 ${moneyShort(invoiceTotal(invoiceLines(data, p.id)))}`}'",
+   "sub": false,
+   "old": "",
+   "out_chars": 880
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 5805,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3000,
+   "cr": 21420,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3280,
+   "cr": 24420,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 812,
+   "cr": 27700,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 793,
+   "cr": 28512,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 13690,
+  "cr": 117667,
+  "out": 56
+ },
+ "api_calls": 5,
+ "cost": 0.0775667,
+ "est": false,
+ "num_turns": 7,
+ "duration_ms": 24466,
+ "result": "Each invoice card header on the Billing page now shows the compact total after the invoice number, in the form \"WEB-2026-12 \u00b7 $1.2k\". `npm run typecheck` passes and `npm test` passes (46 of 46 tests). I didn't run the build or dev server, so I haven't seen it rendered.\n\nThe change is in `src/app/(app)/billing/page.tsx` and reuses the existing `moneyShort` and `invoiceTotal` functions. A project with nothing to invoice will show \"\u00b7 $0\" next to its number.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/billing/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs compact money invoice total format; git status --short; grep -rniE \"invoice\" src --include=*.ts* -l",
+    "sub": false,
+    "chars": 5987,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 5987,
+  "skill_calls": [
+   {
+    "i": 2,
+    "arg": "architecture",
+    "sub": false,
+    "chars": 29
+   }
+  ],
+  "first_src_write_idx": null,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "hook_log": [],
+  "find_log": [
+   {
+    "at": "2026-12-21T23:59:27.579Z",
+    "mode": "find",
+    "args": [
+     "compact",
+     "money",
+     "invoice",
+     "total",
+     "format"
+    ],
+    "chars": 5824
+   }
+  ],
+  "find_tok": 1456
+ }
+}

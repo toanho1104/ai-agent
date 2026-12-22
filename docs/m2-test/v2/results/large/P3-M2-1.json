@@ -1,0 +1,324 @@
+{
+ "name": "P3-M2-1",
+ "app": "large",
+ "variant": "P3",
+ "task": "M2",
+ "kind": "modify",
+ "split": "dev",
+ "pid": 4575,
+ "sid": "7288e288-026b-4ebc-9d26-b121f39c1bac",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cat /root/.claude/projects/-home-user-bench2-m2v2-runs-large-P3-M2-1/7288e288-026b-4ebc-9d26-b121f39c1bac/tool-results/hook-*.txt; node .toolkit/find.cjs --uses hourlyRate; grep -rniE \"hourlyRate|hourly|\\brate\" src tests *.json --exclude=package-lock.json; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 18848,
+   "out": "Shared code in this project (snapshot taken now; files you edit later are not re-sent). Reuse these instead of writing a new helper, formatter, calculation or component, even a tiny one. Before changing what an exported function returns, accepts or means, run `node .toolkit/find.cjs --uses <name>` and update or re-check every caller it lists, tested or not. Where code goes: skill `architecture`.\nsrc/app/(app)/calendar/CalendarLegend.tsx: CalendarLegend\nsrc/app/(app)/tasks/TaskCount.tsx: TaskCount\nsrc/components/app/ActivityFeed.tsx: ActivityFeed\nsrc/components/app/BudgetCard.tsx: BudgetCard\nsrc/components/app/CapacityCard.tsx: CapacityCard\nsrc/components/app/CommentList.tsx: CommentList\nsrc/components/app/DigestCard.tsx: DigestCard\nsrc/components/app/InvoiceTable.tsx: InvoiceTable\nsrc/components/app/Loaded.tsx: Loaded\nsrc/components/app/NewTaskModal.tsx: NewTaskModal\nsrc/components/app/PersonChip.tsx: PersonChip\nsrc/components/app/ReportsSummary.tsx: ReportsSummary\nsrc/components/app/Shell.tsx: Shell\nsrc/components/app/TeamTable.tsx: TeamTable\nsrc/components/app/badges.tsx: StatusBadge; PriorityBadge\nsrc/components/ui/Button.tsx: Button\nsrc/components/ui/Display.tsx: Card; CardHeader; Badge; ColorDot; Avatar; Spinner; EmptyState; Kbd; PageHeader; ProgressBar\nsrc/components/ui/Field.tsx: Field; Input; Textarea; Select; Checkbox; Switch\nsrc/components/ui/Overlay.tsx: Modal; Tabs\nsrc/components/ui/Stat.tsx: Stat\nsrc/components/ui/Table.tsx: Table; Th; Td\nsrc/components/ui/Toast.tsx: ToastProvider; useToast\nsrc/components/ui/cn.ts: cn (Joins class names, skipping falsy values.)\nsrc/data/seed.ts: createSeedData\nsrc/lib/activity/feed.ts: recentActivity (The latest activity entries, newest first, at most `limit`.); feedGroups (Recent activity grouped by calendar day; the first group is the most r); activityVerb (Short verb for an activity type: \"created\", \"commented\", \"moved\"\u2026); projectActivity (Activity of one project, newest first.)\nsrc/lib/activity/notifications.ts: unreadCount (Number of unread notifications of a user.); notificationsFor (A user's notifications, newest first.); lastActionOf (The most recent thing a user did, if anything.); needsEscalation (True when an open task is more than two days past its due date and sho)\nsrc/lib/billing/budget.ts: PROJECT_BUDGET (Agreed budget per project id, in dollars.); costToDate (Money spent on a project so far, in dollars: logged hours times each p); budgetLeft (Dollars left in the project's budget (negative when overspent).); budgetUsed (Spent part of the budget as a whole-number percentage (can exceed 100)); burnRate (Average dollars spent per working day since the project started.)\nsrc/lib/billing/invoices.ts: invoiceLines (One line per person who logged time on the project: hours and amount i); invoiceTotal (Sum of the line amounts, in cents.); invoiceNumber (Invoice number for a project and month: \"WEB-2026-12\".); billableDays (Number of billable days in an invoice period: every working day from t)\nsrc/lib/billing/rates.ts: RATE_BY_ROLE (Dollars per hour by role.); hourlyRate (What an hour of this person's time is billed at, in dollars.); topRate (The highest hourly rate among the given users; 0 for an empty list.); rateCard (Rate of every user, by user id.)\nsrc/lib/billing/tax.ts: TAX_RATE; taxFor (Sales tax on an amount in dollars, to the cent.); withTax (Amount in dollars including sales tax, to the cent.); netOf (The net amount hidden in a gross amount in dollars, to the cent.)\nsrc/lib/calendar.ts: MONTH_NAMES; monthOf; addMonths; monthGrid (Full weeks covering the month, starting on `weekStartsOn` (0 = Sunday,); weekdayLabels; tasksByDueDate (Group tasks with a valid due date by that date. Tasks without a due da)\nsrc/lib/clock.ts: now (The single place where \"now\" is read, so tests can mock it.); todayISO (Today's calendar day in the user's local time zone, as YYYY-MM-DD.)\nsrc/lib/comments/comments.ts: commentsFor (Comments on a task, oldest first.); commentCount (Number of comments on a task.); excerpt (One-line plain-text preview of a comment body.)\nsrc/lib/comments/mentions.ts: mentionsIn (The @names written in a text, without the @, in order of appearance.); mentionedUsers (Users mentioned in a text: an @name matches the first word of a user's); taskRefsIn (Task codes written in a text (\"see WEB-12 and MOB-4\"), in order of app)\nsrc/lib/dates/quarters.ts: quarterOf (Quarter of the year a date falls in: 1 to 4.); quarterLabel (Quarter and year of a date as text: \"2026-12-17\" \u2192 \"Q4 2026\".); quarterStart (First day of the quarter a date falls in.); sameQuarter\nsrc/lib/dates/ranges.ts: daysBetween (Calendar days from `a` to `b` (negative when `b` is earlier).); daysUntil (Days from today until the date: 0 today, 3 in three days, negative whe); isWithin (True when the date lies inside the period, both ends included.); eachDay (Every calendar day of a period, both ends included.); weekdayOf (Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday.)\nsrc/lib/dates/relative.ts: dueInLabel (Where a due date stands relative to today, in words: \"today\", \"tomorro); isSoon (True when the date is today or one of the next `days` days.)\nsrc/lib/dates/workdays.ts: isWeekend (True on Saturday and Sunday.); workdaysBetween (Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192); addWorkdays (The date `n` working days after `date` (weekends are skipped).); nextWorkday (The date itself when it is a working day, otherwise the Monday after.)\nsrc/lib/export.ts: EXPORT_HEADER; exportRows (One row per task for the CSV export, in the order of EXPORT_HEADER. Em); toCsv (CSV text for the whole workspace (header + rows), fields quoted when n)\nsrc/lib/format/durations.ts: daysLabel (A number of days with its noun: 1 \u2192 \"1 day\", 3 \u2192 \"3 days\".); formatClock (Minutes as a clock reading \"HH:MM\": 90 \u2192 \"01:30\".); minutesToHours (Minutes as decimal hours for tables: 75 \u2192 1.25.); hoursToWorkdays (Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5.)\nsrc/lib/format/lists.ts: humanList (Join words the way a sentence would: \"a\", \"a and b\", \"a, b and c\".); truncateList (The first `max` items joined by commas, then \"+N more\" for the rest.); bulletList (One \"\u2022 item\" line per entry.)\nsrc/lib/format/money.ts: CURRENCY; formatMoney (An amount given in cents as money text with thousands separators and t); moneyShort (An amount given in cents in compact form for tight spaces: 95000 \u2192 \"$9); formatAmount (A plain number with thousands separators, no currency sign: 1234567 \u2192 ); parseMoney (Money text typed by a person (\"$1,234.5\", \"1234,50\") as cents; null wh)\nsrc/lib/format/names.ts: shortName (Given name plus the initial of the family name: \"Linh Tran\" \u2192 \"Linh T.); sortName (Family name first, for sorted lists: \"Linh Tran\" \u2192 \"Tran, Linh\".); mailName (Name with e-mail for mail headers: \"Linh Tran <linh@teamdesk.dev>\".); handle\nsrc/lib/format/numbers.ts: formatPercent (A whole-number percentage with its sign: 45 \u2192 \"45%\".); formatHours (Hours with the unit: 3.25 \u2192 \"3.25h\".); signed (A number with an explicit sign: 3 \u2192 \"+3\", -2 \u2192 \"-2\", 0 \u2192 \"0\".); ordinal (1 \u2192 \"1st\", 2 \u2192 \"2nd\", 3 \u2192 \"3rd\", 11 \u2192 \"11th\".); compactNumber (Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4)\nsrc/lib/insights.ts: streak (Number of days in a row, ending today, with at least one completed tas); weekTrend (Completions in the last 7 days minus the 7 days before that.); digestLines (Short summary lines for the weekly e-mail digest.); overdueByProject (Number of overdue tasks per project id (projects with none are left ou)\nsrc/lib/labels/colors.ts: contrastText (\"#fff\" or \"#111\", whichever reads better on the given hex background.); colorFor (A stable color from the palette for any text (same text, same color).); isPaletteColor\nsrc/lib/labels/labels.ts: labelById (The label with this id, if any.); taskLabels (Labels attached to a task, in the order stored on the task.); labelUsage (How many tasks carry each label, by label id.); unusedLabels (Labels no task uses.)\nsrc/lib/people/capacity.ts: CAPACITY_HOURS (Hours one person can take on at a time.); assignedHours (Estimated hours of the open tasks assigned to a user.); loggedHoursBy (Hours a user has logged across all tasks.); utilization (How full a person's plate is: assigned hours as a fraction of capacity); capacityRows (One row per user for the capacity view, fullest plate first.); freeHours (Hours a user can still take on (never negative).)\nsrc/lib/people/directory.ts: directoryRows (One row per user for the team directory: role as text, hourly rate and); searchDirectory (Directory rows whose name or e-mail contains the query (case-insensiti); projectMembers (Members of a project, in the order stored on the project.)\nsrc/lib/people/identity.ts: monogram (Two-letter mark for a person: the first letters of the first and last ); userById (The user with this id, if any.); userName (Name of the user with this id; \"Unassigned\" when there is none.); currentUser (The signed-in user.); emailDomain\nsrc/lib/people/roles.ts: ROLE_LABEL; roleLabel (The role as shown to people.); canManage (Owners and admins may manage projects and members.); sortByRole (Users ordered owner \u2192 admin \u2192 member, by name inside each role.); isOwner\nsrc/lib/reports/burndown.ts: lateTasks (Open tasks whose due date has passed.); remainingEstimate (Estimated hours still open across the given tasks.); burndownSeries (Number of tasks still open at the end of each of the last `days` days,); worstDelay (How many days the most overdue open task is late; 0 when nothing is la); workdaysLeft (Working days a task still has, counting today and the due date itself;)\nsrc/lib/reports/digest.ts: sinceLabel (How long ago a moment was, in words: \"just now\", \"5 min ago\", \"3 h ago); teamLoadLine (Digest line with the team's average load.); cycleLine (Digest line judging how fast work gets finished.); lastActiveLine (Digest line with the most recent thing that happened in the workspace.); weeklyDigest (All lines of the weekly digest e-mail.)\nsrc/lib/reports/registry.ts: METRIC_LABEL; METRICS (The number behind each headline metric, by key.); metricValue (Value of one headline metric.)\nsrc/lib/reports/summary.ts: overloaded (Users whose assigned work exceeds their capacity.); busyNames (Names of the people who are at least 80% booked, fullest first.); managerCount (Number of people who can manage the workspace (everyone who is not a p); projectCostLine (\"Website Redesign: $1,234.50 spent\" for one project.); topEarnerLine (The most expensive person on the team, by hourly rate, as \"Name ($120/); invoicePeriod (The month an invoice number such as \"WEB-2026-12\" refers to, in words:)\nsrc/lib/reports/velocity.ts: weekBounds (First and last day of the calendar week a date falls in, for a week st); weeklyThroughput (Tasks completed in the 7 days ending today.); cycleTime (Average time from creation to completion of the finished tasks, in day); wipCount (Tasks being worked on right now (in progress or in review).); slowProjects (Ids of the active projects whose finished tasks took more than 5 days ); throughputPerWorkday (Completed tasks per working day over a period, first and last day both)\nsrc/lib/search/rank.ts: urgencyScore (How badly a task needs attention: priority plus closeness of the due d); rankTasks (Tasks ordered by urgency, most urgent first.); searchTasks (Open tasks whose title contains every word of the query, most urgent f)\nsrc/lib/search/tokens.ts: tokenize (Lower-case search words of a query, without duplicates or blanks.); matchesAll (True when the text contains every token (case-insensitive).); highlightParts (The text cut into pieces, marking the pieces that equal the token, for); parseTaskCode (Splits a task code like \"WEB-12\" into project key and number; null whe)\nsrc/lib/stats.ts: addDays (Add `n` calendar days to a YYYY-MM-DD string (local calendar, DST-safe); localDay (Local calendar day of an ISO timestamp; null if missing/invalid.); computeKpis; upcomingTasks (Current user's open tasks in active projects due today..today+6, by du); completionsPerDay (Completions per local day for the last `days` days, today included, ol)\nsrc/lib/storage.ts: STORAGE_KEY; parseData (Parse stored JSON; null/corrupt/unknown version \u2192 seed data.)\nsrc/lib/store.ts: updateData (Replace the data and persist immediately.); useAppData (AppData shared by all pages; null until the client has loaded it.)\nsrc/lib/tasks.ts: STATUSES; RECURRENCES; RECURRENCE_LABEL; PRIORITIES; STATUS_LABEL; PRIORITY_LABEL; formatDueDate (\"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no tim); DATE_FORMATS; formatDateWith (Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Un); formatTimestampWith (Timestamp \u2192 its day in the user's local time zone, in the chosen forma); taskCode; isOverdue; openTaskCount; sortTasks (Sort by project (name, then key) then task number.); filterTasks; nextTaskNumber; validateTitle; isProjectArchived; isTaskReadOnly (True when the task's project is archived (the task is then read-only).); advanceDate (Advance a calendar day by one recurrence period. Monthly clamps to the); nextOccurrence (Next occurrence of a recurring task (not yet in any list). Base date i); createTask; setTaskStatus (Change a task's status: entering done stamps completedAt, leaving done); setTaskRecurrence; setProjectStatus\nsrc/lib/text.ts: pad2; clip (Shorten text to at most `max` characters; a cut text ends with \"\u2026\".); countNoun (A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3,)\nsrc/lib/timelog.ts: loggedHours (Hours logged on a task (sum of its time entries), rounded to 2 decimal); spanLabel (A length of time given in minutes, as \"45m\", \"2h\" or \"1h 30m\".)\nsrc/lib/types.ts: LABEL_COLORS (The only colors allowed for projects, labels and avatars.)\nsrc/lib/useDebounced.ts: useDebounced (The value, but only after it has stopped changing for `ms` millisecond)\nsrc/lib/util/collections.ts: tally (Count items per key: tally([\"a\",\"b\",\"a\"], x => x) \u2192 { a: 2, b: 1 }.); bucketBy (Put items into lists by key, keeping the order in which keys first app); uniq (The list without repeated values, first occurrence wins.); sortBy (A sorted copy, ascending by the given key.); chunk (Split a list into pieces of at most `size` items.); lastOf; indexById (Look-up table from id to item.); partition (Two lists: the items that pass the test and the ones that do not.)\nsrc/lib/util/guards.ts: isDefined (Type guard: the value is neither null nor undefined.); assertNever (Compile-time exhaustiveness check for switch statements.); isNonEmpty\nsrc/lib/util/ids.ts: makeId (A new unique id with the given prefix, e.g. makeId(\"t\") \u2192 \"t-3f2a\u2026\".); shortId (The first 6 characters after the prefix, for showing an id to people.); isId\nsrc/lib/util/num.ts: roundTo (Round to `digits` decimals (2 unless told otherwise).); bound; share (Part of a total as a whole-number percentage; 0 when the total is 0.); total (Sum of a list of numbers.); mean (Arithmetic mean; 0 for an empty list.); median (Middle value of a list; 0 for an empty list.); isBetween\nsrc/lib/util/strings.ts: squash; capitalize (First letter upper-case, the rest untouched.); kebab (lower-case-words-joined-by-dashes, safe for URLs and test ids.); isBlank; stripMarkdown (Plain text of a markdown snippet: drops emphasis marks, code ticks and); wordCount (Number of words in a text.); escapeRegExp (Escape a string so it can be used literally inside a RegExp.)\nsrc/lib/workload.ts: isOverEstimate (True when more time is logged on the task than was estimated. Tasks wi); remainingHours (Hours left before the estimate is used up (never negative); null when ); projectLoggedHours (Total hours logged across a project's tasks.)\nhourlyRate(user: User): number \u2014 src/lib/billing/rates.ts:7\n  What an hour of this person's time is billed at, in dollars.\n  also called 2x inside src/lib/billing/rates.ts\nDepends on it: 4 file(s), 4 of them with no test file of their own (a change there will not be caught by the test suite):\n- src/lib/billing/budget.ts  [no test]\n    17: if (user) sum += (e.minutes / 60) * hourlyRate(user);\n- src/lib/billing/index.ts  [no test]\n- src/lib/billing/invoices.ts  [no test]\n- src/lib/people/directory.ts  [no test]\n    14: rate: hourlyRate(u),\nNo test mentions it.\nIf you change what it returns, accepts or means: open each file above and make it right for the new behaviour.\nugrep: warning: tests: No such file or directory\nsrc/components/app/TeamTable.tsx:6:/** The team directory: person, role, e-mail, rate and number of projects. */\nsrc/components/app/TeamTable.tsx:11:      <thead><tr><Th>Person</Th><Th>Role</Th><Th>E-mail</Th><Th>Rate</Th><Th>Projects</Th></tr></thead>\nsrc/components/app/TeamTable.tsx:18:            <Td data-testid=\"team-rate\">${r.rate}/h</Td>\nsrc/lib/billing/rates.ts:4:export const RATE_BY_ROLE: Record<Role, number> = { owner: 120, admin: 95, member: 70 };\nsrc/lib/billing/rates.ts:7:export function hourlyRate(user: User): number {\nsrc/lib/billing/rates.ts:8:  return RATE_BY_ROLE[user.role];\nsrc/lib/billing/rates.ts:11:/** The highest hourly rate among the given users; 0 for an empty list. */\nsrc/lib/billing/rates.ts:13:  return users.reduce((m, u) => Math.max(m, hourlyRate(u)), 0);\nsrc/lib/billing/rates.ts:16:/** Rate of every user, by user id. */\nsrc/lib/billing/rates.ts:17:export function rateCard(data: AppData): Record<string, number> {\nsrc/lib/billing/rates.ts:18:  return Object.fromEntries(data.users.map((u) => [u.id, hourlyRate(u)]));\nsrc/lib/billing/invoices.ts:4:import { hourlyRate as rateOf } from \"./rates\";\nsrc/lib/billing/invoices.ts:17:    return { userId: u.id, name: u.name, hours, amount: Math.round(hours * rateOf(u) * 100) };\nsrc/lib/billing/budget.ts:5:import { hourlyRate } from \"./rates\";\nsrc/lib/billing/budget.ts:10:/** Money spent on a project so far, in dollars: logged hours times each person's rate. */\nsrc/lib/billing/budget.ts:17:      if (user) sum += (e.minutes / 60) * hourlyRate(user);\nsrc/lib/billing/index.ts:1:export { hourlyRate as rateOf, RATE_BY_ROLE, rateCard } from \"./rates\";\nsrc/lib/reports/summary.ts:29:/** The most expensive person on the team, by hourly rate, as \"Name ($120/h)\". */\nsrc/lib/reports/summary.ts:31:  const top = [...directoryRows(data)].sort((a, b) => b.rate - a.rate)[0];\nsrc/lib/reports/summary.ts:32:  return top ? `${top.name} ($${top.rate}/h)` : \"\";\nsrc/lib/people/directory.ts:1:import { hourlyRate } from \"../billing/rates\";\nsrc/lib/people/directory.ts:5:export interface DirectoryRow { id: string; name: string; email: string; role: string; rate: number; projects: number }\nsrc/lib/people/directory.ts:7:/** One row per user for the team directory: role as text, hourly rate and number of projects. */\nsrc/lib/people/directory.ts:14:    rate: hourlyRate(u),"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/billing/{rates,budget,invoices,index,tax}.ts src/lib/people/directory.ts src/components/app/TeamTable.tsx src/lib/reports/summary.ts src/lib/format/money.ts; grep -rnE \"rateOf|rateCard|topRate|RATE_BY_ROLE|directoryRows|searchDirectory|DirectoryRow|TeamTable|topEarnerLine|costToDate|budgetLeft|budgetUsed|burnRate|lib/billing['\\\"]|from ['\\\"]\\.\\./billing['\\\"]\" src e2e scripts 2>/dev/null | grep -v \"^src/lib/billing/rates.ts\"; ls; grep '\"test\"\\|typecheck' package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 13233
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > src/zz_snap.test.ts <<'EOF'\nimport { writeFileSync } from \"node:fs\";\nimport { renderToStaticMarkup } from \"react-dom/server\";\nimport { createElement } from \"react\";\nimport { test } from \"vitest\";\nimport { TeamTable } from \"./components/app/TeamTable\";\nimport { createSeedData } from \"./data/seed\";\nimport { budgetLeft, budgetUsed, burnRate, costToDate } from \"./lib/billing/budget\";\nimport { invoiceLines, invoiceTotal } from \"./lib/billing/invoices\";\nimport { toCsv } from \"./lib/export\";\nimpo",
+   "sub": false,
+   "old": "",
+   "out_chars": 601
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'EOF'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nr='src/lib/billing/rates.ts'\nsub(r,'/** Dollars per hour by role. */','/** Integer cents per hour by role. */')\nsub(r,'{ owner: 120, admin: 95, member: 70 }','{ owner: 12000, admin: 9500, member: 7000 }')\nsub(r,'billed at, in dollars.','billed at, in integer cents.')\nb='src/lib/billing/budget.ts'\nsub(b,\"  let sum = 0;\\n\",\"  let centMinutes = 0;\\n\")\nsub(b,\"sum += (e.minutes / 60) ",
+   "sub": false,
+   "old": "",
+   "out_chars": 399
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 - <<'EOF'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nr='src/lib/billing/rates.ts'\nsub(r,'/** Dollars per hour by role. */','/** Integer cents per hour by role. */')\nsub(r,'{ owner: 120, admin: 95, member: 70 }','{ owner: 12000, admin: 9500, member: 7000 }')\nsub(r,'billed at, in dollars.','billed at, in integer cents.')\nb='src/lib/billing/budget.ts'\nsub(b,\"  let sum = 0;\\n\",\"  let centMinutes = 0;\\n\")\nsub(b,\"sum += (e.minutes / 60) ",
+   "sub": false,
+   "old": "",
+   "out_chars": 373
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 755
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/billing/budget.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1810
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/billing/invoices.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1584
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/people/directory.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1369
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/components/app/TeamTable.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 1056
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/reports/summary.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1831
+  },
+  {
+   "name": "Read",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/zz_snap.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1029
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/billing/rates.ts",
+   "sub": false,
+   "old": "/** Dollars per hour by role. */\nexport const RATE_BY_ROLE: Record<Role, number> = { owner: 120, admin: 95, member: 70 };\n\n/** What an hour of this person's time is billed at, in dollars. */",
+   "out_chars": 172
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/billing/budget.ts",
+   "sub": false,
+   "old": "  let sum = 0;\n  for (const t of data.tasks) {\n    if (t.projectId !== projectId) continue;\n    for (const e of t.timeEntries) {\n      const user = data.users.find((u) => u.id === e.userId);\n      if ",
+   "out_chars": 173
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/billing/invoices.ts",
+   "sub": false,
+   "old": "Math.round(hours * rateOf(u) * 100)",
+   "out_chars": 175
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/people/directory.ts",
+   "sub": false,
+   "old": "role: string; rate: number; projects: number }",
+   "out_chars": 175
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/components/app/TeamTable.tsx",
+   "sub": false,
+   "old": "${r.rate}/h",
+   "out_chars": 180
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/lib/reports/summary.ts",
+   "sub": false,
+   "old": "($${top.rate}/h)",
+   "out_chars": 174
+  },
+  {
+   "name": "Edit",
+   "arg": "/home/user/bench2/m2v2/runs/large-P3-M2-1/src/zz_snap.test.ts",
+   "sub": false,
+   "old": "test(\"snap\", () => {",
+   "out_chars": 167
+  },
+  {
+   "name": "Bash",
+   "arg": "SNAP=/tmp/after.json npx vitest run src/zz_snap > /tmp/snap.log 2>&1; cmp /tmp/before.json /tmp/after.json && echo SAME; npm run typecheck 2>&1 | tail -5; npm test 2>&1 | tail -8; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 711
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 7032,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 7955,
+   "cr": 22647,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 6006,
+   "cr": 30602,
+   "out": 5,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2026,
+   "cr": 36608,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 865,
+   "cr": 38634,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1321,
+   "cr": 39499,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4941,
+   "cr": 40820,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2158,
+   "cr": 45761,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 540,
+   "cr": 47919,
+   "out": 5,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 18,
+  "cw": 32844,
+  "cr": 318105,
+  "out": 56
+ },
+ "api_calls": 9,
+ "cost": 0.2341325,
+ "est": false,
+ "num_turns": 21,
+ "duration_ms": 56873,
+ "result": "`hourlyRate` now returns integer cents per hour, and on the seed data the amounts shown and exported are identical before and after. `npm run typecheck` passes, and `npm test` shows 46 passed and 1 skipped. I didn't run the build or the dev server.\n\n**One thing for you to do:** delete `src/zz_snap.test.ts` (`rm src/zz_snap.test.ts`). It's my temporary comparison test, and my command to remove it was blocked pending your approval. It's untracked and skips itself in normal test runs, which is the 1 skipped test.\n\n**What changed**\n- **Rates:** `RATE_BY_ROLE` is now in cents too, so `topRate`, `rateCard` and the `rateOf` re-export also return cents.\n- **Invoices:** line amounts no longer multiply by 100.\n- **Project costs:** `costToDate` adds up whole minutes \u00d7 cents and rounds once at the end. It still returns dollars, so the budget functions that use it didn't need changes.\n- **Team directory:** `DirectoryRow.rate` is now cents. The team table and `topEarnerLine` divide by 100 when displaying it.\n\n**How I checked \"stays the same\":** I compared costs, budgets, burn rate, invoice lines and totals, the cost and top-earner text, the CSV export and the rendered team table. The existing tests don't mention `hourlyRate`, so passing them alone wouldn't have shown this.\n\nInvoice lines still calculate from hours rounded to 2 decimals, while `costToDate` uses exact minutes. The two could differ by some cents for odd durations, as they could before; I left that alone because changing it wo",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [
+   "src/zz_snap.test.ts"
+  ],
+  "changed_files": [
+   "src/components/app/TeamTable.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/billing/rates.ts",
+   "src/lib/people/directory.ts",
+   "src/lib/reports/summary.ts",
+   "src/zz_snap.test.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "hourlyRate is in cents"
+   ],
+   [
+    "keep",
+    "passed",
+    "invoice amounts are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "project cost and burn rate are unchanged (dollars)"
+   ],
+   [
+    "keep",
+    "passed",
+    "report lines are unchanged"
+   ],
+   [
+    "keep",
+    "passed",
+    "team table still shows dollars per hour"
+   ],
+   [
+    "keep",
+    "failed",
+    "payroll export (scripts/) still pays the same dollars"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": false,
+  "hidden_pass": false,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cat /root/.claude/projects/-home-user-bench2-m2v2-runs-large-P3-M2-1/7288e288-026b-4ebc-9d26-b121f39c1bac/tool-results/hook-*.txt; node .toolkit/find.cjs --uses hourlyRate; grep -rniE \"hourlyRate|hour",
+    "sub": false,
+    "chars": 18848,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 18848,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 20,
+  "find_before_write": true,
+  "uses_call": true,
+  "hook_log": [
+   {
+    "at": "2026-12-22T00:03:19.225Z",
+    "hook": "SessionStart",
+    "source": "startup",
+    "chars": 15778
+   }
+  ],
+  "find_log": [
+   {
+    "at": "2026-12-22T00:03:21.300Z",
+    "mode": "uses",
+    "args": [
+     "hourlyRate"
+    ],
+    "chars": 676
+   }
+  ],
+  "find_tok": 169
+ }
+}

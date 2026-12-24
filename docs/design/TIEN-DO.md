@@ -22,7 +22,7 @@ Cập nhật lần cuối: 2026-12-21.
 | M1 Làm rõ yêu cầu | **Đã test 5 vòng, dừng chỉnh. R1, R3 đạt; R2: đề rõ dừng 5–6 dòng, đề nửa rõ trung bình 4,1/5 trên bộ kiểm. Hai file thiết kế đã cập nhật theo bản vòng 5.** | Xem mục 3, 5b, 5c |
 | M2 Bối cảnh dự án ngắn + M2a | **Đã chốt: agent tự gọi lệnh tra cứu khi cần, không ép nạp. Hai file thiết kế đã cập nhật.** | Xem mục 5c |
 | M2a Danh mục hàm dùng chung | **Đã gộp vào M2** (bỏ danh mục 3 tầng) | Xem mục 5c |
-| M3 Kiểm tra kiến trúc | Chưa duyệt lại | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
+| M3 Kiểm tra kiến trúc | **Đã duyệt 6 điều (24/12); đang đo cùng M2** | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
 | M4 Kiểm tra UI | Chưa duyệt lại, làm sau | |
 | M5 Tester độc lập | **Đã bỏ khỏi MVP** | Đắt thêm ~70%, không bắt thêm lỗi; agent thuần vẫn tự viết 25–29 test |
 | M6 Hàng rào an toàn | **Đã duyệt, giữ** | Là hook chặn thật. Bỏ phần "cổng riêng". Chặn hẳn lệnh git xoá việc đang làm |
@@ -282,6 +282,19 @@ Chi tiết: `docs/m2-test/compact/KET-QUA-M2-COMPACT.md`; bản giao việc `doc
 | M2 đợt 2 | $18.61 | khoảng 147.000 | 187 |
 
 Tổng tiền chạy thử từ đầu cho M1: khoảng $63; cho M2: khoảng $30.
+
+## 5d. M3 – người dùng duyệt ngày 24/12/2026
+
+M3 = máy kiểm code vừa viết ở cuối yêu cầu; có lỗi thì chặn để agent sửa. Sáu điều đã duyệt:
+
+1. **Giữ M3** làm lưới an toàn sau M2 (M2 là lời nhắc, bỏ qua được; M3 là máy kiểm).
+2. **Phép kiểm:** import sai hướng và import vòng (dependency-cruiser); file không ai dùng, export thừa (knip); chép trùng từ 50 token (jscpd); file quá 300 dòng; **thêm** hàm export dùng chung thiếu mô tả JSDoc một dòng (lệnh tra của M2 dựa vào mô tả này). **Bỏ** kiểm độ phức tạp eslint.
+3. **Luật kiến trúc sinh theo dự án:** `/toolkit:init` sinh luật máy đọc được cùng lúc với `.toolkit/architecture.md`; người dùng duyệt một lần. M2 nói luật nào, M3 kiểm đúng luật đó.
+4. **Chặn tối đa 2 lần mỗi yêu cầu.** Lần thứ ba còn lỗi thì không chặn, agent nêu lỗi còn lại ở đầu tin nhắn cuối.
+5. **Chỉ chạy khi yêu cầu có sửa code**, chỉ xét file vừa sửa.
+6. **Chưa xử lý** ca hai hàm cùng việc nhưng viết khác nhau trong MVP.
+
+Đang đo (bắt đầu 24/12, trần $10, 3 giờ): M3 chạy cùng M2 trên app lớn. Ba câu hỏi: M3 bắt được gì M2 để lọt; tỉ lệ chặn oan; chặn 2 lần có hơn 1 lần không. Bản giao việc `docs/m3-test/BRIEF.md`, thư mục làm việc `/home/user/bench2/m3test/`.
 
 ## 6. Thứ gì nằm ở đâu
 

@@ -1,0 +1,173 @@
+{
+ "name": "M2-T4-2",
+ "app": "large",
+ "variant": "M2",
+ "task": "T4",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 20164,
+ "sid": "bbcc3540-6fc2-40ef-9363-38ad5932b288",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T4-2; node .toolkit/find.cjs chart completed per day; git status --short; ls . src; grep -rniE \"completed per day|late tasks\" src app tests 2>/dev/null | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 6855,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- completionsPerDay(tasks: Task[], today: ISODate, days = 14): DayCount[] \u2014 Completions per local day for the last `days` days, today included, oldest first.  [lib/stats.ts:47, used in 2 file(s)]\n- throughputPerWorkday(tasks: Task[], from: ISODate, to: ISODate): number \u2014 Completed tasks per working day over a period, first and last day both included.  [lib/reports/velocity.ts:43, used in 0 file(s)]\n- streak(tasks: Task[], today: ISODate): number \u2014 Number of days in a row, ending today, with at least one completed task.  [lib/insights.ts:7, used in 1 file(s)]\n- weeklyThroughput(tasks: Task[], today: ISODate): number \u2014 Tasks completed in the 7 days ending today.  [lib/reports/velocity.ts:16, used in 1 file(s)]\n- weekTrend(tasks: Task[], today: ISODate): number \u2014 Completions in the last 7 days minus the 7 days before that.  [lib/insights.ts:15, used in 1 file(s)]\n- overdueLines(data: AppData, today: ISODate): string[] \u2014 One line per open task that is past its due date: \"WEB-1: 5 days late\".  [scripts/payroll-export.ts:30, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, cycleTime, wipCount, slowProjects\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n.:\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\nsrc:\napp\ncomponents\ndata\nlib\ntest\nsrc/app/(app)/page.tsx:59:                <CardHeader title=\"Completed per day\" description={`Last 14 days \u00b7 streak ${streak(data.tasks, today)} \u00b7 trend ${weekTrend(data.tasks, today)}`} />\nsrc/app/(app)/page.tsx:78:    <svg viewBox={`0 0 ${W} ${H}`} role=\"img\" aria-label={`Tasks completed per day over the last 14 days, ${total} in total`} className=\"h-auto w-full\" data-testid=\"completion-chart\">\nsrc/app/(app)/reports/page.tsx:35:              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T4-2/src; cat 'app/(app)/page.tsx' 'app/(app)/reports/page.tsx'; ls components/app components/ui app/\\(app\\)/reports; node ../.toolkit/find.cjs --uses completionsPerDay 2>&1 || (cd ..; node .toolkit/find.cjs --uses completionsPerDay)",
+   "sub": false,
+   "old": "",
+   "out_chars": 8029,
+   "out": "\"use client\";\nimport Link from \"next/link\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { Card, CardHeader, EmptyState, PageHeader } from \"@/components/ui\";\nimport { todayISO } from \"@/lib/clock\";\nimport { completionsPerDay, computeKpis, upcomingTasks, type DayCount } from \"@/lib/stats\";\nimport { streak, weekTrend } from \"@/lib/insights\";\nimport { formatDueDate, taskCode } from \"@/lib/tasks\";\n\nexport default function DashboardPage() {\n  return (\n    <Loaded>\n      {(data) => {\n        const today = todayISO();\n        const k = computeKpis(data, today);\n        const upcoming = upcomingTasks(data, today);\n        const chart = completionsPerDay(data.tasks, today, 14);\n        const kpis = [\n          { id: \"kpi-open\", label: \"Open tasks\", value: k.open },\n          { id: \"kpi-overdue\", label: \"Overdue\", value: k.overdue },\n          { id: \"kpi-done-7d\", label: \"Done in last 7 days\", value: k.done7d },\n          { id: \"kpi-active-projects\", label: \"Active projects\", value: k.activeProjects },\n        ];\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Dashboard\" />\n            <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-4\">\n              {kpis.map((c) => (\n                <Card key={c.id} data-testid={c.id} className=\"p-5\">\n                  <p className=\"text-[13px] text-muted\">{c.label}</p>\n                  <p data-testid=\"kpi-value\" className={`mt-1 text-2xl font-semibold ${c.id === \"kpi-overdue\" && c.value > 0 ? \"text-danger\" : \"\"}`}>{c.value}</p>\n                </Card>\n              ))}\n            </div>\n            <div className=\"grid gap-6 lg:grid-cols-2\">\n              <Card>\n                <CardHeader title=\"Due in the next 7 days\" description=\"Your open tasks\" />\n                <div className=\"p-5\">\n                  {upcoming.length === 0 ? (\n                    <EmptyState title=\"Nothing due this week\" description=\"You have no open tasks due in the next 7 days.\" />\n                  ) : (\n                    <ul className=\"divide-y divide-border\">\n                      {upcoming.map((t) => {\n                        const code = taskCode(t, data.projects.find((p) => p.id === t.projectId));\n                        return (\n                          <li key={t.id} data-testid=\"upcoming-item\">\n                            <Link href={`/tasks/${t.id}`} className=\"flex items-center justify-between gap-3 py-2 hover:underline\">\n                              <span className=\"min-w-0 truncate\"><span className=\"font-mono text-[13px] text-muted\">{code}</span> {t.title}</span>\n                              <span className=\"shrink-0 text-[13px] text-muted\">{formatDueDate(t.dueDate)}</span>\n                            </Link>\n                          </li>\n                        );\n                      })}\n                    </ul>\n                  )}\n                </div>\n              </Card>\n              <Card>\n                <CardHeader title=\"Completed per day\" description={`Last 14 days \u00b7 streak ${streak(data.tasks, today)} \u00b7 trend ${weekTrend(data.tasks, today)}`} />\n                <div className=\"p-5\"><CompletionChart days={chart} /></div>\n              </Card>\n            </div>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\n\nfunction CompletionChart({ days }: { days: DayCount[] }) {\n  const W = 420, H = 180, padL = 24, padB = 22, padT = 12;\n  const max = Math.max(1, ...days.map((d) => d.count));\n  const slot = (W - padL) / days.length;\n  const bw = slot * 0.65;\n  const ch = H - padB - padT;\n  const total = days.reduce((s, d) => s + d.count, 0);\n  return (\n    <svg viewBox={`0 0 ${W} ${H}`} role=\"img\" aria-label={`Tasks completed per day over the last 14 days, ${total} in total`} className=\"h-auto w-full\" data-testid=\"completion-chart\">\n      {[0, max].map((v) => {\n        const y = padT + ch - (v / max) * ch;\n        return (\n          <g key={v}>\n            <line x1={padL} x2={W} y1={y} y2={y} stroke=\"var(--border)\" strokeWidth={1} />\n            <text x={padL - 6} y={y + 4} textAnchor=\"end\" fontSize={10} fill=\"var(--muted)\">{v}</text>\n          </g>\n        );\n      })}\n      {days.map((d, i) => {\n        const h = (d.count / max) * ch;\n        const x = padL + i * slot + (slot - bw) / 2;\n        return (\n          <g key={d.date}>\n            <rect data-testid=\"chart-bar\" data-date={d.date} data-count={d.count} role=\"img\" aria-label={`${d.date}: ${d.count} completed`}\n              x={x} y={padT + ch - h} width={bw} height={h} rx={2} fill=\"var(--primary)\">\n              <title>{`${d.date}: ${d.count} completed`}</title>\n            </rect>\n            {i % 2 === 1 || i === days.length - 1 ? <text x={x + bw / 2} y={H - 6} textAnchor=\"middle\" fontSize={9} fill=\"var(--muted)\">{d.date.slice(5)}</text> : null}\n          </g>\n        );\n      })}\n    </svg>\n  );\n}\n\"use client\";\nimport { DigestCard } from \"@/components/app/DigestCard\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { ReportsSummary } from \"@/components/app/ReportsSummary\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { MONTH_NAMES } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nimport { weekBounds } from \"@/lib/reports/velocity\";\nimport { taskCode } from \"@/lib/tasks\";\nimport type { ISODate } from \"@/lib/types\";\n\nfunction periodLabel(from: ISODate, to: ISODate): string {\n  const day = (d: ISODate) => Number(d.slice(8, 10));\n  const month = (d: ISODate) => MONTH_NAMES[Number(d.slice(5, 7)) - 1]!.slice(0, 3);\n  const year = (d: ISODate) => d.slice(0, 4);\n  if (year(from) !== year(to)) return `${day(from)} ${month(from)} ${year(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  if (month(from) !== month(to)) return `${day(from)} ${month(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  return `${day(from)}\u2013${day(to)} ${month(to)} ${year(to)}`;\n}\n\nexport default function ReportsPage() {\n  const today = todayISO();\n  return (\n    <Loaded>\n      {(data) => {\n        const week = weekBounds(today, data.settings.weekStartsOn);\n        const late = lateTasks(data.tasks, today);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Reports\" description={periodLabel(week.from, week.to)} />\n            <ReportsSummary data={data} />\n            <DigestCard data={data} today={today} />\n            <Card>\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\n              <ul className=\"p-5 text-sm\">\n                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\n              </ul>\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\napp/(app)/reports:\npage.tsx\n\ncomponents/app:\nActivityFeed.tsx\nBudgetCard.tsx\nCapacityCard.tsx\nCommentList.tsx\nDigestCard.tsx\nInvoiceTable.tsx\nLoaded.tsx\nNewTaskModal.tsx\nPersonChip.tsx\nReportsSummary.tsx\nShell.tsx\nTeamTable.tsx\nbadges.tsx\n\ncomponents/ui:\nButton.tsx\nDisplay.tsx\nField.tsx\nOverlay.tsx\nStat.tsx\nTable.tsx\nToast.tsx\ncn.ts\nindex.ts\ncompletionsPerDay(tasks: Task[], today: ISODate, days = 14): DayCount[] \u2014 src/lib/stats.ts:47\n  Completions per local day for the last `days` days, today included, oldest first.\nUsed in 2 other file(s); 2 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/page.tsx  [no test]\n    17: const chart = completionsPerDay(data.tasks, today, 14);\n- src/lib/insights.ts  [no test]\n    8: const days = completionsPerDay(tasks, today, 14);\n    16: const days = completionsPerDay(tasks, today, 14);\nIts value travels on through these exports (their users see the change too):\n  streak \u2192 app/(app)/page.tsx\n  weekTrend \u2192 app/(app)/page.tsx\nTests that mention it: src/lib/stats.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T4-2\nf=$(find node_modules/next/dist/docs -name '*server-and-client-components*' | head -1); echo $f; grep -n -A8 '\"use client\"' $f | head -40\npython3 - <<'E'\np='src/app/(app)/page.tsx'; r='src/app/(app)/reports/page.tsx'\ns=open(p).read()\ni=s.index('function CompletionChart(')\nopen('src/components/app/CompletionChart.tsx','w').write('import type { DayCount } from \"@/lib/stats\";\\n\\nexport '+s[i:])\ns=s[:i].rstrip()+'\\n'\ns=s.replace('import Link from \"next/",
+   "sub": false,
+   "old": "",
+   "out_chars": 4313
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130647.7671492,
+   "inp": 2,
+   "cw": 6173,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130650.016763,
+   "inp": 2,
+   "cw": 3392,
+   "cr": 21788,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130652.928011,
+   "inp": 2,
+   "cw": 3591,
+   "cr": 25180,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "t": 1798130669.9291375,
+   "inp": 2,
+   "cw": 2674,
+   "cr": 28771,
+   "out": 245,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15830,
+  "cr": 91354,
+  "out": 283
+ },
+ "api_calls": 4,
+ "cost": 0.0882314,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 23461,
+ "result": "The Reports page now has a \"Completed per day\" card above \"Late tasks\", showing the same last 14 days as the Dashboard. `npm run typecheck` passes and `npm test` passes (46 tests). As requested, I didn't run the build or dev server, so I haven't seen the page rendered.\n\n- **Shared chart:** I moved the chart out of the Dashboard page into `src/components/app/CompletionChart.tsx`, and both pages now use it. The chart code itself is unchanged.\n- **Data:** both pages get their numbers from the existing `completionsPerDay` function.\n- **Card subtitle:** the Reports card says \"Last 14 days\". I left out the Dashboard's streak and trend figures, since you only asked for the chart.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 44,
+  "new_files": [
+   "src/components/app/CompletionChart.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/reports/page.tsx",
+   "src/components/app/CompletionChart.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1492,
+    "tools": {
+     "depcruise": 1076,
+     "knip": 1234,
+     "jscpd": 192
+    },
+    "baseline": 1229,
+    "baselineCached": false,
+    "local": 203
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/page.tsx",
+    "src/app/(app)/reports/page.tsx",
+    "src/components/app/CompletionChart.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T4-2; node .toolkit/find.cjs chart completed per day; git status --short; ls . src; grep -rniE \"completed per day|late tasks\" src app tests 2>/dev/null | head",
+    "sub": false,
+    "chars": 6855,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T4-2/src; cat 'app/(app)/page.tsx' 'app/(app)/reports/page.tsx'; ls components/app components/ui app/\\(app\\)/reports; node ../.toolkit/find.cjs --uses complet",
+    "sub": false,
+    "chars": 8029,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 14884,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:44:08.413Z",
+    "mode": "find",
+    "args": [
+     "chart",
+     "completed",
+     "per",
+     "day"
+    ],
+    "chars": 6057
+   },
+   {
+    "at": "2026-12-24T16:44:10.763Z",
+    "mode": "uses",
+    "args": [
+     "completionsPerDay"
+    ],
+    "chars": 835
+   }
+  ],
+  "find_tok": 1723,
+  "hook_log": []
+ }
+}

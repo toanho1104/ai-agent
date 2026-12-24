@@ -1,0 +1,25 @@
+{
+ "P0": {
+  "what": "plain agent, nothing added"
+ },
+ "M2": {
+  "what": "M2 only: lookup + 2 CLAUDE.md lines + architecture text; no hook",
+  "init": "plugin/scripts/init.cjs"
+ },
+ "M3x2": {
+  "what": "M2 + M3 Stop hook, at most 2 blocks per request",
+  "init": "plugin/scripts/init.cjs",
+  "plugin": "plugin",
+  "env": {
+   "M3_MAX_BLOCKS": "2"
+  }
+ },
+ "M3x1": {
+  "what": "M2 + M3 Stop hook, at most 1 block per request",
+  "init": "plugin/scripts/init.cjs",
+  "plugin": "plugin",
+  "env": {
+   "M3_MAX_BLOCKS": "1"
+  }
+ }
+}

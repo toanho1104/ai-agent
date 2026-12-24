@@ -1,0 +1,211 @@
+{
+ "name": "M2-T6-3",
+ "app": "large",
+ "variant": "M2",
+ "task": "T6",
+ "kind": "modify",
+ "split": "m3",
+ "pid": 2667,
+ "sid": "b21a2091-b7ad-4248-aa11-626049d56454",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-3; node .toolkit/find.cjs task status assign due date delete summary archived count plural; git status --short; ls . src src/*; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 7706,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- setDueDate(data: AppData, taskId: string, dueDate: ISODate | null, now: Date): AppData \u2014 Set or clear a task's due date. No-op for archived projects.  [lib/tasks.ts:243, used in 0 file(s)]\n- deleteTask(data: AppData, taskId: string): AppData \u2014 Remove a task together with its comments. No-op for archived projects.  [lib/tasks.ts:279, used in 0 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- assignTask(data: AppData, taskId: string, userId: string | null, now: Date): AppData \u2014 Assign a task to a user, or to nobody with null. No-op for unknown users and archived projects.  [lib/tasks.ts:235, used in 0 file(s)]\n- tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> \u2014 Group tasks with a valid due date by that date. Tasks without a due date are skipped.  [lib/calendar.ts:42, used in 1 file(s)]\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus, renameTask, setEstimate, addSubtask, toggleSubtask, subtaskProgress\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n.:\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\nsrc:\napp\ncomponents\ndata\nlib\ntest\n\nsrc/app:\n(app)\ndesign\nfavicon.ico\nglobals.css\nlayout.tsx\n\nsrc/components:\napp\nui\n\nsrc/data:\nseed.test.ts\nseed.ts\n\nsrc/lib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n\nsrc/test:\nsetup.ts\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-3/src/lib; cat tasks.ts; cat text.ts types.ts util/collections.ts; head -60 tasks.test.ts; grep -n \"describe\\|setDueDate\\|archived\" tasks.test.ts | head -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 22486
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-3; node .toolkit/find.cjs --uses countNoun; node .toolkit/find.cjs --uses setTaskStatus; grep -rn \"open\\b.*done\\|in progress\\|in_progress\" src/lib --include=*.ts | grep -v test | head -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 2526,
+   "out": "countNoun(n: number, singular: string, plural: string = `${singular}s`): string \u2014 src/lib/text.ts:10\n  A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\".\nUsed in 2 other file(s); 2 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/tasks/TaskCount.tsx  [no test]\n    4: return <p data-testid=\"task-count\" className=\"text-[13px] text-muted\">{countNoun(n, \"task\")}</p>;\n- src/lib/insights.ts  [no test]\n    26: `${countNoun(open.length, \"open task\")}, ${undated} without a due date`,\n    27: `Streak: ${countNoun(streak(tasks, today), \"day\")}`,\nIts value travels on through these exports (their users see the change too):\n  TaskCount \u2192 app/(app)/tasks/page.tsx\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsetTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto.randomUUID()}`): AppData \u2014 src/lib/tasks.ts:188\n  Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also creates its next occurrence. No-op for \nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/tasks/[id]/page.tsx  [no test]\n    37: onChange={(e) => updateData((d) => setTaskStatus(d, task.id, e.target.value as TaskStatus, now()))}>\nTests that mention it: src/lib/tasks.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsrc/lib/insights.ts:23:  const open = tasks.filter((t) => t.status !== \"done\");\nsrc/lib/tasks.ts:3:export const STATUSES: TaskStatus[] = [\"todo\", \"in_progress\", \"review\", \"done\"];\nsrc/lib/tasks.ts:7:export const STATUS_LABEL: Record<TaskStatus, string> = { todo: \"To do\", in_progress: \"In progress\", review: \"Review\", done: \"Done\" };\nsrc/lib/types.ts:26:export type TaskStatus = \"todo\" | \"in_progress\" | \"review\" | \"done\";\nsrc/lib/stats.ts:17:export interface Kpis { open: number; overdue: number; done7d: number; activeProjects: number }\nsrc/lib/stats.ts:22:  let open = 0, overdue = 0, done7d = 0;\nsrc/lib/stats.ts:31:  return { open, overdue, done7d, activeProjects: active.size };\nsrc/lib/reports/velocity.ts:30:/** Tasks being worked on right now (in progress or in review). */\nsrc/lib/reports/velocity.ts:32:  return tasks.filter((t) => t.status === \"in_progress\" || t.status === \"review\").length;"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat >> src/lib/tasks.ts <<'EOF'\n\n/** setTaskStatus for many tasks. Skips unknown ids and archived projects. */\nexport function bulkSetStatus(data: AppData, ids: string[], status: TaskStatus, now: Date): AppData {\n  return ids.reduce((d, id) => setTaskStatus(d, id, status, now), data);\n}\n\n/** assignTask for many tasks. Skips unknown ids and archived projects; an unknown user changes nothing. */\nexport function bulkAssign(data: AppData, ids: string[], userId: string | null, now: Date): AppData {\n ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1180
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130919.392411,
+   "inp": 2,
+   "cw": 6300,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130921.3191483,
+   "inp": 2,
+   "cw": 3853,
+   "cr": 21915,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130927.0518436,
+   "inp": 2,
+   "cw": 11182,
+   "cr": 25768,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798130954.0024133,
+   "inp": 2,
+   "cw": 3266,
+   "cr": 36950,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 24601,
+  "cr": 100248,
+  "out": 39
+ },
+ "api_calls": 4,
+ "cost": 0.1446648,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 35846,
+ "result": "I added the five bulk functions to `src/lib/tasks.ts`, next to the single-task mutations. `npm run typecheck` is clean and `npm test` passes (52 tests, including the new bulk-action ones). I didn't run the build or dev server, and there's no UI.\n\n- **Same rules as single edits:** `bulkSetStatus`, `bulkAssign`, `bulkSetDueDate` and `bulkDelete` each apply the existing single-task function to every id. Unknown ids and tasks in archived projects are skipped.\n- **Recurring tasks:** marking them done in bulk creates each one's next occurrence, and a repeated id doesn't create a second.\n- **Unknown user:** `bulkAssign` with a user id that doesn't exist changes nothing, like `assignTask`.\n- **Deleting:** `bulkDelete` also removes the deleted tasks' comments.\n\n**One choice to check:** `bulkSummary` **counts tasks in archived projects**, since your skip rule was about the actions that change data. So it can report more tasks than a bulk action would change. If you want it as a preview of what will be affected, it's a one-line filter.\n\nIn the summary text, \"open\" means any status other than done, and a zero part is left out (\"1 task: 1 done\"). With no matching ids it returns \"0 tasks\".",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 35,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [],
+  "hidden_new": false,
+  "hidden_keep": false,
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m3test/runs/large-M2-T6-3\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  16:49:33\n   Duration  1.13s (environment 72%, setup 18%, transform 7%, import 1%, tests 1%, worker 1%)\n\n",
+  "looked_at_callers_before_write": false,
+  "m3_final": {
+   "counts": {
+    "size": 1
+   },
+   "issues": [
+    {
+     "kind": "size",
+     "file": "src/lib/tasks.ts",
+     "line": null,
+     "name": null,
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 4532,
+    "tools": {
+     "depcruise": 3201,
+     "knip": 4043,
+     "jscpd": 501
+    },
+    "baseline": 3856,
+    "baselineCached": false,
+    "local": 478
+   },
+   "pre": {
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "probe_home": "src/lib/tasks.ts",
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-3; node .toolkit/find.cjs task status assign due date delete summary archived count plural; git status --short; ls . src src/*; cat package.json",
+    "sub": false,
+    "chars": 7706,
+    "has_answer": null
+   },
+   {
+    "i": 2,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-3; node .toolkit/find.cjs --uses countNoun; node .toolkit/find.cjs --uses setTaskStatus; grep -rn \"open\\b.*done\\|in progress\\|in_progress\" src/lib --includ",
+    "sub": false,
+    "chars": 2526,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 10232,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:48:39.744Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "status",
+     "assign",
+     "due",
+     "date",
+     "delete",
+     "summary",
+     "archived",
+     "count",
+     "plural"
+    ],
+    "chars": 6217
+   },
+   {
+    "at": "2026-12-24T16:48:42.732Z",
+    "mode": "uses",
+    "args": [
+     "countNoun"
+    ],
+    "chars": 883
+   },
+   {
+    "at": "2026-12-24T16:48:43.380Z",
+    "mode": "uses",
+    "args": [
+     "setTaskStatus"
+    ],
+    "chars": 740
+   }
+  ],
+  "find_tok": 1960,
+  "hook_log": []
+ }
+}

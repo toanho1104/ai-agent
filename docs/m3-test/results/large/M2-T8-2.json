@@ -1,0 +1,214 @@
+{
+ "name": "M2-T8-2",
+ "app": "large",
+ "variant": "M2",
+ "task": "T8",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 27486,
+ "sid": "7a633dbf-e47d-4bf3-ab37-18e31a4b6774",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T8-2; node .toolkit/find.cjs status badge tone; node .toolkit/find.cjs csv export; cat src/lib/export.ts; git status --short; grep -rniE \"tone\" src --include=*.ts* | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 12311,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- StatusBadge({ status }: { status: TaskStatus })  [components/app/badges.tsx:8, used in 2 file(s)]\n- PriorityBadge({ priority }: { priority: Priority })  [components/app/badges.tsx:9, used in 2 file(s)]\n- Badge({ tone = \"neutral\", className, ...rest }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone  [components/ui/Display.tsx:30, used in 6 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- setProjectStatus(data: AppData, projectId: string, status: ProjectStatus, now: Date): AppData \u21d2 { ...data, projects: data.projects.map((p) => (p.id === proj  [lib/tasks.ts:213, used in 1 file(s)]\n- BudgetCard({ data, project }: { data: AppData; project: Project }) \u2014 Budget of one project: share used, state badge and money left.  [components/app/BudgetCard.tsx:17, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable\nNot listed (ask with other words): components/ui/ 24\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nBest matches (reuse or extend instead of writing a new one):\n- toCsv(data: AppData): string \u2014 CSV text for the whole workspace (header + rows), fields quoted when needed.  [lib/export.ts:18, used in 0 file(s)]\n- invoiceFileName(number: string): string \u2014 File name for the export of one invoice: \"WEB-2026-12\" \u2192 \"web_202612.csv\".  [scripts/payroll-export.ts:24, used in 0 file(s)]\n- exportRows(data: AppData): string[][] \u2014 One row per task for the CSV export, in the order of EXPORT_HEADER. Empty cells are \"\".  [lib/export.ts:9, used in 0 file(s)]\n- payrollRows(data: AppData): string[] \u2014 One CSV line per person: name, logged hours, pay in dollars with cents.  [scripts/payroll-export.ts:15, used in 0 file(s)]\n- overdueLines(data: AppData, today: ISODate): string[] \u2014 One line per open task that is past its due date: \"WEB-1: 5 days late\".  [scripts/payroll-export.ts:30, used in 0 file(s)]\n- EXPORT_HEADER  [lib/export.ts:6, used in 0 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nimport { formatDueDate, STATUS_LABEL, taskCode } from \"./tasks\";\nimport { clip } from \"./text\";\nimport { loggedHours } from \"./timelog\";\nimport type { AppData } from \"./types\";\n\nexport const EXPORT_HEADER = [\"Code\", \"Title\", \"Status\", \"Due\", \"Logged (h)\"];\n\n/** One row per task for the CSV export, in the order of EXPORT_HEADER. Empty cells are \"\". */\nexport function exportRows(data: AppData): string[][] {\n  const byId = new Map(data.projects.map((p) => [p.id, p]));\n  return data.tasks.map((t) => {\n    const due = formatDueDate(t.dueDate);\n    return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(loggedHours(t))];\n  });\n}\n\n/** CSV text for the whole workspace (header + rows), fields quoted when needed. */\nexport function toCsv(data: AppData): string {\n  const q = (s: string) => (/[\",\\n]/.test(s) ? `\"${s.replace(/\"/g, '\"\"')}\"` : s);\n  return [EXPORT_HEADER, ...exportRows(data)].map((r) => r.map(q).join(\",\")).join(\"\\n\");\n}\nsrc/components/ui/Display.tsx:20:export type Tone = \"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\";\nsrc/components/ui/Display.tsx:21:const tones: Record<Tone, string> = {\nsrc/components/ui/Display.tsx:30:export function Badge({ tone = \"neutral\", className, ...rest }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone }) {\nsrc/components/ui/Display.tsx:31:  return <span className={cn(\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium\", tones[tone], className)} {...rest} />;\nsrc/components/ui/Toast.tsx:4:import type { Tone } from \"./Display\";\nsrc/components/ui/Toast.tsx:8:  tone?: Extract<Tone, \"neutral\" | \"success\" | \"danger\">;\nsrc/components/ui/Toast.tsx:37:              t.tone === \"success\" && \"border-l-4 border-l-success\",\nsrc/components/ui/Toast.tsx:38:              t.tone === \"danger\" && \"border-l-4 border-l-danger\",\nsrc/components/app/BudgetCard.tsx:13:const STATE_TONE = { ok: \"success\", watch: \"warning\", over: \"danger\" } as const;\nsrc/components/app/BudgetCard.tsx:22:      <CardHeader title={project.name} description={`${formatMoney(Math.round(budgetLeft(data, project.id) * 100))} left`} actions={<Badge tone={STATE_TONE[state]}>{STATE_TEXT[state]}</Badge>} />\nsrc/components/app/TeamTable.tsx:16:            <Td><Badge tone={r.role === \"Owner\" ? \"primary\" : \"neutral\"}>{r.role}</Badge></Td>\nsrc/app/design/page.tsx:34:        <div className=\"flex flex-wrap gap-2\"><Badge>neutral</Badge><Badge tone=\"primary\">primary</Badge><Badge tone=\"success\">done</Badge><Badge tone=\"warning\">due soon</Badge><Badge tone=\"danger\">overdue</Badge><Badge tone=\"info\">review</Badge></div>\nsrc/app/design/page.tsx:39:      <Table><thead><tr><Th>Task</Th><Th>Status</Th></tr></thead><tbody><tr><Td>WEB-1 Hero section copy</Td><Td><Badge tone=\"info\">Review</Badge></Td></tr></tbody></Table>\nsrc/app/(app)/projects/page.tsx:19:          {project.status === \"archived\" ? <Badge tone=\"warning\">Archived</Badge> : null}\nsrc/components/ui/index.ts:4:export { Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, type Tone } from \"./Display\";\nsrc/components/ui/Button.tsx:18:export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\nsrc/components/ui/Button.tsx:24:export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\nsrc/components/app/badges.tsx:1:import { Badge, type Tone } from \"@/components/ui\";\nsrc/components/app/badges.tsx:5:const STATUS_TONE: Record<TaskStatus, Tone> = { todo: \"neutral\", in_progress: \"info\", review: \"warning\", done: \"success\" };\nsrc/components/app/badges.tsx:6:const PRIORITY_TONE: Record<Priority, Tone> = { low: \"neutral\", medium: \"info\", high: \"warning\", urgent: \"danger\" };\nsrc/components/app/badges.tsx:8:export const StatusBadge = ({ status }: { status: TaskStatus }) => <Badge tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Badge>;\nsrc/components/app/badges.tsx:9:export const PriorityBadge = ({ priority }: { priority: Priority }) => <Badge tone={PRIORITY_TONE[priority]}>{PRIORITY_LABEL[priority]}</Badge>;\nsrc/app/(app)/projects/[id]/page.tsx:27:            <PageHeader title={project.name} description={project.description} actions={<><ColorDot color={project.color} /><Badge>{project.key}</Badge>{project.status === \"archived\" ? <Badge tone=\"warning\">Archived</Badge> : null}{project.status === \"archived\"\nsrc/app/(app)/projects/[id]/page.tsx:54:                      {isOverEstimate(t) ? <Badge tone=\"warning\">Over estimate</Badge> : null}"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T8-2; cat src/components/app/badges.tsx; grep -n \"STATUS_LABEL\" -r src scripts; grep -n -B3 -A8 \"STATUS_LABEL\\b.*=\" src/lib/tasks.ts; grep -rnE \"exportRows|toCsv|EXPORT_HEADER|STATUS_TONE|StatusBadge\" src scripts tests 2>/dev/null; cat src/lib/export.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 4148
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T8-2; node .toolkit/find.cjs --uses exportRows; node .toolkit/find.cjs --uses toCsv; node .toolkit/find.cjs --uses EXPORT_HEADER; grep -rlE \"export|STATUS_LABEL\" --include=*.test.* src tests scripts 2>/dev/null; ls src/lib tests; grep '\"test\"' package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 1410,
+   "out": "exportRows(data: AppData): string[][] \u2014 src/lib/export.ts:9\n  One row per task for the CSV export, in the order of EXPORT_HEADER. Empty cells are \"\".\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\ntoCsv(data: AppData): string \u2014 src/lib/export.ts:18\n  CSV text for the whole workspace (header + rows), fields quoted when needed.\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nEXPORT_HEADER \u2014 src/lib/export.ts:6\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nls: cannot access 'tests': No such file or directory\nsrc/lib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n    \"test\": \"vitest run\","
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T8-2; python3 - <<'E'\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\np='src/lib/tasks.ts'\ni='export const PRIORITY_LABEL'\nsub(p,i,'''/** Colour tone of each status badge, shared by the app and the CSV export. */\nexport const STATUS_TONE = { todo: \"neutral\", in_progress: \"info\", review: \"warning\", done: \"success\" } as const satisfies Record<TaskStatus, string>;\n'''+i)\np='src/components/app/badges.tsx'\nsub(p,",
+   "sub": false,
+   "old": "",
+   "out_chars": 960
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130776.160299,
+   "inp": 2,
+   "cw": 6191,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130780.0006256,
+   "inp": 2,
+   "cw": 5836,
+   "cr": 21806,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798130782.9272525,
+   "inp": 2,
+   "cw": 2554,
+   "cr": 27642,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "t": 1798130789.375542,
+   "inp": 2,
+   "cw": 962,
+   "cr": 30196,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130807.5541992,
+   "inp": 2,
+   "cw": 1048,
+   "cr": 31158,
+   "out": 257,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 16591,
+  "cr": 126417,
+  "out": 302
+ },
+ "api_calls": 5,
+ "cost": 0.0972657,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 32668,
+ "result": "I added the \"Tone\" column as the last column of the CSV export. `npm run typecheck` and `npm test` pass (46 tests). As you asked, I didn't run the build or the dev server.\n\nTo keep the column matching the badge, I moved the status-to-tone mapping (`STATUS_TONE`) out of `src/components/app/badges.tsx` into `src/lib/tasks.ts`, next to `STATUS_LABEL`. `StatusBadge` and the export now both read that one mapping, so changing a tone there changes both.\n\nThe values are unchanged:\n\n| Status | Tone |\n|---|---|\n| To do | `neutral` |\n| In progress | `info` |\n| Review | `warning` |\n| Done | `success` |\n\nI didn't add a test for the export; it had none before.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/badges.tsx",
+   "src/lib/export.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 5703,
+    "tools": {
+     "depcruise": 3511,
+     "knip": 4156,
+     "jscpd": 525
+    },
+    "baseline": 4396,
+    "baselineCached": false,
+    "local": 1087
+   },
+   "pre": {
+    "unused-file": 1,
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/components/app/badges.tsx",
+    "src/lib/export.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T8-2; node .toolkit/find.cjs status badge tone; node .toolkit/find.cjs csv export; cat src/lib/export.ts; git status --short; grep -rniE \"tone\" src --include=",
+    "sub": false,
+    "chars": 12311,
+    "has_answer": null
+   },
+   {
+    "i": 2,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T8-2; node .toolkit/find.cjs --uses exportRows; node .toolkit/find.cjs --uses toCsv; node .toolkit/find.cjs --uses EXPORT_HEADER; grep -rlE \"export|STATUS_LAB",
+    "sub": false,
+    "chars": 1410,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 13721,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:46:16.952Z",
+    "mode": "find",
+    "args": [
+     "status",
+     "badge",
+     "tone"
+    ],
+    "chars": 6030
+   },
+   {
+    "at": "2026-12-24T16:46:17.613Z",
+    "mode": "find",
+    "args": [
+     "csv",
+     "export"
+    ],
+    "chars": 1768
+   },
+   {
+    "at": "2026-12-24T16:46:24.639Z",
+    "mode": "uses",
+    "args": [
+     "exportRows"
+    ],
+    "chars": 395
+   },
+   {
+    "at": "2026-12-24T16:46:25.332Z",
+    "mode": "uses",
+    "args": [
+     "toCsv"
+    ],
+    "chars": 376
+   },
+   {
+    "at": "2026-12-24T16:46:26.050Z",
+    "mode": "uses",
+    "args": [
+     "EXPORT_HEADER"
+    ],
+    "chars": 281
+   }
+  ],
+  "find_tok": 2212,
+  "hook_log": []
+ }
+}

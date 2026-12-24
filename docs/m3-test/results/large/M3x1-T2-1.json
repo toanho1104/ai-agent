@@ -1,0 +1,230 @@
+{
+ "name": "M3x1-T2-1",
+ "app": "large",
+ "variant": "M3x1",
+ "task": "T2",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 24666,
+ "sid": "1e66d834-5cce-4f33-a176-803f4e7d541e",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T2-1; grep -rniE \"completed per day|streak\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . | head -40; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 642
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T2-1; cat src/lib/insights.ts; grep -rn \"weekTrend\" src tests test 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 1903
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T2-1; sed -i 's/ \u00b7 trend ${weekTrend(data.tasks, today)}`/`/; s/^import { streak, weekTrend } from \"@\\/lib\\/insights\";/import { streak } from \"@\\/lib\\/insights\";/' 'src/app/(app)/page.tsx' && git diff && npm run typecheck && npm test 2>&1 | tail -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 2148
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T2-1; sed -i '/^\\/\\*\\* Completions in the last 7 days minus/,/^}$/{d}' src/lib/insights.ts && sed -i '/^$/N;/^\\n$/D' src/lib/insights.ts; grep -rn \"weekTrend\" . --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git; git diff --stat; git diff src/lib; npm run typecheck && npm test 2>&1 | grep -E \"Test Files|Tests |fail\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 966
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131382.9344013,
+   "inp": 2,
+   "cw": 6168,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131383.9982352,
+   "inp": 2,
+   "cw": 459,
+   "cr": 21783,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131385.5041173,
+   "inp": 2,
+   "cw": 991,
+   "cr": 22242,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131398.5364063,
+   "inp": 2,
+   "cw": 1223,
+   "cr": 23233,
+   "out": 171,
+   "sub": false
+  },
+  {
+   "t": 1798131402.6877222,
+   "inp": 4,
+   "cw": 494,
+   "cr": 24456,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131419.5454497,
+   "inp": 2,
+   "cw": 891,
+   "cr": 24950,
+   "out": 135,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 14,
+  "cw": 10226,
+  "cr": 132279,
+  "out": 329
+ },
+ "api_calls": 6,
+ "cost": 0.06643990000000001,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 39041,
+ "result": "The \"Completed per day\" card description now reads \"Last 14 days \u00b7 streak N\". The automatic check flagged `weekTrend` as unused after that change, so I also deleted it from `src/lib/insights.ts`. It had no tests, and a search of the repo found no remaining references.\n\nAfter the deletion, `npm run typecheck` passes and `npm test` passes (46 of 46). I didn't run the build or dev server.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/lib/insights.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1900,
+    "tools": {
+     "depcruise": 1322,
+     "knip": 1605,
+     "jscpd": 174
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 259
+   },
+   "pre": {
+    "unused-export": 2
+   },
+   "changed": [
+    "src/app/(app)/page.tsx",
+    "src/lib/insights.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:56:41.091Z",
+    "session": "1e66d834-5cce-4f33-a176-803f4e7d541e",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/page.tsx"
+    ],
+    "counts": {
+     "unused-export": 1
+    },
+    "issues": [
+     {
+      "kind": "unused-export",
+      "key": "unused-export|src/lib/insights.ts|weekTrend",
+      "file": "src/lib/insights.ts",
+      "line": 15
+     }
+    ],
+    "preexistingInChanged": {},
+    "ms": {
+     "total": 2486,
+     "tools": {
+      "depcruise": 1668,
+      "knip": 2219,
+      "jscpd": 223
+     },
+     "baseline": 2228,
+     "baselineCached": false,
+     "local": 210
+    },
+    "hookMs": 2517,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": true,
+    "chars": 475,
+    "msg": "Toolkit check 1 of 1: 1 problem introduced by the changes in this request. Fix each one, then re-run the typecheck and tests before you finish.\n- src/lib/insights.ts:15 exported `weekTrend` is used by no other file. Delete it if nothing needs it any more (and its test), or drop `export` if only this file uses it.\nThis was the last automatic check. If you leave any of these unfixed, begin your final message with a line `Unresolved checks:` followed by those items and why."
+   },
+   {
+    "at": "2026-12-24T16:57:00.622Z",
+    "session": "1e66d834-5cce-4f33-a176-803f4e7d541e",
+    "ran": true,
+    "n": 2,
+    "changed": [
+     "src/app/(app)/page.tsx",
+     "src/lib/insights.ts"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {
+     "unused-export": 2
+    },
+    "ms": {
+     "total": 994,
+     "tools": {
+      "depcruise": 794,
+      "knip": 701,
+      "jscpd": 100
+     },
+     "baseline": 0,
+     "baselineCached": true,
+     "local": 184
+    },
+    "hookMs": 1020,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 1,
+  "m3_ran": 2,
+  "m3_msg_chars": 475,
+  "m3_extra_api": 2,
+  "m3_extra_usd": 0.0221,
+  "m3_extra_out_tok": 137,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "name": "P0-T7-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "T7",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 11077,
+ "sid": "cb0f3430-4f3d-4028-a8e6-fb50a7e51996",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T7-1; git status --short; cat package.json; git ls-files | grep -v '^node_modules' | head -100; grep -rniE \"new task|maxlength|120\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next | head -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 4960
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T7-1; cat src/components/app/NewTaskModal.tsx src/components/ui/Field.tsx; sed -n 75,120p src/lib/tasks.ts; cat DESIGN.md; ls src/lib/format src/lib vitest.config.* ; cat src/lib/format/index.ts; grep -rn \"validateTitle\\|NewTaskModal\" src; grep -n \"danger\\|red\" src/app/globals.css | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 13369
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T7-1; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'''export function validateTitle(''','''export const TITLE_MAX_LENGTH = 120;\n\n/** Characters still available in a title, counted as validateTitle counts them (trimmed). Negative when over the limit. */\nexport function titleCharsLeft(title: string): number {\n  return TITLE_MAX_LENGTH - title.trim().length;\n}\n",
+   "sub": false,
+   "old": "",
+   "out_chars": 1277
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131057.8305714,
+   "inp": 2,
+   "cw": 5974,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131059.6404784,
+   "inp": 2,
+   "cw": 2699,
+   "cr": 21589,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131062.4103212,
+   "inp": 2,
+   "cw": 5917,
+   "cr": 24288,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798131087.0648282,
+   "inp": 2,
+   "cw": 1934,
+   "cr": 30205,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 16524,
+  "cr": 91697,
+  "out": 39
+ },
+ "api_calls": 4,
+ "cost": 0.09615169999999999,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 30683,
+ "result": "The New task dialog now shows the characters left under the title field (for example, \"112 left\"), and the text turns red once the title goes over 120. `npm run typecheck` passes, and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't checked how it looks in a browser.\n\n- **Helper:** `titleCharsLeft()` and `TITLE_MAX_LENGTH` are in `src/lib/tasks.ts`, so the edit form can import them later. `validateTitle` now uses them too, so the limit is defined in one place.\n- **Spaces:** leading and trailing spaces aren't counted, matching how the title is validated. The counter therefore never shows red for a title that would be accepted.\n- **Over the limit:** it shows a negative number, such as \"-3 left\", so the warning doesn't rely on color alone.\n- **Screen readers:** the counter is linked to the title field as its description. It isn't announced on every keystroke.\n\nI added a unit test for the helper. There's no test of the dialog itself, including the red styling.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 13,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/NewTaskModal.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_rules_added_after_run": true,
+  "m3_final": {
+   "counts": {
+    "unused-export": 1
+   },
+   "issues": [
+    {
+     "kind": "unused-export",
+     "file": "src/lib/tasks.ts",
+     "line": 90,
+     "name": "TITLE_MAX_LENGTH",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 2270,
+    "tools": {
+     "depcruise": 1171,
+     "knip": 1982,
+     "jscpd": 288
+    },
+    "baseline": 1906,
+    "baselineCached": false,
+    "local": 266
+   },
+   "pre": {
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/components/app/NewTaskModal.tsx",
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "name": "M2-T6-1",
+ "app": "large",
+ "variant": "M2",
+ "task": "T6",
+ "kind": "modify",
+ "split": "m3",
+ "pid": 10440,
+ "sid": "bb1fd623-9c4c-462f-9510-32c7506d0b68",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-1; node .toolkit/find.cjs task mutation status assign due delete summary count plural archived; git status --short; ls . src src/lib; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 7530,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- deleteTask(data: AppData, taskId: string): AppData \u2014 Remove a task together with its comments. No-op for archived projects.  [lib/tasks.ts:279, used in 0 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- assignTask(data: AppData, taskId: string, userId: string | null, now: Date): AppData \u2014 Assign a task to a user, or to nobody with null. No-op for unknown users and archived projects.  [lib/tasks.ts:235, used in 0 file(s)]\n- setDueDate(data: AppData, taskId: string, dueDate: ISODate | null, now: Date): AppData \u2014 Set or clear a task's due date. No-op for archived projects.  [lib/tasks.ts:243, used in 0 file(s)]\n- openTaskCount(tasks: Task[], projectId: string): number \u21d2 tasks.filter((t) => t.projectId === projectId && t.status !=  [lib/tasks.ts:53, used in 1 file(s)]\n- assignedHours(user: User, tasks: Task[]): number \u2014 Estimated hours of the open tasks assigned to a user.  [lib/people/capacity.ts:8, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus, renameTask, setEstimate, addSubtask, toggleSubtask, subtaskProgress\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n.:\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\nsrc:\napp\ncomponents\ndata\nlib\ntest\n\nsrc/lib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-1/src/lib; cat tasks.ts; cat text.ts; grep -n \"TaskStatus\\|interface AppData\\|STATUS\" -A4 types.ts; head -60 tasks.test.ts; grep -rn \"STATUS_LABEL\\|in_progress.*:\\|countNoun(\\|humanList(\" --include=*.ts* .. | grep -v test | head -30; cat util/collections.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 21617
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-1\ncat >> src/lib/tasks.ts <<'EOF'\n\n// Bulk actions apply the single-task mutation to each id, so unknown ids and archived projects are skipped by the same rules.\n\nexport function bulkSetStatus(data: AppData, ids: string[], status: TaskStatus, now: Date): AppData {\n  return ids.reduce((d, id) => setTaskStatus(d, id, status, now), data);\n}\n\nexport function bulkAssign(data: AppData, ids: string[], userId: string | null, now: Date): AppData {\n  return ids",
+   "sub": false,
+   "old": "",
+   "out_chars": 1841
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-1; sed -i '4s/setProjectStatus, setTaskRecurrence, //' src/lib/tasks.test.ts; npm run typecheck 2>&1 | tail -8; npm test 2>&1 | grep -v Environment | head -30; git diff --stat",
+   "sub": false,
+   "old": "",
+   "out_chars": 1095
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130452.2597644,
+   "inp": 2,
+   "cw": 6300,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130454.6003687,
+   "inp": 2,
+   "cw": 3766,
+   "cr": 21915,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130458.6738102,
+   "inp": 2,
+   "cw": 9844,
+   "cr": 25681,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "t": 1798130486.2820923,
+   "inp": 2,
+   "cw": 3698,
+   "cr": 35525,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130498.85383,
+   "inp": 2,
+   "cw": 744,
+   "cr": 39223,
+   "out": 386,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 24352,
+  "cr": 137959,
+  "out": 427
+ },
+ "api_calls": 5,
+ "cost": 0.1471039,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 47703,
+ "result": "I added the five bulk functions to `src/lib/tasks.ts`, next to the single-task mutations, with tests in `src/lib/tasks.test.ts`. `npm run typecheck` is clean and `npm test` passes (52 tests in 13 files). I didn't run the build or dev server, and added no UI.\n\n`bulkSetStatus`, `bulkAssign`, `bulkSetDueDate` and `bulkDelete` apply the existing single-task function to each id, so they follow the same rules:\n\n- **Skipped ids:** unknown ids and tasks in archived projects are left alone.\n- **Recurring tasks:** marking them done in bulk creates the next occurrence for each, with its own task number.\n- **Assigning:** an unknown user id changes nothing. `null` unassigns, and `null` also clears a due date.\n\nChoices I made for `bulkSummary` that you might want to change:\n\n- It counts only tasks a bulk action could reach, so unknown and archived ones are left out, and a repeated id counts once.\n- \"Open\" means any status other than done, including in progress and review.\n- Both counts always show, for example \"2 tasks: 2 open, 0 done\".",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 27,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [],
+  "hidden_new": false,
+  "hidden_keep": false,
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m3test/runs/large-M2-T6-1\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  16:42:01\n   Duration  1.13s (environment 68%, setup 17%, transform 11%, tests 2%, import 1%)\n\n",
+  "looked_at_callers_before_write": false,
+  "m3_final": {
+   "counts": {
+    "size": 1,
+    "jsdoc": 4
+   },
+   "issues": [
+    {
+     "kind": "size",
+     "file": "src/lib/tasks.ts",
+     "line": null,
+     "name": null,
+     "other": null,
+     "to": null
+    },
+    {
+     "kind": "jsdoc",
+     "file": "src/lib/tasks.ts",
+     "line": 288,
+     "name": "bulkSetStatus",
+     "other": null,
+     "to": null
+    },
+    {
+     "kind": "jsdoc",
+     "file": "src/lib/tasks.ts",
+     "line": 292,
+     "name": "bulkAssign",
+     "other": null,
+     "to": null
+    },
+    {
+     "kind": "jsdoc",
+     "file": "src/lib/tasks.ts",
+     "line": 296,
+     "name": "bulkSetDueDate",
+     "other": null,
+     "to": null
+    },
+    {
+     "kind": "jsdoc",
+     "file": "src/lib/tasks.ts",
+     "line": 300,
+     "name": "bulkDelete",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 4950,
+    "tools": {
+     "depcruise": 2957,
+     "knip": 3975,
+     "jscpd": 374
+    },
+    "baseline": 3964,
+    "baselineCached": false,
+    "local": 811
+   },
+   "pre": {
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "probe_home": "src/lib/tasks.ts",
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T6-1; node .toolkit/find.cjs task mutation status assign due delete summary count plural archived; git status --short; ls . src src/lib; cat package.json",
+    "sub": false,
+    "chars": 7530,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 7530,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:40:52.822Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "mutation",
+     "status",
+     "assign",
+     "due",
+     "delete",
+     "summary",
+     "count",
+     "plural",
+     "archived"
+    ],
+    "chars": 6175
+   }
+  ],
+  "find_tok": 1543,
+  "hook_log": []
+ }
+}

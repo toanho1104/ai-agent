@@ -1,0 +1,126 @@
+{
+ "name": "M2-T2-3",
+ "app": "large",
+ "variant": "M2",
+ "task": "T2",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 30353,
+ "sid": "c6ab4664-0c70-4f58-b38e-6eeed907cad9",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short; grep -rniE \"completed per day|streak\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . | head -50",
+   "sub": false,
+   "old": "",
+   "out_chars": 642
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/insights.ts; grep -rnE \"weekTrend|trend \" src tests e2e 2>/dev/null; sed -i 's/ \u00b7 trend \\${weekTrend(data.tasks, today)}//; s/import { streak, weekTrend } from/import { streak } from/' 'src/app/(app)/page.tsx' && git diff && npm run typecheck && npm test 2>&1 | tail -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 4039
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130831.9887354,
+   "inp": 2,
+   "cw": 6162,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130833.5083728,
+   "inp": 2,
+   "cw": 458,
+   "cr": 21777,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798130849.3009734,
+   "inp": 2,
+   "cw": 2044,
+   "cr": 22235,
+   "out": 7,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 6,
+  "cw": 8664,
+  "cr": 59627,
+  "out": 26
+ },
+ "api_calls": 3,
+ "cost": 0.0467707,
+ "est": false,
+ "num_turns": 3,
+ "duration_ms": 18605,
+ "result": "The \"Completed per day\" card on the Dashboard now reads \"Last 14 days \u00b7 streak N\". `npm run typecheck` passes and `npm test` passes (46 of 46). I didn't run the build or the dev server.\n\nThe change is in `src/app/(app)/page.tsx`: I removed the trend from the description and its now-unused import.\n\n`weekTrend` is still in `src/lib/insights.ts`, but my search of `src` found nothing else using it. I left it in place; I can delete it if you don't plan to use it again.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {
+    "unused-export": 1
+   },
+   "issues": [
+    {
+     "kind": "unused-export",
+     "file": "src/lib/insights.ts",
+     "line": 15,
+     "name": "weekTrend",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 3420,
+    "tools": {
+     "depcruise": 2762,
+     "knip": 2903,
+     "jscpd": 304
+    },
+    "baseline": 2826,
+    "baselineCached": false,
+    "local": 468
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 1,
+  "n_tools": 2,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

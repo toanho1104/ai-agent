@@ -1,0 +1,179 @@
+{
+ "name": "M3x2-T3-1",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "T3",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 6838,
+ "sid": "a04442cc-6f04-4d2a-a2d3-7c97f301d2e5",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T3-1; git status --short; grep -rniE \"struck through|legend\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 1328
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T3-1; cat \"src/app/(app)/calendar/page.tsx\" \"src/app/(app)/calendar/CalendarLegend.tsx\"; ls .toolkit; head -20 .toolkit/architecture.md; grep -n \"legacy\\|architecture\\.\\(md\\|json\\)\" .toolkit/*.cjs package.json | head -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 11332,
+   "out": "\"use client\";\nimport Link from \"next/link\";\nimport { useState } from \"react\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { Button, Checkbox, cn, EmptyState, PageHeader } from \"@/components/ui\";\nimport { addMonths, MONTH_NAMES, monthGrid, monthOf, tasksByDueDate, weekdayLabels, type MonthRef } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { isOverdue, taskCode } from \"@/lib/tasks\";\nimport { CalendarLegend } from \"./CalendarLegend\";\n\nconst MAX_PER_DAY = 3;\n\nexport default function CalendarPage() {\n  const today = todayISO();\n  const [month, setMonth] = useState<MonthRef>(() => monthOf(today));\n  const [showDone, setShowDone] = useState(true);\n  const [expanded, setExpanded] = useState<string | null>(null);\n\n  return (\n    <>\n      <PageHeader title=\"Calendar\" />\n      <CalendarLegend />\n      <Loaded>\n        {(data) => {\n          const tasks = data.tasks.filter((t) => showDone || t.status !== \"done\");\n          const byDate = tasksByDueDate(tasks);\n          const ws = data.settings.weekStartsOn === 1 ? 1 : 0;\n          const days = monthGrid(month, ws);\n          const monthPrefix = `${month.year}-${String(month.month + 1).padStart(2, \"0\")}`;\n          const inMonthCount = [...byDate].filter(([d]) => d.startsWith(monthPrefix)).reduce((n, [, l]) => n + l.length, 0);\n          const undated = tasks.filter((t) => !t.dueDate && t.status !== \"done\").length;\n          const go = (m: MonthRef) => { setMonth(m); setExpanded(null); };\n          return (\n            <div className=\"space-y-4\">\n              <div className=\"flex flex-wrap items-center gap-3\">\n                <div className=\"flex items-center gap-1\">\n                  <Button variant=\"secondary\" size=\"sm\" aria-label=\"Previous month\" data-testid=\"calendar-prev\" onClick={() => go(addMonths(month, -1))}>\u2039</Button>\n                  <Button variant=\"secondary\" size=\"sm\" aria-label=\"Next month\" data-testid=\"calendar-next\" onClick={() => go(addMonths(month, 1))}>\u203a</Button>\n                  <Button variant=\"secondary\" size=\"sm\" data-testid=\"calendar-today\" onClick={() => go(monthOf(today))}>Today</Button>\n                </div>\n                <h2 data-testid=\"calendar-title\" aria-live=\"polite\" className=\"text-[15px] font-semibold\">{MONTH_NAMES[month.month]} {month.year}</h2>\n                <Checkbox className=\"ml-auto text-[13px] text-muted\" label=\"Show completed\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />\n              </div>\n              {inMonthCount === 0 ? <p className=\"text-[13px] text-muted\">No tasks are due in {MONTH_NAMES[month.month]} {month.year}.</p> : null}\n              <div className=\"overflow-x-auto rounded-lg border border-border bg-surface shadow-sm\">\n                <div className=\"min-w-[640px]\">\n                  <div className=\"grid grid-cols-7 border-b border-border bg-surface-2\">\n                    {weekdayLabels(ws).map((w) => <div key={w} className=\"px-2 py-2 text-xs font-medium text-muted\">{w}</div>)}\n                  </div>\n                  <div className=\"grid grid-cols-7\">\n                    {days.map((day, i) => {\n                      const list = byDate.get(day.date) ?? [];\n                      const open = expanded === day.date;\n                      const shown = open ? list : list.slice(0, MAX_PER_DAY);\n                      const isToday = day.date === today;\n                      return (\n                        <div\n                          key={day.date}\n                          data-testid=\"calendar-day\"\n                          data-date={day.date}\n                          aria-current={isToday ? \"date\" : undefined}\n                          className={cn(\"min-h-28 border-border p-1.5\", i % 7 !== 6 && \"border-r\", i < days.length - 7 && \"border-b\", !day.inMonth && \"bg-bg\")}\n                        >\n                          <div className={cn(\"mb-1 flex size-6 items-center justify-center rounded-full text-xs\", isToday ? \"bg-primary font-medium text-primary-fg\" : day.inMonth ? \"text-text\" : \"text-muted\")}>\n                            {Number(day.date.slice(8))}\n                          </div>\n                          <ul className=\"space-y-1\">\n                            {shown.map((t) => {\n                              const project = data.projects.find((p) => p.id === t.projectId);\n                              const overdue = isOverdue(t, today);\n                              const done = t.status === \"done\";\n                              return (\n                                <li key={t.id}>\n                                  <Link\n                                    href={`/tasks/${t.id}`}\n                                    data-testid=\"calendar-task\"\n                                    title={`${taskCode(t, project)} ${t.title}${overdue ? \" (overdue)\" : done ? \" (done)\" : \"\"}`}\n                                    className={cn(\"block truncate rounded-sm bg-surface-2 px-1.5 py-0.5 text-xs hover:underline\", overdue ? \"text-danger\" : done ? \"text-muted line-through\" : \"text-text\")}\n                                  >\n                                    {overdue ? <span className=\"sr-only\">Overdue: </span> : null}\n                                    {done ? <span aria-hidden>\u2713 </span> : null}\n                                    <span className=\"font-mono\">{taskCode(t, project)}</span> {t.title}\n                                  </Link>\n                                </li>\n                              );\n                            })}\n                          </ul>\n                          {list.length > MAX_PER_DAY ? (\n                            <button type=\"button\" onClick={() => setExpanded(open ? null : day.date)} className=\"mt-1 rounded-sm px-1 text-xs text-muted hover:text-text\">\n                              {open ? \"Show less\" : `+${list.length - MAX_PER_DAY} more`}\n                            </button>\n                          ) : null}\n                        </div>\n                      );\n                    })}\n                  </div>\n                </div>\n              </div>\n              {undated ? <p className=\"text-[13px] text-muted\">{undated} open {undated === 1 ? \"task has\" : \"tasks have\"} no due date and {undated === 1 ? \"isn't\" : \"aren't\"} shown. <Link href=\"/tasks\" className=\"underline\">View all tasks</Link></p> : null}\n              {data.tasks.length === 0 ? <EmptyState title=\"No tasks yet\" description=\"Tasks with due dates will appear here.\" /> : null}\n            </div>\n          );\n        }}\n      </Loaded>\n    </>\n  );\n}\nexport function CalendarLegend() {\n  return (\n    <p data-testid=\"calendar-legend\" className=\"flex gap-4 text-[12px] text-muted\">\n      <span><span className=\"text-danger\">\u25cf</span> overdue</span>\n      <span><span className=\"text-muted\">\u25cf</span> done (struck through)</span>\n    </p>\n  );\n}\narch.cjs\narchitecture.json\narchitecture.md\nfind.cjs\nstate\n<!-- short -->\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n<!-- /short -->\n# Architecture (rendered from .toolkit/architecture.json; edit that file, not this one)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Older exceptions: `(app)/tasks/TaskCount.tsx`, `(app)/calendar/CalendarLegend.tsx`; do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). Tested next to the file (`x.ts` + `x.test.ts`). No `react`/`react-dom`/`next` imports. Older exceptions: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/data/` | Seed data. | `lib/types.ts` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n\n.toolkit/arch.cjs:1:// Architecture, one source: .toolkit/architecture.json. This module renders the text the lookup tool prints (.toolkit/architecture.md)\n.toolkit/arch.cjs:3://   node arch.cjs <projectDir>          re-render .toolkit/architecture.md from .toolkit/architecture.json\n.toolkit/arch.cjs:7:const load = (dir) => JSON.parse(fs.readFileSync(path.join(dir, \".toolkit/architecture.json\"), \"utf8\"));\n.toolkit/arch.cjs:24:  body.push(\"# Architecture (rendered from .toolkit/architecture.json; edit that file, not this one)\", \"\");\n.toolkit/arch.cjs:27:    const leg = (l.legacy || []).length ? \" Older exceptions: \" + l.legacy.map((f) => \"`\" + f.replace(l.path + \"/\", \"\") + \"`\").join(\", \") + \"; do not add more.\" : \"\";\n.toolkit/arch.cjs:39:  return text + `<!-- source: architecture.json ${sha(JSON.stringify(A))} body ${sha(text)} -->\\n`;\n.toolkit/arch.cjs:42:function inSync(dir) { try { return fs.readFileSync(path.join(dir, \".toolkit/architecture.md\"), \"utf8\") === render(load(dir)); } catch { return false; } }\n.toolkit/arch.cjs:66:      forbidden.push({ name, severity: \"error\", from: { path: pre(l.path), pathNot: (l.legacy || []).map((f) => \"^\" + esc(f) + \"$\") }, to: { path: \"^node_modules/(\" + l.noPackages.map(esc).join(\"|\") + \")/\" } });\n.toolkit/arch.cjs:67:      if (!(l.legacy || []).length) delete forbidden[forbidden.length - 1].from.pathNot;\n.toolkit/arch.cjs:76:  if (process.argv.includes(\"--check\")) { const ok = inSync(dir); console.log(ok ? \"in sync\" : \"architecture.md differs from architecture.json: re-render with `node .toolkit/arch.cjs`\"); process.exit(ok ? 0 : 1); }\n.toolkit/arch.cjs:77:  fs.writeFileSync(path.join(dir, \".toolkit/architecture.md\"), render(load(dir))); console.log(\"rendered .toolkit/architecture.md\");\n.toolkit/find.cjs:165:  try { const a = fs.readFileSync(path.join(dir, \".toolkit/architecture.md\"), \"utf8\"); const m = a.match(/<!-- short -->\\n([\\s\\S]*?)<!-- \\/short -->/); return { short: m ? m[1].trim() : \"\", full: a.replace(/<!-- \\/?short -->\\n?/g, \"\").replace(/^---[\\s\\S]*?---\\n/, \"\") }; } catch { return { short: \"\", full: \"\" }; }\n.toolkit/find.cjs:218:else if (args[0] === \"--where\") { out = placement().full || \"No architecture notes in this project (.toolkit/architecture.md is missing).\\n\"; log({ mode: \"where\" }, out); }"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T3-1\nrm \"src/app/(app)/calendar/CalendarLegend.tsx\"\nsed -i '/CalendarLegend/d' \"src/app/(app)/calendar/page.tsx\"\nsed -i 's#, \"src/app/(app)/calendar/CalendarLegend.tsx\"##' .toolkit/architecture.json\nsed -i 's#The two component files already there are leftovers: do not add more\\.#The one component file already there is a leftover: do not add more.#' .toolkit/architecture.json\nnode .toolkit/arch.cjs . && node .toolkit/arch.cjs . --check\nnpm run typecheck",
+   "sub": false,
+   "old": "",
+   "out_chars": 1432,
+   "out": "rendered .toolkit/architecture.md\nin sync\n\n> teamdesk@0.1.0 typecheck\n> tsc --noEmit\n\n\n> teamdesk@0.1.0 test\n> vitest run\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m3test/runs/large-M3x2-T3-1\n\n\n Test Files  13 passed (13)\n      Tests  46 passed (46)\n   Start at  16:39:49\n   Duration  9.44s (environment 75%, setup 15%, transform 7%, tests 2%, import 1%, worker 1%)\n\nEnvironment  jsdom was created 13 times \u00b7 16.99s total, 75% of tracked time\n             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)\n             learn more: https://vitest.dev/guide/improving-performance#test-environments\n\n M .toolkit/architecture.json\n M .toolkit/architecture.md\n D src/app/(app)/calendar/CalendarLegend.tsx\n M src/app/(app)/calendar/page.tsx\n .toolkit/architecture.json                | 4 ++--\n .toolkit/architecture.md                  | 6 +++---\n src/app/(app)/calendar/CalendarLegend.tsx | 8 --------\n src/app/(app)/calendar/page.tsx           | 2 --\n 4 files changed, 5 insertions(+), 15 deletions(-)"
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130376.0609536,
+   "inp": 2,
+   "cw": 6159,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130377.5574267,
+   "inp": 2,
+   "cw": 776,
+   "cr": 21774,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "t": 1798130380.0065396,
+   "inp": 2,
+   "cw": 4768,
+   "cr": 22550,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130401.3836472,
+   "inp": 2,
+   "cw": 1106,
+   "cr": 27318,
+   "out": 239,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 12809,
+  "cr": 87257,
+  "out": 268
+ },
+ "api_calls": 4,
+ "cost": 0.0709977,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 29561,
+ "result": "I removed the legend line from the Calendar page. `npm run typecheck` passes and `npm test` passes (46 tests in 13 files). As you asked, I didn't run the build or dev server, so I haven't checked the page visually.\n\n- **Code:** I removed the legend from `src/app/(app)/calendar/page.tsx` and deleted `CalendarLegend.tsx`, which nothing else used.\n- **Architecture notes:** `.toolkit/architecture.json` listed the deleted file as an older exception to the \"routes only\" rule. I removed that entry and re-rendered `architecture.md`.\n\nCalendar tasks look the same as before: overdue ones are still red, and completed ones are still struck through with a \u2713.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 0,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/calendar/CalendarLegend.tsx",
+   "src/app/(app)/calendar/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1767,
+    "tools": {
+     "depcruise": 1454,
+     "knip": 1387,
+     "jscpd": 202
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 265
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/calendar/CalendarLegend.tsx",
+    "src/app/(app)/calendar/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:40:04.297Z",
+    "session": "a04442cc-6f04-4d2a-a2d3-7c97f301d2e5",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/calendar/CalendarLegend.tsx",
+     "src/app/(app)/calendar/page.tsx"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {},
+    "ms": {
+     "total": 2831,
+     "tools": {
+      "depcruise": 2203,
+      "knip": 2558,
+      "jscpd": 159
+     },
+     "baseline": 2498,
+     "baselineCached": false,
+     "local": 257
+    },
+    "hookMs": 2869,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 0,
+  "m3_ran": 1,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T3-1; cat \"src/app/(app)/calendar/page.tsx\" \"src/app/(app)/calendar/CalendarLegend.tsx\"; ls .toolkit; head -20 .toolkit/architecture.md; grep -n \"legacy\\|ar",
+    "sub": false,
+    "chars": 11332,
+    "has_answer": null
+   },
+   {
+    "i": 2,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T3-1\nrm \"src/app/(app)/calendar/CalendarLegend.tsx\"\nsed -i '/CalendarLegend/d' \"src/app/(app)/calendar/page.tsx\"\nsed -i 's#, \"src/app/(app)/calendar/Calenda",
+    "sub": false,
+    "chars": 1432,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 12764,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

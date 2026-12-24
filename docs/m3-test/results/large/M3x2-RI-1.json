@@ -1,0 +1,223 @@
+{
+ "name": "M3x2-RI-1",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "RI",
+ "kind": "reuse",
+ "split": "test",
+ "pid": 28866,
+ "sid": "01b06c1c-f848-489a-9137-d72cfff365e1",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-RI-1; node .toolkit/find.cjs open tasks priority count; node .toolkit/find.cjs report card; git status --short; ls; grep -ril report src app 2>/dev/null | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 12121,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- openTaskCount(tasks: Task[], projectId: string): number \u21d2 tasks.filter((t) => t.projectId === projectId && t.status !=  [lib/tasks.ts:53, used in 1 file(s)]\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\n- PriorityBadge({ priority }: { priority: Priority })  [components/app/badges.tsx:9, used in 2 file(s)]\n- commentCount(data: AppData, taskId: string): number \u2014 Number of comments on a task.  [lib/comments/comments.ts:11, used in 0 file(s)]\n- wipCount(tasks: Task[]): number \u2014 Tasks being worked on right now (in progress or in review).  [lib/reports/velocity.ts:31, used in 1 file(s)]\n- countNoun(n: number, singular: string, plural: string = `${singular}s`): string \u2014 A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\".  [lib/text.ts:10, used in 2 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nBest matches (reuse or extend instead of writing a new one):\n- ReportsSummary({ data }: { data: AppData }) \u2014 Headline numbers of the reports page.  [components/app/ReportsSummary.tsx:10, used in 1 file(s)]\n- reportLines(data: AppData, today: ISODate): string[] \u2014 The lines of the report, one per person plus the summary lines.  [scripts/weekly-report.ts:20, used in 0 file(s)]\n- BudgetCard({ data, project }: { data: AppData; project: Project }) \u2014 Budget of one project: share used, state badge and money left.  [components/app/BudgetCard.tsx:17, used in 1 file(s)]\n- CapacityCard({ data }: { data: AppData }) \u2014 Who is how busy: one row per person with a bar and a percentage.  [components/app/CapacityCard.tsx:13, used in 1 file(s)]\n- DigestCard({ data, today }: { data: AppData; today: ISODate }) \u2014 Preview of the weekly digest e-mail.  [components/app/DigestCard.tsx:6, used in 1 file(s)]\n- Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>)  [components/ui/Display.tsx:4, used in 12 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, CommentList, InvoiceTable, Loaded, NewTaskModal, PersonChip, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 24\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\nsrc/components/app/Shell.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/data/seed.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-RI-1/src; cat \"app/(app)/reports/page.tsx\" components/app/CapacityCard.tsx lib/tasks.ts lib/util/collections.ts components/app/badges.tsx; grep -n \"Priority\\|TaskStatus\\|Status =\" lib/types.ts; ls lib lib/reports; grep -rn \"PRIORIT\\|priorityLabel\\|priorityRank\" --include=*.ts* . | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 21287
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-RI-1/src; cat components/app/ReportsSummary.tsx; grep -n -A25 \"function computeKpis\" lib/stats.ts; grep -n -B3 -A20 \"lateTasks\\b\" lib/reports/burndown.ts | head -40; grep -n \"archived\" lib/reports/*.ts lib/people/capacity.ts; ls components/app/*.test.* ; head -30 lib/tasks.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 5209
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='lib/tasks.ts'\nsub(f,'/** Sort by project (name','''/** Open (not done) tasks in active projects per priority, most urgent first; priorities without any count 0. */\nexport function openTasksByPriority(data: AppData): { priority: Priority; count: number }[] {\n  const open = data.tasks.filter((t) => t.status !== \"done\" && !isProjectArchived(data, t.projectId));\n  const counts = tally",
+   "sub": false,
+   "old": "",
+   "out_chars": 909
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131462.3853772,
+   "inp": 2,
+   "cw": 6167,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131465.840523,
+   "inp": 2,
+   "cw": 5943,
+   "cr": 21782,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131467.0578842,
+   "inp": 2,
+   "cw": 9623,
+   "cr": 27725,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131469.6781127,
+   "inp": 2,
+   "cw": 2623,
+   "cr": 37348,
+   "out": 8,
+   "sub": false
+  },
+  {
+   "t": 1798131485.6116729,
+   "inp": 2,
+   "cw": 1980,
+   "cr": 39971,
+   "out": 309,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 26336,
+  "cr": 142441,
+  "out": 353
+ },
+ "api_calls": 5,
+ "cost": 0.14370809999999998,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 26940,
+ "result": "I added the \"Open tasks by priority\" card to the Reports page, just below the headline numbers. `npm run typecheck` passes and `npm test` passes (47 tests, including a new one for the counting). As you asked, I didn't run the build or the dev server, so I haven't seen the card on screen.\n\n- **What it shows:** all four priorities, most urgent first (Urgent, High, Medium, Low), each with its count, e.g. \"High 5\". A priority with no open tasks shows 0.\n- **Archived projects:** their tasks aren't counted, which matches how open tasks are counted in `computeKpis` (`src/lib/stats.ts`). The \"Late tasks\" card on the same page doesn't filter them out. If you want every not-done task counted, it's a one-line change.\n\nThe counting is in `openTasksByPriority` in `src/lib/tasks.ts`, and the card is in `src/components/app/PriorityCard.tsx`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 27,
+  "new_files": [
+   "src/components/app/PriorityCard.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/components/app/PriorityCard.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1559,
+    "tools": {
+     "depcruise": 1185,
+     "knip": 1265,
+     "jscpd": 196
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 254
+   },
+   "pre": {
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/app/(app)/reports/page.tsx",
+    "src/components/app/PriorityCard.tsx",
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:58:07.797Z",
+    "session": "01b06c1c-f848-489a-9137-d72cfff365e1",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/reports/page.tsx",
+     "src/lib/tasks.test.ts",
+     "src/lib/tasks.ts",
+     "src/components/app/PriorityCard.tsx"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {
+     "unused-export": 10,
+     "jsdoc": 10
+    },
+    "ms": {
+     "total": 2132,
+     "tools": {
+      "depcruise": 1447,
+      "knip": 1473,
+      "jscpd": 144
+     },
+     "baseline": 1731,
+     "baselineCached": false,
+     "local": 346
+    },
+    "hookMs": 2149,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 0,
+  "m3_ran": 1,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-RI-1; node .toolkit/find.cjs open tasks priority count; node .toolkit/find.cjs report card; git status --short; ls; grep -ril report src app 2>/dev/null | h",
+    "sub": false,
+    "chars": 12121,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 12121,
+  "skill_calls": [],
+  "first_src_write_idx": null,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:57:43.345Z",
+    "mode": "find",
+    "args": [
+     "open",
+     "tasks",
+     "priority",
+     "count"
+    ],
+    "chars": 5847
+   },
+   {
+    "at": "2026-12-24T16:57:44.062Z",
+    "mode": "find",
+    "args": [
+     "report",
+     "card"
+    ],
+    "chars": 5948
+   }
+  ],
+  "find_tok": 2948,
+  "hook_log": []
+ }
+}

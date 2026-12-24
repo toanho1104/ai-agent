@@ -1,0 +1,176 @@
+{
+ "name": "M2-T7-3",
+ "app": "large",
+ "variant": "M2",
+ "task": "T7",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 4626,
+ "sid": "9870957d-1546-4b8a-9e62-3c51febc4071",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-3; node .toolkit/find.cjs character count limit title remaining; grep -rniE \"new task|maxLength|120\" src app components lib --include=*.ts* 2>/dev/null | head -40; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 7283,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- validateTitle(title: string): string | null \u21d2 null  [lib/tasks.ts:90, used in 1 file(s)]\n- remainingEstimate(tasks: Task[]): number \u2014 Estimated hours still open across the given tasks.  [lib/reports/burndown.ts:13, used in 0 file(s)]\n- remainingHours(task: Task): number | null \u2014 Hours left before the estimate is used up (never negative); null when the task has no estimate.  [lib/workload.ts:10, used in 1 file(s)]\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\n- unreadCount(data: AppData, userId: string): number \u2014 Number of unread notifications of a user.  [lib/activity/notifications.ts:6, used in 0 file(s)]\n- commentCount(data: AppData, taskId: string): number \u2014 Number of comments on a task.  [lib/comments/comments.ts:11, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/lib/format/numbers.ts:25:/** Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4M\". */\nsrc/components/app/Shell.tsx:74:        <div className=\"mx-auto max-w-[1200px] p-4 md:p-6\">{children}</div>\nsrc/components/app/NewTaskModal.tsx:81:      title=\"New task\"\nsrc/app/design/page.tsx:41:      <Modal open={open} onClose={() => setOpen(false)} title=\"New task\" footer={<><Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button><Button>Create</Button></>}>\nsrc/app/(app)/projects/[id]/page.tsx:36:              <p className=\"text-sm\">{project.status === \"archived\" ? `Unarchive ${project.name}? Its tasks become editable again.` : `Archive ${project.name}? Its tasks become read-only and no new tasks can be added.`}</p>\nsrc/app/(app)/tasks/page.tsx:21:      <PageHeader title=\"Tasks\" actions={<Button data-testid=\"new-task-button\" onClick={() => setOpen(true)}>New task</Button>} />\nsrc/lib/tasks.test.ts:29:    expect(validateTitle(\"a\".repeat(120))).toBeNull();\nsrc/lib/tasks.ts:93:  if (t.length > 120) return \"Title must be at most 120 characters\";\nsrc/lib/timelog.test.ts:14:    expect(spanLabel(120)).toBe(\"2h\");\nsrc/lib/billing/rates.ts:4:export const RATE_BY_ROLE: Record<Role, number> = { owner: 120, admin: 95, member: 70 };\nsrc/lib/billing/budget.ts:8:export const PROJECT_BUDGET: Record<string, number> = { p1: 1500, p2: 1200, p3: 400, p4: 300 };\nsrc/lib/reports/summary.ts:29:/** The most expensive person on the team, by hourly rate, as \"Name ($120/h)\". */"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-3/src; cat components/app/NewTaskModal.tsx; sed -n 75,110p lib/tasks.ts; cat lib/text.ts; sed -n 20,45p lib/tasks.test.ts; ls components/ui lib; cat components/ui/Input.tsx components/ui/Field.tsx; cd ..; node .toolkit/find.cjs --where",
+   "sub": false,
+   "old": "",
+   "out_chars": 13378,
+   "out": "\"use client\";\nimport { useState, type FormEvent } from \"react\";\nimport { Button, Field, Input, Modal, Select } from \"@/components/ui\";\nimport { now } from \"@/lib/clock\";\nimport { updateData } from \"@/lib/store\";\nimport { createTask, PRIORITIES, PRIORITY_LABEL, validateTitle } from \"@/lib/tasks\";\nimport type { AppData, Priority } from \"@/lib/types\";\n\nconst FORM_ID = \"new-task-form\";\n\nfunction NewTaskForm({ data, onDone }: { data: AppData; onDone: () => void }) {\n  const projects = data.projects.filter((p) => p.status === \"active\");\n  const [title, setTitle] = useState(\"\");\n  const [error, setError] = useState<string | null>(null);\n  const [projectId, setProjectId] = useState(projects[0]?.id ?? \"\");\n  const [assigneeId, setAssigneeId] = useState(\"\");\n  const [priority, setPriority] = useState<Priority>(\"medium\");\n  const [dueDate, setDueDate] = useState(\"\");\n  const members = data.users.filter((u) => projects.find((p) => p.id === projectId)?.memberIds.includes(u.id));\n\n  function submit(e: FormEvent) {\n    e.preventDefault();\n    const err = validateTitle(title);\n    if (err) { setError(err); return; }\n    if (!projectId) { setError(\"Create an active project first\"); return; }\n    const id = `t-${crypto.randomUUID()}`;\n    updateData((d) => createTask(d, { projectId, title, assigneeId: assigneeId || null, priority, dueDate: dueDate || null }, now(), id));\n    onDone();\n  }\n\n  return (\n    <form id={FORM_ID} onSubmit={submit} noValidate className=\"flex flex-col gap-4\">\n      <div className=\"flex flex-col gap-1\">\n        <label htmlFor=\"new-task-title\" className=\"text-[13px] font-medium text-text\">Title</label>\n        <Input\n          id=\"new-task-title\"\n          data-testid=\"task-title-input\"\n          value={title}\n          onChange={(e) => { setTitle(e.target.value); setError(null); }}\n          aria-invalid={error ? true : undefined}\n          aria-describedby={error ? \"new-task-title-error\" : undefined}\n          required\n          autoFocus\n        />\n        {error ? <p id=\"new-task-title-error\" data-testid=\"task-title-error\" role=\"alert\" className=\"text-xs text-danger\">{error}</p> : null}\n      </div>\n      <Field label=\"Project\">\n        {(p) => (\n          <Select {...p} data-testid=\"task-project-select\" value={projectId} onChange={(e) => { setProjectId(e.target.value); setAssigneeId(\"\"); }}>\n            {projects.map((pr) => <option key={pr.id} value={pr.id}>{pr.name}</option>)}\n          </Select>\n        )}\n      </Field>\n      <Field label=\"Assignee\">\n        {(p) => (\n          <Select {...p} data-testid=\"task-assignee-select\" value={assigneeId} onChange={(e) => setAssigneeId(e.target.value)}>\n            <option value=\"\">Unassigned</option>\n            {members.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}\n          </Select>\n        )}\n      </Field>\n      <Field label=\"Priority\">\n        {(p) => (\n          <Select {...p} data-testid=\"task-priority-select\" value={priority} onChange={(e) => setPriority(e.target.value as Priority)}>\n            {PRIORITIES.map((pr) => <option key={pr} value={pr}>{PRIORITY_LABEL[pr]}</option>)}\n          </Select>\n        )}\n      </Field>\n      <Field label=\"Due date\">\n        {(p) => <Input {...p} type=\"date\" data-testid=\"task-due-input\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />}\n      </Field>\n    </form>\n  );\n}\n\nexport function NewTaskModal({ open, onClose, data }: { open: boolean; onClose: () => void; data: AppData }) {\n  return (\n    <Modal\n      open={open}\n      onClose={onClose}\n      title=\"New task\"\n      footer={<><Button variant=\"secondary\" onClick={onClose}>Cancel</Button><Button type=\"submit\" form={FORM_ID} data-testid=\"task-submit\">Create task</Button></>}\n    >\n      {open ? <NewTaskForm data={data} onDone={onClose} /> : null}\n    </Modal>\n  );\n}\n  });\n}\n\nexport function nextTaskNumber(tasks: Task[], projectId: string): number {\n  return tasks.reduce((max, t) => (t.projectId === projectId ? Math.max(max, t.number) : max), 0) + 1;\n}\n\nexport interface NewTaskInput {\n  projectId: string;\n  title: string;\n  assigneeId: string | null;\n  priority: Priority;\n  dueDate: ISODate | null;\n}\n\nexport function validateTitle(title: string): string | null {\n  const t = title.trim();\n  if (!t) return \"Title is required\";\n  if (t.length > 120) return \"Title must be at most 120 characters\";\n  return null;\n}\n\nexport function isProjectArchived(data: AppData, projectId: string): boolean {\n  return data.projects.find((p) => p.id === projectId)?.status === \"archived\";\n}\n\n/** True when the task's project is archived (the task is then read-only). */\nexport function isTaskReadOnly(data: AppData, task: Task): boolean {\n  return isProjectArchived(data, task.projectId);\n}\n\nconst pad = (n: number) => String(n).padStart(2, \"0\");\nconst daysInMonth = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate(); // m is 1-based\n\n/** Advance a calendar day by one recurrence period. Monthly clamps to the month's last day. \"none\" returns the input. */\nexport function advanceDate(date: ISODate, recurrence: Recurrence): ISODate {\nexport const pad2 = (n: number): string => String(n).padStart(2, \"0\");\n\n/** Shorten text to at most `max` characters; a cut text ends with \"\u2026\". */\nexport function clip(text: string, max: number): string {\n  const t = text.trim();\n  return t.length <= max ? t : t.slice(0, Math.max(0, max - 1)).trimEnd() + \"\u2026\";\n}\n\n/** A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\". */\nexport function countNoun(n: number, singular: string, plural: string = `${singular}s`): string {\n  return `${n} ${n === 1 ? singular : plural}`;\n}\n    expect(s[0]!.projectId).toBe(\"p3\");\n    expect(s[s.length - 1]!.projectId).toBe(\"p1\");\n  });\n  it(\"counts open tasks\", () => {\n    expect(openTaskCount(data.tasks, \"p4\")).toBe(0);\n  });\n  it(\"validates titles\", () => {\n    expect(validateTitle(\"  \")).not.toBeNull();\n    expect(validateTitle(\"a\".repeat(121))).not.toBeNull();\n    expect(validateTitle(\"a\".repeat(120))).toBeNull();\n  });\n  it(\"creates a task with next number and todo status\", () => {\n    const n = nextTaskNumber(data.tasks, \"p1\");\n    const next = createTask(data, { projectId: \"p1\", title: \" X \", assigneeId: null, priority: \"high\", dueDate: null }, new Date(\"2026-12-20T10:00:00Z\"), \"tx\");\n    const t = next.tasks.find((x) => x.id === \"tx\")!;\n    expect(t).toMatchObject({ number: n, status: \"todo\", title: \"X\", completedAt: null });\n  });\n  it(\"sets and clears completedAt\", () => {\n    const d1 = setTaskStatus(data, \"t1\", \"done\", new Date(\"2026-12-20T10:00:00Z\"));\n    expect(d1.tasks.find((t) => t.id === \"t1\")!.completedAt).toBe(\"2026-12-20T10:00:00.000Z\");\n    const d2 = setTaskStatus(d1, \"t1\", \"review\", new Date());\n    expect(d2.tasks.find((t) => t.id === \"t1\")!.completedAt).toBeNull();\n  });\n  it(\"falls back to seed on corrupt data\", () => {\n    expect(parseData(\"{bad\").projects.length).toBe(4);\n    expect(parseData(JSON.stringify({ version: 2 })).projects.length).toBe(4);\ncomponents/ui:\nButton.tsx\nDisplay.tsx\nField.tsx\nOverlay.tsx\nStat.tsx\nTable.tsx\nToast.tsx\ncn.ts\nindex.ts\n\nlib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\ncat: components/ui/Input.tsx: No such file or directory\nimport { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from \"react\";\nimport { cn } from \"./cn\";\n\nconst control =\n  \"w-full rounded-md border border-border bg-surface px-3 text-sm text-text placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60 aria-[invalid=true]:border-danger\";\n\ninterface FieldProps {\n  label: string;\n  error?: string;\n  hint?: string;\n  children: (props: { id: string; \"aria-invalid\"?: boolean; \"aria-describedby\"?: string }) => ReactNode;\n  className?: string;\n}\n\n/** Label + control + hint/error, with ids wired for accessibility. */\nexport function Field({ label, error, hint, children, className }: FieldProps) {\n  const id = useId();\n  const msgId = `${id}-msg`;\n  return (\n    <div className={cn(\"flex flex-col gap-1\", className)}>\n      <label htmlFor={id} className=\"text-[13px] font-medium text-text\">{label}</label>\n      {children({ id, \"aria-invalid\": error ? true : undefined, \"aria-describedby\": error || hint ? msgId : undefined })}\n      {error ? (\n        <p id={msgId} className=\"text-xs text-danger\" role=\"alert\">{error}</p>\n      ) : hint ? (\n        <p id={msgId} className=\"text-xs text-muted\">{hint}</p>\n      ) : null}\n    </div>\n  );\n}\n\nexport const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {\n  return <input ref={ref} className={cn(control, \"h-9\", className)} {...rest} />;\n});\n\nexport const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {\n  return <textarea ref={ref} className={cn(control, \"py-2 min-h-24\", className)} {...rest} />;\n});\n\nexport const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {\n  return <select ref={ref} className={cn(control, \"h-9 pr-8\", className)} {...rest}>{children}</select>;\n});\n\nexport function Checkbox({ label, className, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label?: string }) {\n  return (\n    <label className={cn(\"inline-flex items-center gap-2 text-sm cursor-pointer\", className)}>\n      <input type=\"checkbox\" className=\"size-4 rounded border-border accent-[var(--primary)]\" {...rest} />\n      {label ? <span>{label}</span> : null}\n    </label>\n  );\n}\n\nexport function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      onClick={() => onChange(!checked)}\n      className=\"inline-flex items-center gap-2 text-sm\"\n    >\n      <span className={cn(\"relative inline-block h-5 w-9 shrink-0 rounded-full transition-colors\", checked ? \"bg-primary\" : \"bg-border\")}>\n        <span className={cn(\"absolute left-0 top-0.5 size-4 rounded-full bg-surface shadow-sm transition-transform\", checked ? \"translate-x-4\" : \"translate-x-0.5\")} />\n      </span>\n      <span>{label}</span>\n    </button>\n  );\n}\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n# Architecture (rendered from .toolkit/architecture.json; edit that file, not this one)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Older exceptions: `(app)/tasks/TaskCount.tsx`, `(app)/calendar/CalendarLegend.tsx`; do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). Tested next to the file (`x.ts` + `x.test.ts`). No `react`/`react-dom`/`next` imports. Older exceptions: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/data/` | Seed data. | `lib/types.ts` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\n4. An exported function in `src/lib` or `src/hooks` carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n5. A file stays under 300 lines; do not copy a block of code, share it.\n<!-- source: architecture.json 05fa1b755d3d body 26f3d40db00d -->"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > /tmp/e.py <<'EOF'\ndef sub(p,a,b):\n    s=open(p).read(); assert s.count(a)==1,(p,a); open(p,'w').write(s.replace(a,b))\np='src/lib/text.ts'\nopen(p,'a').write('''\n/** Characters still free under a limit of `max`, ignoring outer spaces; negative when the text is over it. */\nexport function charsLeft(text: string, max: number): number {\n  return max - text.trim().length;\n}\n''')\np='src/lib/tasks.ts'\nsub(p,'export function validateTitle','export const TITLE_MAX = 120;\\n\\nexport function validateT",
+   "sub": false,
+   "old": "",
+   "out_chars": 1960
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130946.434176,
+   "inp": 2,
+   "cw": 6189,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130948.105681,
+   "inp": 2,
+   "cw": 3614,
+   "cr": 21804,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130952.2378278,
+   "inp": 2,
+   "cw": 5781,
+   "cr": 25418,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130979.7830083,
+   "inp": 2,
+   "cw": 2289,
+   "cr": 31199,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 17873,
+  "cr": 94036,
+  "out": 26
+ },
+ "api_calls": 4,
+ "cost": 0.1016116,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 34508,
+ "result": "The New task dialog now shows \"N left\" under the title field, and the text turns red once the title is over 120 characters. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen it on screen.\n\n- **Helper for the edit form:** `charsLeft(text, max)` is in `src/lib/text.ts`, with a test in `src/lib/text.test.ts`. The edit form can call `charsLeft(title, TITLE_MAX)`.\n- **One shared limit:** I added `TITLE_MAX = 120` in `src/lib/tasks.ts`. The counter and the existing title validation both use it.\n- **Spaces:** spaces at the start or end don't count, which matches how validation measures the title. So typing a trailing space doesn't lower the number until you type another character after it.\n- **Over the limit:** the counter goes negative, for example \"-3 left\". It is also linked to the input for screen readers.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 14,
+  "new_files": [
+   "src/lib/text.test.ts"
+  ],
+  "changed_files": [
+   "src/components/app/NewTaskModal.tsx",
+   "src/lib/tasks.ts",
+   "src/lib/text.test.ts",
+   "src/lib/text.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 2905,
+    "tools": {
+     "depcruise": 1756,
+     "knip": 2393,
+     "jscpd": 243
+    },
+    "baseline": 2396,
+    "baselineCached": false,
+    "local": 420
+   },
+   "pre": {
+    "unused-export": 11,
+    "jsdoc": 11
+   },
+   "changed": [
+    "src/components/app/NewTaskModal.tsx",
+    "src/lib/tasks.ts",
+    "src/lib/text.test.ts",
+    "src/lib/text.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-3; node .toolkit/find.cjs character count limit title remaining; grep -rniE \"new task|maxLength|120\" src app components lib --include=*.ts* 2>/dev/null | h",
+    "sub": false,
+    "chars": 7283,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-3/src; cat components/app/NewTaskModal.tsx; sed -n 75,110p lib/tasks.ts; cat lib/text.ts; sed -n 20,45p lib/tasks.test.ts; ls components/ui lib; cat compon",
+    "sub": false,
+    "chars": 13378,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 20661,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:49:07.119Z",
+    "mode": "find",
+    "args": [
+     "character",
+     "count",
+     "limit",
+     "title",
+     "remaining"
+    ],
+    "chars": 5777
+   },
+   {
+    "at": "2026-12-24T16:49:09.853Z",
+    "mode": "where",
+    "chars": 2815
+   }
+  ],
+  "find_tok": 2148,
+  "hook_log": []
+ }
+}

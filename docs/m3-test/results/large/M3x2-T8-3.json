@@ -1,0 +1,203 @@
+{
+ "name": "M3x2-T8-3",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "T8",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 6155,
+ "sid": "c1d45f7c-4598-4d39-8760-928786b2a802",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T8-3; node .toolkit/find.cjs tone status badge csv export; cat src/lib/export.ts; node .toolkit/find.cjs --uses toCsv",
+   "sub": false,
+   "old": "",
+   "out_chars": 7330,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- StatusBadge({ status }: { status: TaskStatus })  [components/app/badges.tsx:8, used in 2 file(s)]\n- PriorityBadge({ priority }: { priority: Priority })  [components/app/badges.tsx:9, used in 2 file(s)]\n- Badge({ tone = \"neutral\", className, ...rest }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone  [components/ui/Display.tsx:30, used in 6 file(s)]\n- toCsv(data: AppData): string \u2014 CSV text for the whole workspace (header + rows), fields quoted when needed.  [lib/export.ts:18, used in 0 file(s)]\n- exportRows(data: AppData): string[][] \u2014 One row per task for the CSV export, in the order of EXPORT_HEADER. Empty cells are \"\".  [lib/export.ts:9, used in 0 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable\nNot listed (ask with other words): components/ui/ 24\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nimport { formatDueDate, STATUS_LABEL, taskCode } from \"./tasks\";\nimport { clip } from \"./text\";\nimport { loggedHours } from \"./timelog\";\nimport type { AppData } from \"./types\";\n\nexport const EXPORT_HEADER = [\"Code\", \"Title\", \"Status\", \"Due\", \"Logged (h)\"];\n\n/** One row per task for the CSV export, in the order of EXPORT_HEADER. Empty cells are \"\". */\nexport function exportRows(data: AppData): string[][] {\n  const byId = new Map(data.projects.map((p) => [p.id, p]));\n  return data.tasks.map((t) => {\n    const due = formatDueDate(t.dueDate);\n    return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(loggedHours(t))];\n  });\n}\n\n/** CSV text for the whole workspace (header + rows), fields quoted when needed. */\nexport function toCsv(data: AppData): string {\n  const q = (s: string) => (/[\",\\n]/.test(s) ? `\"${s.replace(/\"/g, '\"\"')}\"` : s);\n  return [EXPORT_HEADER, ...exportRows(data)].map((r) => r.map(q).join(\",\")).join(\"\\n\");\n}\ntoCsv(data: AppData): string \u2014 src/lib/export.ts:18\n  CSV text for the whole workspace (header + rows), fields quoted when needed.\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T8-3/src; cat components/app/badges.tsx; cat components/ui/Display.tsx; grep -rnE \"STATUS_TONE|StatusBadge|STATUS_LABEL|Tone\\b|exportRows|EXPORT_HEADER\" . ; ls lib lib/*.test.*; ",
+   "sub": false,
+   "old": "",
+   "out_chars": 8138
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T8-3 && python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/tasks.ts'\ns=open(f).read()\nline=[l for l in s.split('\\n') if l.startswith('export const STATUS_LABEL')][0]\nsub(f,line,line+'\\n/** Colour tone of each status, shared by the status badge and the CSV export. */\\nexport const STATUS_TONE: Record<TaskStatus, \"neutral\" | \"info\" | \"warning\" | \"success\"> = { todo: \"neutral\", in_p",
+   "sub": false,
+   "old": "",
+   "out_chars": 1231
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130980.1628182,
+   "inp": 2,
+   "cw": 6197,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130982.9188964,
+   "inp": 2,
+   "cw": 3567,
+   "cr": 21812,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130985.4244792,
+   "inp": 2,
+   "cw": 3920,
+   "cr": 25379,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "t": 1798131002.968931,
+   "inp": 2,
+   "cw": 1568,
+   "cr": 29299,
+   "out": 256,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15252,
+  "cr": 92105,
+  "out": 299
+ },
+ "api_calls": 4,
+ "cost": 0.0848045,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 25815,
+ "result": "I added the \"Tone\" column as the last column of the CSV export. `npm run typecheck` is clean and `npm test` passes (46 tests). I didn't run the build or the dev server.\n\nTo keep the CSV matching the badge, both now read the same map:\n\n- **`src/lib/tasks.ts`:** `STATUS_TONE` now lives here, next to `STATUS_LABEL`, with its values unchanged.\n- **`src/components/app/badges.tsx`:** `StatusBadge` imports the map instead of keeping its own copy.\n- **`src/lib/export.ts`:** the header gains `\"Tone\"` and each row gets `STATUS_TONE[t.status]`.\n\nI didn't add a test for the export, and none of the existing tests mention `toCsv`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/badges.tsx",
+   "src/lib/export.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1452,
+    "tools": {
+     "depcruise": 1011,
+     "knip": 1118,
+     "jscpd": 122
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 309
+   },
+   "pre": {
+    "unused-file": 1,
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/components/app/badges.tsx",
+    "src/lib/export.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:50:04.773Z",
+    "session": "c1d45f7c-4598-4d39-8760-928786b2a802",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/components/app/badges.tsx",
+     "src/lib/export.ts",
+     "src/lib/tasks.ts"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {
+     "unused-file": 1,
+     "unused-export": 10,
+     "jsdoc": 10
+    },
+    "ms": {
+     "total": 1732,
+     "tools": {
+      "depcruise": 1224,
+      "knip": 1425,
+      "jscpd": 132
+     },
+     "baseline": 1353,
+     "baselineCached": false,
+     "local": 287
+    },
+    "hookMs": 1759,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 0,
+  "m3_ran": 1,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T8-3; node .toolkit/find.cjs tone status badge csv export; cat src/lib/export.ts; node .toolkit/find.cjs --uses toCsv",
+    "sub": false,
+    "chars": 7330,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 7330,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:49:40.804Z",
+    "mode": "find",
+    "args": [
+     "tone",
+     "status",
+     "badge",
+     "csv",
+     "export"
+    ],
+    "chars": 5957
+   },
+   {
+    "at": "2026-12-24T16:49:41.436Z",
+    "mode": "uses",
+    "args": [
+     "toCsv"
+    ],
+    "chars": 376
+   }
+  ],
+  "find_tok": 1583,
+  "hook_log": []
+ }
+}

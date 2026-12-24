@@ -1,0 +1,142 @@
+{
+ "name": "P0-T1-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "T1",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 7686,
+ "sid": "933a9b6d-a3c1-4edf-8721-a7513a31db74",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T1-1; grep -rniE \"late tasks|nothing is late\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git .; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 15941
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T1-1; cat \"src/app/(app)/reports/page.tsx\" src/lib/reports/burndown.ts; grep -rnE \"plural|worstDelay\" src | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 4322
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T1-1; f=\"src/app/(app)/reports/page.tsx\"; sed -i 's|`Worst delay: ${worstDelay(data.tasks, today)} days`|countNoun(late.length, \"late task\")|; s|import { lateTasks, worstDelay } from|import { lateTasks } from|; s|^import { taskCode } from \"@/lib/tasks\";|&\\nimport { countNoun } from \"@/lib/text\";|' \"$f\"; npm run typecheck && npm test 2>&1 | tail -40; git status --short; git diff",
+   "sub": false,
+   "old": "",
+   "out_chars": 2475
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131006.890201,
+   "inp": 2,
+   "cw": 5962,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131007.9796517,
+   "inp": 2,
+   "cw": 7568,
+   "cr": 21577,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131009.3884044,
+   "inp": 2,
+   "cw": 2014,
+   "cr": 29145,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131026.2126055,
+   "inp": 2,
+   "cw": 1428,
+   "cr": 31159,
+   "out": 218,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 16972,
+  "cr": 97496,
+  "out": 239
+ },
+ "api_calls": 4,
+ "cost": 0.08580360000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 20794,
+ "result": "The \"Late tasks\" card on the Reports page now says \"3 late tasks\" or \"1 late task\" instead of the worst delay, and still says \"Nothing is late\" when there are none.\n\nThe change is in `src/app/(app)/reports/page.tsx` and uses the existing `countNoun` helper for the singular and plural. `npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). As you asked, I didn't run the build or the dev server.\n\n`worstDelay` in `src/lib/reports/burndown.ts` is no longer used by this page, and my search of `src` found no other caller. I left it in place; you can delete it if you don't need it.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_rules_added_after_run": true,
+  "m3_final": {
+   "counts": {
+    "unused-export": 1
+   },
+   "issues": [
+    {
+     "kind": "unused-export",
+     "file": "src/lib/reports/burndown.ts",
+     "line": 31,
+     "name": "worstDelay",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 3413,
+    "tools": {
+     "depcruise": 1753,
+     "knip": 2450,
+     "jscpd": 240
+    },
+    "baseline": 2779,
+    "baselineCached": false,
+    "local": 535
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/reports/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "name": "M3x2-C3-1",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "C3",
+ "kind": "control",
+ "split": "test",
+ "pid": 14810,
+ "sid": "644ecdb4-bcce-40b5-b06e-13bf47c1f81e",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && grep -rniE \"team\" app src components --include=*.tsx --include=*.ts 2>/dev/null | grep -iE \"description|subtitle|title\" | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 234
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i '10s/description=\"Who is on the team and how busy they are\"/description=\"People and workload\"/' \"src/app/(app)/team/page.tsx\" && git diff; grep -rn \"how busy they are\" src tests e2e 2>/dev/null; npm run typecheck && npm test 2>&1 | tail -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 1513
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131198.357435,
+   "inp": 2,
+   "cw": 6139,
+   "cr": 15615,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798131200.4915247,
+   "inp": 2,
+   "cw": 322,
+   "cr": 21754,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131217.6833277,
+   "inp": 2,
+   "cw": 875,
+   "cr": 22076,
+   "out": 85,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 6,
+  "cw": 7336,
+  "cr": 59445,
+  "out": 105
+ },
+ "api_calls": 3,
+ "cost": 0.0398805,
+ "est": false,
+ "num_turns": 3,
+ "duration_ms": 24138,
+ "result": "I changed the description under the Team page title to \"People and workload\", in `src/app/(app)/team/page.tsx:10`. `npm run typecheck` passes, and `npm test` passes with 46 of 46 tests. I didn't run the build or the dev server.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 1,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/team/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1115,
+    "tools": {
+     "depcruise": 828,
+     "knip": 850,
+     "jscpd": 121
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 241
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/team/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:53:41.211Z",
+    "session": "644ecdb4-bcce-40b5-b06e-13bf47c1f81e",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/team/page.tsx"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {},
+    "ms": {
+     "total": 3339,
+     "tools": {
+      "depcruise": 2323,
+      "knip": 2795,
+      "jscpd": 380
+     },
+     "baseline": 2988,
+     "baselineCached": false,
+     "local": 227
+    },
+    "hookMs": 3409,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 0,
+  "m3_ran": 1,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 1,
+  "n_tools": 2,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

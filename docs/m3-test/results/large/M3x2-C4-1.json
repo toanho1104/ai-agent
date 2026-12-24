@@ -1,0 +1,163 @@
+{
+ "name": "M3x2-C4-1",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "C4",
+ "kind": "control",
+ "split": "dev",
+ "pid": 16409,
+ "sid": "5eb58349-cbea-40bc-abff-756346c69cf5",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-C4-1; grep -rn \"New task\" src app components 2>/dev/null; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 437
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-C4-1; cat \"src/app/(app)/tasks/page.tsx\"; grep -rn \"secondary\" src/components --include=*utton* | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 3944
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-C4-1; sed -i 's|<Button data-testid=\"new-task-button\" |<Button variant=\"secondary\" data-testid=\"new-task-button\" |' \"src/app/(app)/tasks/page.tsx\" && git diff --stat && npm run typecheck && npm test 2>&1 | tail -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 1071
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131229.2737966,
+   "inp": 2,
+   "cw": 6142,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131230.6235504,
+   "inp": 2,
+   "cw": 328,
+   "cr": 21757,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131231.496333,
+   "inp": 2,
+   "cw": 1662,
+   "cr": 22085,
+   "out": 6,
+   "sub": false
+  },
+  {
+   "t": 1798131243.0591426,
+   "inp": 2,
+   "cw": 705,
+   "cr": 23747,
+   "out": 117,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 8837,
+  "cr": 83204,
+  "out": 157
+ },
+ "api_calls": 4,
+ "cost": 0.0489744,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 16162,
+ "result": "The \"New task\" button on the Tasks page now uses the secondary variant. The change is one line in `src/app/(app)/tasks/page.tsx`.\n\n`npm run typecheck` passed, and `npm test` passed with 46 tests in 13 files. As you asked, I didn't run the build or dev server, so I haven't checked how it looks in a browser.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 1,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/tasks/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1007,
+    "tools": {
+     "depcruise": 759,
+     "knip": 800,
+     "jscpd": 62
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 186
+   },
+   "pre": {
+    "import": 1
+   },
+   "changed": [
+    "src/app/(app)/tasks/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:54:04.257Z",
+    "session": "5eb58349-cbea-40bc-abff-756346c69cf5",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/tasks/page.tsx"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {
+     "import": 1
+    },
+    "ms": {
+     "total": 1141,
+     "tools": {
+      "depcruise": 796,
+      "knip": 963,
+      "jscpd": 74
+     },
+     "baseline": 923,
+     "baselineCached": false,
+     "local": 160
+    },
+    "hookMs": 1164,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 0,
+  "m3_ran": 1,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

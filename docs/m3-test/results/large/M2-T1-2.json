@@ -1,0 +1,178 @@
+{
+ "name": "M2-T1-2",
+ "app": "large",
+ "variant": "M2",
+ "task": "T1",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 15617,
+ "sid": "11ef4029-5c9a-47c6-b75b-3e7d4d58ddb9",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs late tasks delay plural; grep -rniE \"late tasks|Nothing is late|worst\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 6513,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- worstDelay(tasks: Task[], today: ISODate): number \u2014 How many days the most overdue open task is late; 0 when nothing is late.  [lib/reports/burndown.ts:31, used in 1 file(s)]\n- lateTasks(tasks: Task[], today: ISODate): Task[] \u2014 Open tasks whose due date has passed.  [lib/reports/burndown.ts:8, used in 1 file(s)]\n- overdueLines(data: AppData, today: ISODate): string[] \u2014 One line per open task that is past its due date: \"WEB-1: 5 days late\".  [scripts/payroll-export.ts:30, used in 0 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- urgencyScore(task: Task, today: ISODate): number \u2014 How badly a task needs attention: priority plus closeness of the due date; overdue tasks score highest, more so the late  [lib/search/rank.ts:8, used in 0 file(s)]\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: remainingEstimate, burndownSeries\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/app/(app)/reports/page.tsx:8:import { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nsrc/app/(app)/reports/page.tsx:35:              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\nsrc/lib/reports/burndown.ts:30:/** How many days the most overdue open task is late; 0 when nothing is late. */\nsrc/lib/reports/burndown.ts:31:export function worstDelay(tasks: Task[], today: ISODate): number {"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/reports/page.tsx\" src/lib/text.ts; node .toolkit/find.cjs --uses worstDelay; grep -rn \"countNoun\" src | head; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 3713,
+   "out": "\"use client\";\nimport { DigestCard } from \"@/components/app/DigestCard\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { ReportsSummary } from \"@/components/app/ReportsSummary\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { MONTH_NAMES } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nimport { weekBounds } from \"@/lib/reports/velocity\";\nimport { taskCode } from \"@/lib/tasks\";\nimport type { ISODate } from \"@/lib/types\";\n\nfunction periodLabel(from: ISODate, to: ISODate): string {\n  const day = (d: ISODate) => Number(d.slice(8, 10));\n  const month = (d: ISODate) => MONTH_NAMES[Number(d.slice(5, 7)) - 1]!.slice(0, 3);\n  const year = (d: ISODate) => d.slice(0, 4);\n  if (year(from) !== year(to)) return `${day(from)} ${month(from)} ${year(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  if (month(from) !== month(to)) return `${day(from)} ${month(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  return `${day(from)}\u2013${day(to)} ${month(to)} ${year(to)}`;\n}\n\nexport default function ReportsPage() {\n  const today = todayISO();\n  return (\n    <Loaded>\n      {(data) => {\n        const week = weekBounds(today, data.settings.weekStartsOn);\n        const late = lateTasks(data.tasks, today);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Reports\" description={periodLabel(week.from, week.to)} />\n            <ReportsSummary data={data} />\n            <DigestCard data={data} today={today} />\n            <Card>\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\n              <ul className=\"p-5 text-sm\">\n                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\n              </ul>\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\nexport const pad2 = (n: number): string => String(n).padStart(2, \"0\");\n\n/** Shorten text to at most `max` characters; a cut text ends with \"\u2026\". */\nexport function clip(text: string, max: number): string {\n  const t = text.trim();\n  return t.length <= max ? t : t.slice(0, Math.max(0, max - 1)).trimEnd() + \"\u2026\";\n}\n\n/** A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\". */\nexport function countNoun(n: number, singular: string, plural: string = `${singular}s`): string {\n  return `${n} ${n === 1 ? singular : plural}`;\n}\nworstDelay(tasks: Task[], today: ISODate): number \u2014 src/lib/reports/burndown.ts:31\n  How many days the most overdue open task is late; 0 when nothing is late.\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/reports/page.tsx  [no test]\n    35: <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothin\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsrc/app/(app)/tasks/TaskCount.tsx:1:import { countNoun } from \"@/lib/text\";\nsrc/app/(app)/tasks/TaskCount.tsx:4:  return <p data-testid=\"task-count\" className=\"text-[13px] text-muted\">{countNoun(n, \"task\")}</p>;\nsrc/lib/text.ts:10:export function countNoun(n: number, singular: string, plural: string = `${singular}s`): string {\nsrc/lib/insights.ts:3:import { countNoun } from \"./text\";\nsrc/lib/insights.ts:26:    `${countNoun(open.length, \"open task\")}, ${undated} without a due date`,\nsrc/lib/insights.ts:27:    `Streak: ${countNoun(streak(tasks, today), \"day\")}`,"
+  },
+  {
+   "name": "Bash",
+   "arg": "f=\"src/app/(app)/reports/page.tsx\"\nsed -i 's|description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"}|description={late.length ? countNoun(late.length, \"late task\") : \"Nothing is late\"}|; s|import { lateTasks, worstDelay } from|import { lateTasks } from|; s|^import { taskCode } from \"@/lib/tasks\";|&\\nimport { countNoun } from \"@/lib/text\";|' \"$f\"\ngit diff; npm run typecheck && npm test 2>&1 | tail -15",
+   "sub": false,
+   "old": "",
+   "out_chars": 2245
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130563.2058668,
+   "inp": 2,
+   "cw": 6177,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130565.5916295,
+   "inp": 2,
+   "cw": 3241,
+   "cr": 21792,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130568.0166497,
+   "inp": 2,
+   "cw": 1754,
+   "cr": 25033,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "t": 1798130585.3699348,
+   "inp": 2,
+   "cw": 1410,
+   "cr": 26787,
+   "out": 225,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 12582,
+  "cr": 89227,
+  "out": 263
+ },
+ "api_calls": 4,
+ "cost": 0.06830670000000001,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 23658,
+ "result": "The \"Late tasks\" card on the Reports page now says how many tasks are late (\"1 late task\", \"3 late tasks\"), and still says \"Nothing is late\" when there are none. `npm run typecheck` passes, and `npm test` passes (46 tests). I didn't run the build or the dev server. No test covers the Reports page, so the new wording itself is untested.\n\nThe change is in `src/app/(app)/reports/page.tsx` and uses the existing `countNoun` helper for the singular and plural.\n\n`worstDelay` in `src/lib/reports/burndown.ts` was only used by this card, so nothing calls it now. I left it in place; you can delete it if you don't expect to need it.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {
+    "unused-export": 1
+   },
+   "issues": [
+    {
+     "kind": "unused-export",
+     "file": "src/lib/reports/burndown.ts",
+     "line": 31,
+     "name": "worstDelay",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 3149,
+    "tools": {
+     "depcruise": 1876,
+     "knip": 2360,
+     "jscpd": 207
+    },
+    "baseline": 2842,
+    "baselineCached": false,
+    "local": 235
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/reports/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs late tasks delay plural; grep -rniE \"late tasks|Nothing is late|worst\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+    "sub": false,
+    "chars": 6513,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cat \"src/app/(app)/reports/page.tsx\" src/lib/text.ts; node .toolkit/find.cjs --uses worstDelay; grep -rn \"countNoun\" src | head; git status --short",
+    "sub": false,
+    "chars": 3713,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 10226,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:42:44.222Z",
+    "mode": "find",
+    "args": [
+     "late",
+     "tasks",
+     "delay",
+     "plural"
+    ],
+    "chars": 6023
+   },
+   {
+    "at": "2026-12-24T16:42:46.449Z",
+    "mode": "uses",
+    "args": [
+     "worstDelay"
+    ],
+    "chars": 577
+   }
+  ],
+  "find_tok": 1650,
+  "hook_log": []
+ }
+}

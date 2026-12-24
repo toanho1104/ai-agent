@@ -1,0 +1,228 @@
+{
+ "name": "M2-T5-3",
+ "app": "large",
+ "variant": "M2",
+ "task": "T5",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 1098,
+ "sid": "95960e96-d35a-40c2-ab32-fa9d61429e68",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3; git status --short; cat package.json; node .toolkit/find.cjs task table sort done completed date format; git ls-files | grep -v '^node_modules' | head -150",
+   "sub": false,
+   "old": "",
+   "out_chars": 10202,
+   "out": "{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}\nBest matches (reuse or extend instead of writing a new one):\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- sortTasks(tasks: Task[], projects: Project[]): Task[] \u2014 Sort by project (name, then key) then task number.  [lib/tasks.ts:58, used in 2 file(s)]\n- sortName(full: string): string \u2014 Family name first, for sorted lists: \"Linh Tran\" \u2192 \"Tran, Linh\".  [lib/format/names.ts:10, used in 0 file(s)]\n- tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> \u2014 Group tasks with a valid due date by that date. Tasks without a due date are skipped.  [lib/calendar.ts:42, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n.gitignore\n.toolkit/arch.cjs\n.toolkit/architecture.json\n.toolkit/architecture.md\n.toolkit/find.cjs\n.vitest/json/output.json\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\npackage-lock.json\npackage.json\npublic/file.svg\npublic/globe.svg\npublic/next.svg\npublic/vercel.svg\npublic/window.svg\nscripts/payroll-export.ts\nscripts/weekly-report.ts\nsrc/app/(app)/activity/page.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/(app)/team/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/ActivityFeed.tsx\nsrc/components/app/BudgetCard.tsx\nsrc/components/app/CapacityCard.tsx\nsrc/components/app/CommentList.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/InvoiceTable.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/PersonChip.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/TeamTable.tsx\nsrc/components/app/badges.tsx\nsrc/components/ui/Button.tsx\nsrc/components/ui/Display.tsx\nsrc/components/ui/Field.tsx\nsrc/components/ui/Overlay.tsx\nsrc/components/ui/Stat.tsx\nsrc/components/ui/Table.tsx\nsrc/components/ui/Toast.tsx\nsrc/components/ui/cn.ts\nsrc/components/ui/index.ts\nsrc/data/seed.test.ts\nsrc/data/seed.ts\nsrc/lib/activity/feed.test.ts\nsrc/lib/activity/feed.ts\nsrc/lib/activity/notifications.ts\nsrc/lib/billing/budget.ts\nsrc/lib/billing/index.ts\nsrc/lib/billing/invoices.ts\nsrc/lib/billing/rates.ts\nsrc/lib/billing/tax.ts\nsrc/lib/calendar.test.ts\nsrc/lib/calendar.ts\nsrc/lib/clock.ts\nsrc/lib/comments/comments.ts\nsrc/lib/comments/mentions.ts\nsrc/lib/dates/dates.test.ts\nsrc/lib/dates/quarters.ts\nsrc/lib/dates/ranges.ts\nsrc/lib/dates/relative.ts\nsrc/lib/dates/workdays.ts\nsrc/lib/export.ts\nsrc/lib/format/durations.ts\nsrc/lib/format/index.ts\nsrc/lib/format/lists.ts\nsrc/lib/format/money.test.ts\nsrc/lib/format/money.ts\nsrc/lib/format/names.ts\nsrc/lib/format/numbers.ts\nsrc/lib/insights.ts\nsrc/lib/labels/colors.ts\nsrc/lib/labels/labels.ts\nsrc/lib/people/capacity.ts\nsrc/lib/people/directory.ts\nsrc/lib/people/identity.ts\nsrc/lib/people/people.test.ts\nsrc/lib/people/roles.ts\nsrc/lib/reports/burndown.ts\nsrc/lib/reports/digest.ts\nsrc/lib/reports/registry.ts\nsrc/lib/reports/summary.ts\nsrc/lib/reports/velocity.test.ts\nsrc/lib/reports/velocity.ts\nsrc/lib/search/rank.ts\nsrc/lib/search/search.test.ts\nsrc/lib/search/tokens.ts\nsrc/lib/stats.test.ts\nsrc/lib/stats.ts\nsrc/lib/storage.ts\nsrc/lib/store.ts\nsrc/lib/tasks.test.ts\nsrc/lib/tasks.ts\nsrc/lib/text.ts\nsrc/lib/timelog.test.ts\nsrc/lib/timelog.ts\nsrc/lib/types.ts\nsrc/lib/useDebounced.ts\nsrc/lib/util/collections.ts\nsrc/lib/util/guards.ts\nsrc/lib/util/ids.ts\nsrc/lib/util/num.test.ts\nsrc/lib/util/num.ts\nsrc/lib/util/strings.test.ts\nsrc/lib/util/strings.ts\nsrc/lib/workload.ts\nsrc/test/setup.ts\ntsconfig.json\nvitest.config.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3/src; cat 'app/(app)/tasks/page.tsx' 'app/(app)/tasks/TaskCount.tsx' components/app/Shell.tsx components/app/Loaded.tsx components/app/badges.tsx; cat lib/tasks.ts; cat lib/types.ts; cat ../DESIGN.md | head -60; node ../.toolkit/find.cjs --where",
+   "sub": false,
+   "old": "",
+   "out_chars": 2173,
+   "out": "<persisted-output>\nOutput too large (31.2KB). Full output saved to: /root/.claude/projects/-home-user-bench2-m3test-runs-large-M2-T5-3/95960e96-d35a-40c2-ab32-fa9d61429e68/tool-results/bolzx1yc7.txt\n\nPreview (start and end):\n\"use client\";\nimport Link from \"next/link\";\nimport { useState } from \"react\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { PriorityBadge, StatusBadge } from \"@/components/app/badges\";\nimport { NewTaskModal } from \"@/components/app/NewTaskModal\";\nimport { Button, EmptyState, Input, PageHeader, Select, Table, Td, Th } from \"@/components/ui\";\nimport { todayISO } from \"@/lib/clock\";\nimport { useDebounced } from \"@/lib/useDebounced\";\n[\u2026 29.3KB omitted \u2026]\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). Tested next to the file (`x.ts` + `x.test.ts`). No `react`/`react-dom`/`next` imports. Older exceptions: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/data/` | Seed data. | `lib/types.ts` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\n4. An exported function in `src/lib` or `src/hooks` carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n5. A file stays under 300 lines; do not copy a block of code, share it.\n<!-- source: architecture.json 05fa1b755d3d body 26f3d40db00d -->\n</persisted-output>"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3/src; cat 'app/(app)/tasks/page.tsx' 'app/(app)/tasks/TaskCount.tsx'",
+   "sub": false,
+   "old": "",
+   "out_chars": 3924
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3/src; cat components/app/Shell.tsx components/app/Loaded.tsx components/app/badges.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 5588
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3/src; cat lib/tasks.ts; cat lib/types.ts; grep -n \"completedAt\" -r lib data | head -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 18674
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3; d=node_modules/next/dist/docs; f=$(find $d -name '*layouts-and-pages*' | head -1); sed -n '1,45p' \"$f\"\npython3 - <<'EOF'\nimport re\np='src/app/(app)/tasks/page.tsx'\ns=open(p).read()\na=s.index('                <Table>\\n'); b=s.index('                </Table>\\n')+len('                </Table>\\n')\nblock=s[a:b]\ns=s[:a]+'                <TaskTable tasks={rows} data={data} />\\n'+s[b:]\ns=s.replace('import Link from \"next/link\";\\n','')\ns=s.replace('import {",
+   "sub": false,
+   "old": "",
+   "out_chars": 3903
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3; sed -i 's/import { createTask, filterTasks,/import { createTask, doneTasks, filterTasks,/' src/lib/tasks.test.ts; npm run typecheck 2>&1 | tail -15; npm test 2>&1 | tail -25; git status --short; wc -l src/lib/tasks.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1177
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130887.3327532,
+   "inp": 2,
+   "cw": 6183,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130889.643328,
+   "inp": 2,
+   "cw": 5231,
+   "cr": 21798,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130891.4679177,
+   "inp": 2,
+   "cw": 1208,
+   "cr": 27029,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130896.3088696,
+   "inp": 2,
+   "cw": 12800,
+   "cr": 28237,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130906.207577,
+   "inp": 2,
+   "cw": 3992,
+   "cr": 41037,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130921.468072,
+   "inp": 2,
+   "cw": 783,
+   "cr": 45029,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 30197,
+  "cr": 178745,
+  "out": 59
+ },
+ "api_calls": 6,
+ "cost": 0.17471650000000002,
+ "est": false,
+ "num_turns": 8,
+ "duration_ms": 35339,
+ "result": "I added the Archive page at `/archive` and an \"Archive\" link in the sidebar right after \"Tasks\". `npm run typecheck` passes and `npm test` passes (47 of 47). As you asked, I didn't run the build or dev server, so I haven't seen the page rendered.\n\n- **Page:** it lists every done task, newest completion first, including tasks from archived projects. Tasks completed at the same moment are ordered by project and number, and any without a completion time go last. If nothing is done yet, it shows a \"No done tasks\" message.\n- **Same columns as Tasks:** I moved the table into `src/components/app/TaskTable.tsx`, and both pages now use it, so their columns can't drift apart. The Tasks page should look and behave as before.\n- **Sorting:** the logic is a new `doneTasks` function in `src/lib/tasks.ts`, with one test.\n\n`src/lib/tasks.ts` is now 289 lines, close to the project's 300-line limit, so the next addition there will probably mean splitting it.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 64,
+  "new_files": [
+   "src/app/(app)/archive/page.tsx",
+   "src/components/app/TaskTable.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/archive/page.tsx",
+   "src/app/(app)/tasks/page.tsx",
+   "src/components/app/Shell.tsx",
+   "src/components/app/TaskTable.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1626,
+    "tools": {
+     "depcruise": 1017,
+     "knip": 1351,
+     "jscpd": 171
+    },
+    "baseline": 1293,
+    "baselineCached": false,
+    "local": 253
+   },
+   "pre": {
+    "import": 1,
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/app/(app)/archive/page.tsx",
+    "src/app/(app)/tasks/page.tsx",
+    "src/components/app/Shell.tsx",
+    "src/components/app/TaskTable.tsx",
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3; git status --short; cat package.json; node .toolkit/find.cjs task table sort done completed date format; git ls-files | grep -v '^node_modules' | head -",
+    "sub": false,
+    "chars": 10202,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T5-3/src; cat 'app/(app)/tasks/page.tsx' 'app/(app)/tasks/TaskCount.tsx' components/app/Shell.tsx components/app/Loaded.tsx components/app/badges.tsx; cat lib",
+    "sub": false,
+    "chars": 2173,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 12375,
+  "skill_calls": [],
+  "first_src_write_idx": 6,
+  "n_tools": 7,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:48:08.041Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "table",
+     "sort",
+     "done",
+     "completed",
+     "date",
+     "format"
+    ],
+    "chars": 6144
+   },
+   {
+    "at": "2026-12-24T16:48:10.235Z",
+    "mode": "where",
+    "chars": 2815
+   }
+  ],
+  "find_tok": 2239,
+  "hook_log": []
+ }
+}

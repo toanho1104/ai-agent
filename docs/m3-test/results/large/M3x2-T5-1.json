@@ -1,0 +1,254 @@
+{
+ "name": "M3x2-T5-1",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "T5",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 9415,
+ "sid": "265a5ae8-d3e2-439c-9db7-7e789fbd6d15",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs task table list date format sort done sidebar status; git status --short; git ls-files | grep -v node_modules | grep -iE 'task|sidebar|nav|app/|test' | head -80",
+   "sub": false,
+   "old": "",
+   "out_chars": 7544,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- sortName(full: string): string \u2014 Family name first, for sorted lists: \"Linh Tran\" \u2192 \"Tran, Linh\".  [lib/format/names.ts:10, used in 0 file(s)]\n- sortTasks(tasks: Task[], projects: Project[]): Task[] \u2014 Sort by project (name, then key) then task number.  [lib/tasks.ts:58, used in 2 file(s)]\n- upcomingTasks(data: AppData, today: ISODate): Task[] \u2014 Current user's open tasks in active projects due today..today+6, by due date (then code order).  [lib/stats.ts:35, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n.vitest/json/output.json\nsrc/app/(app)/activity/page.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/(app)/team/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/ActivityFeed.tsx\nsrc/components/app/BudgetCard.tsx\nsrc/components/app/CapacityCard.tsx\nsrc/components/app/CommentList.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/InvoiceTable.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/PersonChip.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/TeamTable.tsx\nsrc/components/app/badges.tsx\nsrc/data/seed.test.ts\nsrc/lib/activity/feed.test.ts\nsrc/lib/calendar.test.ts\nsrc/lib/dates/dates.test.ts\nsrc/lib/format/money.test.ts\nsrc/lib/people/people.test.ts\nsrc/lib/reports/velocity.test.ts\nsrc/lib/search/search.test.ts\nsrc/lib/stats.test.ts\nsrc/lib/tasks.test.ts\nsrc/lib/tasks.ts\nsrc/lib/timelog.test.ts\nsrc/lib/util/num.test.ts\nsrc/lib/util/strings.test.ts\nsrc/test/setup.ts\nvitest.config.ts"
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/tasks/page.tsx\" \"src/app/(app)/tasks/TaskCount.tsx\" src/components/app/Shell.tsx src/components/app/Loaded.tsx; cat src/lib/tasks.ts | sed -n 1,130p; node .toolkit/find.cjs --where; ls src/components/ui src/lib src/lib/util; cat src/lib/util/collections.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 19930,
+   "out": "\"use client\";\nimport Link from \"next/link\";\nimport { useState } from \"react\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { PriorityBadge, StatusBadge } from \"@/components/app/badges\";\nimport { NewTaskModal } from \"@/components/app/NewTaskModal\";\nimport { Button, EmptyState, Input, PageHeader, Select, Table, Td, Th } from \"@/components/ui\";\nimport { todayISO } from \"@/lib/clock\";\nimport { useDebounced } from \"@/lib/useDebounced\";\nimport { filterTasks, formatDueDate, isOverdue, sortTasks, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\nimport type { TaskStatus } from \"@/lib/types\";\nimport { TaskCount } from \"./TaskCount\";\n\nexport default function TasksPage() {\n  const [query, setQuery] = useState(\"\");\n  const [status, setStatus] = useState<TaskStatus | \"all\">(\"all\");\n  const [open, setOpen] = useState(false);\n  const search = useDebounced(query, 150);\n  return (\n    <>\n      <PageHeader title=\"Tasks\" actions={<Button data-testid=\"new-task-button\" onClick={() => setOpen(true)}>New task</Button>} />\n      <Loaded>\n        {(data) => {\n          const rows = sortTasks(filterTasks(data.tasks, data.projects, search, status), data.projects);\n          const today = todayISO();\n          return (\n            <div className=\"space-y-4\">\n              <div className=\"flex flex-wrap gap-3\">\n                <Input data-testid=\"task-search\" type=\"search\" aria-label=\"Search tasks\" placeholder=\"Search by code or title\" value={query} onChange={(e) => setQuery(e.target.value)} className=\"max-w-xs\" />\n                <Select data-testid=\"task-status-filter\" aria-label=\"Filter by status\" value={status} onChange={(e) => setStatus(e.target.value as TaskStatus | \"all\")} className=\"max-w-44\">\n                  <option value=\"all\">All statuses</option>\n                  {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}\n                </Select>\n              </div>\n              <TaskCount n={rows.length} />\n              {rows.length ? (\n                <Table>\n                  <thead><tr><Th>Code</Th><Th>Title</Th><Th>Project</Th><Th>Status</Th><Th>Priority</Th><Th>Assignee</Th><Th>Due</Th></tr></thead>\n                  <tbody>\n                    {rows.map((t) => {\n                      const project = data.projects.find((p) => p.id === t.projectId);\n                      const assignee = data.users.find((u) => u.id === t.assigneeId);\n                      return (\n                        <tr key={t.id} data-testid=\"task-row\" className=\"hover:bg-surface-2\">\n                          <Td data-testid=\"task-code\" className=\"font-mono text-[13px]\">{taskCode(t, project)}</Td>\n                          <Td><Link href={`/tasks/${t.id}`} className=\"font-medium hover:underline\">{t.title}</Link></Td>\n                          <Td>{project?.name ?? \"\u2014\"}</Td>\n                          <Td><StatusBadge status={t.status} /></Td>\n                          <Td><PriorityBadge priority={t.priority} /></Td>\n                          <Td>{assignee?.name ?? \"Unassigned\"}</Td>\n                          <Td data-testid=\"task-due\" className={isOverdue(t, today) ? \"text-danger\" : undefined}>{formatDueDate(t.dueDate)}</Td>\n                        </tr>\n                      );\n                    })}\n                  </tbody>\n                </Table>\n              ) : (\n                <EmptyState title=\"No tasks match\" description=\"Try changing the search or status filter.\" action={<Button variant=\"secondary\" onClick={() => { setQuery(\"\"); setStatus(\"all\"); }}>Clear filters</Button>} />\n              )}\n              <NewTaskModal open={open} onClose={() => setOpen(false)} data={data} />\n            </div>\n          );\n        }}\n      </Loaded>\n    </>\n  );\n}\nimport { countNoun } from \"@/lib/text\";\n\nexport function TaskCount({ n }: { n: number }) {\n  return <p data-testid=\"task-count\" className=\"text-[13px] text-muted\">{countNoun(n, \"task\")}</p>;\n}\n\"use client\";\nimport Link from \"next/link\";\nimport { usePathname } from \"next/navigation\";\nimport { useState, type ReactNode } from \"react\";\nimport { Avatar, cn, Kbd } from \"@/components/ui\";\nimport { useAppData } from \"@/lib/store\";\n\nconst NAV = [\n  { href: \"/\", label: \"Dashboard\", icon: \"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\" },\n  { href: \"/projects\", label: \"Projects\", icon: \"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" },\n  { href: \"/tasks\", label: \"Tasks\", icon: \"M9 11l3 3 8-8M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5\" },\n  { href: \"/calendar\", label: \"Calendar\", icon: \"M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18M8 2v4M16 2v4\" },\n  { href: \"/team\", label: \"Team\", icon: \"M16 11a4 4 0 1 0-8 0M3 20a9 9 0 0 1 18 0\" },\n  { href: \"/reports\", label: \"Reports\", icon: \"M4 20V10M10 20V4M16 20v-8M22 20H2\" },\n  { href: \"/billing\", label: \"Billing\", icon: \"M3 6h18v12H3zM3 10h18\" },\n  { href: \"/activity\", label: \"Activity\", icon: \"M3 12h4l3-8 4 16 3-8h4\" },\n  { href: \"/settings\", label: \"Settings\", icon: \"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z\" },\n];\n\nfunction Icon({ d }: { d: string }) {\n  return <svg aria-hidden viewBox=\"0 0 24 24\" className=\"size-4 shrink-0\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><path d={d} /></svg>;\n}\n\nexport function Shell({ children }: { children: ReactNode }) {\n  const pathname = usePathname();\n  // Remember which path the menu was opened on, so navigating closes it without an effect.\n  const [openAt, setOpenAt] = useState<string | null>(null);\n  const menuOpen = openAt === pathname;\n  const data = useAppData();\n  const user = data?.users.find((u) => u.id === data.settings.currentUserId);\n\n  return (\n    <div className=\"min-h-dvh bg-bg text-text\">\n      <aside\n        className={cn(\n          \"fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r border-border bg-surface transition-transform md:translate-x-0\",\n          menuOpen ? \"translate-x-0\" : \"-translate-x-full\",\n        )}\n      >\n        <div className=\"flex h-14 items-center px-5 text-[15px] font-semibold\">TeamDesk</div>\n        <nav aria-label=\"Main\" className=\"flex flex-col gap-1 px-3 py-2\">\n          {NAV.map((n) => {\n            const active = n.href === \"/\" ? pathname === \"/\" : pathname === n.href || pathname.startsWith(`${n.href}/`);\n            return (\n              <Link\n                key={n.href}\n                href={n.href}\n                aria-current={active ? \"page\" : undefined}\n                className={cn(\"flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-surface-2\", active ? \"bg-surface-2 font-medium text-text\" : \"text-muted\")}\n              >\n                <Icon d={n.icon} />\n                {n.label}\n              </Link>\n            );\n          })}\n        </nav>\n      </aside>\n      {menuOpen ? <div className=\"fixed inset-0 z-20 bg-black/40 md:hidden\" onClick={() => setOpenAt(null)} aria-hidden /> : null}\n      <div className=\"md:pl-60\">\n        <header className=\"sticky top-0 z-10 flex h-14 items-center gap-3 border-b border-border bg-surface px-4 md:px-6\">\n          <button type=\"button\" aria-label=\"Open menu\" onClick={() => setOpenAt(menuOpen ? null : pathname)} className=\"rounded-md p-2 text-muted hover:bg-surface-2 md:hidden\">\n            <Icon d=\"M4 6h16M4 12h16M4 18h16\" />\n          </button>\n          <button type=\"button\" className=\"flex h-9 flex-1 items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-[13px] text-muted hover:bg-surface-2 sm:max-w-sm\">\n            <span>Search\u2026</span><Kbd>\u2318K</Kbd>\n          </button>\n          <div className=\"ml-auto flex items-center gap-3\">\n            <button type=\"button\" aria-label=\"Notifications\" className=\"rounded-md p-2 text-muted hover:bg-surface-2\">\n              <Icon d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0\" />\n            </button>\n            {user ? <Avatar name={user.name} color={user.color} /> : null}\n          </div>\n        </header>\n        <div className=\"mx-auto max-w-[1200px] p-4 md:p-6\">{children}</div>\n      </div>\n    </div>\n  );\n}\n\"use client\";\nimport type { ReactNode } from \"react\";\nimport { Spinner } from \"@/components/ui\";\nimport { useAppData } from \"@/lib/store\";\nimport type { AppData } from \"@/lib/types\";\n\n/** Renders children once AppData has been loaded from localStorage. */\nexport function Loaded({ children }: { children: (data: AppData) => ReactNode }) {\n  const data = useAppData();\n  if (!data) return <div className=\"flex justify-center py-12\"><Spinner /></div>;\n  return <>{children(data)}</>;\n}\nimport type { AppData, DateFormat, ISODate, Priority, Project, ProjectStatus, Recurrence, Task, TaskStatus } from \"./types\";\n\nexport const STATUSES: TaskStatus[] = [\"todo\", \"in_progress\", \"review\", \"done\"];\nexport const RECURRENCES: Recurrence[] = [\"none\", \"daily\", \"weekly\", \"monthly\"];\nexport const RECURRENCE_LABEL: Record<Recurrence, string> = { none: \"Does not repeat\", daily: \"Daily\", weekly: \"Weekly\", monthly: \"Monthly\" };\nexport const PRIORITIES: Priority[] = [\"low\", \"medium\", \"high\", \"urgent\"];\nexport const STATUS_LABEL: Record<TaskStatus, string> = { todo: \"To do\", in_progress: \"In progress\", review: \"Review\", done: \"Done\" };\nexport const PRIORITY_LABEL: Record<Priority, string> = { low: \"Low\", medium: \"Medium\", high: \"High\", urgent: \"Urgent\" };\n\nconst MONTHS = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"];\n\n/** \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved. */\nexport function formatDueDate(date: ISODate | null): string {\n  if (!date) return \"\u2014\";\n  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date);\n  if (!m) return \"\u2014\";\n  const month = MONTHS[Number(m[2]) - 1];\n  if (!month) return \"\u2014\";\n  return `${month} ${Number(m[3])}, ${m[1]}`;\n}\n\nexport const DATE_FORMATS: readonly DateFormat[] = [\"dd/MM/yyyy\", \"MM/dd/yyyy\", \"yyyy-MM-dd\"];\n\nfunction applyDateFormat(y: string, m: string, d: string, format: DateFormat): string {\n  if (format === \"MM/dd/yyyy\") return `${m}/${d}/${y}`;\n  if (format === \"yyyy-MM-dd\") return `${y}-${m}-${d}`;\n  return `${d}/${m}/${y}`;\n}\n\n/** Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy. */\nexport function formatDateWith(date: ISODate | null, format: DateFormat): string {\n  const m = date ? /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date) : null;\n  if (!m) return \"\u2014\";\n  return applyDateFormat(m[1], m[2], m[3], format);\n}\n\n/** Timestamp \u2192 its day in the user's local time zone, in the chosen format. */\nexport function formatTimestampWith(ts: string, format: DateFormat): string {\n  const d = new Date(ts);\n  if (Number.isNaN(d.getTime())) return \"\u2014\";\n  const p = (n: number) => String(n).padStart(2, \"0\");\n  return applyDateFormat(String(d.getFullYear()), p(d.getMonth() + 1), p(d.getDate()), format);\n}\n\nexport function taskCode(task: Task, project: Project | undefined): string {\n  return `${project?.key ?? \"???\"}-${task.number}`;\n}\n\nexport function isOverdue(task: Task, today: ISODate): boolean {\n  return task.status !== \"done\" && task.dueDate !== null && task.dueDate < today;\n}\n\nexport function openTaskCount(tasks: Task[], projectId: string): number {\n  return tasks.filter((t) => t.projectId === projectId && t.status !== \"done\").length;\n}\n\n/** Sort by project (name, then key) then task number. */\nexport function sortTasks(tasks: Task[], projects: Project[]): Task[] {\n  const byId = new Map(projects.map((p) => [p.id, p]));\n  return [...tasks].sort((a, b) => {\n    const pa = byId.get(a.projectId);\n    const pb = byId.get(b.projectId);\n    const c = (pa?.name ?? \"\").localeCompare(pb?.name ?? \"\") || (pa?.key ?? \"\").localeCompare(pb?.key ?? \"\");\n    return c || a.number - b.number;\n  });\n}\n\nexport function filterTasks(tasks: Task[], projects: Project[], query: string, status: TaskStatus | \"all\"): Task[] {\n  const q = query.trim().toLowerCase();\n  const byId = new Map(projects.map((p) => [p.id, p]));\n  return tasks.filter((t) => {\n    if (status !== \"all\" && t.status !== status) return false;\n    if (!q) return true;\n    return t.title.toLowerCase().includes(q) || taskCode(t, byId.get(t.projectId)).toLowerCase().includes(q);\n  });\n}\n\nexport function nextTaskNumber(tasks: Task[], projectId: string): number {\n  return tasks.reduce((max, t) => (t.projectId === projectId ? Math.max(max, t.number) : max), 0) + 1;\n}\n\nexport interface NewTaskInput {\n  projectId: string;\n  title: string;\n  assigneeId: string | null;\n  priority: Priority;\n  dueDate: ISODate | null;\n}\n\nexport function validateTitle(title: string): string | null {\n  const t = title.trim();\n  if (!t) return \"Title is required\";\n  if (t.length > 120) return \"Title must be at most 120 characters\";\n  return null;\n}\n\nexport function isProjectArchived(data: AppData, projectId: string): boolean {\n  return data.projects.find((p) => p.id === projectId)?.status === \"archived\";\n}\n\n/** True when the task's project is archived (the task is then read-only). */\nexport function isTaskReadOnly(data: AppData, task: Task): boolean {\n  return isProjectArchived(data, task.projectId);\n}\n\nconst pad = (n: number) => String(n).padStart(2, \"0\");\nconst daysInMonth = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate(); // m is 1-based\n\n/** Advance a calendar day by one recurrence period. Monthly clamps to the month's last day. \"none\" returns the input. */\nexport function advanceDate(date: ISODate, recurrence: Recurrence): ISODate {\n  if (recurrence === \"none\") return date;\n  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date);\n  if (!m) return date;\n  const y = Number(m[1]);\n  const mo = Number(m[2]);\n  const d = Number(m[3]);\n  if (recurrence === \"monthly\") {\n    const ny = mo === 12 ? y + 1 : y;\n    const nm = mo === 12 ? 1 : mo + 1;\n    return `${String(ny).padStart(4, \"0\")}-${pad(nm)}-${pad(Math.min(d, daysInMonth(ny, nm)))}`;\n  }\n  const t = new Date(Date.UTC(y, mo - 1, d + (recurrence === \"daily\" ? 1 : 7)));\n  return `${String(t.getUTCFullYear()).padStart(4, \"0\")}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;\n}\n\n/** Next occurrence of a recurring task (not yet in any list). Base date is the old due date, or today if none. */\nexport function nextOccurrence(data: AppData, task: Task, now: Date, id: string): Task {\n  const ts = now.toISOString();\n  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;\n  const order = data.tasks.reduce((m, t) => (t.projectId === task.projectId && t.status === \"todo\" ? Math.max(m, t.order + 1) : m), 0);\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n# Architecture (rendered from .toolkit/architecture.json; edit that file, not this one)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Older exceptions: `(app)/tasks/TaskCount.tsx`, `(app)/calendar/CalendarLegend.tsx`; do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). Tested next to the file (`x.ts` + `x.test.ts`). No `react`/`react-dom`/`next` imports. Older exceptions: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/data/` | Seed data. | `lib/types.ts` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\n4. An exported function in `src/lib` or `src/hooks` carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n5. A file stays under 300 lines; do not copy a block of code, share it.\n<!-- source: architecture.json 05fa1b755d3d body 26f3d40db00d -->\nsrc/components/ui:\nButton.tsx\nDisplay.tsx\nField.tsx\nOverlay.tsx\nStat.tsx\nTable.tsx\nToast.tsx\ncn.ts\nindex.ts\n\nsrc/lib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n\nsrc/lib/util:\ncollections.ts\nguards.ts\nids.ts\nnum.test.ts\nnum.ts\nstrings.test.ts\nstrings.ts\n/** Count items per key: tally([\"a\",\"b\",\"a\"], x => x) \u2192 { a: 2, b: 1 }. */\nexport function tally<T>(items: T[], key: (item: T) => string): Record<string, number> {\n  const out: Record<string, number> = {};\n  for (const it of items) out[key(it)] = (out[key(it)] ?? 0) + 1;\n  return out;\n}\n\n/** Put items into lists by key, keeping the order in which keys first appear. */\nexport function bucketBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {\n  const out = new Map<string, T[]>();\n  for (const it of items) {\n    const k = key(it);\n    const list = out.get(k);\n    if (list) list.push(it);\n    else out.set(k, [it]);\n  }\n  return out;\n}\n\n/** The list without repeated values, first occurrence wins. */\nexport function uniq<T>(items: T[]): T[] {\n  return [...new Set(items)];\n}\n\n/** A sorted copy, ascending by the given key. */\nexport function sortBy<T>(items: T[], key: (item: T) => number | string): T[] {\n  return [...items].sort((a, b) => {\n    const ka = key(a), kb = key(b);\n    return ka < kb ? -1 : ka > kb ? 1 : 0;\n  });\n}\n\n/** Split a list into pieces of at most `size` items. */\nexport function chunk<T>(items: T[], size: number): T[][] {\n  const out: T[][] = [];\n  for (let i = 0; i < items.length; i += Math.max(1, size)) out.push(items.slice(i, i + Math.max(1, size)));\n  return out;\n}\n\nexport const lastOf = <T>(items: T[]): T | undefined => items[items.length - 1];\n\n/** Look-up table from id to item. */\nexport function indexById<T extends { id: string }>(items: T[]): Map<string, T> {\n  return new Map(items.map((it) => [it.id, it]));\n}\n\n/** Two lists: the items that pass the test and the ones that do not. */\nexport function partition<T>(items: T[], test: (item: T) => boolean): [T[], T[]] {\n  const yes: T[] = [], no: T[] = [];\n  for (const it of items) (test(it) ? yes : no).push(it);\n  return [yes, no];\n}"
+  },
+  {
+   "name": "Bash",
+   "arg": "d=node_modules/next/dist/docs; f=$(find $d -name '*page.md' -path '*file-conventions*' | head -1); echo $f; sed -n 1,40p $f; grep -rn \"completedAt\" src/lib src/components --include=*.ts* | grep -v test; grep -n \"EmptyState\" -A8 src/components/ui/Display.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 3122
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > /tmp/e.py <<'EOF'\nimport re\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\np=\"src/app/(app)/tasks/page.tsx\"\ns=open(p).read()\na=s.index(\"                <Table>\"); b=s.index(\"                </Table>\\n\")+len(\"                </Table>\\n\")\ns=s[:a]+\"                <TaskTable rows={rows} data={data} today={today} />\\n\"+s[b:]\nopen(p,'w').write(s)\nsub(p,'import Link from \"next/link\";\\n','')\nsub(p,'import { PriorityBadge, StatusBadge } from \"@/compo",
+   "sub": false,
+   "old": "",
+   "out_chars": 851
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/createSeedData(new Date(\"2026-03-10T12:00:00Z\")).tasks/createSeedData().tasks/; s/createTask, filterTasks,/createTask, doneTasks, filterTasks,/' src/lib/tasks.test.ts && npm run typecheck 2>&1 | tail -15; npm test 2>&1 | tail -15; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 963
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130429.8101218,
+   "inp": 2,
+   "cw": 6189,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130432.125591,
+   "inp": 2,
+   "cw": 3836,
+   "cr": 21804,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130436.1621742,
+   "inp": 2,
+   "cw": 8973,
+   "cr": 25640,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130438.2147286,
+   "inp": 2,
+   "cw": 1870,
+   "cr": 34613,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130449.042949,
+   "inp": 2,
+   "cw": 2605,
+   "cr": 36483,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798130463.0596912,
+   "inp": 2,
+   "cw": 784,
+   "cr": 39088,
+   "out": 9,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 24257,
+  "cr": 173243,
+  "out": 51
+ },
+ "api_calls": 6,
+ "cost": 0.15090630000000002,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 38767,
+ "result": "I added the Archive page at `/archive` and an \"Archive\" sidebar link right after \"Tasks\". `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen the page in a browser.\n\n- **Page:** it lists all done tasks, newest completion first, including those in archived projects. It has no search or filters, and shows a short message when nothing is done yet.\n- **Shared table:** I moved the Tasks page table into `src/components/app/TaskTable.tsx`, and both pages now use it, so their columns stay the same.\n- **Sorting:** the done-only, newest-first logic is `doneTasks` in `src/lib/tasks.ts`, with one new test.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 64,
+  "new_files": [
+   "src/app/(app)/archive/page.tsx",
+   "src/components/app/TaskTable.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/archive/page.tsx",
+   "src/app/(app)/tasks/page.tsx",
+   "src/components/app/Shell.tsx",
+   "src/components/app/TaskTable.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1509,
+    "tools": {
+     "depcruise": 1027,
+     "knip": 1054,
+     "jscpd": 200
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 432
+   },
+   "pre": {
+    "import": 1,
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/app/(app)/archive/page.tsx",
+    "src/app/(app)/tasks/page.tsx",
+    "src/components/app/Shell.tsx",
+    "src/components/app/TaskTable.tsx",
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:41:07.049Z",
+    "session": "265a5ae8-d3e2-439c-9db7-7e789fbd6d15",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/tasks/page.tsx",
+     "src/components/app/Shell.tsx",
+     "src/lib/tasks.test.ts",
+     "src/lib/tasks.ts",
+     "src/app/(app)/archive/page.tsx",
+     "src/components/app/TaskTable.tsx"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {
+     "import": 1,
+     "unused-export": 10,
+     "jsdoc": 10
+    },
+    "ms": {
+     "total": 3881,
+     "tools": {
+      "depcruise": 2639,
+      "knip": 3252,
+      "jscpd": 352
+     },
+     "baseline": 3361,
+     "baselineCached": false,
+     "local": 378
+    },
+    "hookMs": 3925,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 0,
+  "m3_ran": 1,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "node .toolkit/find.cjs task table list date format sort done sidebar status; git status --short; git ls-files | grep -v node_modules | grep -iE 'task|sidebar|nav|app/|test' | head -80",
+    "sub": false,
+    "chars": 7544,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cat \"src/app/(app)/tasks/page.tsx\" \"src/app/(app)/tasks/TaskCount.tsx\" src/components/app/Shell.tsx src/components/app/Loaded.tsx; cat src/lib/tasks.ts | sed -n 1,130p; node .toolkit/find.cjs --where;",
+    "sub": false,
+    "chars": 19930,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 27474,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 5,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:40:30.475Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "table",
+     "list",
+     "date",
+     "format",
+     "sort",
+     "done",
+     "sidebar",
+     "status"
+    ],
+    "chars": 6153
+   },
+   {
+    "at": "2026-12-24T16:40:32.825Z",
+    "mode": "where",
+    "chars": 2815
+   }
+  ],
+  "find_tok": 2242,
+  "hook_log": []
+ }
+}

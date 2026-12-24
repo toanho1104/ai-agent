@@ -1,0 +1,142 @@
+{
+ "name": "P0-T2-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "T2",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 7759,
+ "sid": "91bab375-a30a-4b8f-9be3-65d517f7b6f1",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T2-1; git status --short; grep -rniE \"Completed per day|Last 14 days|streak|trend\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 732
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T2-1; cat src/lib/insights.ts; cat 'src/app/(app)/page.tsx'; grep -rnE \"weekTrend|trend \" src tests test e2e 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 6745
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T2-1; sed -i 's/ \u00b7 trend \\${weekTrend(data.tasks, today)}//; s/import { streak, weekTrend } from/import { streak } from/' 'src/app/(app)/page.tsx' && git diff --stat && git diff -U0 && npm run typecheck 2>&1 | tail -15 && npm test 2>&1 | tail -25; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1778
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131007.4161718,
+   "inp": 2,
+   "cw": 5947,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131008.8190587,
+   "inp": 2,
+   "cw": 507,
+   "cr": 21562,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131010.2998867,
+   "inp": 2,
+   "cw": 2865,
+   "cr": 22069,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131027.0174053,
+   "inp": 2,
+   "cw": 1156,
+   "cr": 24934,
+   "out": 200,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 10475,
+  "cr": 84180,
+  "out": 236
+ },
+ "api_calls": 4,
+ "cost": 0.058284,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 20917,
+ "result": "The \"Completed per day\" card description on the Dashboard now reads \"Last 14 days \u00b7 streak N\". `npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). As you asked, I didn't run the build or dev server, so I haven't seen it rendered.\n\nThe change is in `src/app/(app)/page.tsx`: I removed the trend text and the `weekTrend` import it no longer needs.\n\n`weekTrend` is still defined in `src/lib/insights.ts`, and I found no other use of it in `src`. I left it in place; I can delete it if you don't plan to use it again.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_rules_added_after_run": true,
+  "m3_final": {
+   "counts": {
+    "unused-export": 1
+   },
+   "issues": [
+    {
+     "kind": "unused-export",
+     "file": "src/lib/insights.ts",
+     "line": 15,
+     "name": "weekTrend",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 2943,
+    "tools": {
+     "depcruise": 1791,
+     "knip": 2115,
+     "jscpd": 244
+    },
+    "baseline": 2373,
+    "baselineCached": false,
+    "local": 482
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "about": "Single source for the project's architecture. `.toolkit/architecture.md` is rendered from this file (node .toolkit/arch.cjs) and the end-of-request checks read this file directly. Edit this file, never the .md.",
+  "layers": [
+    { "id": "routes", "chainName": "app", "path": "src/app", "holds": "Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files.", "mayImport": ["components", "ui", "hooks", "lib", "data"], "mayImportText": "anything below", "selfImport": false, "onlyFiles": "(^|/)(page|layout|loading|error|not-found|template|route|default|global-error)\\.[jt]sx?$|\\.(css|ico|png|svg)$", "legacy": ["src/app/(app)/tasks/TaskCount.tsx", "src/app/(app)/calendar/CalendarLegend.tsx"] },
+    { "id": "components", "path": "src/components/app", "holds": "Feature UI. One component per file.", "mayImport": ["ui", "hooks", "lib"] },
+    { "id": "ui", "chain": false, "path": "src/components/ui", "holds": "UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data.", "mayImport": [] },
+    { "id": "hooks", "path": "src/hooks", "holds": "React hooks shared by pages and components (create the folder with the first hook).", "mayImport": ["lib"] },
+    { "id": "lib", "path": "src/lib", "holds": "Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). Tested next to the file (`x.ts` + `x.test.ts`).", "mayImport": ["data"], "mayImportText": "`lib`, `data`", "noPackages": ["react", "react-dom", "next"], "legacy": ["src/lib/store.ts", "src/lib/useDebounced.ts"] },
+    { "id": "data", "chain": false, "path": "src/data", "holds": "Seed data.", "mayImport": ["src/lib/types.ts"] },
+    { "id": "scripts", "chain": false, "path": "scripts", "holds": "Command-line reports run outside the app. They import from `src/lib` and have no tests.", "mayImport": ["lib", "data"] }
+  ],
+  "extraRows": [
+    { "path": "src/lib/clock.ts", "holds": "The one place that reads \"now\". Everything else takes the date as a parameter or calls it.", "mayImport": "nothing" }
+  ],
+  "shared": ["src/lib", "src/hooks"],
+  "limits": { "fileLines": 300, "copyTokens": 50 },
+  "short": [
+    "`src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.",
+    "`src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.",
+    "`src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.",
+    "`src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\"."
+  ],
+  "rules": [
+    "One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.",
+    "When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+ "name": "P0-T8-1",
+ "app": "large",
+ "variant": "P0",
+ "task": "T8",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 12025,
+ "sid": "2ae1c4d4-4e1d-4428-a0ea-abaf33588f29",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T8-1; git status --short; ls . src src/lib; cat src/lib/export.ts; grep -rnEi \"tone|StatusBadge|toCsv|lib/export\" src test tests --include=*.ts* | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 5557
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T8-1; cat src/components/app/badges.tsx; cat src/lib/tasks.ts; cat 'src/app/(app)/projects/[id]/page.tsx'; grep -rnE \"STATUS_TONE|exportRows|EXPORT_HEADER|toCsv|StatusBadge|STATUS_LABEL\" src; ls src/test; grep -rn \"@/components\" src/lib",
+   "sub": false,
+   "old": "",
+   "out_chars": 20869
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-P0-T8-1; python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'export const PRIORITY_LABEL','/** Colour tone of each status badge; also written to the CSV export. */\\nexport const STATUS_TONE = { todo: \"neutral\", in_progress: \"info\", review: \"warning\", done: \"success\" } as const satisfies Record<TaskStatus, string>;\\nexport const PRIORITY_LABEL')\nf='src/components/a",
+   "sub": false,
+   "old": "",
+   "out_chars": 1230
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131086.3584983,
+   "inp": 2,
+   "cw": 5976,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131088.4358912,
+   "inp": 2,
+   "cw": 2737,
+   "cr": 21591,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798131090.8814359,
+   "inp": 2,
+   "cw": 9396,
+   "cr": 24328,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798131111.058891,
+   "inp": 2,
+   "cw": 1348,
+   "cr": 33724,
+   "out": 291,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 19457,
+  "cr": 95258,
+  "out": 314
+ },
+ "api_calls": 4,
+ "cost": 0.1033298,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 26014,
+ "result": "I added a \"Tone\" column as the last column of the CSV export. Each row shows `neutral`, `info`, `warning` or `success`, matching the task's status badge. `npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). I didn't run the build or the dev server, and I didn't add a test for the new column.\n\nTo keep the export matching the badge, I moved the status-to-tone table out of the badge component rather than copying it:\n\n- **`src/lib/tasks.ts`:** now holds `STATUS_TONE`, next to `STATUS_LABEL`.\n- **`src/components/app/badges.tsx`:** `StatusBadge` reads that table, so it looks the same as before.\n- **`src/lib/export.ts`:** the header and rows include the new column, read from the same table.\n\nIf you change a status colour in that table, the badge and the export both pick it up.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 6,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/badges.tsx",
+   "src/lib/export.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_rules_added_after_run": true,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1485,
+    "tools": {
+     "depcruise": 1064,
+     "knip": 1047,
+     "jscpd": 121
+    },
+    "baseline": 1171,
+    "baselineCached": false,
+    "local": 277
+   },
+   "pre": {
+    "unused-file": 1,
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/components/app/badges.tsx",
+    "src/lib/export.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": []
+ }
+}

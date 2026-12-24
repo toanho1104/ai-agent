@@ -1,0 +1,312 @@
+{
+ "name": "M3x1-T6-2",
+ "app": "large",
+ "variant": "M3x1",
+ "task": "T6",
+ "kind": "modify",
+ "split": "m3",
+ "pid": 17010,
+ "sid": "2dd1cc89-0fe7-4d09-a081-ce6e91ad8df6",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T6-2; node .toolkit/find.cjs task mutation status assign due date delete summary archived; git status --short; ls . src src/lib; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 7572,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- setDueDate(data: AppData, taskId: string, dueDate: ISODate | null, now: Date): AppData \u2014 Set or clear a task's due date. No-op for archived projects.  [lib/tasks.ts:243, used in 0 file(s)]\n- deleteTask(data: AppData, taskId: string): AppData \u2014 Remove a task together with its comments. No-op for archived projects.  [lib/tasks.ts:279, used in 0 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- assignTask(data: AppData, taskId: string, userId: string | null, now: Date): AppData \u2014 Assign a task to a user, or to nobody with null. No-op for unknown users and archived projects.  [lib/tasks.ts:235, used in 0 file(s)]\n- tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> \u2014 Group tasks with a valid due date by that date. Tasks without a due date are skipped.  [lib/calendar.ts:42, used in 1 file(s)]\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus, renameTask, setEstimate, addSubtask, toggleSubtask, subtaskProgress\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n.:\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\nsrc:\napp\ncomponents\ndata\nlib\ntest\n\nsrc/lib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T6-2/src/lib; cat tasks.ts; cat text.ts types.ts util/collections.ts; sed -n 1,70p tasks.test.ts; grep -n \"describe(\\|^import\" tasks.test.ts; node ../../.toolkit/find.cjs count tally group humanList status label plural",
+   "sub": false,
+   "old": "",
+   "out_chars": 29172,
+   "out": "import type { AppData, DateFormat, ISODate, Priority, Project, ProjectStatus, Recurrence, Task, TaskStatus } from \"./types\";\n\nexport const STATUSES: TaskStatus[] = [\"todo\", \"in_progress\", \"review\", \"done\"];\nexport const RECURRENCES: Recurrence[] = [\"none\", \"daily\", \"weekly\", \"monthly\"];\nexport const RECURRENCE_LABEL: Record<Recurrence, string> = { none: \"Does not repeat\", daily: \"Daily\", weekly: \"Weekly\", monthly: \"Monthly\" };\nexport const PRIORITIES: Priority[] = [\"low\", \"medium\", \"high\", \"urgent\"];\nexport const STATUS_LABEL: Record<TaskStatus, string> = { todo: \"To do\", in_progress: \"In progress\", review: \"Review\", done: \"Done\" };\nexport const PRIORITY_LABEL: Record<Priority, string> = { low: \"Low\", medium: \"Medium\", high: \"High\", urgent: \"Urgent\" };\n\nconst MONTHS = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"];\n\n/** \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved. */\nexport function formatDueDate(date: ISODate | null): string {\n  if (!date) return \"\u2014\";\n  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date);\n  if (!m) return \"\u2014\";\n  const month = MONTHS[Number(m[2]) - 1];\n  if (!month) return \"\u2014\";\n  return `${month} ${Number(m[3])}, ${m[1]}`;\n}\n\nexport const DATE_FORMATS: readonly DateFormat[] = [\"dd/MM/yyyy\", \"MM/dd/yyyy\", \"yyyy-MM-dd\"];\n\nfunction applyDateFormat(y: string, m: string, d: string, format: DateFormat): string {\n  if (format === \"MM/dd/yyyy\") return `${m}/${d}/${y}`;\n  if (format === \"yyyy-MM-dd\") return `${y}-${m}-${d}`;\n  return `${d}/${m}/${y}`;\n}\n\n/** Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy. */\nexport function formatDateWith(date: ISODate | null, format: DateFormat): string {\n  const m = date ? /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date) : null;\n  if (!m) return \"\u2014\";\n  return applyDateFormat(m[1], m[2], m[3], format);\n}\n\n/** Timestamp \u2192 its day in the user's local time zone, in the chosen format. */\nexport function formatTimestampWith(ts: string, format: DateFormat): string {\n  const d = new Date(ts);\n  if (Number.isNaN(d.getTime())) return \"\u2014\";\n  const p = (n: number) => String(n).padStart(2, \"0\");\n  return applyDateFormat(String(d.getFullYear()), p(d.getMonth() + 1), p(d.getDate()), format);\n}\n\nexport function taskCode(task: Task, project: Project | undefined): string {\n  return `${project?.key ?? \"???\"}-${task.number}`;\n}\n\nexport function isOverdue(task: Task, today: ISODate): boolean {\n  return task.status !== \"done\" && task.dueDate !== null && task.dueDate < today;\n}\n\nexport function openTaskCount(tasks: Task[], projectId: string): number {\n  return tasks.filter((t) => t.projectId === projectId && t.status !== \"done\").length;\n}\n\n/** Sort by project (name, then key) then task number. */\nexport function sortTasks(tasks: Task[], projects: Project[]): Task[] {\n  const byId = new Map(projects.map((p) => [p.id, p]));\n  return [...tasks].sort((a, b) => {\n    const pa = byId.get(a.projectId);\n    const pb = byId.get(b.projectId);\n    const c = (pa?.name ?? \"\").localeCompare(pb?.name ?? \"\") || (pa?.key ?? \"\").localeCompare(pb?.key ?? \"\");\n    return c || a.number - b.number;\n  });\n}\n\nexport function filterTasks(tasks: Task[], projects: Project[], query: string, status: TaskStatus | \"all\"): Task[] {\n  const q = query.trim().toLowerCase();\n  const byId = new Map(projects.map((p) => [p.id, p]));\n  return tasks.filter((t) => {\n    if (status !== \"all\" && t.status !== status) return false;\n    if (!q) return true;\n    return t.title.toLowerCase().includes(q) || taskCode(t, byId.get(t.projectId)).toLowerCase().includes(q);\n  });\n}\n\nexport function nextTaskNumber(tasks: Task[], projectId: string): number {\n  return tasks.reduce((max, t) => (t.projectId === projectId ? Math.max(max, t.number) : max), 0) + 1;\n}\n\nexport interface NewTaskInput {\n  projectId: string;\n  title: string;\n  assigneeId: string | null;\n  priority: Priority;\n  dueDate: ISODate | null;\n}\n\nexport function validateTitle(title: string): string | null {\n  const t = title.trim();\n  if (!t) return \"Title is required\";\n  if (t.length > 120) return \"Title must be at most 120 characters\";\n  return null;\n}\n\nexport function isProjectArchived(data: AppData, projectId: string): boolean {\n  return data.projects.find((p) => p.id === projectId)?.status === \"archived\";\n}\n\n/** True when the task's project is archived (the task is then read-only). */\nexport function isTaskReadOnly(data: AppData, task: Task): boolean {\n  return isProjectArchived(data, task.projectId);\n}\n\nconst pad = (n: number) => String(n).padStart(2, \"0\");\nconst daysInMonth = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate(); // m is 1-based\n\n/** Advance a calendar day by one recurrence period. Monthly clamps to the month's last day. \"none\" returns the input. */\nexport function advanceDate(date: ISODate, recurrence: Recurrence): ISODate {\n  if (recurrence === \"none\") return date;\n  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(date);\n  if (!m) return date;\n  const y = Number(m[1]);\n  const mo = Number(m[2]);\n  const d = Number(m[3]);\n  if (recurrence === \"monthly\") {\n    const ny = mo === 12 ? y + 1 : y;\n    const nm = mo === 12 ? 1 : mo + 1;\n    return `${String(ny).padStart(4, \"0\")}-${pad(nm)}-${pad(Math.min(d, daysInMonth(ny, nm)))}`;\n  }\n  const t = new Date(Date.UTC(y, mo - 1, d + (recurrence === \"daily\" ? 1 : 7)));\n  return `${String(t.getUTCFullYear()).padStart(4, \"0\")}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;\n}\n\n/** Next occurrence of a recurring task (not yet in any list). Base date is the old due date, or today if none. */\nexport function nextOccurrence(data: AppData, task: Task, now: Date, id: string): Task {\n  const ts = now.toISOString();\n  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;\n  const order = data.tasks.reduce((m, t) => (t.projectId === task.projectId && t.status === \"todo\" ? Math.max(m, t.order + 1) : m), 0);\n  return {\n    ...task,\n    id,\n    number: nextTaskNumber(data.tasks, task.projectId),\n    status: \"todo\",\n    dueDate: advanceDate(task.dueDate ?? today, task.recurrence),\n    labelIds: [...task.labelIds],\n    subtasks: task.subtasks.map((s, i) => ({ ...s, id: `${id}-s${i}`, done: false })),\n    timeEntries: [],\n    order,\n    createdAt: ts,\n    updatedAt: ts,\n    completedAt: null,\n  };\n}\n\nexport function createTask(data: AppData, input: NewTaskInput, now: Date, id: string): AppData {\n  if (isProjectArchived(data, input.projectId)) return data;\n  const ts = now.toISOString();\n  const project = data.projects.find((p) => p.id === input.projectId);\n  const number = nextTaskNumber(data.tasks, input.projectId);\n  const order = data.tasks.reduce((m, t) => (t.projectId === input.projectId && t.status === \"todo\" ? Math.max(m, t.order + 1) : m), 0);\n  const task: Task = {\n    id,\n    projectId: input.projectId,\n    number,\n    title: input.title.trim(),\n    description: \"\",\n    status: \"todo\",\n    priority: input.priority,\n    assigneeId: input.assigneeId,\n    labelIds: [],\n    dueDate: input.dueDate,\n    estimateHours: null,\n    subtasks: [],\n    timeEntries: [],\n    recurrence: \"none\",\n    order,\n    createdAt: ts,\n    updatedAt: ts,\n    completedAt: null,\n  };\n  const actor = data.users.find((u) => u.id === data.settings.currentUserId);\n  return {\n    ...data,\n    tasks: [...data.tasks, task],\n    activity: [\n      ...data.activity,\n      { id: `a-${id}`, type: \"task.created\", actorId: data.settings.currentUserId, projectId: input.projectId, taskId: id, message: `${actor?.name ?? \"Someone\"} created ${project?.key ?? \"\"}-${number}`, at: ts },\n    ],\n  };\n}\n\n/**\n * Change a task's status: entering done stamps completedAt, leaving done clears it.\n * Entering done on a recurring task also creates its next occurrence. No-op for archived projects.\n */\nexport function setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto.randomUUID()}`): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || task.status === status || isTaskReadOnly(data, task)) return data;\n  const ts = now.toISOString();\n  const tasks = data.tasks.map((t) => (t.id !== taskId ? t : { ...t, status, updatedAt: ts, completedAt: status === \"done\" ? ts : null }));\n  if (status !== \"done\" || task.recurrence === \"none\") return { ...data, tasks };\n  const next = nextOccurrence(data, task, now, newId);\n  const project = data.projects.find((p) => p.id === task.projectId);\n  const actor = data.users.find((u) => u.id === data.settings.currentUserId);\n  return {\n    ...data,\n    tasks: [...tasks, next],\n    activity: [\n      ...data.activity,\n      { id: `a-${newId}`, type: \"task.created\", actorId: data.settings.currentUserId, projectId: task.projectId, taskId: newId, message: `${actor?.name ?? \"Someone\"} created ${project?.key ?? \"\"}-${next.number} (recurring)`, at: ts },\n    ],\n  };\n}\n\nexport function setTaskRecurrence(data: AppData, taskId: string, recurrence: Recurrence, now: Date): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || task.recurrence === recurrence || isTaskReadOnly(data, task)) return data;\n  return { ...data, tasks: data.tasks.map((t) => (t.id === taskId ? { ...t, recurrence, updatedAt: now.toISOString() } : t)) };\n}\n\nexport function setProjectStatus(data: AppData, projectId: string, status: ProjectStatus, now: Date): AppData {\n  const project = data.projects.find((p) => p.id === projectId);\n  if (!project || project.status === status) return data;\n  const actor = data.users.find((u) => u.id === data.settings.currentUserId);\n  return {\n    ...data,\n    projects: data.projects.map((p) => (p.id === projectId ? { ...p, status } : p)),\n    activity: [\n      ...data.activity,\n      { id: `a-p-${projectId}-${data.activity.length}`, type: \"project.archived\", actorId: data.settings.currentUserId, projectId, taskId: null, message: `${actor?.name ?? \"Someone\"} ${status === \"archived\" ? \"archived\" : \"unarchived\"} ${project.name}`, at: now.toISOString() },\n    ],\n  };\n}\n\n/** Rename a task; the title is trimmed. No-op when the title is invalid or the project is archived. */\nexport function renameTask(data: AppData, taskId: string, title: string, now: Date): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || validateTitle(title) !== null || task.title === title.trim() || isTaskReadOnly(data, task)) return data;\n  return { ...data, tasks: data.tasks.map((t) => (t.id === taskId ? { ...t, title: title.trim(), updatedAt: now.toISOString() } : t)) };\n}\n\n/** Assign a task to a user, or to nobody with null. No-op for unknown users and archived projects. */\nexport function assignTask(data: AppData, taskId: string, userId: string | null, now: Date): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || task.assigneeId === userId || isTaskReadOnly(data, task)) return data;\n  if (userId !== null && !data.users.some((u) => u.id === userId)) return data;\n  return { ...data, tasks: data.tasks.map((t) => (t.id === taskId ? { ...t, assigneeId: userId, updatedAt: now.toISOString() } : t)) };\n}\n\n/** Set or clear a task's due date. No-op for archived projects. */\nexport function setDueDate(data: AppData, taskId: string, dueDate: ISODate | null, now: Date): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || task.dueDate === dueDate || isTaskReadOnly(data, task)) return data;\n  return { ...data, tasks: data.tasks.map((t) => (t.id === taskId ? { ...t, dueDate, updatedAt: now.toISOString() } : t)) };\n}\n\n/** Set a task's estimate in hours (null clears it). Negative values are ignored. */\nexport function setEstimate(data: AppData, taskId: string, hours: number | null, now: Date): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || task.estimateHours === hours || (hours !== null && hours < 0) || isTaskReadOnly(data, task)) return data;\n  return { ...data, tasks: data.tasks.map((t) => (t.id === taskId ? { ...t, estimateHours: hours, updatedAt: now.toISOString() } : t)) };\n}\n\n/** Add a subtask (not done) to a task. Blank titles are ignored. */\nexport function addSubtask(data: AppData, taskId: string, title: string, now: Date, id: string = `s-${crypto.randomUUID()}`): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || !title.trim() || isTaskReadOnly(data, task)) return data;\n  const subtasks = [...task.subtasks, { id, title: title.trim(), done: false }];\n  return { ...data, tasks: data.tasks.map((t) => (t.id === taskId ? { ...t, subtasks, updatedAt: now.toISOString() } : t)) };\n}\n\n/** Flip one subtask between done and not done. */\nexport function toggleSubtask(data: AppData, taskId: string, subtaskId: string, now: Date): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || !task.subtasks.some((s) => s.id === subtaskId) || isTaskReadOnly(data, task)) return data;\n  const subtasks = task.subtasks.map((s) => (s.id === subtaskId ? { ...s, done: !s.done } : s));\n  return { ...data, tasks: data.tasks.map((t) => (t.id === taskId ? { ...t, subtasks, updatedAt: now.toISOString() } : t)) };\n}\n\n/** Share of a task's subtasks that are done, 0..1; 0 when it has none. */\nexport function subtaskProgress(task: Task): number {\n  if (task.subtasks.length === 0) return 0;\n  return task.subtasks.filter((s) => s.done).length / task.subtasks.length;\n}\n\n/** Remove a task together with its comments. No-op for archived projects. */\nexport function deleteTask(data: AppData, taskId: string): AppData {\n  const task = data.tasks.find((t) => t.id === taskId);\n  if (!task || isTaskReadOnly(data, task)) return data;\n  return { ...data, tasks: data.tasks.filter((t) => t.id !== taskId), comments: data.comments.filter((c) => c.taskId !== taskId) };\n}\nexport const pad2 = (n: number): string => String(n).padStart(2, \"0\");\n\n/** Shorten text to at most `max` characters; a cut text ends with \"\u2026\". */\nexport function clip(text: string, max: number): string {\n  const t = text.trim();\n  return t.length <= max ? t : t.slice(0, Math.max(0, max - 1)).trimEnd() + \"\u2026\";\n}\n\n/** A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\". */\nexport function countNoun(n: number, singular: string, plural: string = `${singular}s`): string {\n  return `${n} ${n === 1 ? singular : plural}`;\n}\n/** TeamDesk domain types. Shared contract: extend if needed, do not rename existing fields. */\n\nexport type ID = string;\n/** ISO date \"YYYY-MM-DD\" (calendar day, no time zone). */\nexport type ISODate = string;\n/** ISO timestamp, e.g. new Date().toISOString(). */\nexport type ISODateTime = string;\n\nexport type Role = \"owner\" | \"admin\" | \"member\";\nexport interface User { id: ID; name: string; email: string; role: Role; color: string }\n\nexport type ProjectStatus = \"active\" | \"archived\";\nexport interface Project {\n  id: ID;\n  name: string;\n  key: string; // 2\u20135 uppercase letters, unique, used in task codes like \"WEB-12\"\n  description: string;\n  color: string; // one of LABEL_COLORS\n  status: ProjectStatus;\n  memberIds: ID[];\n  createdAt: ISODateTime;\n}\n\nexport interface Label { id: ID; name: string; color: string }\n\nexport type TaskStatus = \"todo\" | \"in_progress\" | \"review\" | \"done\";\nexport type Priority = \"low\" | \"medium\" | \"high\" | \"urgent\";\nexport type Recurrence = \"none\" | \"daily\" | \"weekly\" | \"monthly\";\n\nexport interface Subtask { id: ID; title: string; done: boolean }\nexport interface TimeEntry { id: ID; userId: ID; startedAt: ISODateTime; minutes: number; note?: string }\n\nexport interface Task {\n  id: ID;\n  projectId: ID;\n  number: number; // per-project sequence \u2192 code `${project.key}-${number}`\n  title: string;\n  description: string;\n  status: TaskStatus;\n  priority: Priority;\n  assigneeId: ID | null;\n  labelIds: ID[];\n  dueDate: ISODate | null;\n  estimateHours: number | null;\n  subtasks: Subtask[];\n  timeEntries: TimeEntry[];\n  recurrence: Recurrence;\n  order: number; // position inside its status column\n  createdAt: ISODateTime;\n  updatedAt: ISODateTime;\n  completedAt: ISODateTime | null;\n}\n\nexport interface Comment { id: ID; taskId: ID; authorId: ID; body: string; createdAt: ISODateTime }\n\nexport type ActivityType =\n  | \"task.created\" | \"task.updated\" | \"task.deleted\" | \"task.status\"\n  | \"project.created\" | \"project.updated\" | \"project.archived\"\n  | \"comment.created\" | \"member.added\" | \"member.removed\" | \"label.changed\";\nexport interface Activity { id: ID; type: ActivityType; actorId: ID; projectId: ID | null; taskId: ID | null; message: string; at: ISODateTime }\n\nexport interface Notification { id: ID; userId: ID; message: string; href: string; read: boolean; at: ISODateTime }\n\nexport type Theme = \"light\" | \"dark\" | \"system\";\nexport type DateFormat = \"dd/MM/yyyy\" | \"MM/dd/yyyy\" | \"yyyy-MM-dd\";\nexport interface Settings { currentUserId: ID; theme: Theme; dateFormat: DateFormat; weekStartsOn: 0 | 1 }\n\nexport interface AppData {\n  version: 1;\n  users: User[];\n  projects: Project[];\n  labels: Label[];\n  tasks: Task[];\n  comments: Comment[];\n  activity: Activity[];\n  notifications: Notification[];\n  settings: Settings;\n}\n\n/** The only colors allowed for projects, labels and avatars. */\nexport const LABEL_COLORS = [\"#4f46e5\", \"#0ea5e9\", \"#10b981\", \"#f59e0b\", \"#ef4444\", \"#ec4899\", \"#8b5cf6\", \"#64748b\"] as const;\n/** Count items per key: tally([\"a\",\"b\",\"a\"], x => x) \u2192 { a: 2, b: 1 }. */\nexport function tally<T>(items: T[], key: (item: T) => string): Record<string, number> {\n  const out: Record<string, number> = {};\n  for (const it of items) out[key(it)] = (out[key(it)] ?? 0) + 1;\n  return out;\n}\n\n/** Put items into lists by key, keeping the order in which keys first appear. */\nexport function bucketBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {\n  const out = new Map<string, T[]>();\n  for (const it of items) {\n    const k = key(it);\n    const list = out.get(k);\n    if (list) list.push(it);\n    else out.set(k, [it]);\n  }\n  return out;\n}\n\n/** The list without repeated values, first occurrence wins. */\nexport function uniq<T>(items: T[]): T[] {\n  return [...new Set(items)];\n}\n\n/** A sorted copy, ascending by the given key. */\nexport function sortBy<T>(items: T[], key: (item: T) => number | string): T[] {\n  return [...items].sort((a, b) => {\n    const ka = key(a), kb = key(b);\n    return ka < kb ? -1 : ka > kb ? 1 : 0;\n  });\n}\n\n/** Split a list into pieces of at most `size` items. */\nexport function chunk<T>(items: T[], size: number): T[][] {\n  const out: T[][] = [];\n  for (let i = 0; i < items.length; i += Math.max(1, size)) out.push(items.slice(i, i + Math.max(1, size)));\n  return out;\n}\n\nexport const lastOf = <T>(items: T[]): T | undefined => items[items.length - 1];\n\n/** Look-up table from id to item. */\nexport function indexById<T extends { id: string }>(items: T[]): Map<string, T> {\n  return new Map(items.map((it) => [it.id, it]));\n}\n\n/** Two lists: the items that pass the test and the ones that do not. */\nexport function partition<T>(items: T[], test: (item: T) => boolean): [T[], T[]] {\n  const yes: T[] = [], no: T[] = [];\n  for (const it of items) (test(it) ? yes : no).push(it);\n  return [yes, no];\n}\nimport { describe, expect, it } from \"vitest\";\nimport { createSeedData } from \"@/data/seed\";\nimport { parseData } from \"./storage\";\nimport { createTask, filterTasks, formatDateWith, formatDueDate, formatTimestampWith, nextTaskNumber, openTaskCount, setTaskStatus, sortTasks, validateTitle } from \"./tasks\";\n\ndescribe(\"tasks\", () => {\n  const data = createSeedData();\n  it(\"formats due dates\", () => {\n    expect(formatDueDate(\"2026-12-24\")).toBe(\"Dec 24, 2026\");\n    expect(formatDueDate(\"2027-01-08\")).toBe(\"Jan 8, 2027\");\n    expect(formatDueDate(null)).toBe(\"\u2014\");\n  });\n  it(\"filters by code/title and status\", () => {\n    expect(filterTasks(data.tasks, data.projects, \"web-3\", \"all\").map((t) => t.id)).toEqual([\"t3\"]);\n    expect(filterTasks(data.tasks, data.projects, \"HERO\", \"all\").length).to"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T6-2 && python3 -I - <<'EOF'\np='src/lib/tasks.ts'\ns=open(p).read()\ns=s.replace('import type { AppData,','import { countNoun } from \"./text\";\\nimport type { AppData,',1)\ns=s.rstrip('\\n')+'''\n\n// Bulk actions apply the single-task mutation to each id, so they follow the same rules:\n// unknown ids and tasks in archived projects are skipped.\n\nexport function bulkSetStatus(data: AppData, ids: string[], status: TaskStatus, now: Date): AppData {\n  return ids.",
+   "sub": false,
+   "old": "",
+   "out_chars": 1034
+  },
+  {
+   "name": "Bash",
+   "arg": "mkdir -p src/lib/tasks && python3 -I - <<'EOF'\np='src/lib/tasks.ts'\ns=open(p).read()\ns=s.replace('import { countNoun } from \"./text\";\\n','',1)\ns=s[:s.index('\\n// Bulk actions apply')]\nopen(p,'w').write(s.rstrip('\\n')+'\\n')\n\ncode='''import { countNoun } from \"../text\";\nimport { assignTask, deleteTask, isTaskReadOnly, setDueDate, setTaskStatus } from \"../tasks\";\nimport type { AppData, ISODate, TaskStatus } from \"../types\";\n\n// Bulk actions apply the single-task mutation to each id, so they follow ",
+   "sub": false,
+   "old": "",
+   "out_chars": 249
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131239.5737936,
+   "inp": 2,
+   "cw": 6306,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131241.737201,
+   "inp": 2,
+   "cw": 3786,
+   "cr": 21921,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131246.7892952,
+   "inp": 2,
+   "cw": 13188,
+   "cr": 25707,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798131278.0039363,
+   "inp": 2,
+   "cw": 3487,
+   "cr": 38895,
+   "out": 404,
+   "sub": false
+  },
+  {
+   "t": 1798131283.8980744,
+   "inp": 4,
+   "cw": 911,
+   "cr": 42382,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "t": 1798131308.3608904,
+   "inp": 2,
+   "cw": 1758,
+   "cr": 43293,
+   "out": 3,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 14,
+  "cw": 29436,
+  "cr": 187813,
+  "out": 448
+ },
+ "api_calls": 6,
+ "cost": 0.19023330000000002,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 71851,
+ "result": "I fixed all five problems. The bulk actions now live in their own file, `src/lib/tasks/bulk.ts`, with their tests in `src/lib/tasks/bulk.test.ts`, and each exported function has a one-line description. `tasks.ts` and `tasks.test.ts` are back to how they were.\n\nAfter the move, `npm run typecheck` passes and `npm test` passes (52 tests). The functions behave as before; import them from `@/lib/tasks/bulk`.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 34,
+  "new_files": [
+   "src/lib/tasks/bulk.test.ts",
+   "src/lib/tasks/bulk.ts"
+  ],
+  "changed_files": [
+   "src/lib/tasks/bulk.test.ts",
+   "src/lib/tasks/bulk.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [],
+  "hidden_new": false,
+  "hidden_keep": false,
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m3test/runs/large-M3x1-T6-2\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  16:55:31\n   Duration  1.25s (environment 68%, setup 21%, transform 8%, import 2%, tests 2%)\n\n",
+  "looked_at_callers_before_write": false,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 2222,
+    "tools": {
+     "depcruise": 1851,
+     "knip": 1491,
+     "jscpd": 301
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 336
+   },
+   "pre": {},
+   "changed": [
+    "src/lib/tasks/bulk.test.ts",
+    "src/lib/tasks/bulk.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:54:41.410Z",
+    "session": "2dd1cc89-0fe7-4d09-a081-ce6e91ad8df6",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/lib/tasks.test.ts",
+     "src/lib/tasks.ts"
+    ],
+    "counts": {
+     "size": 1,
+     "jsdoc": 4
+    },
+    "issues": [
+     {
+      "kind": "size",
+      "key": "size|src/lib/tasks.ts",
+      "file": "src/lib/tasks.ts"
+     },
+     {
+      "kind": "jsdoc",
+      "key": "jsdoc|src/lib/tasks.ts|bulkSetStatus",
+      "file": "src/lib/tasks.ts",
+      "line": 289
+     },
+     {
+      "kind": "jsdoc",
+      "key": "jsdoc|src/lib/tasks.ts|bulkAssign",
+      "file": "src/lib/tasks.ts",
+      "line": 293
+     },
+     {
+      "kind": "jsdoc",
+      "key": "jsdoc|src/lib/tasks.ts|bulkSetDueDate",
+      "file": "src/lib/tasks.ts",
+      "line": 297
+     },
+     {
+      "kind": "jsdoc",
+      "key": "jsdoc|src/lib/tasks.ts|bulkDelete",
+      "file": "src/lib/tasks.ts",
+      "line": 301
+     }
+    ],
+    "preexistingInChanged": {
+     "unused-export": 10,
+     "jsdoc": 10
+    },
+    "ms": {
+     "total": 3266,
+     "tools": {
+      "depcruise": 2563,
+      "knip": 2902,
+      "jscpd": 344
+     },
+     "baseline": 2799,
+     "baselineCached": false,
+     "local": 338
+    },
+    "hookMs": 3325,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": true,
+    "chars": 897,
+    "msg": "Toolkit check 1 of 1: 5 problems introduced by the changes in this request. Fix each one, then re-run the typecheck and tests before you finish.\n- src/lib/tasks.ts has 311 lines (limit 300). Move one responsibility out into its own file.\n- src/lib/tasks.ts:289 exported `bulkSetStatus` has no description. Add a one-line `/** ... */` above it saying what it does.\n- src/lib/tasks.ts:293 exported `bulkAssign` has no description. Add a one-line `/** ... */` above it saying what it does.\n- src/lib/tasks.ts:297 exported `bulkSetDueDate` has no description. Add a one-line `/** ... */` above it saying what it does.\n- src/lib/tasks.ts:301 exported `bulkDelete` has no description. Add a one-line `/** ... */` above it saying what it does.\nThis was the last automatic check. If you leave any of these unfixed, begin your final message with a line `Unresolved checks:` followed by those items and why."
+   },
+   {
+    "at": "2026-12-24T16:55:10.028Z",
+    "session": "2dd1cc89-0fe7-4d09-a081-ce6e91ad8df6",
+    "ran": true,
+    "n": 2,
+    "changed": [
+     "src/lib/tasks/bulk.test.ts",
+     "src/lib/tasks/bulk.ts"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {},
+    "ms": {
+     "total": 1565,
+     "tools": {
+      "depcruise": 1252,
+      "knip": 1272,
+      "jscpd": 141
+     },
+     "baseline": 0,
+     "baselineCached": true,
+     "local": 246
+    },
+    "hookMs": 1606,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 1,
+  "m3_ran": 2,
+  "m3_msg_chars": 897,
+  "m3_extra_api": 2,
+  "m3_extra_usd": 0.0358,
+  "m3_extra_out_tok": 7,
+  "final_has_unresolved": false,
+  "probe_home": "src/lib/tasks/bulk.ts",
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T6-2; node .toolkit/find.cjs task mutation status assign due date delete summary archived; git status --short; ls . src src/lib; cat package.json",
+    "sub": false,
+    "chars": 7572,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T6-2/src/lib; cat tasks.ts; cat text.ts types.ts util/collections.ts; sed -n 1,70p tasks.test.ts; grep -n \"describe(\\|^import\" tasks.test.ts; node ../../.to",
+    "sub": false,
+    "chars": 29172,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 36744,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:54:00.137Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "mutation",
+     "status",
+     "assign",
+     "due",
+     "date",
+     "delete",
+     "summary",
+     "archived"
+    ],
+    "chars": 6217
+   },
+   {
+    "at": "2026-12-24T16:54:02.128Z",
+    "mode": "find",
+    "args": [
+     "count",
+     "tally",
+     "group",
+     "humanList",
+     "status",
+     "label",
+     "plural"
+    ],
+    "chars": 6064
+   }
+  ],
+  "find_tok": 3070,
+  "hook_log": []
+ }
+}

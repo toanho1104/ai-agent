@@ -1,0 +1,382 @@
+{
+ "name": "M3x2-T10-2",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "T10",
+ "kind": "modify",
+ "split": "m3",
+ "pid": 31701,
+ "sid": "f55a9f2f-361c-4ba1-be5b-ec6e91523b28",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T10-2; git status --short; ls . .toolkit; node .toolkit/find.cjs task mutation late summary characters count; node .toolkit/find.cjs plural count; grep -rn \"Late tasks\" src app components lib 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 10039,
+   "out": "Exit code 2\n.:\nAGENTS.md\nCLAUDE.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\n.toolkit:\narch.cjs\narchitecture.json\narchitecture.md\nfind.cjs\nstate\nBest matches (reuse or extend instead of writing a new one):\n- lateTasks(tasks: Task[], today: ISODate): Task[] \u2014 Open tasks whose due date has passed.  [lib/reports/burndown.ts:8, used in 1 file(s)]\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\n- openTaskCount(tasks: Task[], projectId: string): number \u21d2 tasks.filter((t) => t.projectId === projectId && t.status !=  [lib/tasks.ts:53, used in 1 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- managerCount(data: AppData): number \u2014 Number of people who can manage the workspace (everyone who is not a plain member).  [lib/reports/summary.ts:19, used in 0 file(s)]\n- commentCount(data: AppData, taskId: string): number \u2014 Number of comments on a task.  [lib/comments/comments.ts:11, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: remainingEstimate, burndownSeries, worstDelay\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, \n\n... [2266 characters truncated] ...\n\n payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/app/(app)/reports/page.tsx:35:              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T10-2/src; cat lib/tasks.ts lib/text.ts; cat \"app/(app)/reports/page.tsx\" components/app/NewTaskModal.tsx; cat lib/reports/burndown.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 21969
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T10-2; node .toolkit/find.cjs --uses validateTitle; node .toolkit/find.cjs --uses countNoun; node .toolkit/find.cjs --where; cd src; ls lib lib/*/ components/ui; head -50 lib/tasks.test.ts; grep -rn \"120\\b\" lib components --include=*.ts* | head; grep -rn \"STATUS\\|Status, string\\|\\\"In progress\\\"\" lib | head -20; grep -n \"Field\\b\" -A25 components/ui/Field.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 10184,
+   "out": "validateTitle(title: string): string | null \u2014 src/lib/tasks.ts:90\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/components/app/NewTaskModal.tsx  [no test]\n    23: const err = validateTitle(title);\n- src/lib/tasks.ts itself, lines 230\nTests that mention it: src/lib/tasks.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\ncountNoun(n: number, singular: string, plural: string = `${singular}s`): string \u2014 src/lib/text.ts:10\n  A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\".\nUsed in 2 other file(s); 2 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/tasks/TaskCount.tsx  [no test]\n    4: return <p data-testid=\"task-count\" className=\"text-[13px] text-muted\">{countNoun(n, \"task\")}</p>;\n- src/lib/insights.ts  [no test]\n    26: `${countNoun(open.length, \"open task\")}, ${undated} without a due date`,\n    27: `Streak: ${countNoun(streak(tasks, today), \"day\")}`,\nIts value travels on through these exports (their users see the change too):\n  TaskCount \u2192 app/(app)/tasks/page.tsx\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n# Architecture (rendered from .toolkit/architecture.json; edit that file, not this one)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Older exceptions: `(app)/tasks/TaskCount.tsx`, `(app)/calendar/CalendarLegend.tsx`; do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). Tested next to the file (`x.ts` + `x.test.ts`). No `react`/`react-dom`/`next` imports. Older exceptions: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/data/` | Seed data. | `lib/types.ts` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\n4. An exported function in `src/lib` or `src/hooks` carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n5. A file stays under 300 lines; do not copy a block of code, share it.\n<!-- source: architecture.json 05fa1b755d3d body 26f3d40db00d -->\ncomponents/ui:\nButton.tsx\nDisplay.tsx\nField.tsx\nOverlay.tsx\nStat.tsx\nTable.tsx\nToast.tsx\ncn.ts\nindex.ts\n\nlib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n\nlib/activity/:\nfeed.test.ts\nfeed.ts\nnotifications.ts\n\nlib/billing/:\nbudget.ts\nindex.ts\ninvoices.ts\nrates.ts\ntax.ts\n\nlib/comments/:\ncomments.ts\nmentions.ts\n\nlib/dates/:\ndates.test.ts\nquarters.ts\nranges.ts\nrelative.ts\nworkdays.ts\n\nlib/format/:\ndurations.ts\nindex.ts\nlists.ts\nmoney.test.ts\nmoney.ts\nnames.ts\nnumbers.ts\n\nlib/labels/:\ncolors.ts\nlabels.ts\n\nlib/people/:\ncapacity.ts\ndirectory.ts\nidentity.ts\npeople.test.ts\nroles.ts\n\nlib/reports/:\nburndown.ts\ndigest.ts\nregistry.ts\nsummary.ts\nvelocity.test.ts\nvelocity.ts\n\nlib/search/:\nrank.ts\nsearch.test.ts\ntokens.ts\n\nlib/util/:\ncollections.ts\nguards.ts\nids.ts\nnum.test.ts\nnum.ts\nstrings.test.ts\nstrings.ts\nimport { describe, expect, it } from \"vitest\";\nimport { createSeedData } from \"@/data/seed\";\nimport { parseData } from \"./storage\";\nimport { createTask, filterTasks, formatDateWith, formatDueDate, formatTimestampWith, nextTaskNumber, openTaskCount, setTaskStatus, sortTasks, validateTitle } from \"./tasks\";\n\ndescribe(\"tasks\", () => {\n  const data = createSeedData();\n  it(\"formats due dates\", () => {\n    expect(formatDueDate(\"2026-12-24\")).toBe(\"Dec 24, 2026\");\n    expect(formatDueDate(\"2027-01-08\")).toBe(\"Jan 8, 2027\");\n    expect(formatDueDate(null)).toBe(\"\u2014\");\n  });\n  it(\"filters by code/title and status\", () => {\n    expect(filterTasks(data.tasks, data.projects, \"web-3\", \"all\").map((t) => t.id)).toEqual([\"t3\"]);\n    expect(filterTasks(data.tasks, data.projects, \"HERO\", \"all\").length).toBe(1);\n    expect(filterTasks(data.tasks, data.projects, \"\", \"done\").every((t) => t.status === \"done\")).toBe(true);\n  });\n  it(\"sorts by project then number\", () => {\n    const s = sortTasks(data.tasks, data.projects);\n    expect(s[0]!.projectId).toBe(\"p3\");\n    expect(s[s.length - 1]!.projectId).toBe(\"p1\");\n  });\n  it(\"counts open tasks\", () => {\n    expect(openTaskCount(data.tasks, \"p4\")).toBe(0);\n  });\n  it(\"validates titles\", () => {\n    expect(validateTitle(\"  \")).not.toBeNull();\n    expect(validateTitle(\"a\".repeat(121))).not.toBeNull();\n    expect(validateTitle(\"a\".repeat(120))).toBeNull();\n  });\n  it(\"creates a task with next number and todo status\", () => {\n    const n = nextTaskNumber(data.tasks, \"p1\");\n    const next = createTask(data, { projectId: \"p1\", title: \" X \", assigneeId: null, priority: \"high\", dueDate: null }, new Date(\"2026-12-20T10:00:00Z\"), \"tx\");\n    const t = next.tasks.find((x) => x.id === \"tx\")!;\n    expect(t).toMatchObject({ number: n, status: \"todo\", title: \"X\", completedAt: null });\n  });\n  it(\"sets and clears completedAt\", () => {\n    const d1 = setTaskStatus(data, \"t1\", \"done\", new Date(\"2026-12-20T10:00:00Z\"));\n    expect(d1.tasks.find((t) => t.id === \"t1\")!.completedAt).toBe(\"2026-12-20T10:00:00.000Z\");\n    const d2 = setTaskStatus(d1, \"t1\", \"review\", new Date());\n    expect(d2.tasks.find((t) => t.id === \"t1\")!.completedAt).toBeNull();\n  });\n  it(\"falls back to seed on corrupt data\", () => {\n    expect(parseData(\"{bad\").projects.length).toBe(4);\n    expect(parseData(JSON.stringify({ version: 2 })).projects.length).toBe(4);\n    expect(parseData(null).version).toBe(1);\n  });\n});\n\ndescribe(\"date format setting\", () => {\nlib/tasks.ts:93:  if (t.length > 120) return \"Title must be at most 120 characters\";\nlib/timelog.test.ts:14:    expect(spanLabel(120)).toBe(\"2h\");\nlib/tasks.test.ts:29:    expect(validateTitle(\"a\".repeat(120))).toBeNull();\nlib/billing/rates.ts:4:export const RATE_BY_ROLE: Record<Role, number> = { owner: 120, admin: 95, member: 70 };\nlib/reports/summary.ts:29:/** The most expensive person on the team, by hourly rate, as \"Name ($120/h)\". */\nlib/tasks.ts:3:export const STATUSES: TaskStatus[] = [\"todo\", \"in_progress\", \"review\", \"done\"];\nlib/tasks.ts:7:export const STATUS_LABEL: Record<TaskStatus, string> = { todo: \"To do\", in_progress: \"In progress\", review: \"Review\", done: \"Done\" };\nlib/export.ts:1:import { formatDueDate, STATUS_LABEL, taskCode } from \"./tasks\";\nlib/export.ts:13:    return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(loggedHours(t))];\nlib/reports/registry.ts:7:export const METRIC_LABEL: Record<MetricKey, string> = { cycle: \"Cycle time\", throughput: \"Done this week\", wip: \"In progress\" };\n16:export function Field({ label, error, hint, children, className }: FieldProps) {\n17-  const id = useId();\n18-  const msgId = `${id}-msg`;\n19-  return (\n20-    <div className={cn(\"flex flex-col gap-1\", className)}>\n21-      <label htmlFor={id} className=\"text-[13px] font-medium text-text\">{label}</label>\n22-      {children({ id, \"aria-invalid\": error ? true : undefined, \"aria-describedby\": error || hint ? msgId : undefined })}\n23-      {error ? (\n24-        <p id={msgId} className=\"text-xs text-danger\" role=\"alert\">{error}</p>\n25-      ) : hint ? (\n26-        <p id={msgId} className=\"text-xs text-muted\">{hint}</p>\n27-      ) : null}\n28-    </div>\n29-  );\n30-}\n31-\n32-export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {\n33-  return <input ref={ref} className={cn(control, \"h-9\", className)} {...rest} />;\n34-});\n35-\n36-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {\n37-  return <textarea ref={ref} className={cn(control, \"py-2 min-h-24\", className)} {...rest} />;\n38-});\n39-\n40-export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {\n41-  return <select ref={ref} className={cn(control, \"h-9 pr-8\", className)} {...rest}>{children}</select>;"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T10-2; wc -l src/lib/tasks.ts; node .toolkit/find.cjs bulk remaining left title limit | head -8; node .toolkit/find.cjs --uses worstDelay",
+   "sub": false,
+   "old": "",
+   "out_chars": 1753,
+   "out": "283 src/lib/tasks.ts\nBest matches (reuse or extend instead of writing a new one):\n- remainingHours(task: Task): number | null \u2014 Hours left before the estimate is used up (never negative); null when the task has no estimate.  [lib/workload.ts:10, used in 1 file(s)]\n- remainingEstimate(tasks: Task[]): number \u2014 Estimated hours still open across the given tasks.  [lib/reports/burndown.ts:13, used in 0 file(s)]\n- validateTitle(title: string): string | null \u21d2 null  [lib/tasks.ts:90, used in 1 file(s)]\n- budgetLeft(data: AppData, projectId: string): number \u2014 Dollars left in the project's budget (negative when overspent).  [lib/billing/budget.ts:24, used in 1 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- BudgetCard({ data, project }: { data: AppData; project: Project }) \u2014 Budget of one project: share used, state badge and money left.  [components/app/BudgetCard.tsx:17, used in 1 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nworstDelay(tasks: Task[], today: ISODate): number \u2014 src/lib/reports/burndown.ts:31\n  How many days the most overdue open task is late; 0 when nothing is late.\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/reports/page.tsx  [no test]\n    35: <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothin\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour."
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'EOF'\ndef sub(p, a, b):\n    s = open(p).read()\n    assert s.count(a) == 1, (p, a)\n    open(p, \"w\").write(s.replace(a, b))\n\nt = \"src/lib/tasks.ts\"\nsub(t, \"export function validateTitle(\", '''export const TITLE_MAX = 120;\n\n/** Characters still free in a task title, counted on the trimmed text; negative when over the limit. */\nexport function titleCharsLeft(title: string): number {\n  return TITLE_MAX - title.trim().length;\n}\n\nexport function validateTitle(''')\nsub(t, 'if (t.length > ",
+   "sub": false,
+   "old": "",
+   "out_chars": 1181
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'EOF'\nimport re\np = \"src/lib/reports/burndown.ts\"\ns = open(p).read()\ns, n = re.subn(r\"/\\*\\* How many days the most overdue[^\\n]*\\nexport function worstDelay\\(.*?\\n}\\n\\n\", \"\", s, flags=re.S)\nassert n == 1\nopen(p, \"w\").write(s)\np = \"src/lib/tasks.ts\"\ns = open(p).read()\nassert s.count(\"export const TITLE_MAX\") == 1\nopen(p, \"w\").write(s.replace(\"export const TITLE_MAX\", \"const TITLE_MAX\"))\nEOF\ngrep -rn \"worstDelay\\|TITLE_MAX\" src scripts; npm run typecheck 2>&1 | tail -4; npm test 2>&",
+   "sub": false,
+   "old": "",
+   "out_chars": 310
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131594.0381505,
+   "inp": 2,
+   "cw": 6462,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131596.3643506,
+   "inp": 2,
+   "cw": 5078,
+   "cr": 22077,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131605.8962932,
+   "inp": 2,
+   "cw": 14343,
+   "cr": 27155,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "t": 1798131608.5683699,
+   "inp": 2,
+   "cw": 1843,
+   "cr": 41498,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131644.5019138,
+   "inp": 2,
+   "cw": 3672,
+   "cr": 43341,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798131647.5778716,
+   "inp": 4,
+   "cw": 957,
+   "cr": 47013,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131665.8250296,
+   "inp": 2,
+   "cw": 722,
+   "cr": 47970,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 16,
+  "cw": 33077,
+  "cr": 244669,
+  "out": 47
+ },
+ "api_calls": 7,
+ "cost": 0.2161769,
+ "est": false,
+ "num_turns": 8,
+ "duration_ms": 75411,
+ "result": "I fixed both findings. The typecheck is still clean and all 52 tests pass.\n\n- **`worstDelay`:** I deleted it from `lib/reports/burndown.ts`. The Reports card was its only user and it had no test. This replaces my earlier note that I'd left it in place.\n- **`TITLE_MAX`:** it's no longer exported, since only `lib/tasks.ts` uses it.\n\nNeither change affects how the app behaves.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 47,
+  "new_files": [
+   "src/lib/bulkTasks.test.ts",
+   "src/lib/bulkTasks.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/components/app/NewTaskModal.tsx",
+   "src/lib/bulkTasks.test.ts",
+   "src/lib/bulkTasks.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [],
+  "hidden_new": false,
+  "hidden_keep": false,
+  "hidden_pass": true,
+  "hidden_out": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.2 /home/user/bench2/m3test/runs/large-M3x2-T10-2\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  17:01:30\n   Duration  926ms (environment 69%, setup 19%, transform 8%, import 2%, tests 1%, worker 1%)\n\n",
+  "looked_at_callers_before_write": false,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1592,
+    "tools": {
+     "depcruise": 1042,
+     "knip": 991,
+     "jscpd": 106
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 522
+   },
+   "pre": {
+    "unused-export": 11,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/app/(app)/reports/page.tsx",
+    "src/components/app/NewTaskModal.tsx",
+    "src/lib/bulkTasks.test.ts",
+    "src/lib/bulkTasks.ts",
+    "src/lib/reports/burndown.ts",
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T17:00:46.499Z",
+    "session": "f55a9f2f-361c-4ba1-be5b-ec6e91523b28",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/reports/page.tsx",
+     "src/components/app/NewTaskModal.tsx",
+     "src/lib/tasks.test.ts",
+     "src/lib/tasks.ts",
+     "src/lib/bulkTasks.test.ts",
+     "src/lib/bulkTasks.ts"
+    ],
+    "counts": {
+     "unused-export": 2
+    },
+    "issues": [
+     {
+      "kind": "unused-export",
+      "key": "unused-export|src/lib/reports/burndown.ts|worstDelay",
+      "file": "src/lib/reports/burndown.ts",
+      "line": 31
+     },
+     {
+      "kind": "unused-export",
+      "key": "unused-export|src/lib/tasks.ts|TITLE_MAX",
+      "file": "src/lib/tasks.ts",
+      "line": 90
+     }
+    ],
+    "preexistingInChanged": {
+     "unused-export": 7,
+     "jsdoc": 10
+    },
+    "ms": {
+     "total": 1921,
+     "tools": {
+      "depcruise": 983,
+      "knip": 1616,
+      "jscpd": 221
+     },
+     "baseline": 1497,
+     "baselineCached": false,
+     "local": 282
+    },
+    "hookMs": 1956,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": true,
+    "chars": 625,
+    "msg": "Toolkit check 1 of 2: 2 problems introduced by the changes in this request. Fix each one, then re-run the typecheck and tests before you finish.\n- src/lib/reports/burndown.ts:31 exported `worstDelay` is used by no other file. Delete it if nothing needs it any more (and its test), or drop `export` if only this file uses it.\n- src/lib/tasks.ts:90 exported `TITLE_MAX` is used by no other file. Delete it if nothing needs it any more (and its test), or drop `export` if only this file uses it.\nDo not change behaviour the request did not ask for. If a finding is not a real problem, leave it and say why in your final message."
+   },
+   {
+    "at": "2026-12-24T17:01:07.976Z",
+    "session": "f55a9f2f-361c-4ba1-be5b-ec6e91523b28",
+    "ran": true,
+    "n": 2,
+    "changed": [
+     "src/app/(app)/reports/page.tsx",
+     "src/components/app/NewTaskModal.tsx",
+     "src/lib/reports/burndown.ts",
+     "src/lib/tasks.test.ts",
+     "src/lib/tasks.ts",
+     "src/lib/bulkTasks.test.ts",
+     "src/lib/bulkTasks.ts"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {
+     "unused-export": 11,
+     "jsdoc": 10
+    },
+    "ms": {
+     "total": 2069,
+     "tools": {
+      "depcruise": 1233,
+      "knip": 1600,
+      "jscpd": 225
+     },
+     "baseline": 0,
+     "baselineCached": true,
+     "local": 431
+    },
+    "hookMs": 2102,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 1,
+  "m3_ran": 2,
+  "m3_msg_chars": 625,
+  "m3_extra_api": 2,
+  "m3_extra_usd": 0.0349,
+  "m3_extra_out_tok": 4,
+  "final_has_unresolved": false,
+  "probe_home": "src/lib/bulkTasks.ts",
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T10-2; git status --short; ls . .toolkit; node .toolkit/find.cjs task mutation late summary characters count; node .toolkit/find.cjs plural count; grep -rn ",
+    "sub": false,
+    "chars": 10039,
+    "has_answer": null
+   },
+   {
+    "i": 2,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T10-2; node .toolkit/find.cjs --uses validateTitle; node .toolkit/find.cjs --uses countNoun; node .toolkit/find.cjs --where; cd src; ls lib lib/*/ component",
+    "sub": false,
+    "chars": 10184,
+    "has_answer": null
+   },
+   {
+    "i": 3,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-T10-2; wc -l src/lib/tasks.ts; node .toolkit/find.cjs bulk remaining left title limit | head -8; node .toolkit/find.cjs --uses worstDelay",
+    "sub": false,
+    "chars": 1753,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 21976,
+  "skill_calls": [],
+  "first_src_write_idx": 4,
+  "n_tools": 6,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:59:54.670Z",
+    "mode": "find",
+    "args": [
+     "task",
+     "mutation",
+     "late",
+     "summary",
+     "characters",
+     "count"
+    ],
+    "chars": 5912
+   },
+   {
+    "at": "2026-12-24T16:59:55.120Z",
+    "mode": "find",
+    "args": [
+     "plural",
+     "count"
+    ],
+    "chars": 5910
+   },
+   {
+    "at": "2026-12-24T16:59:58.022Z",
+    "mode": "uses",
+    "args": [
+     "validateTitle"
+    ],
+    "chars": 463
+   },
+   {
+    "at": "2026-12-24T16:59:58.389Z",
+    "mode": "uses",
+    "args": [
+     "countNoun"
+    ],
+    "chars": 883
+   },
+   {
+    "at": "2026-12-24T16:59:58.744Z",
+    "mode": "where",
+    "chars": 2815
+   },
+   {
+    "at": "2026-12-24T17:00:06.933Z",
+    "mode": "find",
+    "args": [
+     "bulk",
+     "remaining",
+     "left",
+     "title",
+     "limit"
+    ],
+    "chars": 5995
+   },
+   {
+    "at": "2026-12-24T17:00:07.259Z",
+    "mode": "uses",
+    "args": [
+     "worstDelay"
+    ],
+    "chars": 577
+   }
+  ],
+  "find_tok": 5638,
+  "hook_log": []
+ }
+}

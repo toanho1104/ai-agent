@@ -1,0 +1,171 @@
+{
+ "name": "M2-T7-2",
+ "app": "large",
+ "variant": "M2",
+ "task": "T7",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 25038,
+ "sid": "56bbf708-b4a5-4dea-9ef1-ee990ab93d18",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-2; node .toolkit/find.cjs character count remaining title length limit; git status --short; grep -rniE \"new task|maxlength|120\" src app components lib --include=*.ts* 2>/dev/null | head -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 7381,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- validateTitle(title: string): string | null \u21d2 null  [lib/tasks.ts:90, used in 1 file(s)]\n- remainingEstimate(tasks: Task[]): number \u2014 Estimated hours still open across the given tasks.  [lib/reports/burndown.ts:13, used in 0 file(s)]\n- remainingHours(task: Task): number | null \u2014 Hours left before the estimate is used up (never negative); null when the task has no estimate.  [lib/workload.ts:10, used in 1 file(s)]\n- unreadCount(data: AppData, userId: string): number \u2014 Number of unread notifications of a user.  [lib/activity/notifications.ts:6, used in 0 file(s)]\n- commentCount(data: AppData, taskId: string): number \u2014 Number of comments on a task.  [lib/comments/comments.ts:11, used in 0 file(s)]\n- managerCount(data: AppData): number \u2014 Number of people who can manage the workspace (everyone who is not a plain member).  [lib/reports/summary.ts:19, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: lateTasks, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/NewTaskModal.tsx:81:      title=\"New task\"\nsrc/app/design/page.tsx:41:      <Modal open={open} onClose={() => setOpen(false)} title=\"New task\" footer={<><Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button><Button>Create</Button></>}>\nsrc/app/(app)/tasks/page.tsx:21:      <PageHeader title=\"Tasks\" actions={<Button data-testid=\"new-task-button\" onClick={() => setOpen(true)}>New task</Button>} />\nsrc/components/app/Shell.tsx:74:        <div className=\"mx-auto max-w-[1200px] p-4 md:p-6\">{children}</div>\nsrc/app/(app)/projects/[id]/page.tsx:36:              <p className=\"text-sm\">{project.status === \"archived\" ? `Unarchive ${project.name}? Its tasks become editable again.` : `Archive ${project.name}? Its tasks become read-only and no new tasks can be added.`}</p>\nsrc/lib/tasks.ts:93:  if (t.length > 120) return \"Title must be at most 120 characters\";\nsrc/lib/timelog.test.ts:14:    expect(spanLabel(120)).toBe(\"2h\");\nsrc/lib/billing/rates.ts:4:export const RATE_BY_ROLE: Record<Role, number> = { owner: 120, admin: 95, member: 70 };\nsrc/lib/tasks.test.ts:29:    expect(validateTitle(\"a\".repeat(120))).toBeNull();\nsrc/lib/format/numbers.ts:25:/** Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4M\". */\nsrc/lib/billing/budget.ts:8:export const PROJECT_BUDGET: Record<string, number> = { p1: 1500, p2: 1200, p3: 400, p4: 300 };\nsrc/lib/reports/summary.ts:29:/** The most expensive person on the team, by hourly rate, as \"Name ($120/h)\". */"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-2; cat src/components/app/NewTaskModal.tsx; sed -n 75,110p src/lib/tasks.ts; sed -n 20,45p src/lib/tasks.test.ts; cat src/components/ui/{Field,Input,TextField}.tsx 2>/dev/null; ls src/components/ui; grep -rn \"validateTitle\" src",
+   "sub": false,
+   "old": "",
+   "out_chars": 10513
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-2; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))\nf='src/lib/tasks.ts'\nsub(f,'export function validateTitle(','''export const TITLE_MAX_LENGTH = 120;\n\n/** Characters still available in a task title; negative when over the limit. Ignores surrounding spaces, like validateTitle. */\nexport function titleCharsLeft(title: string): number {\n  return TITLE_MAX_LENGTH - title.trim().length;\n}",
+   "sub": false,
+   "old": "",
+   "out_chars": 1100
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798130740.2239428,
+   "inp": 2,
+   "cw": 6189,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130742.5369453,
+   "inp": 2,
+   "cw": 3641,
+   "cr": 21804,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798130745.8687267,
+   "inp": 2,
+   "cw": 4655,
+   "cr": 25445,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798130767.755587,
+   "inp": 2,
+   "cw": 1892,
+   "cr": 30100,
+   "out": 358,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 16377,
+  "cr": 92964,
+  "out": 395
+ },
+ "api_calls": 4,
+ "cost": 0.0954304,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 28873,
+ "result": "The New task dialog now shows the characters left under the title field (for example, \"112 left\"), and the text turns red once the title goes over 120. `npm run typecheck` passes and `npm test` passes (47 tests). I didn't run the build or dev server, so I haven't seen it in a browser.\n\n- **Helper:** `titleCharsLeft` is in `src/lib/tasks.ts`, next to `validateTitle`, with a test. The edit form can import it later.\n- **One shared limit:** `validateTitle` now uses the same helper and a `TITLE_MAX_LENGTH` constant, so the counter and the error message can't disagree. What it accepts is unchanged.\n- **Spaces:** leading and trailing spaces don't count, because they're trimmed when a title is validated and saved.\n- **Over the limit:** the counter goes negative (\"-1 left\").\n- **Screen readers:** the counter is linked to the title field, so it's read along with the field.\n\nI didn't open the bundled Next.js docs that `AGENTS.md` asks for, since this change uses no Next.js APIs.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 14,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/NewTaskModal.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {
+    "unused-export": 1
+   },
+   "issues": [
+    {
+     "kind": "unused-export",
+     "file": "src/lib/tasks.ts",
+     "line": 90,
+     "name": "TITLE_MAX_LENGTH",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 2576,
+    "tools": {
+     "depcruise": 1738,
+     "knip": 2279,
+     "jscpd": 180
+    },
+    "baseline": 2231,
+    "baselineCached": false,
+    "local": 270
+   },
+   "pre": {
+    "unused-export": 10,
+    "jsdoc": 10
+   },
+   "changed": [
+    "src/components/app/NewTaskModal.tsx",
+    "src/lib/tasks.test.ts",
+    "src/lib/tasks.ts"
+   ],
+   "errors": []
+  },
+  "m3_log": [],
+  "m3_blocks": 0,
+  "m3_ran": 0,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M2-T7-2; node .toolkit/find.cjs character count remaining title length limit; git status --short; grep -rniE \"new task|maxlength|120\" src app components lib --in",
+    "sub": false,
+    "chars": 7381,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 7381,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:45:40.966Z",
+    "mode": "find",
+    "args": [
+     "character",
+     "count",
+     "remaining",
+     "title",
+     "length",
+     "limit"
+    ],
+    "chars": 5875
+   }
+  ],
+  "find_tok": 1468,
+  "hook_log": []
+ }
+}

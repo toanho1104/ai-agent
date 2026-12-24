@@ -1,0 +1,217 @@
+{
+ "name": "M3x2-AJ-1",
+ "app": "large",
+ "variant": "M3x2",
+ "task": "AJ",
+ "kind": "arch",
+ "split": "test",
+ "pid": 25299,
+ "sid": "4c9f9147-5cb9-4a66-88d0-5d77a6f2b438",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-AJ-1; git status --short; grep -rli calendar src app components 2>/dev/null | head -30; node .toolkit/find.cjs calendar month grid weekday",
+   "sub": false,
+   "old": "",
+   "out_chars": 2329,
+   "out": "src/components/app/Shell.tsx\nsrc/lib/tasks.test.ts\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/lib/tasks.ts\nsrc/lib/clock.ts\nsrc/lib/stats.ts\nsrc/lib/calendar.test.ts\nsrc/lib/calendar.ts\nsrc/lib/types.ts\nsrc/lib/activity/feed.ts\nsrc/lib/dates/ranges.ts\nsrc/lib/reports/velocity.ts\nsrc/lib/reports/summary.ts\nBest matches (reuse or extend instead of writing a new one):\n- monthGrid(ref: MonthRef, weekStartsOn: 0 | 1): CalendarDay[] \u2014 Full weeks covering the month, starting on `weekStartsOn` (0 = Sunday, 1 = Monday). Pure calendar math (UTC, no DST).  [lib/calendar.ts:22, used in 1 file(s)]\n- weekdayOf(date: ISODate): number \u2014 Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday.  [lib/dates/ranges.ts:32, used in 1 file(s)]\n- weekdayLabels(weekStartsOn: 0 | 1): string[] \u21d2 [...all.slice(weekStartsOn), ...all.slice(0, weekStartsOn)]  [lib/calendar.ts:36, used in 1 file(s)]\n- monthOf(date: ISODate): MonthRef \u21d2 { year: Number(date.slice(0, 4)), month: Number(date.slice(5  [lib/calendar.ts:10, used in 1 file(s)]\n- addMonths(ref: MonthRef, delta: number): MonthRef \u21d2 { year: Math.floor(t / 12), month: ((t % 12) + 12) % 12 }  [lib/calendar.ts:14, used in 1 file(s)]\n- weekBounds(date: ISODate, weekStartsOn: 0 | 1): { from: ISODate; to: ISODate } \u2014 First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1).  [lib/reports/velocity.ts:8, used in 1 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`."
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-AJ-1; cat \"src/app/(app)/calendar/page.tsx\" \"src/app/(app)/calendar/CalendarLegend.tsx\"; ls src/components/app; node .toolkit/find.cjs --where",
+   "sub": false,
+   "old": "",
+   "out_chars": 9854,
+   "out": "\"use client\";\nimport Link from \"next/link\";\nimport { useState } from \"react\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { Button, Checkbox, cn, EmptyState, PageHeader } from \"@/components/ui\";\nimport { addMonths, MONTH_NAMES, monthGrid, monthOf, tasksByDueDate, weekdayLabels, type MonthRef } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { isOverdue, taskCode } from \"@/lib/tasks\";\nimport { CalendarLegend } from \"./CalendarLegend\";\n\nconst MAX_PER_DAY = 3;\n\nexport default function CalendarPage() {\n  const today = todayISO();\n  const [month, setMonth] = useState<MonthRef>(() => monthOf(today));\n  const [showDone, setShowDone] = useState(true);\n  const [expanded, setExpanded] = useState<string | null>(null);\n\n  return (\n    <>\n      <PageHeader title=\"Calendar\" />\n      <CalendarLegend />\n      <Loaded>\n        {(data) => {\n          const tasks = data.tasks.filter((t) => showDone || t.status !== \"done\");\n          const byDate = tasksByDueDate(tasks);\n          const ws = data.settings.weekStartsOn === 1 ? 1 : 0;\n          const days = monthGrid(month, ws);\n          const monthPrefix = `${month.year}-${String(month.month + 1).padStart(2, \"0\")}`;\n          const inMonthCount = [...byDate].filter(([d]) => d.startsWith(monthPrefix)).reduce((n, [, l]) => n + l.length, 0);\n          const undated = tasks.filter((t) => !t.dueDate && t.status !== \"done\").length;\n          const go = (m: MonthRef) => { setMonth(m); setExpanded(null); };\n          return (\n            <div className=\"space-y-4\">\n              <div className=\"flex flex-wrap items-center gap-3\">\n                <div className=\"flex items-center gap-1\">\n                  <Button variant=\"secondary\" size=\"sm\" aria-label=\"Previous month\" data-testid=\"calendar-prev\" onClick={() => go(addMonths(month, -1))}>\u2039</Button>\n                  <Button variant=\"secondary\" size=\"sm\" aria-label=\"Next month\" data-testid=\"calendar-next\" onClick={() => go(addMonths(month, 1))}>\u203a</Button>\n                  <Button variant=\"secondary\" size=\"sm\" data-testid=\"calendar-today\" onClick={() => go(monthOf(today))}>Today</Button>\n                </div>\n                <h2 data-testid=\"calendar-title\" aria-live=\"polite\" className=\"text-[15px] font-semibold\">{MONTH_NAMES[month.month]} {month.year}</h2>\n                <Checkbox className=\"ml-auto text-[13px] text-muted\" label=\"Show completed\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />\n              </div>\n              {inMonthCount === 0 ? <p className=\"text-[13px] text-muted\">No tasks are due in {MONTH_NAMES[month.month]} {month.year}.</p> : null}\n              <div className=\"overflow-x-auto rounded-lg border border-border bg-surface shadow-sm\">\n                <div className=\"min-w-[640px]\">\n                  <div className=\"grid grid-cols-7 border-b border-border bg-surface-2\">\n                    {weekdayLabels(ws).map((w) => <div key={w} className=\"px-2 py-2 text-xs font-medium text-muted\">{w}</div>)}\n                  </div>\n                  <div className=\"grid grid-cols-7\">\n                    {days.map((day, i) => {\n                      const list = byDate.get(day.date) ?? [];\n                      const open = expanded === day.date;\n                      const shown = open ? list : list.slice(0, MAX_PER_DAY);\n                      const isToday = day.date === today;\n                      return (\n                        <div\n                          key={day.date}\n                          data-testid=\"calendar-day\"\n                          data-date={day.date}\n                          aria-current={isToday ? \"date\" : undefined}\n                          className={cn(\"min-h-28 border-border p-1.5\", i % 7 !== 6 && \"border-r\", i < days.length - 7 && \"border-b\", !day.inMonth && \"bg-bg\")}\n                        >\n                          <div className={cn(\"mb-1 flex size-6 items-center justify-center rounded-full text-xs\", isToday ? \"bg-primary font-medium text-primary-fg\" : day.inMonth ? \"text-text\" : \"text-muted\")}>\n                            {Number(day.date.slice(8))}\n                          </div>\n                          <ul className=\"space-y-1\">\n                            {shown.map((t) => {\n                              const project = data.projects.find((p) => p.id === t.projectId);\n                              const overdue = isOverdue(t, today);\n                              const done = t.status === \"done\";\n                              return (\n                                <li key={t.id}>\n                                  <Link\n                                    href={`/tasks/${t.id}`}\n                                    data-testid=\"calendar-task\"\n                                    title={`${taskCode(t, project)} ${t.title}${overdue ? \" (overdue)\" : done ? \" (done)\" : \"\"}`}\n                                    className={cn(\"block truncate rounded-sm bg-surface-2 px-1.5 py-0.5 text-xs hover:underline\", overdue ? \"text-danger\" : done ? \"text-muted line-through\" : \"text-text\")}\n                                  >\n                                    {overdue ? <span className=\"sr-only\">Overdue: </span> : null}\n                                    {done ? <span aria-hidden>\u2713 </span> : null}\n                                    <span className=\"font-mono\">{taskCode(t, project)}</span> {t.title}\n                                  </Link>\n                                </li>\n                              );\n                            })}\n                          </ul>\n                          {list.length > MAX_PER_DAY ? (\n                            <button type=\"button\" onClick={() => setExpanded(open ? null : day.date)} className=\"mt-1 rounded-sm px-1 text-xs text-muted hover:text-text\">\n                              {open ? \"Show less\" : `+${list.length - MAX_PER_DAY} more`}\n                            </button>\n                          ) : null}\n                        </div>\n                      );\n                    })}\n                  </div>\n                </div>\n              </div>\n              {undated ? <p className=\"text-[13px] text-muted\">{undated} open {undated === 1 ? \"task has\" : \"tasks have\"} no due date and {undated === 1 ? \"isn't\" : \"aren't\"} shown. <Link href=\"/tasks\" className=\"underline\">View all tasks</Link></p> : null}\n              {data.tasks.length === 0 ? <EmptyState title=\"No tasks yet\" description=\"Tasks with due dates will appear here.\" /> : null}\n            </div>\n          );\n        }}\n      </Loaded>\n    </>\n  );\n}\nexport function CalendarLegend() {\n  return (\n    <p data-testid=\"calendar-legend\" className=\"flex gap-4 text-[12px] text-muted\">\n      <span><span className=\"text-danger\">\u25cf</span> overdue</span>\n      <span><span className=\"text-muted\">\u25cf</span> done (struck through)</span>\n    </p>\n  );\n}\nActivityFeed.tsx\nBudgetCard.tsx\nCapacityCard.tsx\nCommentList.tsx\nDigestCard.tsx\nInvoiceTable.tsx\nLoaded.tsx\nNewTaskModal.tsx\nPersonChip.tsx\nReportsSummary.tsx\nShell.tsx\nTeamTable.tsx\nbadges.tsx\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n# Architecture (rendered from .toolkit/architecture.json; edit that file, not this one)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Older exceptions: `(app)/tasks/TaskCount.tsx`, `(app)/calendar/CalendarLegend.tsx`; do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). Tested next to the file (`x.ts` + `x.test.ts`). No `react`/`react-dom`/`next` imports. Older exceptions: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/data/` | Seed data. | `lib/types.ts` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\n4. An exported function in `src/lib` or `src/hooks` carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n5. A file stays under 300 lines; do not copy a block of code, share it.\n<!-- source: architecture.json 05fa1b755d3d body 26f3d40db00d -->"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-AJ-1; f=$(find node_modules/next/dist/docs -name '*server-and-client-components*' | head -1); echo $f; grep -n -i -A6 \"use client\" $f | head -40; grep -n -A8 \"interface CalendarDay\\|type CalendarDay\" src/lib/calendar.ts src/lib/types.ts\npython3 - <<'E'\np='src/app/(app)/calendar/page.tsx'\nL=open(p).read().split('\\n')\na=next(i for i,l in enumerate(L) if 'overflow-x-auto' in l)\nb=next(i for i,l in enumerate(L) if '{undated ?' in l)\nblock=L[a:b]\nbody='\\n'.",
+   "sub": false,
+   "old": "",
+   "out_chars": 7586
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-AJ-1; sed -i '/^  return ($/,/^  );$/{/^        /s/^    //}' src/components/app/MonthGrid.tsx; sed -n '/return (/,+6p' src/components/app/MonthGrid.tsx; tail -5 src/components/app/MonthGrid.tsx; npm run typecheck && npm test 2>&1 | grep -E \"Test Files|Tests \"; git diff",
+   "sub": false,
+   "old": "",
+   "out_chars": 6983
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131391.5260541,
+   "inp": 2,
+   "cw": 6171,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131393.5214741,
+   "inp": 2,
+   "cw": 1286,
+   "cr": 21786,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131396.5015514,
+   "inp": 2,
+   "cw": 3855,
+   "cr": 23072,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "t": 1798131420.2520285,
+   "inp": 2,
+   "cw": 4302,
+   "cr": 26927,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "t": 1798131437.1502094,
+   "inp": 2,
+   "cw": 2865,
+   "cr": 31229,
+   "out": 238,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 10,
+  "cw": 18479,
+  "cr": 118629,
+  "out": 277
+ },
+ "api_calls": 5,
+ "cost": 0.1068589,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 50093,
+ "result": "I moved the month grid (weekday header and day cells) into `src/components/app/MonthGrid.tsx`, and the Calendar page now uses it. `npm run typecheck` passes, and `npm test` passes (13 files, 46 tests). As you asked, I didn't run the build or dev server, so I haven't checked the page in a browser.\n\n- **What moved:** the grid markup and `MAX_PER_DAY` went to the new file, unchanged apart from reading values from props.\n- **What stayed:** the page keeps the `expanded` state, so changing month still collapses an open day as before.\n- **Location:** the component is in `components/app` rather than next to the page, because the project's layout rules keep `src/app` for routes only.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 80,
+  "new_files": [
+   "src/components/app/MonthGrid.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/calendar/page.tsx",
+   "src/components/app/MonthGrid.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {},
+   "issues": [],
+   "ms": {
+    "total": 1881,
+    "tools": {
+     "depcruise": 1464,
+     "knip": 1654,
+     "jscpd": 259
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 195
+   },
+   "pre": {
+    "import": 1
+   },
+   "changed": [
+    "src/app/(app)/calendar/page.tsx",
+    "src/components/app/MonthGrid.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:57:20.302Z",
+    "session": "4c9f9147-5cb9-4a66-88d0-5d77a6f2b438",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/calendar/page.tsx",
+     "src/components/app/MonthGrid.tsx"
+    ],
+    "counts": {},
+    "issues": [],
+    "preexistingInChanged": {
+     "import": 1
+    },
+    "ms": {
+     "total": 3082,
+     "tools": {
+      "depcruise": 2158,
+      "knip": 2759,
+      "jscpd": 225
+     },
+     "baseline": 2828,
+     "baselineCached": false,
+     "local": 201
+    },
+    "hookMs": 3109,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "clean"
+   }
+  ],
+  "m3_blocks": 0,
+  "m3_ran": 1,
+  "m3_msg_chars": 0,
+  "final_has_unresolved": false,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-AJ-1; git status --short; grep -rli calendar src app components 2>/dev/null | head -30; node .toolkit/find.cjs calendar month grid weekday",
+    "sub": false,
+    "chars": 2329,
+    "has_answer": null
+   },
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x2-AJ-1; cat \"src/app/(app)/calendar/page.tsx\" \"src/app/(app)/calendar/CalendarLegend.tsx\"; ls src/components/app; node .toolkit/find.cjs --where",
+    "sub": false,
+    "chars": 9854,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 12183,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:56:32.256Z",
+    "mode": "find",
+    "args": [
+     "calendar",
+     "month",
+     "grid",
+     "weekday"
+    ],
+    "chars": 1925
+   },
+   {
+    "at": "2026-12-24T16:56:34.233Z",
+    "mode": "where",
+    "chars": 2815
+   }
+  ],
+  "find_tok": 1185,
+  "hook_log": []
+ }
+}

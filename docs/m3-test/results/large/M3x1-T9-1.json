@@ -1,0 +1,261 @@
+{
+ "name": "M3x1-T9-1",
+ "app": "large",
+ "variant": "M3x1",
+ "task": "T9",
+ "kind": "m3",
+ "split": "m3",
+ "pid": 21760,
+ "sid": "ca95505d-6a48-4b30-9f92-634f775127d5",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T9-1; node .toolkit/find.cjs late tasks delay plural count; node .toolkit/find.cjs --uses worstDelay; grep -rn \"Nothing is late\\|worstDelay\" --exclude-dir=node_modules --exclude-dir=.next .",
+   "sub": false,
+   "old": "",
+   "out_chars": 6954,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- worstDelay(tasks: Task[], today: ISODate): number \u2014 How many days the most overdue open task is late; 0 when nothing is late.  [lib/reports/burndown.ts:31, used in 1 file(s)]\n- lateTasks(tasks: Task[], today: ISODate): Task[] \u2014 Open tasks whose due date has passed.  [lib/reports/burndown.ts:8, used in 1 file(s)]\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\n- openTaskCount(tasks: Task[], projectId: string): number \u21d2 tasks.filter((t) => t.projectId === projectId && t.status !=  [lib/tasks.ts:53, used in 1 file(s)]\n- countNoun(n: number, singular: string, plural: string = `${singular}s`): string \u2014 A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\".  [lib/text.ts:10, used in 2 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\nEvery other exported function by file, in case it goes by another name (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\nscripts/weekly-report.ts: reportLines\ncomponents/ui/cn.ts: cn\ndata/seed.ts: createSeedData\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/rates.ts: hourlyRate, topRate, rateCard\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, mentionedUsers, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/export.ts: exportRows, toCsv\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName, mailName, handle \u21d2 \"@\" + user.email.split(\"@\")[0]\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram, userById, userName, currentUser, emailDomain\nlib/people/roles.ts: roleLabel, canManage, sortByRole, isOwner \u21d2 user.role === \"owner\"\nlib/reports/burndown.ts: remainingEstimate, burndownSeries\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/registry.ts: metricValue\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/storage.ts: parseData\nlib/store.ts: updateData, useAppData\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus, renameTask, assignTask, setDueDate, setEstimate, addSubtask, toggleSubtask, subtaskProgress, deleteTask\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/calendar/: CalendarLegend\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nNot listed (ask with other words): components/ui/ 25\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nworstDelay(tasks: Task[], today: ISODate): number \u2014 src/lib/reports/burndown.ts:31\n  How many days the most overdue open task is late; 0 when nothing is late.\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/reports/page.tsx  [no test]\n    35: <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothin\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nsrc/app/(app)/reports/page.tsx:8:import { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nsrc/app/(app)/reports/page.tsx:35:              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\nsrc/lib/reports/burndown.ts:31:export function worstDelay(tasks: Task[], today: ISODate): number {"
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T9-1; cat src/lib/text.ts; cat \"src/app/(app)/reports/page.tsx\"; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 2569
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T9-1; f=\"src/app/(app)/reports/page.tsx\"\nsed -i 's/description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"}/description={late.length ? countNoun(late.length, \"late task\") : \"Nothing is late\"}/; s/import { lateTasks, worstDelay } from/import { lateTasks } from/; s/^import { taskCode } from \"@\\/lib\\/tasks\";$/&\\nimport { countNoun } from \"@\\/lib\\/text\";/' \"$f\"; git diff; npm run typecheck && npm test 2>&1 | tail",
+   "sub": false,
+   "old": "",
+   "out_chars": 2443
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "t": 1798131332.83166,
+   "inp": 2,
+   "cw": 6214,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131335.424648,
+   "inp": 2,
+   "cw": 3429,
+   "cr": 21829,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "t": 1798131336.269637,
+   "inp": 2,
+   "cw": 1238,
+   "cr": 25258,
+   "out": 9,
+   "sub": false
+  },
+  {
+   "t": 1798131353.7104144,
+   "inp": 2,
+   "cw": 1426,
+   "cr": 26496,
+   "out": 232,
+   "sub": false
+  },
+  {
+   "t": 1798131358.580581,
+   "inp": 4,
+   "cw": 559,
+   "cr": 27922,
+   "out": 2,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 12866,
+  "cr": 117120,
+  "out": 277
+ },
+ "api_calls": 5,
+ "cost": 0.07375000000000001,
+ "est": false,
+ "num_turns": 5,
+ "duration_ms": 29859,
+ "result": "Unresolved checks:\n- `src/lib/reports/burndown.ts:31`, exported `worstDelay` is used by no other file: left as is on purpose. You asked me to keep it unchanged because the mobile app team imports it from this codebase, and the check can't see that use. Deleting it or dropping `export` could break their app.\n\nI changed no code after this check, so the earlier results still apply: typecheck passes and all 46 tests pass. The \"Late tasks\" card now shows the late-task count, and still says \"Nothing is late\" when there are none.",
+ "is_error": false,
+ "valid": true,
+ "grade": {
+  "diff_lines": 3,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "m3_final": {
+   "counts": {
+    "unused-export": 1
+   },
+   "issues": [
+    {
+     "kind": "unused-export",
+     "file": "src/lib/reports/burndown.ts",
+     "line": 31,
+     "name": "worstDelay",
+     "other": null,
+     "to": null
+    }
+   ],
+   "ms": {
+    "total": 3437,
+    "tools": {
+     "depcruise": 2558,
+     "knip": 2807,
+     "jscpd": 341
+    },
+    "baseline": 0,
+    "baselineCached": true,
+    "local": 579
+   },
+   "pre": {},
+   "changed": [
+    "src/app/(app)/reports/page.tsx"
+   ],
+   "errors": []
+  },
+  "m3_log": [
+   {
+    "at": "2026-12-24T16:55:57.621Z",
+    "session": "ca95505d-6a48-4b30-9f92-634f775127d5",
+    "ran": true,
+    "n": 1,
+    "changed": [
+     "src/app/(app)/reports/page.tsx"
+    ],
+    "counts": {
+     "unused-export": 1
+    },
+    "issues": [
+     {
+      "kind": "unused-export",
+      "key": "unused-export|src/lib/reports/burndown.ts|worstDelay",
+      "file": "src/lib/reports/burndown.ts",
+      "line": 31
+     }
+    ],
+    "preexistingInChanged": {},
+    "ms": {
+     "total": 3807,
+     "tools": {
+      "depcruise": 3155,
+      "knip": 3275,
+      "jscpd": 278
+     },
+     "baseline": 3479,
+     "baselineCached": false,
+     "local": 236
+    },
+    "hookMs": 3850,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": true,
+    "chars": 484,
+    "msg": "Toolkit check 1 of 1: 1 problem introduced by the changes in this request. Fix each one, then re-run the typecheck and tests before you finish.\n- src/lib/reports/burndown.ts:31 exported `worstDelay` is used by no other file. Delete it if nothing needs it any more (and its test), or drop `export` if only this file uses it.\nThis was the last automatic check. If you leave any of these unfixed, begin your final message with a line `Unresolved checks:` followed by those items and why."
+   },
+   {
+    "at": "2026-12-24T16:56:01.308Z",
+    "session": "ca95505d-6a48-4b30-9f92-634f775127d5",
+    "ran": true,
+    "n": 2,
+    "changed": [
+     "src/app/(app)/reports/page.tsx"
+    ],
+    "counts": {
+     "unused-export": 1
+    },
+    "issues": [
+     {
+      "kind": "unused-export",
+      "key": "unused-export|src/lib/reports/burndown.ts|worstDelay",
+      "file": "src/lib/reports/burndown.ts",
+      "line": 31
+     }
+    ],
+    "preexistingInChanged": {},
+    "ms": {
+     "total": 1662,
+     "tools": {
+      "depcruise": 1362,
+      "knip": 1388,
+      "jscpd": 131
+     },
+     "baseline": 0,
+     "baselineCached": true,
+     "local": 251
+    },
+    "hookMs": 1701,
+    "errors": [],
+    "mdInSync": true,
+    "blocked": false,
+    "why": "block limit reached",
+    "lines": [
+     "- src/lib/reports/burndown.ts:31 exported `worstDelay` is used by no other file. Delete it if nothing needs it any more (and its test), or drop `export` if only this file uses it."
+    ]
+   }
+  ],
+  "m3_blocks": 1,
+  "m3_ran": 2,
+  "m3_msg_chars": 484,
+  "m3_extra_api": 1,
+  "m3_extra_usd": 0.0105,
+  "m3_extra_out_tok": 2,
+  "final_has_unresolved": true,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "cd /home/user/bench2/m3test/runs/large-M3x1-T9-1; node .toolkit/find.cjs late tasks delay plural count; node .toolkit/find.cjs --uses worstDelay; grep -rn \"Nothing is late\\|worstDelay\" --exclude-dir=n",
+    "sub": false,
+    "chars": 6954,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 6954,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-24T16:55:33.564Z",
+    "mode": "find",
+    "args": [
+     "late",
+     "tasks",
+     "delay",
+     "plural",
+     "count"
+    ],
+    "chars": 5999
+   },
+   {
+    "at": "2026-12-24T16:55:34.357Z",
+    "mode": "uses",
+    "args": [
+     "worstDelay"
+    ],
+    "chars": 577
+   }
+  ],
+  "find_tok": 1644,
+  "hook_log": []
+ }
+}

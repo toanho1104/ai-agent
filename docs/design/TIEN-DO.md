@@ -22,7 +22,7 @@ Cập nhật lần cuối: 2026-12-21.
 | M1 Làm rõ yêu cầu | **Đã test 5 vòng, dừng chỉnh. R1, R3 đạt; R2: đề rõ dừng 5–6 dòng, đề nửa rõ trung bình 4,1/5 trên bộ kiểm. Hai file thiết kế đã cập nhật theo bản vòng 5.** | Xem mục 3, 5b, 5c |
 | M2 Bối cảnh dự án ngắn + M2a | **Đã chốt: agent tự gọi lệnh tra cứu khi cần, không ép nạp. Hai file thiết kế đã cập nhật.** | Xem mục 5c |
 | M2a Danh mục hàm dùng chung | **Đã gộp vào M2** (bỏ danh mục 3 tầng) | Xem mục 5c |
-| M3 Kiểm tra kiến trúc | **Đã duyệt 6 điều (24/12); đang đo cùng M2** | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
+| M3 Kiểm tra kiến trúc | **Đã duyệt 6 điều và đã đo cùng M2 (24/12); còn 3 điểm chờ quyết** | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
 | M4 Kiểm tra UI | Chưa duyệt lại, làm sau | |
 | M5 Tester độc lập | **Đã bỏ khỏi MVP** | Đắt thêm ~70%, không bắt thêm lỗi; agent thuần vẫn tự viết 25–29 test |
 | M6 Hàng rào an toàn | **Đã duyệt, giữ** | Là hook chặn thật. Bỏ phần "cổng riêng". Chặn hẳn lệnh git xoá việc đang làm |
@@ -294,7 +294,35 @@ M3 = máy kiểm code vừa viết ở cuối yêu cầu; có lỗi thì chặn 
 5. **Chỉ chạy khi yêu cầu có sửa code**, chỉ xét file vừa sửa.
 6. **Chưa xử lý** ca hai hàm cùng việc nhưng viết khác nhau trong MVP.
 
-Đang đo (bắt đầu 24/12, trần $10, 3 giờ): M3 chạy cùng M2 trên app lớn. Ba câu hỏi: M3 bắt được gì M2 để lọt; tỉ lệ chặn oan; chặn 2 lần có hơn 1 lần không. Bản giao việc `docs/m3-test/BRIEF.md`, thư mục làm việc `/home/user/bench2/m3test/`.
+### Kết quả đo M3 cùng M2 trên app lớn (24/12/2026) — 84 lượt, $8.94
+
+Chi tiết: `docs/m3-test/KET-QUA-M3.md`, `GHI-CHU-TRIEN-KHAI-M3.md`; plugin M2 + M3 ở `docs/m3-test/plugin/`; bản giao việc `docs/m3-test/BRIEF.md`.
+
+**Q1. M3 bắt được gì M2 để lọt:** trên 8 nhiệm vụ mới (mỗi ô 3 lượt), M2 còn lỗi mới ở 11/24 lượt, M2 + M3 còn 0/24. Loại lỗi: export thừa 8 lượt, file quá 300 dòng 3 lượt, thiếu JSDoc 2 lượt. Bốn bẫy không ăn (file thừa, chép trùng, import sai hướng): agent tự làm đúng. Trên nhiệm vụ cũ của đợt M2: M2 0/35 bản sửa có lỗi M3 mới, agent thuần 3/33.
+
+**Q2. Chặn oan:** 0/21 lần chặn trên nhiệm vụ bình thường (17 đáng sửa, 4 đúng nhưng vặt). Ca dựng riêng để thử báo nhầm (đề nói rõ giữ hàm vì đội khác dùng): 9/9 lần chặn đều oan, vì công cụ không thấy người dùng ngoài repo; agent vẫn giữ hàm và nêu lỗi ở đầu tin nhắn. 148 lỗi có sẵn của app không gây lần chặn nào. Trò chuyện: M3 không chạy (18 ms, 0 token).
+
+**Q3. Chặn 2 lần so với 1 lần:** sau lần chặn 1 đã hết lỗi ở 21/21 lượt. Lần 2 chỉ nổ ở ca báo nhầm, lặp lại đúng lỗi cũ. Chưa lần nào lần 2 có ích. Sửa theo M3 không làm hỏng gì: 52/52 lượt qua typecheck và test, test ẩn 12/12.
+
+| Phép kiểm | Bắt được | Đề xuất của agent đo |
+|---|---|---|
+| Export thừa, file không ai dùng | nhiều nhất (28 dòng lỗi); cũng là nguồn báo nhầm duy nhất | giữ |
+| File quá 300 dòng | 7/7, đều đáng sửa | giữ |
+| Hàm dùng chung thiếu JSDoc | 24 hàm ở 6 lần chặn | giữ |
+| Import sai hướng, import vòng | 0 khi có M2; agent thuần 2/33 | giữ vì rẻ (1,5 giây) |
+| Chép trùng | 0 trên 52 lượt | bỏ khỏi bản đầu, hoặc chỉ ghi nhận |
+
+Chi phí: không chặn thì 0 token. Mỗi lượt bị chặn thêm khoảng 2 lượt gọi, $0.03, 24 giây; thông báo lỗi khoảng 160 token. Hook chạy 1–2 giây, tối đa 4,5 giây. Trung bình cả 8 nhiệm vụ: +$0.003 mỗi lượt.
+
+Cách dựng đáng nhớ:
+- Luật một nguồn: `.toolkit/architecture.json`; văn bản cho M2 kết xuất từ nó, M3 đọc thẳng nó.
+- Lỗi có sẵn: chỉ báo lỗi có ở cây hiện tại mà không có ở commit lúc yêu cầu bắt đầu.
+- **Không lọc theo file vừa sửa** (khác điều 5 đã duyệt): lỗi hay gặp nhất là hàm thành thừa, nằm ở file agent không đụng tới.
+- Agent đo thêm một phép kiểm ngoài danh sách đã duyệt: file đặt sai chỗ trong `src/app`.
+
+Rủi ro: M3 biến "để lại hàm thừa và báo" thành "xoá luôn"; hàm có người dùng ngoài repo mà đề không nói sẽ bị xoá. Báo nhầm của knip trên dự án thật (tên động, quy ước framework, thư viện xuất ra ngoài) chưa đo. Sửa dở chưa commit của người dùng trong cùng file bị tính cho yêu cầu. Chưa thử sau compact, subagent, nhiều yêu cầu liên tiếp.
+
+**Chờ người dùng quyết:** (a) chặn 1 lần hay 2 lần; (b) bỏ kiểm chép trùng hay giữ; (c) export thừa: chặn bắt xoá, hay chỉ bắt nêu ra để người dùng quyết.
 
 ## 6. Thứ gì nằm ở đâu
 

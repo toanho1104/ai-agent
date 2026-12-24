@@ -1,0 +1,222 @@
+#!/usr/bin/env node
+// Live lookup of shared code. Nothing is cached: every call parses the project again, so the answer is never stale.
+//   node .toolkit/find.cjs <words...>      exports that fit the words, best first; when nothing fits well, also the index of every exported name
+//   node .toolkit/find.cjs --all            the index alone
+//   node .toolkit/find.cjs --uses <name>   every place that depends on an export (follows renames and re-exports)
+//   node .toolkit/find.cjs --where         where new code goes in this project
+const fs = require("fs"); const path = require("path");
+const dir = path.resolve(__dirname, "..");
+let T; try { T = require(path.join(dir, "node_modules/typescript")); } catch { console.log("typescript not installed in this project; run the package install first."); process.exit(0); }
+const SKIP = new Set(["node_modules", ".next", ".git", "dist", "build", "out", "coverage", "public", ".toolkit", ".claude", ".vercel", "vendor"]);
+const BUDGET = 4200;   // characters of the "rest" index printed after the best matches
+const isTest = (f) => /\.(test|spec)\.[jt]sx?$/.test(f) || /(^|\/)(test|tests|__tests__|e2e)\//.test(f);
+const isRoute = (f) => /(^|\/)app\/.*(page|layout|loading|error|not-found|template|route|default)\.[jt]sx?$/.test(f);
+const isConfig = (f) => !f.includes("/") && /\.config\.[cm]?[jt]s$/.test(f);
+function sources() {
+  const out = [];
+  (function walk(rel) {
+    for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+      if (e.name.startsWith(".") && rel === "" && e.isDirectory()) continue;
+      const r = rel ? rel + "/" + e.name : e.name;
+      if (e.isDirectory()) { if (!SKIP.has(e.name)) walk(r); }
+      else if (/\.(ts|tsx|js|jsx|mjs|cjs)$/.test(e.name) && !/\.d\.ts$/.test(e.name) && !isConfig(r)) out.push(r);
+    }
+  })("");
+  return out.sort();
+}
+const files = sources(); const texts = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.join(dir, f), "utf8")]));
+const fileSet = new Set(files);
+const sfs = {}; const sfOf = (f) => (sfs[f] ||= T.createSourceFile(f, texts[f], T.ScriptTarget.Latest, true, /x$/.test(f) ? T.ScriptKind.TSX : T.ScriptKind.TS));
+const lineOf = (sf, pos) => sf.getLineAndCharacterOfPosition(pos).line + 1;
+function doc(node, text) {
+  const r = (T.getLeadingCommentRanges(text, node.getFullStart()) || []).filter((r) => text.slice(r.pos, r.pos + 3) === "/**").pop();
+  return r ? text.slice(r.pos + 3, r.end - 2).replace(/^\s*\*\s?/gm, "").replace(/\s+/g, " ").trim() : "";
+}
+function exportsOf(rel) {
+  const sf = sfOf(rel); const text = texts[rel]; const out = [];
+  const exported = (n) => (T.getCombinedModifierFlags(n) & T.ModifierFlags.Export) !== 0;
+  const sig = (fn) => "(" + fn.parameters.map((p) => p.getText(sf).replace(/\s+/g, " ")).join(", ").slice(0, 110) + ")" + (fn.type ? ": " + fn.type.getText(sf).replace(/\s+/g, " ").slice(0, 50) : "");
+  const gist = (fn) => {   // what the code does when nobody wrote it down: the returned expression
+    let b = fn.body; if (!b) return "";
+    if (T.isBlock(b)) { const r = b.statements.find((s) => T.isReturnStatement(s) && s.expression); b = r ? r.expression : null; }
+    return b ? b.getText(sf).replace(/\s+/g, " ").slice(0, 60) : "";
+  };
+  const add = (name, kind, node, fn) => out.push({ name, kind, sig: fn ? sig(fn) : "", doc: doc(node, text), gist: fn ? gist(fn) : "", body: node.getText(sf), file: rel, line: lineOf(sf, node.getStart(sf)), start: node.getStart(sf), end: node.getEnd() });
+  for (const st of sf.statements) {
+    if (T.isFunctionDeclaration(st) && st.name && exported(st)) add(st.name.text, "fn", st, st);
+    else if (T.isVariableStatement(st) && exported(st)) for (const d of st.declarationList.declarations) {
+      if (!T.isIdentifier(d.name)) continue; const i = d.initializer;
+      if (i && (T.isArrowFunction(i) || T.isFunctionExpression(i))) add(d.name.text, "fn", st, i);
+      else if (i && T.isCallExpression(i) && i.arguments[0] && (T.isArrowFunction(i.arguments[0]) || T.isFunctionExpression(i.arguments[0]))) add(d.name.text, "fn", st, null);
+      else add(d.name.text, "const", st, null);
+    } else if ((T.isInterfaceDeclaration(st) || T.isTypeAliasDeclaration(st) || T.isEnumDeclaration(st)) && exported(st)) add(st.name.text, "type", st, null);
+    else if (T.isClassDeclaration(st) && st.name && exported(st)) add(st.name.text, "class", st, null);
+  }
+  return out;
+}
+const all = files.filter((f) => !isTest(f) && !isRoute(f)).flatMap(exportsOf);
+
+// ---------- import graph (renames, barrels, export *, namespace imports, tsconfig paths) ----------
+let paths = {}; let baseUrl = ".";
+try { const c = T.readConfigFile(path.join(dir, "tsconfig.json"), T.sys.readFile).config.compilerOptions || {}; paths = c.paths || {}; baseUrl = c.baseUrl || "."; } catch {}
+function resolve(from, spec) {
+  let base = null;
+  if (spec.startsWith(".")) base = path.posix.normalize(path.posix.join(path.posix.dirname(from), spec));
+  else for (const [k, v] of Object.entries(paths)) {
+    const pre = k.replace(/\*$/, ""); if (!spec.startsWith(pre) || !v[0]) continue;
+    base = path.posix.normalize(path.posix.join(baseUrl, v[0].replace(/\*$/, "") + spec.slice(pre.length))); break;
+  }
+  if (base === null) return null;
+  for (const c of [base, base + ".ts", base + ".tsx", base + ".js", base + ".jsx", base + "/index.ts", base + "/index.tsx", base + "/index.js"]) if (fileSet.has(c)) return c;
+  return null;
+}
+const links = {};   // file -> { imports: [{from, name, local, ns}], reexports: [{from, name, as, star}] }
+for (const f of files) {
+  const L = (links[f] = { imports: [], reexports: [] });
+  for (const st of sfOf(f).statements) {
+    if (T.isImportDeclaration(st) && st.importClause) {
+      const from = resolve(f, st.moduleSpecifier.text); if (!from) continue; const nb = st.importClause.namedBindings;
+      if (nb && T.isNamedImports(nb)) for (const e of nb.elements) L.imports.push({ from, name: (e.propertyName || e.name).text, local: e.name.text });
+      else if (nb && T.isNamespaceImport(nb)) L.imports.push({ from, ns: nb.name.text });
+    } else if (T.isExportDeclaration(st) && st.moduleSpecifier) {
+      const from = resolve(f, st.moduleSpecifier.text); if (!from) continue;
+      if (st.exportClause && T.isNamedExports(st.exportClause)) for (const e of st.exportClause.elements) L.reexports.push({ from, name: (e.propertyName || e.name).text, as: e.name.text });
+      else L.reexports.push({ from, star: true });
+    }
+  }
+}
+const hasTest = (f) => { const b = f.replace(/\.[jt]sx?$/, ""); return files.some((x) => isTest(x) && x.startsWith(b + ".")); };
+const short = (f) => f.replace(/^src\//, "");
+/** Every (file, local name) through which an export can be reached, and the lines that use it. */
+function usage(def) {
+  const known = new Map([[def.file + "\0" + def.name, null]]);   // exported as (file, name) -> via
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const f of files) for (const r of links[f].reexports) {
+      for (const k of [...known.keys()]) {
+        const [kf, kn] = k.split("\0"); if (kf !== r.from) continue;
+        const as = r.star ? kn : r.name === kn ? r.as : null; if (!as) continue;
+        const nk = f + "\0" + as; if (!known.has(nk)) { known.set(nk, kn === as ? "re-exported" : `re-exported as ${as}`); grew = true; }
+      }
+    }
+  }
+  const hits = [];
+  for (const f of files) {
+    if (f === def.file) continue; const locals = new Set(); const nss = new Set();
+    for (const i of links[f].imports) {
+      if (i.ns) { for (const k of known.keys()) { const [kf, kn] = k.split("\0"); if (kf === i.from) nss.add(i.ns + "." + kn); } }
+      else if (known.has(i.from + "\0" + i.name)) locals.add(i.local);
+    }
+    const reexp = links[f].reexports.some((r) => [...known.keys()].some((k) => k.split("\0")[0] === r.from && (r.star || r.name === k.split("\0")[1])));
+    if (!locals.size && !nss.size) { if (reexp) hits.push({ file: f, at: [], as: [], barrel: true }); continue; }
+    const res = [...locals].map((n) => new RegExp("(^|[^\\w$.])" + n.replace(/[$]/g, "\\$") + "(?![\\w$])")).concat([...nss].map((n) => new RegExp("(^|[^\\w$])" + n.replace(/[.$]/g, "\\$&") + "(?![\\w$])")));
+    const at = []; texts[f].split("\n").forEach((l, i) => { if (res.some((re) => re.test(l)) && !/^\s*(import|export)\b/.test(l) && !/^\s*(\/\/|\*|\/\*)/.test(l)) at.push([i + 1, l.trim().slice(0, 120)]); });
+    hits.push({ file: f, at, as: [...locals].filter((n) => n !== def.name).concat([...nss]) });
+  }
+  return hits;
+}
+/** Name of the exported top-level declaration that contains a line, if any. */
+function enclosing(f, line) { return all.find((e) => e.file === f && e.kind !== "type" && line >= e.line && line <= lineOf(sfOf(f), e.end)); }
+const stem = (w) => w.toLowerCase().replace(/(ies)$/, "y").replace(/(ing|ed|es|s)$/, "");
+const STOP = new Set(["the", "and", "for", "with", "from", "that", "this", "into", "new", "add", "get", "set", "use", "make", "show", "page", "when", "each", "all", "its"]);
+const parts = (s) => (String(s).match(/[A-Za-z][a-z0-9]*|[A-Z]+(?![a-z])/g) || []).map(stem).filter((x) => x.length > 1);
+function related(def, direct) {
+  const np = [...new Set(parts(def.name))].filter((p) => p.length > 2); if (np.length < 2) return [];
+  const skip = new Set(direct);
+  return all.filter((e) => e !== def && e.kind === "fn" && !skip.has(e.name)).filter((e) => {
+    const words = new Set(parts(e.name).concat(parts(e.doc)));
+    return np.every((p) => words.has(p)) || e.doc.includes(def.name);
+  }).slice(0, 5);
+}
+function usesText(names) {
+  let out = "";
+  for (const name of names) {
+    let defs = all.filter((e) => e.name === name);
+    if (!defs.length) {   // maybe a name given by a re-export or an import rename: follow it back to the real export
+      const alias = files.flatMap((f) => links[f].reexports.filter((r) => r.as === name && r.name !== name).map((r) => r.name).concat(links[f].imports.filter((i) => i.local === name && i.name !== name).map((i) => i.name)));
+      if (alias.length) { out += `${name} is another name for ${alias[0]}.\n`; defs = all.filter((e) => e.name === alias[0]); }
+    }
+    if (!defs.length) { out += `${name}: no export with this name. Try: node .toolkit/find.cjs ${name}\n`; continue; }
+    for (const d of defs) {
+      const hits = usage(d); const code = hits.filter((h) => !isTest(h.file) && !h.barrel); const tests = hits.filter((h) => isTest(h.file));
+      const untested = code.filter((h) => !hasTest(h.file));
+      out += `${d.name}${d.sig} — ${d.file}:${d.line}${d.doc ? "\n  " + d.doc.slice(0, 160) : ""}\n`;
+      const wrappers = new Map();   // exported things that call it and hand the value on
+      const note = (f, line) => { const e = enclosing(f, line); if (e && e !== d) wrappers.set(e.file + "\0" + e.name, e); };
+      const own = []; texts[d.file].split("\n").forEach((l, i) => { if (new RegExp("(^|[^\\w$.])" + name + "\\(").test(l) && (i + 1 < d.line || i + 1 > lineOf(sfOf(d.file), d.end))) { own.push(i + 1); note(d.file, i + 1); } });
+      out += `Used in ${code.length} other file(s); ${untested.length} of them have no test of their own, so the test suite will not notice a change there:\n`;
+      for (const h of code) {
+        out += `- ${h.file}${h.as.length ? "  (as " + h.as.join(", ") + ")" : ""}${hasTest(h.file) ? "" : "  [no test]"}\n`;
+        for (const [n, l] of h.at.slice(0, 3)) { out += `    ${n}: ${l}\n`; note(h.file, n); }
+        if (h.at.length > 3) { out += `    … and lines ${h.at.slice(3).map((x) => x[0]).join(", ")}\n`; h.at.slice(3).forEach(([n]) => note(h.file, n)); }
+      }
+      if (own.length) out += `- ${d.file} itself, lines ${own.join(", ")}\n`;
+      const pass = [...wrappers.values()].filter((w) => w.kind === "fn").map((w) => { const u = usage(w).filter((h) => !isTest(h.file) && !h.barrel).map((h) => short(h.file)); return u.length ? `  ${w.name} → ${u.slice(0, 6).join(", ")}${u.length > 6 ? ", …" : ""}` : null; }).filter(Boolean);
+      if (pass.length) out += `Its value travels on through these exports (their users see the change too):\n${pass.slice(0, 8).join("\n")}\n`;
+      const rel = related(d, [...wrappers.values()].map((w) => w.name));
+      if (rel.length) out += `Not calling it, but about the same thing by name or description (check they still agree):\n${rel.map((e) => `  ${e.name} — ${(e.doc || e.gist).slice(0, 90)}  [${short(e.file)}:${e.line}]`).join("\n")}\n`;
+      out += tests.length ? `Tests that mention it: ${tests.map((h) => h.file).join(", ")}\n` : "No test mentions it.\n";
+      out += "If you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\n";
+    }
+  }
+  return out;
+}
+function placement() {
+  try { const a = fs.readFileSync(path.join(dir, ".toolkit/architecture.md"), "utf8"); const m = a.match(/<!-- short -->\n([\s\S]*?)<!-- \/short -->/); return { short: m ? m[1].trim() : "", full: a.replace(/<!-- \/?short -->\n?/g, "").replace(/^---[\s\S]*?---\n/, "") }; } catch { return { short: "", full: "" }; }
+}
+const isUiFile = (f) => /\.[jt]sx$/.test(f);
+/** Names only: one line per file for logic, one line per folder for UI components; cut at a fixed size however large the project is. */
+function indexText(shown, rank) {
+  const rest = all.filter((e) => e.kind === "fn" && !shown.has(e) && !isTest(e.file));
+  const keyOf = (e) => isUiFile(e.file) ? path.posix.dirname(short(e.file)) + "/" : short(e.file);
+  const by = new Map(); for (const e of rest) { const k = keyOf(e); if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
+  const best = (k) => Math.max(...by.get(k).map((e) => rank.get(e) || 0));
+  const label = (e) => e.name + (!e.doc && e.gist && !isUiFile(e.file) && e.gist.length <= 44 ? " ⇒ " + e.gist : "");
+  const line = (k) => `${k}: ${by.get(k).map(label).join(", ")}\n`;
+  const keys = [...by.keys()]; const logic = keys.filter((k) => !k.endsWith("/")); const ui = keys.filter((k) => k.endsWith("/"));
+  const keep = new Set(); let size = 0;
+  for (const k of [...logic].sort((x, y) => best(y) - best(x)).concat(ui)) { const n = line(k).length; if (size + n > BUDGET) continue; keep.add(k); size += n; }
+  const cut = keys.filter((k) => !keep.has(k)); let out = "";
+  const body = [...logic, ...ui].filter((k) => keep.has(k)).map(line).join("");
+  if (body) out += "Every other exported function by file, in case it goes by another name (open the file for details):\n" + body;
+  if (cut.length) { const dirs = {}; for (const k of cut) { const d = k.endsWith("/") ? k : path.posix.dirname(k) + "/"; dirs[d] = (dirs[d] || 0) + by.get(k).length; } out += "Not listed (ask with other words): " + Object.entries(dirs).map(([d, n]) => `${d} ${n}`).join(", ") + "\n"; }
+  return out;
+}
+function findText(args) {
+  const words = [...new Set(args.flatMap((a) => a.split(/[\s,]+/)).flatMap(parts).filter((w) => w.length > 2 && !STOP.has(w)))];
+  const near = (a, b) => a === b || (a.length > 3 && b.length > 3 && (a.startsWith(b) || b.startsWith(a)));
+  const pool = all.filter((e) => e.kind !== "type");
+  const feats = pool.map((e) => ({ e, n: parts(e.name), dd: parts(e.doc), ff: parts(e.file.replace(/\.[a-z]+$/, "")), bb: new Set(parts(e.body)) }));
+  const grade = (f, w) => f.n.some((x) => x === w) ? 6 : f.n.some((x) => near(x, w)) ? 4 : f.dd.some((x) => x === w) ? 3 : f.dd.some((x) => near(x, w)) ? 2 : f.ff.includes(w) ? 1.5 : f.bb.has(w) ? 1 : 0;
+  // a word that fits half the project says little; a word that fits three exports says a lot
+  const weight = Object.fromEntries(words.map((w) => { const df = feats.filter((f) => grade(f, w) >= 2).length; return [w, 1 + Math.log((feats.length + 1) / (df + 1))]; }));
+  const scored = feats.map((f) => {
+    let s = 0; let said = 0;
+    for (const w of words) { const p = grade(f, w); if (p >= 2) said++; s += p * weight[w]; }
+    return [s, f.e, words.length > 0 && said === words.length];
+  }).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]);
+  const top = scored.slice(0, 6); let out = "";
+  const usedIn = (e) => usage(e).filter((h) => !isTest(h.file) && !h.barrel).length;
+  if (top.length) { out += "Best matches (reuse or extend instead of writing a new one):\n"; for (const [, e] of top) out += `- ${e.name}${e.sig.slice(0, 90)}${e.doc ? " — " + e.doc.slice(0, 120) : e.gist && !isUiFile(e.file) ? " ⇒ " + e.gist : ""}  [${short(e.file)}:${e.line}, used in ${usedIn(e)} file(s)]\n`; }
+  else out += "No export matches those words by name, description or body.\n";
+  // sure hit = one export whose name or description covers every word asked for: only then is the index below left out
+  const strong = top.slice(0, 3).some((t) => t[2]);
+  if (strong) out += "Not it? `node .toolkit/find.cjs --all` lists every exported name by file.\n";
+  else out += indexText(new Set(top.map(([, e]) => e)), new Map(scored.map(([s, e]) => [e, s])));
+  const pl = placement().short; if (pl) out += "Where new code goes (full table: node .toolkit/find.cjs --where):\n" + pl + "\n";
+  return out;
+}
+function snapshot() {   // for a forced load at session start: the index, then where code goes
+  const pl = placement().short; return indexText(new Set(), new Map()) + (pl ? "Where new code goes (full table: node .toolkit/find.cjs --where):\n" + pl + "\n" : "");
+}
+function log(rec, out) { try { fs.mkdirSync(path.join(dir, ".toolkit/state"), { recursive: true }); fs.appendFileSync(path.join(dir, ".toolkit/state/calls.jsonl"), JSON.stringify({ at: new Date().toISOString(), ...rec, chars: out.length }) + "\n"); } catch {} }
+module.exports = { all, usage, usesText, findText, snapshot, texts, files, isTest, dir };
+if (require.main !== module) return;
+const args = process.argv.slice(2); let out = "";
+if (args[0] === "--snapshot") out = snapshot();
+else if (args[0] === "--all") { const pl = placement().short; out = indexText(new Set(), new Map()) + (pl ? "Where new code goes (full table: node .toolkit/find.cjs --where):\n" + pl + "\n" : ""); log({ mode: "all" }, out); }
+else if (args[0] === "--where") { out = placement().full || "No architecture notes in this project (.toolkit/architecture.md is missing).\n"; log({ mode: "where" }, out); }
+else if (args[0] === "--uses") { out = usesText(args.slice(1).filter((a) => !a.startsWith("-"))); log({ mode: "uses", args: args.slice(1) }, out); }
+else if (args.length) { out = findText(args); log({ mode: "find", args }, out); }
+else out = "usage: node .toolkit/find.cjs <words...> | --all | --uses <exportName> | --where\n";
+process.stdout.write(out);

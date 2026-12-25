@@ -138,7 +138,9 @@
 
 **Đóng gói:** `find.cjs` + `init.cjs` + 2 mẫu. Bản mẫu: `docs/m2-test/v2/plugin-v3/`.
 
-### M3. Kiểm tra kiến trúc tự động — **chốt, thuộc MVP**
+### M3. Kiểm tra kiến trúc tự động — **gác lại, không thuộc MVP đầu**
+
+**Gác lại ngày 25/12/2026 theo quyết định của người dùng; không nằm trong bản MVP đầu.** Lý do: khi đã có M2, phần lớn lỗi kiến trúc không còn; phần M3 bắt thêm chỉ là dọn dẹp (hàm thừa, file quá 300 dòng, thiếu mô tả). Bản thử, số liệu và ghi chú triển khai vẫn giữ ở `docs/m3-test/` để dùng lại nếu sau này cần. Phần dưới đây là thiết kế đã duyệt trước khi gác.
 
 **Bù điểm yếu:** đặt file sai chỗ, file phình to, code chết, code trùng.
 

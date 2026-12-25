@@ -22,7 +22,7 @@ Cập nhật lần cuối: 2026-12-21.
 | M1 Làm rõ yêu cầu | **Đã test 5 vòng, dừng chỉnh. R1, R3 đạt; R2: đề rõ dừng 5–6 dòng, đề nửa rõ trung bình 4,1/5 trên bộ kiểm. Hai file thiết kế đã cập nhật theo bản vòng 5.** | Xem mục 3, 5b, 5c |
 | M2 Bối cảnh dự án ngắn + M2a | **Đã chốt: agent tự gọi lệnh tra cứu khi cần, không ép nạp. Hai file thiết kế đã cập nhật.** | Xem mục 5c |
 | M2a Danh mục hàm dùng chung | **Đã gộp vào M2** (bỏ danh mục 3 tầng) | Xem mục 5c |
-| M3 Kiểm tra kiến trúc | **Đã duyệt 6 điều và đã đo cùng M2 (24/12); còn 3 điểm chờ quyết** | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
+| M3 Kiểm tra kiến trúc | **Gác lại 25/12, không thuộc MVP đầu** (đã đo; bản thử giữ ở `docs/m3-test/`) | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
 | M4 Kiểm tra UI | Chưa duyệt lại, làm sau | |
 | M5 Tester độc lập | **Đã bỏ khỏi MVP** | Đắt thêm ~70%, không bắt thêm lỗi; agent thuần vẫn tự viết 25–29 test |
 | M6 Hàng rào an toàn | **Đã duyệt, giữ** | Là hook chặn thật. Bỏ phần "cổng riêng". Chặn hẳn lệnh git xoá việc đang làm |
@@ -142,12 +142,12 @@ Ba đề xuất đang chờ người dùng trả lời:
 
 ## 5. Việc tiếp theo, theo thứ tự
 
-1. Duyệt M3 với người dùng (kiểm kiến trúc cuối task; gồm lỗ hổng "trùng về ý nghĩa"). M3 có thêm lý do để giữ: agent thuần vi phạm kiến trúc 5/10 lượt trên app lớn.
-2. Duyệt M10 → M4, M8.
-3. Dựng bản toolkit thật gộp M1 + M2 + M6 (hiện là các bản thử rời nhau, chưa có lệnh cài đặt). Sửa trong lúc dựng: lệnh tra tìm theo mô tả và từ đồng nghĩa, `--uses` khớp theo chuỗi ví dụ, giảm nạp cố định của M2 xuống dưới 100 token.
-4. Dùng bản thật trên chính dự án này (lần đầu đo với người thật), rồi phát hành.
+1. Người dùng trả lời: có đưa M7 (bài học từ lỗi lặp lại) trở lại nhóm "làm sau" với thiết kế mới không; M10 bỏ hay giữ.
+2. Dựng bản toolkit thật gộp M1 + M2 + M6 (hiện là các bản thử rời nhau, chưa có lệnh cài đặt; `/toolkit:init` tự soạn luật kiến trúc cho dự án bất kỳ chưa dựng). Sửa trong lúc dựng: lệnh tra tìm theo mô tả và từ đồng nghĩa, `--uses` khớp theo chuỗi ví dụ, giảm nạp cố định của M2 xuống dưới 100 token.
+3. Dùng bản thật trên chính dự án này (lần đầu đo với người thật), rồi phát hành.
+4. Làm sau: M4, M8.
 
-Đã xong ngày 22/12/2026: M1 dừng chỉnh sau vòng 5; M2 chốt "tự gọi khi cần"; hai file thiết kế đã viết lại mục M1 và M2; `dev-local` đã push tới `ac50dd4`.
+Lõi MVP hiện tại: **M1** (trước khi code), **M2** (trong lúc code), **M6** (chặn lệnh nguy hiểm). M3 đã gác; M5, M7 đã bỏ; M2a gộp vào M2.
 
 ## 5b. Hai việc chạy đêm 21–22/12/2026 (đã xong)
 
@@ -322,7 +322,7 @@ Cách dựng đáng nhớ:
 
 Rủi ro: M3 biến "để lại hàm thừa và báo" thành "xoá luôn"; hàm có người dùng ngoài repo mà đề không nói sẽ bị xoá. Báo nhầm của knip trên dự án thật (tên động, quy ước framework, thư viện xuất ra ngoài) chưa đo. Sửa dở chưa commit của người dùng trong cùng file bị tính cho yêu cầu. Chưa thử sau compact, subagent, nhiều yêu cầu liên tiếp.
 
-**Chờ người dùng quyết:** (a) chặn 1 lần hay 2 lần; (b) bỏ kiểm chép trùng hay giữ; (c) export thừa: chặn bắt xoá, hay chỉ bắt nêu ra để người dùng quyết.
+**Người dùng quyết ngày 25/12/2026: bỏ qua M3.** Tôi hiểu là gác M3, không đưa vào bản MVP đầu; ba điểm còn mở (chặn 1 hay 2 lần, bỏ kiểm chép trùng, hàm thừa chỉ nêu chứ không tự xoá) không cần quyết nữa. Bản thử và số liệu giữ nguyên để dùng lại nếu cần. Hệ quả: MVP không có máy kiểm sau khi code; việc đặt code đúng chỗ dựa vào M2. Kiểm "hàm dùng chung thiếu mô tả" cũng gác theo, nên cần cách khác để giữ JSDoc cho lệnh tra của M2 (ví dụ một dòng trong luật kiến trúc mà lệnh tra in ra).
 
 ## 6. Thứ gì nằm ở đâu
 

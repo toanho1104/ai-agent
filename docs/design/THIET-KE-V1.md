@@ -180,7 +180,9 @@ Bản này thay cho "CLAUDE.md + ARCHITECTURE.md nạp mỗi phiên" và "danh m
 - **Đo bằng:** tỉ lệ tự gọi trước lần ghi `src/` đầu; dùng lại đúng hàm (đáp án chốt trước); test ẩn cho nơi dùng; vi phạm kiến trúc mới (dependency-cruiser + luật vị trí file); token nạp cố định và token lệnh tra trả về.
 - **Bản mẫu:** `docs/m2-test/v2/plugin-v3/`; ghi chú triển khai `docs/m2-test/v2/GHI-CHU-TRIEN-KHAI-M2-V2.md`; bài thử compact `docs/m2-test/compact/`.
 
-### M3. Kiểm tra kiến trúc tự động (loại 2)
+### M3. Kiểm tra kiến trúc tự động (loại 2) — **gác lại, không thuộc MVP đầu**
+
+**Gác lại ngày 25/12/2026 theo quyết định của người dùng; không nằm trong bản MVP đầu.** Lý do: khi đã có M2, phần lớn lỗi kiến trúc không còn; phần M3 bắt thêm chỉ là dọn dẹp (hàm thừa, file quá 300 dòng, thiếu mô tả). Bản thử, số liệu và ghi chú triển khai vẫn giữ ở `docs/m3-test/` để dùng lại nếu sau này cần. Phần dưới đây là thiết kế đã duyệt trước khi gác.
 
 - dependency-cruiser hoặc eslint-boundaries để kiểm tra luồng phụ thuộc theo `.toolkit/architecture.md` (xem M2);
 - knip để tìm code chết;
@@ -233,7 +235,7 @@ Bản này thay cho "CLAUDE.md + ARCHITECTURE.md nạp mỗi phiên" và "danh m
 **Ưu tiên của MVP: chất lượng code đầu ra.** Code phải sạch, đúng kiến trúc, tái sử dụng được, không phải kiểu "đụng đâu code đó".
 
 1. **M1** Hợp đồng yêu cầu, cùng **M6** Hàng rào an toàn (rẻ, làm kèm).
-2. **M2** Kiến trúc và hàm dùng chung (lệnh tra cứu, agent tự gọi), cùng **M3** Kiểm tra kiến trúc cuối task. M3 chưa duyệt lại sau khi M2 đổi hướng.
+2. **M2** Kiến trúc và hàm dùng chung (lệnh tra cứu, agent tự gọi). **M3** đã gác lại ngày 25/12/2026.
 3. **M4** Kiểm tra UI.
 4. **M8** Bàn giao tiến độ.
 5. *(Tùy chọn, sau MVP)* Cây quan hệ: xem mục 9, quyết định 6.

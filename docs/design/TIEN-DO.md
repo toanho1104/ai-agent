@@ -23,7 +23,7 @@ Cập nhật lần cuối: 2026-12-21.
 | M2 Bối cảnh dự án ngắn + M2a | **Đã chốt: agent tự gọi lệnh tra cứu khi cần, không ép nạp. Hai file thiết kế đã cập nhật.** | Xem mục 5c |
 | M2a Danh mục hàm dùng chung | **Đã gộp vào M2** (bỏ danh mục 3 tầng) | Xem mục 5c |
 | M3 Kiểm tra kiến trúc | **Gác lại 25/12, không thuộc MVP đầu** (đã đo; bản thử giữ ở `docs/m3-test/`) | Benchmark: chặn 9/36 giai đoạn, các lần đã xem đều hợp lý; B2 (có M3) xếp hạng 1 khi chấm mù |
-| M4 Kiểm tra UI | Chưa duyệt lại, làm sau | |
+| M4 Kiểm tra UI | **Bỏ khỏi MVP 25/12** (người dùng: không cần; chưa từng dựng hay đo) |
 | M5 Tester độc lập | **Đã bỏ khỏi MVP** | Đắt thêm ~70%, không bắt thêm lỗi; agent thuần vẫn tự viết 25–29 test |
 | M6 Hàng rào an toàn | **Đã duyệt, giữ** | Là hook chặn thật. Bỏ phần "cổng riêng". Chặn hẳn lệnh git xoá việc đang làm |
 | M7 Bài học từ lỗi | **Đã bỏ khỏi MVP** | Phụ thuộc M5 |
@@ -145,9 +145,9 @@ Ba đề xuất đang chờ người dùng trả lời:
 1. Người dùng trả lời: có đưa M7 (bài học từ lỗi lặp lại) trở lại nhóm "làm sau" với thiết kế mới không; M10 bỏ hay giữ.
 2. Dựng bản toolkit thật gộp M1 + M2 + M6 (hiện là các bản thử rời nhau, chưa có lệnh cài đặt; `/toolkit:init` tự soạn luật kiến trúc cho dự án bất kỳ chưa dựng). Sửa trong lúc dựng: lệnh tra tìm theo mô tả và từ đồng nghĩa, `--uses` khớp theo chuỗi ví dụ, giảm nạp cố định của M2 xuống dưới 100 token.
 3. Dùng bản thật trên chính dự án này (lần đầu đo với người thật), rồi phát hành.
-4. Làm sau: M4, M8.
+4. Làm sau: M8.
 
-Lõi MVP hiện tại: **M1** (trước khi code), **M2** (trong lúc code), **M6** (chặn lệnh nguy hiểm). M3 đã gác; M5, M7 đã bỏ; M2a gộp vào M2.
+Lõi MVP hiện tại: **M1** (trước khi code), **M2** (trong lúc code), **M6** (chặn lệnh nguy hiểm). M3 đã gác; M4 (bỏ 25/12, người dùng thấy không cần), M5, M7 đã bỏ; M2a gộp vào M2.
 
 ## 5b. Hai việc chạy đêm 21–22/12/2026 (đã xong)
 

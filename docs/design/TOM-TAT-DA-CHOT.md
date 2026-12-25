@@ -152,7 +152,9 @@
 
 Có lỗi thì báo kèm cách sửa.
 
-### M4. Kiểm tra UI — **chốt, làm sau các module trên**
+### M4. Kiểm tra UI — **đã bỏ khỏi MVP**
+
+**Bỏ khỏi MVP ngày 25/12/2026 theo quyết định của người dùng ("không cần").** Chưa từng dựng hay đo. Phần dưới là ý tưởng cũ, giữ lại để tham khảo.
 
 - Design system kèm catalog mẫu bố cục.
 - Kiểm tra tự động: axe (khả năng truy cập), tràn layout, các trạng thái rỗng/tải/lỗi.

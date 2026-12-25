@@ -191,7 +191,9 @@ Bản này thay cho "CLAUDE.md + ARCHITECTURE.md nạp mỗi phiên" và "danh m
 - Chạy ở cuối task; nếu lỗi thì báo kèm cách sửa.
 - **Đo bằng:** điểm mục "kiến trúc" trong rubric, và số vi phạm.
 
-### M4. Kiểm tra UI (loại 2)
+### M4. Kiểm tra UI — **đã bỏ khỏi MVP**
+
+**Bỏ khỏi MVP ngày 25/12/2026 theo quyết định của người dùng ("không cần").** Chưa từng dựng hay đo. Phần dưới là ý tưởng cũ, giữ lại để tham khảo.
 
 - Design system cùng một catalog mẫu bố cục: danh sách, form, trang trống, trang lỗi…
 - Chạy kiểm tra tự động: axe (khả năng truy cập), tràn layout, các trạng thái rỗng/tải/lỗi.

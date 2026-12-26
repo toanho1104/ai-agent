@@ -324,6 +324,14 @@ Rủi ro: M3 biến "để lại hàm thừa và báo" thành "xoá luôn"; hàm
 
 **Người dùng quyết ngày 25/12/2026: bỏ qua M3.** Tôi hiểu là gác M3, không đưa vào bản MVP đầu; ba điểm còn mở (chặn 1 hay 2 lần, bỏ kiểm chép trùng, hàm thừa chỉ nêu chứ không tự xoá) không cần quyết nữa. Bản thử và số liệu giữ nguyên để dùng lại nếu cần. Hệ quả: MVP không có máy kiểm sau khi code; việc đặt code đúng chỗ dựa vào M2. Kiểm "hàm dùng chung thiếu mô tả" cũng gác theo, nên cần cách khác để giữ JSDoc cho lệnh tra của M2 (ví dụ một dòng trong luật kiến trúc mà lệnh tra in ra).
 
+## 5e. M2 vòng 3 – tối ưu lệnh tra qua 6 vòng (bắt đầu 26/12/2026, chạy đêm)
+
+Người dùng hỏi: lệnh tra có nạp cả cây quan hệ mỗi lần không. Trả lời: không, mỗi lần chỉ trả phần liên quan (tối đa 6 hàm); nhưng khi không hàm nào khớp hết từ khoá, danh sách tên mọi export (tới 4.200 ký tự) được in lại mỗi lần, tức có nạp lặp. Ví dụ thật: tìm "truncate text" không ra `clip` trong 6 kết quả đầu.
+
+Người dùng giao: tự soạn bài đo, tự chạy 6 vòng, mỗi vòng tự đánh giá và tối ưu; ghi token mỗi lần tối ưu; **ưu tiên chất lượng code, rồi mới tới token**; đo cả thời gian thực hiện. Tôi đặt trần $20 và 5 giờ. Bản giao việc `docs/m2-test/v3/BRIEF.md`, thư mục làm việc `/home/user/bench2/m2v3/`.
+
+Cũng trong ngày: đánh giá khách quan về M2 đã nói với người dùng: chi phí gần bằng không; bằng chứng chắc chỉ ở kiến trúc (thuần vi phạm 5/10, M2 0/12); dùng lại hàm trên app lớn gần như không khác (3/4 so với 6/8); sửa hàm dùng chung chưa có bằng chứng M2 giúp (thuần 11/11).
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

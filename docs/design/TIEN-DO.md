@@ -332,6 +332,26 @@ Người dùng giao: tự soạn bài đo, tự chạy 6 vòng, mỗi vòng tự
 
 Cũng trong ngày: đánh giá khách quan về M2 đã nói với người dùng: chi phí gần bằng không; bằng chứng chắc chỉ ở kiến trúc (thuần vi phạm 5/10, M2 0/12); dùng lại hàm trên app lớn gần như không khác (3/4 so với 6/8); sửa hàm dùng chung chưa có bằng chứng M2 giúp (thuần 11/11).
 
+### Kết quả M2 vòng 3 (26/12/2026) — 247 yêu cầu trong 140 phiên, $19.56, đo 63 phút
+
+Chi tiết: `docs/m2-test/v3/KET-QUA-M2-V3.md`, `GHI-CHU-TRIEN-KHAI-M2-V3.md`; bản chốt `docs/m2-test/v3/plugin/`; từng vòng `plugin-r0` … `plugin-r6b`.
+
+**Kết luận:** bản chốt giữ chất lượng của bản cũ và giảm khoảng một nửa token kết quả tra trong phiên nhiều yêu cầu. Tiền và thời gian gần như không đổi, vì kết quả tra chỉ chiếm khoảng 1% tổng token đầu vào (136–145 nghìn gồm cache) của một yêu cầu.
+
+Bộ kiểm, cùng ngày cùng nhiệm vụ (thuần / bản cũ / bản chốt): dùng lại đúng hàm 3/5, 14/14, 13/14; vi phạm kiến trúc mới 1/1, 0/3, 0/3; test ẩn 1/1, 3/3, 3/3; token tra mỗi yêu cầu 0, 1.419, 732; danh sách tên in mỗi phiên 0, 2,5 lần, 1 lần; nạp cố định 0, +214, +151; USD mỗi yêu cầu 0,075, 0,071, 0,070; giây mỗi yêu cầu –, 21,9, 22,4. Lệnh tra chạy 320–480 ms mỗi lần.
+
+Sáu vòng (bộ dev; token tra mỗi phiên khi phát lại cùng chuỗi câu tra): mốc 4.579 → R1 từ đồng nghĩa 4.559 (giữ) → R2 `--uses` đầy hơn 4.627 (giữ) → R3 danh sách tên in một lần mỗi phiên 3.106 (giữ; lỗi với subagent, 1/4 lượt viết lại hàm) → R4 in từng phần, sửa ca subagent 2.783 (giữ) → R5 luật đặt file in một lần 2.549 (giữ) → R6 hai dòng chỉ dẫn ngắn hơn (**bỏ**: agent gọi thừa 2/3 lượt khi chỉ sửa kiểu nút) → R6b = bản chốt: mã R5, hai dòng câu chữ cũ ghi vào `AGENTS.md`, nạp cố định +155.
+
+Điều cần biết:
+- **Một lượt trượt:** nhiệm vụ cần `tally` là yêu cầu thứ hai trong phiên; tên đã in ở yêu cầu trước nên không in lại; agent viết hàm mới (bản chốt 2/3, bản cũ 3/3 ở vị trí đó). Có thể là cái giá của "chỉ in một lần"; chưa tách khỏi nhiễu.
+- **Bản chốt có một hook im lặng** (SessionStart, 0 token) để biết phiên nào đang chạy. Khác hướng "không hook" đã chốt. Không có hook (`init --no-hook`) thì lệnh in danh sách mỗi lần, ở dạng gọn hơn bản cũ; cấu hình này chưa đo trong phiên.
+- Hàm tên khó, ngoài phiên: hàm đúng vào 6 kết quả đầu 34/114 → 77/114. Tôi tự chạy lại: "truncate text" nay ra `clip` ở vị trí 3; kết quả 5.737 → 3.334 ký tự.
+- Nạp cố định chưa xuống dưới 100 token.
+- Mẫu nhỏ (4–21 lượt mỗi ô); bộ dev đã ở trần chất lượng từ mốc. Agent sửa luật chấm 3 lần (ghi trong file kết quả). Bảng từ đồng nghĩa không mù hoàn toàn với bộ kiểm. Chưa thử auto-compact thật, dự án lớn hơn, model khác.
+- Tôi tự kiểm: cộng sổ chi ra 19,56; không còn tiến trình nào chạy.
+
+**Chờ người dùng quyết:** dùng bản chốt (có hook im lặng, in danh sách một lần) hay bản không hook (in mỗi lần, chất lượng chắc hơn, tốn thêm khoảng 700 token mỗi yêu cầu).
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

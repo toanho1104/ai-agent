@@ -146,6 +146,8 @@ Bản này thay cho bản "một lượt hỏi, chỉ khi đề mơ hồ". Đã 
 
 ### M2. Kiến trúc và hàm dùng chung: agent tự gọi khi cần (loại 2; gộp M2 và M2a cũ)
 
+**Bản chốt (27/12/2026, người dùng chọn): bản không hook.** Mã lệnh tra ở `docs/m2-test/v3/plugin/`, cài bằng `init --no-hook`. Không có hook nào cho M2; lệnh không biết phiên, nên mỗi lần tra không khớp chắc đều in danh sách tên (dạng gọn). So với bản đợt trước, bản này thêm: tìm theo từ đồng nghĩa (hàm đúng vào 6 kết quả đầu 34/114 → 77/114 câu tra), `--uses` bắt đủ hơn, danh sách tên gọn hơn. Số đo (21 phiên, 59 yêu cầu): dùng lại đúng hàm 52/53, vi phạm kiến trúc 0/57, typecheck + test 57/57, khoảng 3.400 token kết quả tra mỗi phiên 3 yêu cầu, $0.064 và 21,6 giây mỗi yêu cầu. Bản "in một lần" (có hook im lặng) không được chọn: chất lượng 51/53, giảm 41% token tra nhưng tiền và thời gian không khác; có một lượt quên hàm vì tên không in lại. Xem lại nếu phiên thật rất dài làm token tra cộng dồn đáng kể. Chi tiết: `docs/m2-test/v3/`, `docs/m2-test/v4/`.
+
 Bản này thay cho "CLAUDE.md + ARCHITECTURE.md nạp mỗi phiên" và "danh mục 3 tầng". Người dùng chốt ngày 2026-12-22: agent tự gọi khi cần, không ép nạp mỗi phiên. Số liệu ở `TIEN-DO.md` mục 5b, 5c.
 
 - **Yêu cầu của người dùng:** kiến trúc tối ưu; biết hàm dùng chung để dùng lại; sửa code dùng chung không làm hỏng chỗ khác; không nạp vô tội vạ.

@@ -350,7 +350,7 @@ Sáu vòng (bộ dev; token tra mỗi phiên khi phát lại cùng chuỗi câu 
 - Mẫu nhỏ (4–21 lượt mỗi ô); bộ dev đã ở trần chất lượng từ mốc. Agent sửa luật chấm 3 lần (ghi trong file kết quả). Bảng từ đồng nghĩa không mù hoàn toàn với bộ kiểm. Chưa thử auto-compact thật, dự án lớn hơn, model khác.
 - Tôi tự kiểm: cộng sổ chi ra 19,56; không còn tiến trình nào chạy.
 
-**Chờ người dùng quyết:** dùng bản chốt (có hook im lặng, in danh sách một lần) hay bản không hook (in mỗi lần, chất lượng chắc hơn, tốn thêm khoảng 700 token mỗi yêu cầu).
+Đã quyết ở vòng 4 bên dưới: chọn bản không hook.
 
 ### M2 vòng 4 – so "không hook" với "in một lần" (bắt đầu 27/12/2026)
 
@@ -377,7 +377,7 @@ Ba lượt trượt đều là `tally` (đọc tay): một lượt của B đún
 
 Đánh giá: chất lượng không tách được khỏi nhiễu (chênh 1 lượt trên 34). B tiết kiệm 41% token kết quả tra nhưng chỉ bằng 0,35% token đầu vào của phiên; tiền và thời gian không khác đo được. Agent đo nghiêng về A với độ chắc thấp đến vừa. Chưa đo: phiên dài hơn 3 yêu cầu, compact, subagent, model khác. Đợt 2 của bài đo được quyết sau khi xem đợt 1 (thêm lượt theo tiền còn lại). Tôi tự kiểm sổ chi: 7,33.
 
-**Chờ người dùng chọn A hay B.**
+**Người dùng chốt ngày 27/12/2026: bản A, không hook.** Bản thật của M2 dùng mã ở `docs/m2-test/v3/plugin/` cài với `init --no-hook`. Việc còn lại cho M2 khi dựng bản thật: nạp cố định dưới 100 token; ca agent biết có hàm mà vẫn tự viết (2 lượt `tally`); đo phiên dài, sau compact, subagent.
 
 ## 6. Thứ gì nằm ở đâu
 

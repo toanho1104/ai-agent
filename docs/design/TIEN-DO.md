@@ -379,6 +379,16 @@ Ba lượt trượt đều là `tally` (đọc tay): một lượt của B đún
 
 **Người dùng chốt ngày 27/12/2026: bản A, không hook.** Bản thật của M2 dùng mã ở `docs/m2-test/v3/plugin/` cài với `init --no-hook`. Việc còn lại cho M2 khi dựng bản thật: nạp cố định dưới 100 token; ca agent biết có hàm mà vẫn tự viết (2 lượt `tally`); đo phiên dài, sau compact, subagent.
 
+## 5f. Dựng bản toolkit thật (bắt đầu 27/12/2026)
+
+Người dùng duyệt kế hoạch 4 bước, trần $15, khoảng 4 giờ:
+1. Gộp M1 (bản vòng 5) + M2 (bản không hook) + M6 thành một plugin `toolkit/`; M6 gộp vào hook PreToolUse của M1; thử hook ngoài phiên (56 ca M1 + ca M6).
+2. Viết `/toolkit:init`: chép lệnh tra, thêm 2 dòng chỉ dẫn, agent soạn nháp luật kiến trúc rồi dừng cho người dùng duyệt; thử trên 3 dự án khác cấu trúc.
+3. Đo cả bộ chạy chung trên app lớn với 5 loại yêu cầu (mơ hồ, rõ, trò chuyện, sửa lỗi/refactor, lệnh nguy hiểm), so với agent thuần; ghi chất lượng, token, tiền, thời gian.
+4. Sửa những gì lộ ra, viết README.
+
+Ngoài phạm vi: M8, M7, M10; ba việc còn lại của M2; phát hành. Rủi ro lớn nhất: bản nháp luật kiến trúc cho dự án lạ. Bản giao việc `docs/toolkit-build/BRIEF.md`; thư mục làm việc `/home/user/bench2/tkreal/`.
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

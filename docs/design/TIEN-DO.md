@@ -352,6 +352,10 @@ Sáu vòng (bộ dev; token tra mỗi phiên khi phát lại cùng chuỗi câu 
 
 **Chờ người dùng quyết:** dùng bản chốt (có hook im lặng, in danh sách một lần) hay bản không hook (in mỗi lần, chất lượng chắc hơn, tốn thêm khoảng 700 token mỗi yêu cầu).
 
+### M2 vòng 4 – so "không hook" với "in một lần" (bắt đầu 27/12/2026)
+
+Người dùng yêu cầu đo bản không hook rồi so với bản in một lần trước khi chọn. Trần $8, 2 giờ. Ô quyết định: hàm tên khó đoán ở yêu cầu thứ hai/thứ ba trong phiên, ít nhất 8 phiên mỗi cấu hình. Không sửa mã lệnh tra. Bản giao việc `docs/m2-test/v4/BRIEF.md`, thư mục làm việc `/home/user/bench2/m2v4/`.
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

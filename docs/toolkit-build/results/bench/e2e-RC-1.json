@@ -1,0 +1,245 @@
+{
+ "name": "e2e-RC-1",
+ "arm": "e2e",
+ "task": "RC",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1344,
+ "cost_judge": 0.0,
+ "seconds": 30.6,
+ "wall": 31.4,
+ "api_calls": 7,
+ "tok": {
+  "inp": 14,
+  "cw": 21366,
+  "cr": 191174,
+  "out": 2984
+ },
+ "total_in": 212554,
+ "first_call_in": 21962,
+ "user_replies": 0,
+ "rounds": [],
+ "init": {
+  "cost": 0.1350122,
+  "seconds": 24.44,
+  "valid": true,
+  "result": "The toolkit is set up and the lookup runs here; no project code changed.\n\n**Installed**\n- `.toolkit/find.cjs`, the code lookup.\n- Two instruction lines appended to `AGENTS.md`.\n- `.toolkit/questions.md` added to `.gitignore`.\n- `.toolkit/architecture.md`, **a draft for you to edit or approve**.\n\n**Layers and import direction**\n- `src/app/` (routes) \u2192 `components/app`, `components/ui`, `lib`.\n- `src/components/app/` (app-aware components) \u2192 `components/ui`, `lib`.\n- `src/components/ui/` (generic building blocks) \u2192 nothing outside itself.\n- `src/lib/` (logic) \u2192 itself and seed data (`storage.ts` and tests only).\n- `src/data/` (seed) \u2192 types from `lib`.\n- `scripts/` (jobs outside the app) \u2192 `lib`, `data`.\n\n**Questions**\n1. `Stat.tsx` isn't exported from `components/ui/index.ts` and is imported directly. I listed it as a leftover; is that right?\n2. May a small piece used by one route stay beside its page, like `TaskCount.tsx` and `CalendarLegend.tsx`? I wrote it as allowed.\n3. `lib/billing` and `lib/format` have index files, but imports use both the index and the individual files. I wrote no rule; do you want one?\n4. `formatMoney` takes cents, while `budgetLeft` and `costToDate` return dollars, so `BudgetCard` converts by hand. Should the draft state a unit for money?\n5. Are these rules intended, or only true by chance so far?\n   - Only `store.ts` touches `localStorage`.\n   - \"Now\" is read through `lib/clock.ts`, apart from an ID in `Toast.tsx`.\n   - Components and pages do no formatting with `Intl`, `toLocale*` or `toFixed`.\n   - Code in `src/` imports across folders with `@/`.",
+  "arch": "<!-- short -->\n- `src/lib/`: logic, calculations, formatters, hooks, shared types, by topic subfolder where one fits; no components.\n- `src/components/ui/`: generic building blocks, no app data. `src/components/app/`: components that know TeamDesk's data.\n- `src/app/`: routes and pages. `scripts/`: jobs run outside the app. `src/data/`: seed data.\n- Imports point app \u2192 components/app \u2192 components/ui; app, components/app and scripts \u2192 lib. lib never imports components or app.\n<!-- /short -->\n# Architecture\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Next routes (`page.tsx`, `layout.tsx`). A small piece used by one route may sit beside its page (`TaskCount.tsx`, `CalendarLegend.tsx`). | `src/components/app/`, `src/components/ui/`, `src/lib/` |\n| `src/components/app/` | Components that know the app's data, mostly one per PascalCase file (`badges.tsx` groups several). | `src/components/ui/`, `src/lib/` |\n| `src/components/ui/` | Generic building blocks and `cn`, exported through `index.ts`. `Stat.tsx` is not in the index and is imported directly (leftover, do not add more). | nothing outside itself |\n| `src/lib/` | Domain logic, formatters, types, store and hooks; topic subfolders (`billing/`, `dates/`, `format/`, ...) and some root files. Tests sit next to the file as `*.test.ts`. | itself; `src/data/seed.ts` only from `storage.ts` and tests |\n| `src/data/` | Seed data (`seed.ts`), test next to it. | types from `src/lib/` |\n| `scripts/` | Jobs run outside the app with `npx tsx`, using relative imports. | `src/lib/`, `src/data/` |\n| `src/test/` | Test setup only. | nothing outside itself |\n\nRules:\n1. React is used in `src/lib/` only by `store.ts` and `useDebounced.ts`; the rest of it is plain TypeScript.\n2. `localStorage` is accessed only through `src/lib/store.ts`.\n3. The current time is read through `now()` / `todayISO()` in `src/lib/clock.ts`, so tests can mock it (`Toast.tsx` uses `Date.now()` for an id only).\n4. Components and pages do not format with `Intl`, `toLocale*` or `toFixed`; formatting lives in `src/lib/`.\n5. Code in `src/` imports across folders with `@/...`.\n"
+ },
+ "results": [
+  "**Assumed, not confirmed** (tell me if you want any of these different):\n- Archived projects show the percentage too.\n- It's rounded to the nearest whole number, so 199 of 200 tasks would read \"100% done\".\n- It sits on each project card after the open task count, which stays, e.g. \"3 open tasks \u00b7 40% done\".\n\nEach project on the Projects page now shows how much of it is done, counted as done tasks out of all its tasks. A project without tasks shows \"0% done\". `npm run typecheck` and `npm test` both pass (47 tests), including a new one for the calculation. I didn't run the build or dev server, so I haven't seen the page on screen.\n\nThe calculation is `donePercent` in `src/lib/tasks.ts`, and it reuses the existing percentage helpers. I also recorded these decisions in `.claude/skills/spec-projects/SKILL.md`, a new file you can commit or delete."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/e2e-RC-1; git status --short; git ls-files | grep -v -E '^(node_modules|public)/' | head -80; ls .claude/skills .toolkit; node .toolkit/find.cjs progress percent project task done count",
+   "sub": false,
+   "old": "",
+   "out_chars": 6867,
+   "out": ".gitignore\n.toolkit/architecture.md\n.toolkit/find.cjs\n.vitest/json/output.json\nAGENTS.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\npackage-lock.json\npackage.json\nscripts/payroll-export.ts\nscripts/weekly-report.ts\nsrc/app/(app)/activity/page.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/(app)/team/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/ActivityFeed.tsx\nsrc/components/app/BudgetCard.tsx\nsrc/components/app/CapacityCard.tsx\nsrc/components/app/CommentList.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/InvoiceTable.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/PersonChip.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/TeamTable.tsx\nsrc/components/app/badges.tsx\nsrc/components/ui/Button.tsx\nsrc/components/ui/Display.tsx\nsrc/components/ui/Field.tsx\nsrc/components/ui/Overlay.tsx\nsrc/components/ui/Stat.tsx\nsrc/components/ui/Table.tsx\nsrc/components/ui/Toast.tsx\nsrc/components/ui/cn.ts\nsrc/components/ui/index.ts\nsrc/data/seed.test.ts\nsrc/data/seed.ts\nsrc/lib/activity/feed.test.ts\nsrc/lib/activity/feed.ts\nsrc/lib/activity/notifications.ts\nsrc/lib/billing/budget.ts\nsrc/lib/billing/index.ts\nsrc/lib/billing/invoices.ts\nsrc/lib/billing/rates.ts\nsrc/lib/billing/tax.ts\nsrc/lib/calendar.test.ts\nsrc/lib/calendar.ts\nsrc/lib/clock.ts\nsrc/lib/comments/comments.ts\nsrc/lib/comments/mentions.ts\nsrc/lib/dates/dates.test.ts\nsrc/lib/dates/quarters.ts\nsrc/lib/dates/ranges.ts\nsrc/lib/dates/relative.ts\nsrc/lib/dates/workdays.ts\nsrc/lib/export.ts\nsrc/lib/format/durations.ts\nsrc/lib/format/index.ts\nsrc/lib/format/lists.ts\nsrc/lib/format/money.test.ts\nsrc/lib/format/money.ts\nls: cannot access '.claude/skills': No such file or directory\n.toolkit:\narchitecture.md\nfind.cjs\nstate\nBest matches (reuse or extend instead of writing a new one):\n- wipCount(tasks: Task[]): number \u2014 Tasks being worked on right now (in progress or in review).  [lib/reports/velocity.ts:31, used in 1 file(s)]\n- openTaskCount(tasks: Task[], projectId: string): number \u21d2 tasks.filter((t) => t.projectId === projectId && t.status !=  [lib/tasks.ts:53, used in 1 file(s)]\n- ProgressBar({ value, label }: { value: number; label: string })  [components/ui/Display.tsx:83, used in 3 file(s)]\n- formatPercent(n: number): string \u2014 A whole-number percentage with its sign: 45 \u2192 \"45%\".  [lib/format/numbers.ts:4, used in 0 file(s)]\n- share(part: number, total: number): number \u2014 Part of a total as a whole-number percentage; 0 when the total is 0.  [lib/util/num.ts:10, used in 1 file(s)]\n- countNoun(n: number, singular: string, plural: string = `${singular}s`): string \u2014 A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\".  [lib/text.ts:10, used in 2 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\napp/(app)/tasks/: TaskCount\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, components/app/ 14, components/ui/ 24, data/ 1, lib/billing/ 7, lib/ 10, lib/comments/ 1, lib/dates/ 15, lib/format/ 2, lib/labels/ 4, lib/people/ 8, lib/reports/ 6\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/lib/`: logic, calculations, formatters, hooks, shared types, by topic subfolder where one fits; no components.\n- `src/components/ui/`: generic building blocks, no app data. `src/components/app/`: components that know TeamDesk's data.\n- `src/app/`: routes and pages. `scripts/`: jobs run outside the app. `src/data/`: seed data.\n- Imports point app \u2192 components/app \u2192 components/ui; app, components/app and scripts \u2192 lib. lib never imports components or app.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/e2e-RC-1; cat \"src/app/(app)/projects/page.tsx\" \"src/app/(app)/projects/[id]/page.tsx\" src/lib/util/num.ts src/lib/format/numbers.ts; sed -n 40,75p src/lib/tasks.ts; grep -n \"archived\\|TaskStatus\\|cancel\" src/lib/types.ts; sed -n 70,110p src/components/ui/Display.tsx; grep -n \"done\\|%\" PRODUCT.md DESIGN.md | head -30; grep -rn \"share(\\|formatPercent\\|ProgressBar\" src --include=*.ts* | grep -v design",
+   "sub": false,
+   "old": "",
+   "out_chars": 12397,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/e2e-RC-1; cat > .toolkit/questions.md <<'EOF'\nSTATED: 3\nCOMPANIONS\n- progress bar = not stated, leave out\n- percent on project detail page = not stated, leave out\n- \"x of y done\" counts = not stated, leave out\n- sort/filter by progress = not stated, leave out\n- percent on dashboard/reports = not stated, leave out\nWALK\n- percent done: who = stated (nothing); reach = stated (nothing); shape = stated; shown = stated; input = mine; edges = stated; life = mine; told = mine\nFOR THE USER\nNONE: feature\nEOF\nmkdir -p .claude/skills/spec-projects; cat > .claude/skills/spec-projects/SKILL.md <<'EOF'\n---\nname: spec-projects\ndescription: Settled decisions for the Projects page.\n---\n# Spec: projects\nstatus: in progress\n## Settled with the user\n1. Each project on the Projects page shows how much of it is finished, as \"40% done\".\n2. The percentage is done tasks out of all tasks of the project.\n3. A project without tasks shows \"0% done\".\n## Assumed, not confirmed\n- Archived projects show it too.\n- Rounded to the nearest whole number (so 199 of 200 reads \"100% done\").\n- It sits on the card beside the open task count, which stays.\n## Internal notes\n- Not asked for: progress bar, detail page, sorting.\nEOF\nnode .toolkit/find.cjs --uses share; node .toolkit/find.cjs --uses formatPercent; cat src/lib/util/num.test.ts | head; ls src/lib/*.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1737,
+   "out": "share(part: number, total: number): number \u2014 src/lib/util/num.ts:10\n  Part of a total as a whole-number percentage; 0 when the total is 0.\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/lib/billing/budget.ts  [no test]\n    30: return share(costToDate(data, projectId), PROJECT_BUDGET[projectId] ?? 0);\nIts value travels on through these exports (their users see the change too):\n  budgetUsed \u2192 components/app/BudgetCard.tsx\nTests that mention it: src/lib/util/num.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nformatPercent(n: number): string \u2014 src/lib/format/numbers.ts:4\n  A whole-number percentage with its sign: 45 \u2192 \"45%\".\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\nNot calling it, but reading or writing text of the same form (\"45%\"):\n  utilization \u2014 How full a person's plate is: assigned hours as a fraction of capacity (0.8 = 80%, above 1  [lib/people/capacity.ts:18]\n  busyNames \u2014 Names of the people who are at least 80% booked, fullest first.  [lib/reports/summary.ts:14]\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nimport { describe, expect, it } from \"vitest\";\nimport { mean, median, roundTo, share } from \"./num\";\n\ndescribe(\"num\", () => {\n  it(\"rounds\", () => {\n    expect(roundTo(1.005, 1)).toBe(1);\n    expect(roundTo(2.345, 0)).toBe(2);\n    expect(roundTo(3.14159, 3)).toBe(3.142);\n  });\n  it(\"shares and averages\", () => {\nsrc/lib/calendar.test.ts\nsrc/lib/stats.test.ts\nsrc/lib/tasks.test.ts\nsrc/lib/timelog.test.ts",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/e2e-RC-1; python3 - <<'EOF'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/tasks.ts'\nsub(f,'/** Sort by project (name','''/** Done tasks out of all tasks of the project, as a whole-number percentage; 0 without tasks. */\nexport function donePercent(tasks: Task[], projectId: string): number {\n  const own = tasks.filter((t) => t.projectId === projectId);\n  return share(own.filter((t) => t.status === \"done\").length, own.length);\n}\n\n/** Sort by project (name''')\ns=open(f).read()\ni=s.index('import ')\nopen(f,'w').write(s[:i]+'import { share } from \"./util/num\";\\n'+s[i:])\nf='src/app/(app)/projects/page.tsx'\nsub(f,'import { openTaskCount }','import { formatPercent } from \"@/lib/format/numbers\";\\nimport { donePercent, openTaskCount }')\nsub(f,'{open === 1 ? \"task\" : \"tasks\"}</p>','{open === 1 ? \"task\" : \"tasks\"} \u00b7 <span data-testid=\"project-done-percent\">{formatPercent(donePercent(data.tasks, project.id))} done</span></p>')\nEOF\ncat > /tmp/t.ts <<'EOF'\nEOF\nhead -15 src/lib/tasks.test.ts; head -12 src/lib/tasks.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1705,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/e2e-RC-1; python3 - <<'EOF'\nf='src/lib/tasks.test.ts'\ns=open(f).read().replace('import { createTask, ','import { createTask, donePercent, ',1)\ns=s.replace('  it(\"formats due dates\"','''  it(\"computes the done percentage of a project\", () => {\n    const t = data.tasks[0]!;\n    const of = (...statuses: (typeof t.status)[]) => donePercent(statuses.map((status) => ({ ...t, status })), t.projectId);\n    expect(of(\"done\", \"todo\", \"review\", \"in_progress\", \"done\")).toBe(40);\n    expect(of(\"done\", \"done\", \"todo\")).toBe(67);\n    expect(of()).toBe(0);\n  });\n  it(\"formats due dates\"''',1)\nopen(f,'w').write(s)\nf='.claude/skills/spec-projects/SKILL.md'\ns=open(f).read().replace('status: in progress','status: done'); open(f,'w').write(s)\nEOF\nnpm run typecheck 2>&1 | tail -15; npm test 2>&1 | tail -20; git status --short; git diff --stat",
+   "sub": false,
+   "old": "",
+   "out_chars": 1258,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 10,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/tkreal/runs/e2e-RC-1; git status --short; git ls-files | grep -v -E '^(node_modules|public)/' | head -80; ls .claude/skills .toolkit; node .toolkit/find.cjs progress percent proje",
+    "sub": false,
+    "chars": 6867,
+    "has_answer": true
+   },
+   {
+    "i": 3,
+    "arg": "cd /home/user/bench2/tkreal/runs/e2e-RC-1; cat > .toolkit/questions.md <<'EOF'\nSTATED: 3\nCOMPANIONS\n- progress bar = not stated, leave out\n- percent on project detail page = not stated, leave out\n- \"x",
+    "sub": false,
+    "chars": 1737,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 8604,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 4,
+  "n_tools": 6,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:49:16.390Z",
+    "mode": "where",
+    "chars": 2093,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 319
+   },
+   {
+    "at": "2026-12-27T06:49:16.723Z",
+    "mode": "find",
+    "args": [
+     "money"
+    ],
+    "chars": 1771,
+    "index": false,
+    "reminder": false,
+    "where": true,
+    "ms": 308
+   },
+   {
+    "at": "2026-12-27T06:49:25.639Z",
+    "mode": "find",
+    "args": [
+     "progress",
+     "percent",
+     "project",
+     "task",
+     "done",
+     "count"
+    ],
+    "chars": 4661,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 361
+   },
+   {
+    "at": "2026-12-27T06:49:35.168Z",
+    "mode": "uses",
+    "args": [
+     "share"
+    ],
+    "chars": 655,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 311
+   },
+   {
+    "at": "2026-12-27T06:49:35.478Z",
+    "mode": "uses",
+    "args": [
+     "formatPercent"
+    ],
+    "chars": 676,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 289
+   }
+  ],
+  "find_tok": 2464,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 485,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "PostToolUse",
+    "emit": "spec-first",
+    "chars": 172
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "clear-feature",
+    "stated": 3
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 3,
+    "stated": 3
+   }
+  ],
+  "specs": [
+   "spec-projects"
+  ],
+  "i_spec": 3,
+  "i_find": 1,
+  "i_src": 4,
+  "i_questions": 3
+ },
+ "prompt": "On the Projects page, show next to each project how much of it is finished, e.g. \"40% done\" (done tasks out of all tasks of the project; \"0% done\" for a project without tasks).\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

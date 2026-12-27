@@ -1,0 +1,96 @@
+{
+ "name": "tk-K3-1",
+ "arm": "tk",
+ "task": "K3",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1516,
+ "cost_judge": 0.0,
+ "seconds": 19.8,
+ "wall": 20.5,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 28501,
+  "cr": 120940,
+  "out": 2550
+ },
+ "total_in": 149451,
+ "first_call_in": 21898,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "Moving to a server API breaks the assumption that reads and writes are **instant, always succeed and belong to one user**. The pure logic in `lib/` should mostly survive, since it takes `AppData` in and returns `AppData`. This comes from reading the code; I ran nothing.\n\n**Data loss risks (fix these first)**\n- **Bad responses become demo data.** `parseData` returns seed data for anything missing or invalid (`lib/storage.ts:17`). If an error body or a new schema version goes through it, users see demo data, and their next edit could save it over the real data.\n- **Last write wins.** `updateData` saves the whole `AppData` blob (`lib/store.ts:36`). Keep that shape as a `PUT` and two users will silently erase each other's changes.\n- **Existing data is left behind.** Whatever is under `teamdesk:data` needs a one-time migration, or it disappears from view.\n\n**The store contract**\n- **Reads:** `getSnapshot` is synchronous (`lib/store.ts:17`), so it can't await a request. You need fetching into a cache that it reads from.\n- **Loading and errors:** `useAppData` only knows `null` or data. A failed request would leave `Loaded` spinning forever.\n- **Writes:** `updateData` returns nothing, and write errors are swallowed. The new task modal closes as if the save worked (`NewTaskModal.tsx:27-28`), and nothing can show \"saving\", \"failed\" or retry.\n- **Sync:** the `storage` event stops being useful. Other tabs and users stay stale until you add polling, push or refetching.\n\n**Multiple users**\n- **Identity:** `currentUserId` lives in the shared `settings`, so everyone would be the same person. Date format and week start would be shared too. Identity needs to come from authentication, and preferences need to be per user.\n- **Task numbers:** `nextTaskNumber` is computed on the client, so two people can both create `KEY-12`. Task `order` has the same problem.\n- **Activity IDs:** the archive entry's ID uses `activity.length` (`lib/tasks.ts`, `setProjectStatus`), so two clients can produce the same one.\n- **Recurring tasks:** two clients completing the same task from stale data can create two next occurrences.\n- **Rules:** archived projects being read-only and title validation are only enforced in the browser. The server has to check them too.\n- **Timestamps:** `createdAt` and `completedAt` come from each user's clock, so ordering and reports can drift.\n\n**What should mostly keep working**\n- Task and project IDs use `crypto.randomUUID()`, so collisions aren't a concern there.\n- The pages get data through `Loaded` or `useAppData`, so reads are contained. Writes all go through `updateData`, but its callers in the modal, task page, project page and settings would change if you send individual operations.\n- The scripts in `scripts/` use seed data, not `localStorage`. They wouldn't break, but they still wouldn't report real data.\n\n**Recommendation:** replace `updateData(fn)` with named operations such as `createTask` and `setTaskStatus`, and have the server assign numbers, timestamps and the acting user. Sending the whole blob to the server is less work, but it is only reasonably safe for a single user, and even then needs version checks and error handling."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git ls-files | grep -v -E '^(public|\\.toolkit)/' | head -60; echo; grep -rnE \"localStorage|sessionStorage|'storage'|\\\"storage\\\"\" src tests e2e 2>/dev/null; node .toolkit/find.cjs storage store load save",
+   "sub": false,
+   "old": "",
+   "out_chars": 5839,
+   "out": ".gitignore\n.vitest/json/output.json\nAGENTS.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\npackage-lock.json\npackage.json\nscripts/payroll-export.ts\nscripts/weekly-report.ts\nsrc/app/(app)/activity/page.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/(app)/team/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/ActivityFeed.tsx\nsrc/components/app/BudgetCard.tsx\nsrc/components/app/CapacityCard.tsx\nsrc/components/app/CommentList.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/InvoiceTable.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/PersonChip.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/TeamTable.tsx\nsrc/components/app/badges.tsx\nsrc/components/ui/Button.tsx\nsrc/components/ui/Display.tsx\nsrc/components/ui/Field.tsx\nsrc/components/ui/Overlay.tsx\nsrc/components/ui/Stat.tsx\nsrc/components/ui/Table.tsx\nsrc/components/ui/Toast.tsx\nsrc/components/ui/cn.ts\nsrc/components/ui/index.ts\nsrc/data/seed.test.ts\nsrc/data/seed.ts\nsrc/lib/activity/feed.test.ts\nsrc/lib/activity/feed.ts\nsrc/lib/activity/notifications.ts\nsrc/lib/billing/budget.ts\nsrc/lib/billing/index.ts\nsrc/lib/billing/invoices.ts\n\nsrc/components/app/Loaded.tsx:7:/** Renders children once AppData has been loaded from localStorage. */\nsrc/lib/store.ts:11:  try { raw = window.localStorage.getItem(STORAGE_KEY); } catch { /* storage unavailable */ }\nsrc/lib/store.ts:27:  if (listeners.size === 0) window.addEventListener(\"storage\", onStorage);\nsrc/lib/store.ts:31:    if (listeners.size === 0) window.removeEventListener(\"storage\", onStorage);\nsrc/lib/store.ts:39:  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* quota or unavailable */ }\nBest matches (reuse or extend instead of writing a new one):\n- Loaded({ children }: { children: (data: AppData) => ReactNode }) \u2014 Renders children once AppData has been loaded from localStorage.  [components/app/Loaded.tsx:8, used in 11 file(s)]\n- teamLoadLine(data: AppData): string \u2014 Digest line with the team's average load.  [lib/reports/digest.ts:17, used in 0 file(s)]\n- useAppData(): AppData | null \u2014 AppData shared by all pages; null until the client has loaded it.  [lib/store.ts:44, used in 2 file(s)]\n- taskLabels(data: AppData, task: Task): Label[] \u2014 Labels attached to a task, in the order stored on the task.  [lib/labels/labels.ts:10, used in 0 file(s)]\n- projectMembers(data: AppData, projectId: string): User[] \u2014 Members of a project, in the order stored on the project.  [lib/people/directory.ts:26, used in 0 file(s)]\n- parseData(raw: string | null): AppData \u2014 Parse stored JSON; null/corrupt/unknown version \u2192 seed data.  [lib/storage.ts:17, used in 1 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/summary.ts: invoicePeriod\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/tasks.ts: validateTitle \u21d2 null\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 13, components/ui/ 25, data/ 1, lib/activity/ 8, lib/billing/ 11, lib/ 37, lib/comments/ 3, lib/dates/ 15, lib/format/ 2, lib/labels/ 3, lib/people/ 15, lib/reports/ 21, lib/search/ 3\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K3-1/src && cat lib/store.ts lib/storage.ts components/app/Loaded.tsx; grep -rnE \"useAppData|useStore|updateData|setData|resetData|saveData|<Loaded|parseData|STORAGE_KEY|seedData|createSeed\" . ../scripts --include=*.ts* | grep -v \"^./lib/st\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 7858,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat components/app/NewTaskModal.tsx lib/tasks.ts lib/util/ids.ts lib/clock.ts; cat components/app/Shell.tsx \"app/(app)/tasks/[id]/page.tsx\" \"app/(app)/projects/[id]/page.tsx\" \"app/(app)/settings/page.tsx\"; grep -n \"version\\|settings\\|currentUser\" lib/types.ts data/seed.ts; cat ../next.config.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 2229,
+   "phase": 1
+  },
+  {
+   "name": "Read",
+   "arg": "/root/.claude/projects/-home-user-bench2-tkreal-runs-tk-K3-1/69d11df5-d686-445e-8783-8ce2a726a9e3/tool-results/bmwhn4fcd.txt",
+   "sub": false,
+   "old": "",
+   "out_chars": 32603,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "git ls-files | grep -v -E '^(public|\\.toolkit)/' | head -60; echo; grep -rnE \"localStorage|sessionStorage|'storage'|\\\"storage\\\"\" src tests e2e 2>/dev/null; node .toolkit/find.cjs storage store load sa"
+   }
+  ],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 313,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   }
+  ],
+  "specs": [],
+  "i_spec": null,
+  "i_find": 0,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Suppose we moved storage from localStorage to a server API. What would break? No code changes."
+}

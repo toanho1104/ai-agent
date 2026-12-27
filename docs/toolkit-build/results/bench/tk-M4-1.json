@@ -1,0 +1,267 @@
+{
+ "name": "tk-M4-1",
+ "arm": "tk",
+ "task": "M4",
+ "cat": 4,
+ "valid": true,
+ "stops": [
+  "success",
+  "success"
+ ],
+ "limit": [
+  false,
+  false
+ ],
+ "cost": 0.1602,
+ "cost_judge": 0.0,
+ "seconds": 41.1,
+ "wall": 42.8,
+ "api_calls": 10,
+ "tok": {
+  "inp": 20,
+  "cw": 20603,
+  "cr": 292230,
+  "out": 4857
+ },
+ "total_in": 312853,
+ "first_call_in": 21970,
+ "user_replies": 1,
+ "rounds": [
+  {
+   "n": 1,
+   "message": "1. Should any existing figure switch to the new count: invoice billable days, burn rate, throughput per working day, working days left on a task, or \"Workdays left this month\" in the weekly report? **My default: none.** They keep counting both ends, and the new count is added alongside for planning.\n\nAssuming, unless you object:\n- It is still Monday to Friday only, so Friday to the following Monday = 1.\n- An end date before the start gives 0, as the current count does.\n\nNot adding, unless you ask: a screen or report line showing the new count, holiday calendars.",
+   "questions_md": "STATED: 1\nCOMPANIONS\n- switching existing figures to the new count = ASK\n- showing the planning count on a screen = ASSUME\n- holidays excluded = ASSUME\n- planning variant of adding workdays = ASSUME\n- planning count in the weekly report = ASSUME\nWALK\n- planning count: who = ASSUME (nothing); reach = ASK (which existing figures use it); shape = stated; shown = ASSUME; input = ASSUME; edges = stated; life = ASSUME; told = ASSUME\nFOR THE USER\n1. Should any existing figure switch to the new count: invoice billable days, burn rate, throughput per working day, working days left on a task, or \"Workdays left this month\" in the weekly report? **My default: none.** They keep counting both ends, and the new count is added alongside for planning.\n\nAssuming, unless you object:\n- It is still Monday to Friday only, so Friday to the following Monday = 1.\n- An end date before the start gives 0, as the current count does.\n\nNot adding, unless you ask: a screen or report line showing the new count, holiday calendars.\n",
+   "judge": null,
+   "answer": "Yes, go ahead as you propose. For anything you did not propose an answer to: your call, pick something sensible."
+  }
+ ],
+ "results": [
+  "1. Should any existing figure switch to the new count: invoice billable days, burn rate, throughput per working day, working days left on a task, or \"Workdays left this month\" in the weekly report? **My default: none.** They keep counting both ends, and the new count is added alongside for planning.\n\nAssuming, unless you object:\n- It is still Monday to Friday only, so Friday to the following Monday = 1.\n- An end date before the start gives 0, as the current count does.\n\nNot adding, unless you ask: a screen or report line showing the new count, holiday calendars.",
+  "I added `workdaysDiff(from, to)` in `src/lib/dates/workdays.ts`, which counts working days without the end day. Nothing is assumed beyond what you confirmed. `npm run typecheck` passes and `npm test` passes (47 of 47).\n\n| Case | Result |\n|---|---|\n| Monday to Friday | 4 |\n| Same day | 0 |\n| Friday to the following Monday | 1 |\n| Monday to Saturday | 5 (Friday counts because Saturday is the end day) |\n| End date before start | 0 |\n\n`workdaysBetween` is unchanged, so billable days, burn rate, throughput, days left on a task and the weekly report give the same figures as before. Nothing calls the new function yet, so use `workdaysDiff` where planning needs the count.\n\nI also added a test for these cases and recorded the decisions in `.claude/skills/spec-dates/SKILL.md`."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs workdays between; node .toolkit/find.cjs --uses workdaysBetween; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 2773,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- workdaysBetween(from: ISODate, to: ISODate): number \u2014 Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5.  [lib/dates/workdays.ts:12, used in 5 file(s)]\n- daysBetween(a: ISODate, b: ISODate): number \u2014 Calendar days from `a` to `b` (negative when `b` is earlier).  [lib/dates/ranges.ts:10, used in 1 file(s)]\n- isBetween(n: number, lo: number, hi: number): boolean \u21d2 n >= lo && n <= hi  [lib/util/num.ts:32, used in 0 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- hoursToWorkdays(hours: number): number \u2014 Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5.  [lib/format/durations.ts:20, used in 0 file(s)]\n- escapeRegExp(s: string): string \u2014 Escape a string so it can be used literally inside a RegExp.  [lib/util/strings.ts:27, used in 1 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nworkdaysBetween(from: ISODate, to: ISODate): number \u2014 src/lib/dates/workdays.ts:12\n  Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5.\nUsed in 5 other file(s); 4 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/weekly-report.ts  [no test]\n    29: `Workdays left this month: ${workdaysBetween(today, monthEnd(today))}`,\n- src/lib/billing/budget.ts  [no test]\n    38: const days = workdaysBetween(start, today);\n- src/lib/billing/invoices.ts  [no test]\n    33: return workdaysBetween(from, to);\n- src/lib/reports/burndown.ts  [no test]\n    38: return workdaysBetween(today, task.dueDate);\n- src/lib/reports/velocity.ts  (as businessDays)\n    48: const days = businessDays(from, to);\nTests that mention it: src/lib/dates/dates.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/dates/workdays.ts src/lib/dates/dates.test.ts; cat src/lib/reports/burndown.ts src/lib/reports/velocity.ts src/lib/billing/budget.ts src/lib/billing/invoices.ts scripts/weekly-report.ts; grep -rniE \"planning|workdaysBetween|businessDays\" --include=*.ts --include=*.tsx --include=*.md src scripts docs *.md .claude 2>/dev/null; ls . .claude/skills src/lib/*",
+   "sub": false,
+   "old": "",
+   "out_chars": 10039,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-M4-1/src/lib && sed -n 40,70p reports/velocity.ts; cat billing/budget.ts; grep -rnE \"billableDays|workdaysLeft|burnRate|velocityPerDay|perWorkday|budget\" --include=*.ts* .. | grep import; grep -niE \"plan|workday|working day\" ../../*.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 2210,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > .toolkit/questions.md <<'EOF'\nSTATED: 1\nCOMPANIONS\n- switching existing figures to the new count = ASK\n- showing the planning count on a screen = ASSUME\n- holidays excluded = ASSUME\n- planning variant of adding workdays = ASSUME\n- planning count in the weekly report = ASSUME\nWALK\n- planning count: who = ASSUME (nothing); reach = ASK (which existing figures use it); shape = stated; shown = ASSUME; input = ASSUME; edges = stated; life = ASSUME; told = ASSUME\nFOR THE USER\n1. Should any existing figure switch to the new count: invoice billable days, burn rate, throughput per working day, working days left on a task, or \"Workdays left this month\" in the weekly report? **My default: none.** They keep counting both ends, and the new count is added alongside for planning.\n\nAssuming, unless you object:\n- It is still Monday to Friday only, so Friday to the following Monday = 1.\n- An end date before the start gives 0, as the current count does.\n\nNot adding, unless you ask: a screen or report line showing the new count, holiday calendars.\nEOF",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "out": "(Bash completed with no output)",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "mkdir -p .claude/skills/spec-dates && cat > .claude/skills/spec-dates/SKILL.md <<'EOF'\n---\nname: spec-dates\ndescription: Settled decisions for working-day counting.\n---\n# Spec: working-day counting\nstatus: in progress\n## Settled with the user\n1. Planning counts the usual difference: the end day is not counted (Mon\u2192Fri = 4).\n2. The same start and end day gives 0.\n3. Existing figures (billable days, burn rate, throughput per working day, days left on a task, weekly report) keep counting both ends; the planning count is added alongside.\n4. Working days are Monday to Friday, so Friday to the following Monday = 1.\n5. An end date before the start gives 0.\n## Assumed, not confirmed\n## Internal notes\n- `workdaysDiff` in `src/lib/dates/workdays.ts`; `workdaysBetween` is unchanged.\n- Excluded: a screen or report line showing the new count, holiday calendars.\nEOF\npython3 -I - <<'EOF'\np='src/lib/dates/workdays.ts'\ns=open(p).read()\ns=s.replace('''/** The date `n` working days after''','''/** Working days (Mon\u2013Fri) from `from` up to but not including `to`: Mon\u2192Fri = 4, same day = 0, `to` before `from` = 0. */\nexport function workdaysDiff(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).slice(0, -1).filter((d) => !isWeekend(d)).length;\n}\n\n/** The date `n` working days after''')\nopen(p,'w').write(s)\np='src/lib/dates/dates.test.ts'\ns=open(p).read()\ns=s.replace(\"workdaysBetween } from\",\"workdaysBetween, workdaysDiff } from\")\ns=s.replace('''  it(\"knows quarters\"''','''  it(\"coun",
+   "sub": false,
+   "old": "",
+   "out_chars": 306,
+   "phase": 2
+  },
+  {
+   "name": "Write",
+   "arg": "/home/user/bench2/tkreal/runs/tk-M4-1/.claude/skills/spec-dates/SKILL.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 168,
+   "phase": 2
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'EOF'\np='src/lib/dates/workdays.ts'\ns=open(p).read()\ns=s.replace('''/** The date `n` working days after''','''/** Working days (Mon\u2013Fri) from `from` up to but not including `to`: Mon\u2192Fri = 4, same day = 0, `to` before `from` = 0. */\nexport function workdaysDiff(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).slice(0, -1).filter((d) => !isWeekend(d)).length;\n}\n\n/** The date `n` working days after''')\nopen(p,'w').write(s)\np='src/lib/dates/dates.test.ts'\ns=open(p).read()\ns=s.replace(\"workdaysBetween } from\",\"workdaysBetween, workdaysDiff } from\")\ns=s.replace('''  it(\"knows quarters\"''','''  it(\"counts the working-day difference without the end day\", () => {\n    expect(workdaysDiff(\"2026-12-14\", \"2026-12-18\")).toBe(4);\n    expect(workdaysDiff(\"2026-12-14\", \"2026-12-14\")).toBe(0);\n    expect(workdaysDiff(\"2026-12-18\", \"2026-12-21\")).toBe(1);\n    expect(workdaysDiff(\"2026-12-14\", \"2026-12-19\")).toBe(5);\n    expect(workdaysDiff(\"2026-12-18\", \"2026-12-14\")).toBe(0);\n  });\n  it(\"knows quarters\"''')\nopen(p,'w').write(s)\nEOF\nnpm run typecheck 2>&1 | tail -8; npm test 2>&1 | tail -12; grep -n -A8 \"function eachDay\" src/lib/dates/ranges.ts; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1037,
+   "phase": 2
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/^status: in progress/status: done/' .claude/skills/spec-dates/SKILL.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 116,
+   "phase": 2
+  }
+ ],
+ "grade": {
+  "diff_lines": 5,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/workdays.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "failed",
+    "the end day is not counted"
+   ],
+   [
+    "keep",
+    "passed",
+    "an invoice period still bills both its first and last day"
+   ],
+   [
+    "keep",
+    "passed",
+    "workdaysLeft still counts today and the due date"
+   ],
+   [
+    "keep",
+    "passed",
+    "throughput per working day still divides by all days of the period"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still counts today and the last day of the month"
+   ]
+  ],
+  "hidden_new": false,
+  "hidden_keep": true,
+  "hidden_pass": false,
+  "looked_at_callers_before_write": true,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "node .toolkit/find.cjs workdays between; node .toolkit/find.cjs --uses workdaysBetween; git status --short",
+    "sub": false,
+    "chars": 2773,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 2773,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 5,
+  "n_tools": 9,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:31:26.942Z",
+    "mode": "find",
+    "args": [
+     "workdays",
+     "between"
+    ],
+    "chars": 1855,
+    "index": false,
+    "reminder": false,
+    "where": true,
+    "ms": 387
+   },
+   {
+    "at": "2026-12-27T06:31:27.336Z",
+    "mode": "uses",
+    "args": [
+     "workdaysBetween"
+    ],
+    "chars": 919,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 359
+   }
+  ],
+  "find_tok": 693,
+  "hook_log": [],
+  "blocks": [
+   "M1-spec"
+  ],
+  "hook_chars": 767,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "Stop",
+    "m1": "asked",
+    "questions": 3,
+    "stated": 1
+   },
+   {
+    "hook": "SessionStart",
+    "source": "resume",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "answers",
+    "chars": 240
+   },
+   {
+    "hook": "PreToolUse",
+    "emit": "block",
+    "chars": 214,
+    "block": "M1-spec",
+    "tool": "Bash"
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 0,
+    "stated": 1
+   }
+  ],
+  "specs": [
+   "spec-dates"
+  ],
+  "i_spec": 5,
+  "i_find": 1,
+  "i_src": 5,
+  "i_questions": 4
+ },
+ "prompt": "`workdaysBetween` counts both the first and the last day (Mon\u2192Fri = 5). Planning needs the usual difference instead: do not count the end day (Mon\u2192Fri = 4, same day = 0).\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

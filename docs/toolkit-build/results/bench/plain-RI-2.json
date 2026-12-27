@@ -1,0 +1,102 @@
+{
+ "name": "plain-RI-2",
+ "arm": "plain",
+ "task": "RI",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1325,
+ "cost_judge": 0.0,
+ "seconds": 22.3,
+ "wall": 23.2,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 24893,
+  "cr": 130606,
+  "out": 1984
+ },
+ "total_in": 155509,
+ "first_call_in": 21561,
+ "user_replies": 0,
+ "rounds": [],
+ "init": null,
+ "results": [
+  "I added the \"Open tasks by priority\" card to the Reports page, below the weekly digest. `npm run typecheck` passes and `npm test` passes (46 tests). I didn't run the build or the dev server, so I haven't seen the card on screen.\n\nThe card lists Urgent, High, Medium and Low, each with its count of tasks that aren't done. A priority with no open tasks still appears, showing 0. It uses the same priority badges as the rest of the app. The code is in `src/components/app/OpenByPriorityCard.tsx`; I didn't add a test for it.\n\n**Archived projects:** the counts include open tasks from archived projects, as the \"Late tasks\" card on the same page does. The dashboard's \"open\" figure leaves them out, so the two totals can differ. If you want the card to match the dashboard, it's a one-line filter."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git ls-files | grep -v -E '\\.(png|ico|svg)$' | head -100 && cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 3478,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/reports/page.tsx\" src/components/app/ReportsSummary.tsx src/components/app/CapacityCard.tsx src/lib/stats.ts src/lib/reports/registry.ts src/components/app/badges.tsx src/components/app/Loaded.tsx src/components/ui/Display.tsx; grep -n -i -E 'priority' -r src/lib src/data/seed.ts | head -40; ls node_modules/next/dist/docs; cat DESIGN.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 16847,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/reports/{burndown,velocity,summary,digest}.ts src/lib/tasks.ts src/components/app/DigestCard.tsx; ls src/components/app/*.test.* src/app/\\(app\\)/reports tests test 2>/dev/null; git ls-files | grep -i -E 'report'",
+   "sub": false,
+   "old": "",
+   "out_chars": 18267,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > src/components/app/OpenByPriorityCard.tsx <<'EOF'\nimport { PriorityBadge } from \"@/components/app/badges\";\nimport { Card, CardHeader } from \"@/components/ui\";\nimport { PRIORITIES } from \"@/lib/tasks\";\nimport type { Task } from \"@/lib/types\";\n\n/** Number of open (not done) tasks per priority, most urgent first. */\nexport function OpenByPriorityCard({ tasks }: { tasks: Task[] }) {\n  const open = tasks.filter((t) => t.status !== \"done\");\n  return (\n    <Card>\n      <CardHeader title=\"Open tasks by priority\" description=\"Tasks that are not done yet\" />\n      <ul className=\"space-y-2 p-5 text-sm\">\n        {[...PRIORITIES].reverse().map((priority) => (\n          <li key={priority} data-testid=\"priority-row\" className=\"flex items-center justify-between\">\n            <PriorityBadge priority={priority} />{\" \"}\n            <span>{open.filter((t) => t.priority === priority).length}</span>\n          </li>\n        ))}\n      </ul>\n    </Card>\n  );\n}\nEOF\npython3 - <<'EOF'\np=\"src/app/(app)/reports/page.tsx\"\ns=open(p).read()\ns=s.replace('import { Loaded } from \"@/components/app/Loaded\";\\n','import { Loaded } from \"@/components/app/Loaded\";\\nimport { OpenByPriorityCard } from \"@/components/app/OpenByPriorityCard\";\\n')\ns=s.replace('            <DigestCard data={data} today={today} />\\n','            <DigestCard data={data} today={today} />\\n            <OpenByPriorityCard tasks={data.tasks} />\\n')\nopen(p,\"w\").write(s)\nEOF\nnpm run typecheck 2>&1 | tail -15; npm test 2>&1 | tail -30; git st",
+   "sub": false,
+   "old": "",
+   "out_chars": 1061,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 24,
+  "new_files": [
+   "src/components/app/OpenByPriorityCard.tsx"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/components/app/OpenByPriorityCard.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "rewrote",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 3,
+  "i_questions": null
+ },
+ "prompt": "On the Reports page add a card \"Open tasks by priority\" that lists each priority with its number of open (not done) tasks, e.g. \"High 5\".\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

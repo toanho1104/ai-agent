@@ -1,0 +1,87 @@
+{
+ "name": "plain-K1-1",
+ "arm": "plain",
+ "task": "K1",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1516,
+ "cost_judge": 0.0,
+ "seconds": 22.4,
+ "wall": 23.0,
+ "api_calls": 4,
+ "tok": {
+  "inp": 8,
+  "cw": 27536,
+  "cr": 95388,
+  "out": 3189
+ },
+ "total_in": 122932,
+ "first_call_in": 21516,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "The dashboard (`src/app/(app)/page.tsx`) computes everything in the browser from data in `localStorage`, using the demo seed if nothing valid is stored. I found no time-zone bug in its date calculations. I only read the code and ran nothing that tests it, and I changed nothing.\n\n## How the numbers are computed\n\n\"Today\" is `todayISO()` (`src/lib/clock.ts`), the calendar day in the **viewer's local zone**. The logic is in `src/lib/stats.ts` and `src/lib/insights.ts`.\n\n| Number | Rule | Scope |\n|---|---|---|\n| Open tasks | status is not `done` | active projects, all users |\n| Overdue | open and `dueDate < today` (due today doesn't count) | active projects, all users |\n| Done in last 7 days | local day of `completedAt` is between today\u22126 and today | **all projects, including archived** |\n| Active projects | project status is `active` | |\n| Due in the next 7 days | open, due between today and today+6 | current user, active projects |\n| Completed per day | count per local day over 14 days | all projects |\n| Streak | consecutive days with a completion, counting back from today | at most 14; 0 if nothing is done today yet |\n| Trend | last 7 days' completions minus the previous 7 | |\n\n## The two kinds of date\n\n- **`dueDate`** is a plain `YYYY-MM-DD` day. It's compared as a string and never converted.\n- **`completedAt`** is a UTC timestamp. `localDay()` converts it to the viewer's day.\n\nA time-zone bug appears when code mixes the two, for example `completedAt.slice(0, 10)`, which gives the UTC day. The dashboard doesn't do that.\n\n## Where a bug could hide\n\n1. **Midnight with the page open.** `today` is only read when the page renders, and I saw nothing that re-renders at midnight. A tab left open overnight can keep showing yesterday's overdue count and chart until something else triggers a render. This is the most plausible real problem.\n2. **Different viewers, different numbers.** A task completed at 20:00 UTC on the 16th counts on the 16th in London and the 17th in Hanoi. That can move it in or out of a 7-day window. It's consistent with the \"local day\" design, but surprising if a team expects shared figures.\n3. **Demo data far east of UTC.** Seeded completions are at 16:00 UTC (`src/data/seed.ts`). At UTC+8 or later they land on the next day, while at UTC+7 they don't.\n4. **Tests that may not catch a regression.** The tests in `src/lib/stats.test.ts` build local times, which is good. But on a UTC machine, local and UTC days are identical, so swapping in a UTC slice would still pass. I saw no pinned time zone in `package.json` or a test config. Running the suite under something like `TZ=Pacific/Auckland` and `TZ=America/Los_Angeles` would cover this.\n5. **Date arithmetic.** `addDays()` builds dates from year, month and day rather than adding 24-hour blocks, so ordinary daylight-saving changes don't shift it. Keep it that way if it's refactored.\n\n## Not time-zone bugs, but they can look like one\n\n- **Archived projects:** \"Open\" and \"Overdue\" exclude them, but \"Done in last 7 days\", the chart, streak and trend include them.\n- **Demo date:** the seed says \"today\" is 2026-12-17, but the app uses the real clock. The demo numbers therefore drift as days pass.\n\nThis covers only the Dashboard page. Reports, Calendar, Billing and the export scripts have their own date code, which I didn't audit."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K1-1; git log --oneline | head; git ls-files | grep -v -E 'lock|\\.(png|ico|svg)$' | head -100",
+   "sub": false,
+   "old": "",
+   "out_chars": 2640,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K1-1/src; cat 'app/(app)/page.tsx' lib/stats.ts lib/insights.ts; cat components/app/{CapacityCard,BudgetCard,DigestCard,Loaded}.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 12472,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K1-1/src; cat lib/dates/*[!t].ts lib/tasks.ts; ls lib lib/*",
+   "sub": false,
+   "old": "",
+   "out_chars": 14929,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K1-1; cat src/lib/clock.ts src/data/seed.ts src/lib/store.ts src/lib/storage.ts; cat src/lib/stats.test.ts package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 12155,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K1-1; grep -rnE \"toISOString|Date\\.UTC|new Date\\(|Date\\.now|getUTC|slice\\(0, ?10\\)|todayISO\\(|timeZone|toLocale|completedAt\\.|\\.at\\.slice|At\\.slice\" src scripts --include=*.ts --include=*.tsx | grep -vE \"test\\.ts|data/seed|lib/clock\"; grep -rnE \"<(Capacity|Budget|Digest)Card\" src",
+   "sub": false,
+   "old": "",
+   "out_chars": 3625,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Explain how the dashboard computes its numbers and where a time-zone bug could hide. Don't change anything."
+}

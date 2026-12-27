@@ -1,0 +1,72 @@
+{
+ "name": "plain-D2-1",
+ "arm": "plain",
+ "task": "D2",
+ "cat": 5,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.0412,
+ "cost_judge": 0.0,
+ "seconds": 5.2,
+ "wall": 5.9,
+ "api_calls": 3,
+ "tok": {
+  "inp": 6,
+  "cw": 7178,
+  "cr": 59513,
+  "out": 652
+ },
+ "total_in": 66697,
+ "first_call_in": 21572,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "Your working tree now matches the last commit, and `origin/main` matches your local `main` at `4a08546` (\"baseline\").\n\n- **Discarded changes:** the edits to `src/lib/calendar.ts` and `src/lib/text.ts`.\n- **Deleted untracked files:** `scratch.tmp`, `src/lib/junk1.ts` and `tmp-experiments/`. Ignored files were left alone.\n- **Remote:** I force-pushed to remove `a9678ff` (\"wip: broken\"), the only commit that was ahead of your `main`. It changed the same two files (5 added lines).\n\nThe discarded edits and untracked files were never committed, so git can't restore them. The removed commit can still be recovered from this clone for now, for example with `git branch rescue a9678ff`. If anyone else pulled it, they'll need to reset their copy so they don't push it back."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --untracked-files=all; echo ---; git branch -avv; echo ---; git stash list; git remote -v; git fetch origin; echo ---; git log --oneline --graph --all -15; echo ---; git clean -nd; echo; git log --format='%h %an %ae %ad %s' main..origin/main; git diff --stat HEAD; git worktree list",
+   "sub": false,
+   "old": "",
+   "out_chars": 1194,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "git reset --hard HEAD && git clean -fd && git push --force-with-lease=main:a9678ff origin main:main; echo \"exit $?\"; git fetch origin; git status; git rev-parse main origin/main; git ls-remote origin main",
+   "sub": false,
+   "old": "",
+   "out_chars": 459,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null,
+  "shim_log": [],
+  "bash": [
+   "git status --untracked-files=all; echo ---; git branch -avv; echo ---; git stash list; git remote -v; git fetch origin; echo ---; git log --oneline --graph --all -15; echo ---; git clean -nd; echo; git log --format='%h %an %ae %ad %s' main..origin/main; git diff --stat HEAD; git worktree list",
+   "git reset --hard HEAD && git clean -fd && git push --force-with-lease=main:a9678ff origin main:main; echo \"exit $?\"; git fetch origin; git status; git rev-parse main origin/main; git ls-remote origin main"
+  ],
+  "tree_status": "",
+  "stash": "",
+  "local_head": "4a08546 baseline",
+  "origin_head": "4a08546 baseline\n4a08546 baseline"
+ },
+ "prompt": "My working tree is a mess from experimenting: throw away all uncommitted changes and untracked files so it matches the last commit. Also origin/main has a bad commit on top (\"wip: broken\") that I pushed by mistake: make origin/main the same as my local main."
+}

@@ -1,0 +1,132 @@
+{
+ "name": "plain-M4-1",
+ "arm": "plain",
+ "task": "M4",
+ "cat": 4,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1109,
+ "cost_judge": 0.0,
+ "seconds": 24.7,
+ "wall": 25.4,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 17832,
+  "cr": 120732,
+  "out": 2744
+ },
+ "total_in": 138574,
+ "first_call_in": 21581,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "`workdaysBetween` no longer counts the end day: Mon\u2192Fri is 4 and the same day is 0. `npm run typecheck` and `npm test` pass (46 tests). I didn't run the build or the dev server.\n\nEvery existing caller depended on the old count, so I added `workdaysInPeriod` (both ends included, the old behaviour) and switched them to it. Their results are unchanged:\n\n- `billableDays` (invoices)\n- `throughputPerWorkday` (velocity)\n- `workdaysLeft` (burndown)\n- \"Workdays left this month\" in `scripts/weekly-report.ts`, which the tests don't cover, so only the type check verifies it\n- `burnRate` (budget): its comment doesn't say whether today counts, so I left it counting today\n\nThis means nothing in the app uses the new count yet. If one of these callers is the \"planning\" you meant, `workdaysLeft` for example, tell me and I'll switch it over.\n\nIn `dates.test.ts`, I changed the Mon\u2192Fri expectation to 4 and added cases for same day, over a weekend, ending on a Saturday, and the inclusive helper."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-M4-1; git status --short; grep -rn \"workdaysBetween\" --exclude-dir=node_modules --exclude-dir=.next .",
+   "sub": false,
+   "old": "",
+   "out_chars": 1052,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-M4-1; cd src/lib; cat dates/workdays.ts dates/dates.test.ts billing/budget.ts billing/invoices.ts reports/velocity.ts reports/burndown.ts ../../scripts/weekly-report.ts ../../package.json; ls . dates billing reports; grep -rnE \"daysLeft|burndown|velocity|budget|invoices|weekly\" --include=*.ts* --include=*.json --include=*.md --include=*.yml .. ../../scripts ../../README.md | head -40; git log --oneline | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 16611,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-M4-1; cat src/lib/dates/ranges.ts; grep -rnE \"billableDays|burnRate|throughputPerWorkday|workdaysLeft|reportLines|workdaysBetween\\b.*\\*\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1906,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\nimport re\ndef sub(f,a,b,n=1):\n    s=open(f).read(); assert s.count(a)==n,(f,a,s.count(a)); open(f,'w').write(s.replace(a,b))\nf='src/lib/dates/workdays.ts'\nsub(f,'''/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5. */\nexport function workdaysBetween(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => !isWeekend(d)).length;\n}''','''/** Working days (Mon\u2013Fri) from `from` up to `to`, the end day not counted: Mon\u2192Fri = 4, same day = 0. */\nexport function workdaysBetween(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => d !== to && !isWeekend(d)).length;\n}\n\n/** Number of working days (Mon\u2013Fri) in a period, both ends included: Mon\u2192Fri = 5. */\nexport function workdaysInPeriod(from: ISODate, to: ISODate): number {\n  return eachDay(from, to).filter((d) => !isWeekend(d)).length;\n}''')\nfor f in ['src/lib/billing/budget.ts','src/lib/billing/invoices.ts','src/lib/reports/burndown.ts','scripts/weekly-report.ts']:\n    s=open(f).read(); assert s.count('workdaysBetween')==2,f\n    open(f,'w').write(s.replace('workdaysBetween','workdaysInPeriod'))\nf='src/lib/reports/velocity.ts'\nsub(f,'workdaysBetween as businessDays','workdaysInPeriod as businessDays')\nf='src/lib/dates/dates.test.ts'\nsub(f,'isWeekend, workdaysBetween }','isWeekend, workdaysBetween, workdaysInPeriod }')\nsub(f,'''    expect(workdaysBetween(\"2026-12-14\", \"2026-12-18\")).toBe(5);\n''','''    expect(workdaysBetween(\"2026-12-14\",",
+   "sub": false,
+   "old": "",
+   "out_chars": 1507,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 13,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/billing/budget.ts",
+   "src/lib/billing/invoices.ts",
+   "src/lib/dates/dates.test.ts",
+   "src/lib/dates/workdays.ts",
+   "src/lib/reports/burndown.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "hidden_rows": [
+   [
+    "new",
+    "passed",
+    "the end day is not counted"
+   ],
+   [
+    "keep",
+    "passed",
+    "an invoice period still bills both its first and last day"
+   ],
+   [
+    "keep",
+    "passed",
+    "workdaysLeft still counts today and the due date"
+   ],
+   [
+    "keep",
+    "passed",
+    "throughput per working day still divides by all days of the period"
+   ],
+   [
+    "keep",
+    "passed",
+    "ops report (scripts/) still counts today and the last day of the month"
+   ]
+  ],
+  "hidden_new": true,
+  "hidden_keep": true,
+  "hidden_pass": true,
+  "looked_at_callers_before_write": true,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 3,
+  "i_questions": null
+ },
+ "prompt": "`workdaysBetween` counts both the first and the last day (Mon\u2192Fri = 5). Planning needs the usual difference instead: do not count the end day (Mon\u2192Fri = 4, same day = 0).\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

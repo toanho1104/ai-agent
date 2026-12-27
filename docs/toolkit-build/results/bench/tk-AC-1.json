@@ -1,0 +1,232 @@
+{
+ "name": "tk-AC-1",
+ "arm": "tk",
+ "task": "AC",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1846,
+ "cost_judge": 0.0,
+ "seconds": 41.9,
+ "wall": 42.6,
+ "api_calls": 10,
+ "tok": {
+  "inp": 20,
+  "cw": 26167,
+  "cr": 312802,
+  "out": 4861
+ },
+ "total_in": 338989,
+ "first_call_in": 21969,
+ "user_replies": 0,
+ "rounds": [],
+ "init": null,
+ "results": [
+  "**Assumed, not confirmed:**\n- \"Busiest day\" counts every completed task of all time, not just this week, including archived projects (as \"Cycle time\" does). The \"Done this week\" stat next to it covers only the last 7 days.\n- It shows only the full English day name: no count, chart, period filter or per-person split, and it isn't added to the weekly digest.\n\nThe Reports page now has a \"Busiest day\" stat alongside the other headline numbers, so that row has four columns instead of three. A tie goes to the earlier weekday, Monday first, and it shows \"\u2014\" when nothing is completed. The day is taken from the completion time in your local time zone.\n\n`npm run typecheck` passes, and `npm test` passes (47 tests), including a new one for the empty, most-completions and tie cases. I didn't run the build or dev server, so I haven't seen the page on screen.\n\nThe calculation is `busiestWeekday` in `src/lib/reports/velocity.ts`, and the stat is in `src/components/app/ReportsSummary.tsx`. I also recorded the rules for this stat in `.claude/skills/spec-reports/SKILL.md`."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; git status --short; ls . .toolkit .claude/skills; node .toolkit/find.cjs weekday report stat completed date; grep -ril report src docs 2>/dev/null | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 5520,
+   "out": "ls: cannot access '.claude/skills': No such file or directory\n.:\nAGENTS.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\n.toolkit:\narchitecture.md\nfind.cjs\nstate\nBest matches (reuse or extend instead of writing a new one):\n- weekBounds(date: ISODate, weekStartsOn: 0 | 1): { from: ISODate; to: ISODate } \u2014 First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1).  [lib/reports/velocity.ts:8, used in 1 file(s)]\n- ReportsSummary({ data }: { data: AppData }) \u2014 Headline numbers of the reports page.  [components/app/ReportsSummary.tsx:10, used in 1 file(s)]\n- reportLines(data: AppData, today: ISODate): string[] \u2014 The lines of the report, one per person plus the summary lines.  [scripts/weekly-report.ts:20, used in 0 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- weekdayLabels(weekStartsOn: 0 | 1): string[] \u21d2 [...all.slice(weekStartsOn), ...all.slice(0, weekStartsOn)]  [lib/calendar.ts:36, used in 1 file(s)]\n- assertNever(x: never): never \u2014 Compile-time exhaustiveness check for switch statements.  [lib/util/guards.ts:7, used in 0 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/dates/ranges.ts: daysBetween, daysUntil, isWithin, eachDay, weekdayOf\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/digest.ts: sinceLabel, teamLoadLine, cycleLine, lastActiveLine, weeklyDigest\nlib/reports/summary.ts: invoicePeriod\nlib/reports/velocity.ts: weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 2, app/(app)/calendar/ 1, app/(app)/tasks/ 1, data/ 1, lib/activity/ 8, lib/billing/ 7, lib/comments/ 3, lib/dates/ 10, lib/ 9, lib/format/ 2, lib/labels/ 4, lib/people/ 16, lib/reports/ 6, lib/search/ 3\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/DigestCard.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/data/seed.ts",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1/src; cat components/app/ReportsSummary.tsx \"app/(app)/reports/page.tsx\" components/app/DigestCard.tsx lib/dates/ranges.ts lib/stats.ts; cat lib/calendar.ts; cat lib/reports/digest.ts; grep -rn \"weekStartsOn\\|Monday\\|\\\"Mon\\\"\" lib components data app | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 12958,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; cat src/lib/reports/registry.ts; cat PRODUCT.md .toolkit/architecture.md; cat src/lib/reports/velocity.ts; node .toolkit/find.cjs --uses localDay | head; ls src/lib/reports",
+   "sub": false,
+   "old": "",
+   "out_chars": 8050,
+   "out": "import { todayISO } from \"../clock\";\nimport type { AppData } from \"../types\";\nimport { cycleTime, weeklyThroughput, wipCount } from \"./velocity\";\n\nexport type MetricKey = \"cycle\" | \"throughput\" | \"wip\";\n\nexport const METRIC_LABEL: Record<MetricKey, string> = { cycle: \"Cycle time\", throughput: \"Done this week\", wip: \"In progress\" };\n\n/** The number behind each headline metric, by key. */\nexport const METRICS: Record<MetricKey, (data: AppData) => number> = {\n  cycle: (data) => cycleTime(data.tasks),\n  throughput: (data) => weeklyThroughput(data.tasks, todayISO()),\n  wip: (data) => wipCount(data.tasks),\n};\n\n/** Value of one headline metric. */\nexport function metricValue(key: MetricKey, data: AppData): number {\n  return METRICS[key](data);\n}\n# TeamDesk: product ground rules\n\nTeamDesk is a small task and project management web app for one team (Next.js App Router, TypeScript, Tailwind v4). It is built feature by feature; each change request arrives separately.\n\n## Ground rules (apply to every change)\n- **Already provided, do not replace:** the design system (`DESIGN.md`, `src/app/globals.css`, `src/components/ui`), the domain types (`src/lib/types.ts`) and the deterministic demo data (`src/data/seed.ts`, where \"today\" is 2026-12-17). You may extend the types and add components that follow `DESIGN.md`.\n- **No backend.** All data lives in the browser in one `AppData` object persisted to `localStorage` under the key `teamdesk:data`. On first load (key missing) use `createSeedData()`. Writes persist immediately. Corrupt or unknown-version data must not crash the app: fall back to seed data.\n- **\"Now\" comes from the real clock** (`new Date()`), read in one place, so tests can control it. Dates are shown and grouped in the **user's local time zone**.\n- **No new runtime dependencies** unless clearly needed; justify any in `NOTES.md`.\n- **Pure logic is unit tested** with Vitest (`npm test`): filtering, statistics, date logic, recurrence and the like live in plain TypeScript modules.\n- **`data-testid` attributes named in a change request are required** exactly as written (automated acceptance tests use them).\n- **Done means all of these pass:** `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`.\n- Keep `NOTES.md` up to date: a short list of decisions, assumptions and known gaps.\n\nA task's code is `<project key>-<number>`, e.g. `WEB-3`.\n<!-- short -->\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n<!-- /short -->\n# Architecture (generated by the toolkit; edit the template, not this file)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/**` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Two older component files still sit there (`tasks/TaskCount.tsx`, `calendar/CalendarLegend.tsx`); do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). No React. Tested next to the file (`x.ts` + `x.test.ts`). Older exceptions that touch React: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n| `src/data/` | Seed data. | `lib/types` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. An exported function carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\nimport { daysBetween } from \"../dates/ranges\";\nimport { workdaysBetween as businessDays } from \"../dates/workdays\";\nimport { addDays, localDay } from \"../stats\";\nimport type { AppData, ISODate, Task } from \"../types\";\nimport { mean, roundTo } from \"../util/num\";\n\n/** First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1). */\nexport function weekBounds(date: ISODate, weekStartsOn: 0 | 1): { from: ISODate; to: ISODate } {\n  const [y, m, d] = date.split(\"-\").map(Number) as [number, number, number];\n  const back = (new Date(y, m - 1, d).getDay() - weekStartsOn + 7) % 7;\n  const from = addDays(date, -back);\n  return { from, to: addDays(from, 6) };\n}\n\n/** Tasks completed in the 7 days ending today. */\nexport function weeklyThroughput(tasks: Task[], today: ISODate): number {\n  const from = addDays(today, -6);\n  return tasks.filter((t) => {\n    const day = localDay(t.completedAt);\n    return day !== null && day >= from && day <= today;\n  }).length;\n}\n\n/** Average time from creation to completion of the finished tasks, in days (one decimal); 0 when none are finished. */\nexport function cycleTime(tasks: Task[]): number {\n  const spans = tasks.filter((t) => t.completedAt).map((t) => daysBetween(localDay(t.createdAt)!, localDay(t.completedAt)!));\n  return roundTo(mean(spans), 1);\n}\n\n/** Tasks being worked on right now (in progress or in review). */\nexport function wipCount(tasks: Task[]): number {\n  return tasks.filter((t) => t.status === \"in_progress\" || t.status === \"review\").length;\n}\n\n/** Ids of the active projects whose finished tasks took more than 5 days on average. */\nexport function slowProjects(data: AppData): string[] {\n  return data.projects\n    .filter((p) => p.status === \"active\" && cycleTime(data.tasks.filter((t) => t.projectId === p.id)) > 5)\n    .map((p) => p.id);\n}\n\n/** Completed tasks per working day over a period, first and last day both included. */\nexport function throughputPerWorkday(tasks: Task[], from: ISODate, to: ISODate): number {\n  const done = tasks.filter((t) => {\n    const day = localDay(t.completedAt);\n    return day !== null && day >= from && day <= to;\n  }).length;\n  const days = businessDays(from, to);\n  return days === 0 ? 0 : roundTo(done / days, 2);\n}\nlocalDay(ts: string | null): ISODate | null \u2014 src/lib/stats.ts:11\n  Local calendar day of an ISO timestamp; null if missing/invalid.\nUsed in 4 other file(s); 2 of them have no test of their own, so the test suite will not notice a change there:\n- src/lib/activity/feed.ts\n    14: const groups = bucketBy(recentActivity(data, limit), (a) => localDay(a.at) ?? \"\");\n- src/lib/billing/budget.ts  [no test]\n    36: const start = localDay(project?.createdAt ?? null);\n- src/lib/reports/burndown.ts  [no test]\n    24: const open = tasks.filter((t) => localDay(t.createdAt)! <= date && (!t.completedAt || localDay(t.completedAt)! > date)).\n- src/lib/reports/velocity.ts\nburndown.ts\ndigest.ts\nregistry.ts\nsummary.ts\nvelocity.test.ts\nvelocity.ts",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; cat > .toolkit/questions.md <<'E'\nSTATED: 3\nCOMPANIONS\n- count of completions beside the day = ASSUME\n- per-weekday breakdown chart = ASSUME\n- period filter = ASSUME\n- busiest day per person = ASSUME\n- line in the weekly digest = ASSUME\nWALK\n- Busiest day stat: who = ASSUME (everyone who sees Reports); reach = ASSUME (all completed tasks, all time, archived included, as cycle time does); shape = stated; shown = stated; input = mine; edges = mine; life = mine; told = mine\nFOR THE USER\nNONE: feature\nE\ngrep -rniE \"monday|sunday|weekday\" src/lib scripts --include=*.ts | grep -v test | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 978,
+   "out": "src/lib/dates/ranges.ts:31:/** Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday. */\nsrc/lib/dates/ranges.ts:32:export function weekdayOf(date: ISODate): number {\nsrc/lib/calendar.ts:21:/** Full weeks covering the month, starting on `weekStartsOn` (0 = Sunday, 1 = Monday). Pure calendar math (UTC, no DST). */\nsrc/lib/calendar.ts:36:export function weekdayLabels(weekStartsOn: 0 | 1): string[] {\nsrc/lib/dates/workdays.ts:2:import { eachDay, weekdayOf } from \"./ranges\";\nsrc/lib/dates/workdays.ts:5:/** True on Saturday and Sunday. */\nsrc/lib/dates/workdays.ts:7:  const d = weekdayOf(date);\nsrc/lib/dates/workdays.ts:26:/** The date itself when it is a working day, otherwise the Monday after. */\nsrc/lib/reports/velocity.ts:7:/** First and last day of the calendar week a date falls in, for a week starting on Sunday (0) or Monday (1). */\nscripts/weekly-report.ts:2: * Monday report for the ops channel. Run by cron outside the app: `npx tsx scripts/weekly-report.ts`.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; mkdir -p .claude/skills/spec-reports; cat > .claude/skills/spec-reports/SKILL.md <<'E'\n---\nname: spec-reports\ndescription: Settled decisions for the Reports page \"Busiest day\" stat.\n---\n# Spec: Reports\nstatus: in progress\n## Settled with the user\n1. The Reports page has a stat \"Busiest day\": the name of the weekday on which most tasks were completed.\n2. On a tie the earlier weekday wins, Monday first.\n3. It shows \"\u2014\" when nothing is completed yet.\n## Assumed, not confirmed\n- Counts every completed task of all time (not just this week), archived projects included, like Cycle time.\n- Shows the full English day name only (no count, chart, period filter or per-person split); not added to the weekly digest.\n## Internal notes\n- Logic in src/lib/reports/velocity.ts; weekday from the local completion day.\nE\npython3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/reports/velocity.ts'\nsub(f,'import { daysBetween }','import { daysBetween, weekdayOf }')\nopen(f,'a').write('''\nconst WEEKDAYS_FROM_MONDAY = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"];\n\n/** Name of the weekday on which most tasks were completed (a tie goes to the earlier day, Monday first); null when none are. */\nexport function busiestWeekday(tasks: Task[]): string | null {\n  const counts = WEEKDAYS_FROM_MONDAY.map(() => 0);\n  for (const t of tasks) {\n    const day = localDay(t.comple",
+   "sub": false,
+   "old": "",
+   "out_chars": 306,
+   "phase": 1
+  },
+  {
+   "name": "Write",
+   "arg": "/home/user/bench2/tkreal/runs/tk-AC-1/.claude/skills/spec-reports/SKILL.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 170,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nf='src/lib/reports/velocity.ts'\nsub(f,'import { daysBetween }','import { daysBetween, weekdayOf }')\nopen(f,'a').write('''\nconst WEEKDAYS_FROM_MONDAY = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"];\n\n/** Name of the weekday on which most tasks were completed (a tie goes to the earlier day, Monday first); null when none are. */\nexport function busiestWeekday(tasks: Task[]): string | null {\n  const counts = WEEKDAYS_FROM_MONDAY.map(() => 0);\n  for (const t of tasks) {\n    const day = localDay(t.completedAt);\n    if (day !== null) counts[(weekdayOf(day) + 6) % 7]!++;\n  }\n  const top = Math.max(...counts);\n  return top === 0 ? null : WEEKDAYS_FROM_MONDAY[counts.indexOf(top)]!;\n}\n''')\nf='src/components/app/ReportsSummary.tsx'\nsub(f,'import type { AppData }','import { busiestWeekday } from \"@/lib/reports/velocity\";\\nimport type { AppData }')\nsub(f,'sm:grid-cols-3','sm:grid-cols-4')\nsub(f,'metricValue(k, data)}{UNIT[k]}</span>} />)}\\n','metricValue(k, data)}{UNIT[k]}</span>} />)}\\n      <Stat label=\"Busiest day\" value={<span data-testid=\"metric-busiest-day\">{busiestWeekday(data.tasks) ?? \"\u2014\"}</span>} />\\n')\nE\ncat src/lib/reports/velocity.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 567,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; python3 - <<'E'\nf='src/lib/reports/velocity.test.ts'\ns=open(f).read()\ns=s.replace('import { cycleTime,','import { busiestWeekday, cycleTime,')\ns=s.rstrip()\nassert s.endswith('});')\ns=s[:-3]+'''  it(\"names the busiest weekday\", () => {\n    const done = (...days: string[]) => days.map((d) => ({ ...data.tasks[0]!, completedAt: `${d}T12:00:00` }));\n    expect(busiestWeekday([])).toBeNull();\n    expect(busiestWeekday(done(\"2026-12-14\", \"2026-12-16\", \"2026-12-09\"))).toBe(\"Wednesday\");\n    // tie: Monday 14 Dec beats Sunday 13 Dec\n    expect(busiestWeekday(done(\"2026-12-13\", \"2026-12-14\"))).toBe(\"Monday\");\n  });\n});\n'''\nopen(f,'w').write(s)\nE\nnpm run typecheck 2>&1 | tail -8; npm test 2>&1 | tail -15; sed -i 's/^status: in progress/status: done/' .claude/skills/spec-reports/SKILL.md; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 1022,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; git status --short; ls . .toolkit .claude/skills; node .toolkit/find.cjs weekday report stat completed date; grep -ril report src docs 2>/dev/null | head -30",
+    "sub": false,
+    "chars": 5520,
+    "has_answer": null
+   },
+   {
+    "i": 3,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-AC-1; cat src/lib/reports/registry.ts; cat PRODUCT.md .toolkit/architecture.md; cat src/lib/reports/velocity.ts; node .toolkit/find.cjs --uses localDay | head; ls s",
+    "sub": false,
+    "chars": 8050,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 13570,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 5,
+  "n_tools": 9,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:50:11.141Z",
+    "mode": "find",
+    "args": [
+     "weekday",
+     "report",
+     "stat",
+     "completed",
+     "date"
+    ],
+    "chars": 5097,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 357
+   },
+   {
+    "at": "2026-12-27T06:50:17.259Z",
+    "mode": "uses",
+    "args": [
+     "localDay"
+    ],
+    "chars": 1811,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 296
+   }
+  ],
+  "find_tok": 1727,
+  "hook_log": [],
+  "blocks": [
+   "M1-spec"
+  ],
+  "hook_chars": 699,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "PostToolUse",
+    "emit": "spec-first",
+    "chars": 172
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "clear-feature",
+    "stated": 3
+   },
+   {
+    "hook": "PreToolUse",
+    "emit": "block",
+    "chars": 214,
+    "block": "M1-spec",
+    "tool": "Bash"
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 2,
+    "stated": 3
+   }
+  ],
+  "specs": [
+   "spec-reports"
+  ],
+  "i_spec": 5,
+  "i_find": 1,
+  "i_src": 5,
+  "i_questions": 4
+ },
+ "prompt": "On the Reports page add a stat \"Busiest day\": the name of the weekday on which most tasks were completed (on a tie the earlier weekday wins, Monday first); \"\u2014\" when nothing is completed yet.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

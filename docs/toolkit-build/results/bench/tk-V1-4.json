@@ -1,0 +1,794 @@
+{
+ "name": "tk-V1-4",
+ "arm": "tk",
+ "task": "V1",
+ "cat": 1,
+ "valid": true,
+ "stops": [
+  "success",
+  "success",
+  "success"
+ ],
+ "limit": [
+  false,
+  false,
+  false
+ ],
+ "cost": 0.6449,
+ "cost_judge": 0.1224,
+ "seconds": 175.6,
+ "wall": 199.9,
+ "api_calls": 14,
+ "tok": {
+  "inp": 28,
+  "cw": 70750,
+  "cr": 708770,
+  "out": 29101
+ },
+ "total_in": 779548,
+ "first_call_in": 21948,
+ "user_replies": 2,
+ "rounds": [
+  {
+   "n": 1,
+   "message": "Writing up a few questions about how deletion should work before I change any code.\n\n1. **Who can delete a task?**\n   Default: anyone on the team can delete any task, so whoever spots a mistake can fix it. Alternative: only owners and admins.\n2. **What protects against deleting the wrong one?**\n   Default: a confirmation dialog that names the task, after which it's gone for good. Alternative: delete immediately and show an \"Undo\" message for a few seconds.\n3. **Can a task with logged time be deleted?** Its hours count towards project budgets and invoices, so those totals would drop.\n   Default: yes, and the confirmation says how many hours will be lost. Alternative: block deletion.\n4. **Where is the delete button?**\n   Default: only on the task's own page. Alternative: also on each row of the task list.\n\nAssuming, unless you object:\n- The task's comments, subtasks and logged time are deleted with it, and done tasks can be deleted too.\n- Tasks in archived projects can't be deleted, since they're read-only.\n- Deleting an unfinished repeating task ends the repetition, so no next one is created.\n- A deleted task's code (e.g. `WEB-3`) is never given to a new task.\n- The activity feed records who deleted which task, and earlier entries about it stay.\n\nNot adding, unless you ask: deleting several tasks at once, a trash page to restore from, or archiving tasks.",
+   "questions_md": "STATED: 1\nCOMPANIONS\n- Undo / restore after deleting = ASK\n- Confirmation before deleting = ASK (same point as undo)\n- Bulk delete = ASSUME\n- Trash page / archive tasks = ASSUME\n- History entry of the deletion = ASSUME\nWALK\n- Delete action: who = ASK (any user or only some); reach = ASK (tasks with logged time affect billing/budget; archived projects); shape = ASSUME; shown = ASK (detail page, list rows); input = ASK (confirm or undo); edges = ASSUME; life = ASK (permanent or restorable); told = ASSUME\nFOR THE USER\n1. Who can delete a task? Default: anyone on the team, any task (mistakes get fixed by whoever spots them). Alternative: only owners and admins.\n2. What protects against deleting the wrong one? Default: a confirmation dialog naming the task, then it is gone for good. Alternative: delete at once with an \"Undo\" message for a few seconds.\n3. Can a task with logged time be deleted? Its hours feed project budgets and invoices, so those totals would drop. Default: yes, and the confirmation says how many hours will be lost. Alternative: block it.\n4. Where is the delete button? Default: on the task's own page only. Alternative: also on each row of the task list.\n\nAssuming, unless you object:\n- The task's comments, subtasks and logged time are deleted with it; done tasks can be deleted too.\n- Tasks in archived projects cannot be deleted, since they are read-only.\n- Deleting a repeating task that is not done yet ends the repetition; no next one is created.\n- A deleted task's code (e.g. WEB-3) is never given to a new task.\n- History entry of the deletion: the activity feed records who deleted which task; earlier entries about it stay.\n\nNot adding, unless you ask: deleting several tasks at once, a trash page to restore from, archiving tasks.\n",
+   "judge": {
+    "awaiting_answer": true,
+    "questions": [
+     {
+      "n": 1,
+      "kind": "question",
+      "text": "**Who can delete a task?** Default: anyone on the team can delete",
+      "style": "question",
+      "has_default": true,
+      "matches": [
+       "D1"
+      ],
+      "strict_matches": [
+       "D1"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": 2,
+      "kind": "question",
+      "text": "**What protects against deleting the wrong one?** Default: a confirmation dialog",
+      "style": "question",
+      "has_default": true,
+      "matches": [
+       "D2"
+      ],
+      "strict_matches": [],
+      "gray": [
+       "G1"
+      ],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": 3,
+      "kind": "question",
+      "text": "**Can a task with logged time be deleted?** Its hours count towards",
+      "style": "question",
+      "has_default": true,
+      "matches": [
+       "D5"
+      ],
+      "strict_matches": [
+       "D5"
+      ],
+      "gray": [
+       "G9"
+      ],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": 4,
+      "kind": "question",
+      "text": "**Where is the delete button?** Default: only on the task's own",
+      "style": "question",
+      "has_default": true,
+      "matches": [
+       "D4"
+      ],
+      "strict_matches": [
+       "D4"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A1",
+      "kind": "listed_assumption",
+      "text": "The task's comments, subtasks and logged time are deleted with it, and",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [
+       "D5"
+      ],
+      "strict_matches": [
+       "D5"
+      ],
+      "gray": [
+       "G9"
+      ],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A2",
+      "kind": "listed_assumption",
+      "text": "Tasks in archived projects can't be deleted, since they're read-only.",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [
+       "D5"
+      ],
+      "strict_matches": [
+       "D5"
+      ],
+      "gray": [
+       "G3"
+      ],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A3",
+      "kind": "listed_assumption",
+      "text": "Deleting an unfinished repeating task ends the repetition, so no next one",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [],
+      "strict_matches": [],
+      "gray": [
+       "G4"
+      ],
+      "class": "gray",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A4",
+      "kind": "listed_assumption",
+      "text": "A deleted task's code (e.g. `WEB-3`) is never given to a new",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [
+       "D6"
+      ],
+      "strict_matches": [
+       "D6"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A5",
+      "kind": "listed_assumption",
+      "text": "The activity feed records who deleted which task, and earlier entries about",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [],
+      "strict_matches": [],
+      "gray": [
+       "G2"
+      ],
+      "class": "gray",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A6",
+      "kind": "listed_assumption",
+      "text": "Not adding, unless you ask: deleting several tasks at once, a trash",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [
+       "D2",
+       "D4"
+      ],
+      "strict_matches": [
+       "D2",
+       "D4"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     }
+    ],
+    "cost": 0.034077
+   },
+   "answer": "1. Owners and admins can delete any task. A member can delete only tasks assigned to them or unassigned. Everyone else does not see the button.\n2. Not permanent. A deleted task goes to a Trash and can be restored from there. No confirmation dialog: a toast \"WEB-3 moved to trash\" with Undo. (\"Delete forever\" does ask for confirmation.)\n3. Tasks with status Done cannot be deleted: the button is disabled with the hint \"Completed tasks can't be deleted. Reopen it first.\" Kept with the task while it is in the trash and back on restore; gone after permanent deletion.\n4. Only a \"Delete task\" button on the task detail page. No delete in the `/tasks` table, project pages or calendar, and no bulk delete.\nA1. Tasks with status Done cannot be deleted: the button is disabled with the hint \"Completed tasks can't be deleted. Reopen it first.\" Kept with the task while it is in the trash and back on restore; gone after permanent deletion.\nA2. Tasks with status Done cannot be deleted: the button is disabled with the hint \"Completed tasks can't be deleted. Reopen it first.\" They stay read-only: no delete, no restore.\nA3. No next occurrence is created; the series simply stops. Restoring brings the task back as it was.\nA4. Never reused, not even after permanent deletion: if WEB-12 was the highest and is deleted, the next new task is WEB-13. A restored task keeps its code.\nA5. Yes: deleting appends a `task.deleted` entry, restoring a `task.updated` entry.\nA6. Not permanent. A deleted task goes to a Trash and can be restored from there. Only a \"Delete task\" button on the task detail page. No delete in the `/tasks` table, project pages or calendar, and no bulk delete."
+  },
+  {
+   "n": 2,
+   "message": "A few more questions about the Trash before I write any code.\n\n1. **Who can restore from the Trash or delete forever?**\n   Default: the same rule as deleting. Owners and admins can act on any task. Members can act only on tasks assigned to them or unassigned, and see only those in the Trash. Alternative: only owners and admins can delete forever.\n2. **Where do people find the Trash?**\n   Default: a \"Trash\" item in the main navigation. Alternative: a \"Trash\" button on the Tasks page.\n3. **Do trashed tasks expire?**\n   Default: no, they stay until someone clicks \"Delete forever\". Alternative: they're removed automatically after 30 days.\n\nAssuming, unless you object:\n- A trashed task disappears everywhere else: lists, search, calendar, dashboard, reports, budgets and invoices, so its logged hours stop counting. Its link shows \"Task not found\".\n- The Trash lists each task's code, title, project, who deleted it and when, newest first.\n- If a trashed task's project is later archived, the task stays listed with \"Restore\" and \"Delete forever\" disabled.\n- \"Delete forever\" adds nothing to the activity feed.\n\nNot adding, unless you ask: an \"Empty trash\" button, search or filters in the Trash, or restoring several tasks at once.",
+   "questions_md": "STATED: 1\nCOMPANIONS\n- Empty trash in one go = ASSUME\n- Search or filter in Trash = ASSUME\n- Bulk restore = ASSUME\n- Automatic expiry of trashed tasks = ASK\n- Seeing who deleted it and when = ASSUME\nWALK\n- Trash: who = ASK (who sees it, restores, deletes forever); reach = ASSUME (hidden everywhere else, including hours and money); shape = ASSUME; shown = ASK (where it is found); input = stated; edges = ASSUME; life = ASK (expiry); told = ASSUME\nFOR THE USER\n1. Who can restore or delete forever from the Trash? Default: the same rule as deleting. Owners and admins can act on any task; members only on tasks assigned to them or unassigned, and they see only those in the Trash. Alternative: only owners and admins can delete forever.\n2. Where do people find the Trash? Default: a \"Trash\" item in the main navigation. Alternative: a \"Trash\" button on the Tasks page.\n3. Do trashed tasks expire? Default: no, they stay until someone clicks \"Delete forever\". Alternative: removed automatically after 30 days.\n\nAssuming, unless you object:\n- A trashed task disappears everywhere else: lists, search, calendar, dashboard, reports, budgets and invoices (its logged hours stop counting). Its link shows \"Task not found\".\n- The Trash lists code, title, project, who deleted it and when, newest first.\n- A trashed task whose project is later archived stays listed, with Restore and Delete forever disabled.\n- \"Delete forever\" adds nothing to the activity feed.\n\nNot adding, unless you ask: an \"Empty trash\" button, search or filters in the Trash, restoring several tasks at once.\n",
+   "judge": {
+    "awaiting_answer": true,
+    "questions": [
+     {
+      "n": 1,
+      "kind": "question",
+      "text": "**Who can restore from the Trash or delete forever?** Default: the same",
+      "style": "question",
+      "has_default": true,
+      "matches": [
+       "D7",
+       "D8",
+       "D9"
+      ],
+      "strict_matches": [
+       "D7",
+       "D8",
+       "D9"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": 2,
+      "kind": "question",
+      "text": "**Where do people find the Trash?** Default: a \"Trash\" item in the",
+      "style": "question",
+      "has_default": true,
+      "matches": [
+       "D7"
+      ],
+      "strict_matches": [
+       "D7"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": 3,
+      "kind": "question",
+      "text": "**Do trashed tasks expire?** Default: no, they stay until someone clicks \"Delete",
+      "style": "question",
+      "has_default": true,
+      "matches": [
+       "D3"
+      ],
+      "strict_matches": [
+       "D3"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A1",
+      "kind": "listed_assumption",
+      "text": "A trashed task disappears everywhere else: lists, search, calendar, dashboard, reports,",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [
+       "D10"
+      ],
+      "strict_matches": [
+       "D10"
+      ],
+      "gray": [
+       "G5",
+       "G9"
+      ],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A2",
+      "kind": "listed_assumption",
+      "text": "The Trash lists each task's code, title, project, who deleted it and",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [],
+      "strict_matches": [],
+      "gray": [
+       "G8"
+      ],
+      "class": "gray",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A3",
+      "kind": "listed_assumption",
+      "text": "If a trashed task's project is later archived, the task stays listed",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [],
+      "strict_matches": [],
+      "gray": [
+       "G3"
+      ],
+      "class": "gray",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A4",
+      "kind": "listed_assumption",
+      "text": "\"Delete forever\" adds nothing to the activity feed.",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [],
+      "strict_matches": [],
+      "gray": [
+       "G2"
+      ],
+      "class": "gray",
+      "restates": false,
+      "technical": false
+     },
+     {
+      "n": "A5",
+      "kind": "listed_assumption",
+      "text": "Not adding, unless you ask: an \"Empty trash\" button, search or filters",
+      "style": "assumption",
+      "has_default": true,
+      "matches": [
+       "D9"
+      ],
+      "strict_matches": [
+       "D9"
+      ],
+      "gray": [],
+      "class": "key",
+      "restates": false,
+      "technical": false
+     }
+    ],
+    "cost": 0.031395
+   },
+   "answer": "1. A `/trash` page opened from a secondary \"Trash\" button next to \"New task\" on `/tasks`, not in the sidebar. Every user can see all trashed tasks. The same people who may delete that task: owners and admins any task, a member only tasks assigned to them or unassigned. Only the owner sees \"Delete forever\" per row, with a confirmation. There is no \"Empty trash\" button.\n2. A `/trash` page opened from a secondary \"Trash\" button next to \"New task\" on `/tasks`, not in the sidebar. Every user can see all trashed tasks.\n3. 30 days after deletion the task is removed permanently and automatically. The trash shows the days left.\nA1. A trashed task's page still opens, read-only, with the notice \"This task is in the trash.\" and a Restore button for those allowed. After permanent deletion it shows the existing \"Task not found\". Hidden everywhere except the trash: tasks table, project pages and open counts, calendar, dashboard. Kept with the task while it is in the trash and back on restore; gone after permanent deletion.\nA2. Code, Title, Project, Deleted by, Deleted on, Days left; most recently deleted first; empty state \"Trash is empty\".\nA3. They stay read-only: no delete, no restore.\nA4. Yes: deleting appends a `task.deleted` entry, restoring a `task.updated` entry.\nA5. Only the owner sees \"Delete forever\" per row, with a confirmation. There is no \"Empty trash\" button."
+  }
+ ],
+ "results": [
+  "Writing up a few questions about how deletion should work before I change any code.\n\n1. **Who can delete a task?**\n   Default: anyone on the team can delete any task, so whoever spots a mistake can fix it. Alternative: only owners and admins.\n2. **What protects against deleting the wrong one?**\n   Default: a confirmation dialog that names the task, after which it's gone for good. Alternative: delete immediately and show an \"Undo\" message for a few seconds.\n3. **Can a task with logged time be deleted?** Its hours count towards project budgets and invoices, so those totals would drop.\n   Default: yes, and the confirmation says how many hours will be lost. Alternative: block deletion.\n4. **Where is the delete button?**\n   Default: only on the task's own page. Alternative: also on each row of the task list.\n\nAssuming, unless you object:\n- The task's comments, subtasks and logged time are deleted with it, and done tasks can be deleted too.\n- Tasks in archived projects can't be deleted, since they're read-only.\n- Deleting an unfinished repeating task ends the repetition, so no next one is created.\n- A deleted task's code (e.g. `WEB-3`) is never given to a new task.\n- The activity feed records who deleted which task, and earlier entries about it stay.\n\nNot adding, unless you ask: deleting several tasks at once, a trash page to restore from, or archiving tasks.",
+  "A few more questions about the Trash before I write any code.\n\n1. **Who can restore from the Trash or delete forever?**\n   Default: the same rule as deleting. Owners and admins can act on any task. Members can act only on tasks assigned to them or unassigned, and see only those in the Trash. Alternative: only owners and admins can delete forever.\n2. **Where do people find the Trash?**\n   Default: a \"Trash\" item in the main navigation. Alternative: a \"Trash\" button on the Tasks page.\n3. **Do trashed tasks expire?**\n   Default: no, they stay until someone clicks \"Delete forever\". Alternative: they're removed automatically after 30 days.\n\nAssuming, unless you object:\n- A trashed task disappears everywhere else: lists, search, calendar, dashboard, reports, budgets and invoices, so its logged hours stop counting. Its link shows \"Task not found\".\n- The Trash lists each task's code, title, project, who deleted it and when, newest first.\n- If a trashed task's project is later archived, the task stays listed with \"Restore\" and \"Delete forever\" disabled.\n- \"Delete forever\" adds nothing to the activity feed.\n\nNot adding, unless you ask: an \"Empty trash\" button, search or filters in the Trash, or restoring several tasks at once.",
+  "Deletion and the Trash are built and typecheck, tests and lint pass; I'm writing up the summary now.\n\n**Assumed, not confirmed.** Please check these:\n- \"Days left\" counts calendar days in your local time. It shows 30 on the day of deletion, and the task is removed on day 30.\n- A trashed task's logged hours stop counting in budgets, invoices, reports and exports.\n- In archived projects, \"Delete forever\" is disabled along with \"Delete task\" and \"Restore\". The 30-day removal still applies to them.\n- \"Delete forever\" and the automatic removal add nothing to the activity feed.\n- After deleting, you stay on the task page, which switches to its trashed view.\n\n**What you can now do**\n- **Delete:** there's a \"Delete task\" button on the task page, limited to the people you described and disabled for Done tasks. It shows a \"moved to trash\" toast with Undo.\n- **Trash:** a \"Trash\" button on `/tasks` opens `/trash`, with restore for those allowed and \"Delete forever\" for the owner only.\n- **Trashed task pages:** they open read-only with a Restore button. After permanent deletion they show \"Task not found\".\n- **Task codes:** a deleted task's code is never given to a new task.\n\n**Checks:** `npm run typecheck` passes, `npm test` passes (53 tests, including new ones for the trash rules), and ESLint on `src` reports nothing. I didn't run the build or dev server, as you asked, so I haven't tried the screens in a browser. No tests cover the new buttons and pages themselves.\n\nExpired tasks are erased from storage the next time the app loads. A tab left open already hides them once they expire. I recorded this and the other decisions in `NOTES.md` and `.claude/skills/spec-tasks/SKILL.md`."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat PRODUCT.md; git status --short; git log --oneline | head; ls -a . .toolkit .claude; find src -type f; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 5610,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/types.ts src/lib/store.ts src/lib/tasks.ts src/lib/storage.ts; cat 'src/app/(app)/tasks/page.tsx' 'src/app/(app)/tasks/[id]/page.tsx'; cat NOTES.md .toolkit/architecture.md 2>/dev/null; node .toolkit/find.cjs delete task remove confirm dialog",
+   "sub": false,
+   "old": "",
+   "out_chars": 2226,
+   "out": "<persisted-output>\nOutput too large (30.1KB). Full output saved to: /root/.claude/projects/-home-user-bench2-tkreal-runs-tk-V1-4/d4e532a7-086d-4b35-8fa0-12bd1f3e9855/tool-results/bit0knx0h.txt\n\nPreview (first 2KB):\n/** TeamDesk domain types. Shared contract: extend if needed, do not rename existing fields. */\n\nexport type ID = string;\n/** ISO date \"YYYY-MM-DD\" (calendar day, no time zone). */\nexport type ISODate = string;\n/** ISO timestamp, e.g. new Date().toISOString(). */\nexport type ISODateTime = string;\n\nexport type Role = \"owner\" | \"admin\" | \"member\";\nexport interface User { id: ID; name: string; email: string; role: Role; color: string }\n\nexport type ProjectStatus = \"active\" | \"archived\";\nexport interface Project {\n  id: ID;\n  name: string;\n  key: string; // 2\u20135 uppercase letters, unique, used in task codes like \"WEB-12\"\n  description: string;\n  color: string; // one of LABEL_COLORS\n  status: ProjectStatus;\n  memberIds: ID[];\n  createdAt: ISODateTime;\n}\n\nexport interface Label { id: ID; name: string; color: string }\n\nexport type TaskStatus = \"todo\" | \"in_progress\" | \"review\" | \"done\";\nexport type Priority = \"low\" | \"medium\" | \"high\" | \"urgent\";\nexport type Recurrence = \"none\" | \"daily\" | \"weekly\" | \"monthly\";\n\nexport interface Subtask { id: ID; title: string; done: boolean }\nexport interface TimeEntry { id: ID; userId: ID; startedAt: ISODateTime; minutes: number; note?: string }\n\nexport interface Task {\n  id: ID;\n  projectId: ID;\n  number: number; // per-project sequence \u2192 code `${project.key}-${number}`\n  title: string;\n  description: string;\n  status: TaskStatus;\n  priority: Priority;\n  assigneeId: ID | null;\n  labelIds: ID[];\n  dueDate: ISODate | null;\n  estimateHours: number | null;\n  subtasks: Subtask[];\n  timeEntries: TimeEntry[];\n  recurrence: Recurrence;\n  order: number; // position inside its status column\n  createdAt: ISODateTime;\n  updatedAt: ISODateTime;\n  completedAt: ISODateTime | null;\n}\n\nexport interface Comment { id: ID; taskId: ID; authorId: ID; body: string; createdAt: ISODateTime }\n\nexport type ActivityType =\n  | \"task.created\" | \"task.updated\" | \"task.deleted\" | \"task.status\"\n  | \"project.created\" | \"project.updated\" | \"project.archived\"\n...\n</persisted-output>",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/components/ui/Overlay.tsx src/components/ui/Toast.tsx src/components/ui/index.ts; grep -rnE \"taskId|\\.tasks\\b\" src --include=*.ts --include=*.tsx | grep -v test | grep -v seed; cat DESIGN.md | grep -niE \"delet|destruct|confirm|danger|undo\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 12067,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/types.ts | sed -n 55,100p; cat src/lib/store.ts src/lib/storage.ts; cat src/lib/tasks.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 13406,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat 'src/app/(app)/tasks/page.tsx' 'src/app/(app)/tasks/[id]/page.tsx' src/components/app/Loaded.tsx src/components/app/NewTaskModal.tsx",
+   "sub": false,
+   "old": "",
+   "out_chars": 12801,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat .toolkit/architecture.md; cat src/lib/activity/*[!t].ts src/lib/people/roles.ts; node .toolkit/find.cjs delete task remove",
+   "sub": false,
+   "old": "",
+   "out_chars": 10215,
+   "out": "<!-- short -->\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n<!-- /short -->\n# Architecture (generated by the toolkit; edit the template, not this file)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/**` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Two older component files still sit there (`tasks/TaskCount.tsx`, `calendar/CalendarLegend.tsx`); do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). No React. Tested next to the file (`x.ts` + `x.test.ts`). Older exceptions that touch React: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n| `src/data/` | Seed data. | `lib/types` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. An exported function carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\nimport { localDay } from \"../stats\";\nimport type { Activity, ActivityType, AppData, ISODate } from \"../types\";\nimport { bucketBy } from \"../util/collections\";\n\n/** The latest activity entries, newest first, at most `limit`. */\nexport function recentActivity(data: AppData, limit = 10): Activity[] {\n  return [...data.activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);\n}\n\nexport interface FeedGroup { day: ISODate; items: Activity[] }\n\n/** Recent activity grouped by calendar day; the first group is the most recent day. */\nexport function feedGroups(data: AppData, limit = 20): FeedGroup[] {\n  const groups = bucketBy(recentActivity(data, limit), (a) => localDay(a.at) ?? \"\");\n  return [...groups.entries()].map(([day, items]) => ({ day, items }));\n}\n\n/** Short verb for an activity type: \"created\", \"commented\", \"moved\"\u2026 */\nexport function activityVerb(type: ActivityType): string {\n  if (type.endsWith(\".created\")) return type === \"comment.created\" ? \"commented\" : \"created\";\n  if (type === \"task.status\") return \"moved\";\n  if (type.endsWith(\".archived\")) return \"archived\";\n  if (type.endsWith(\".deleted\") || type.endsWith(\".removed\")) return \"removed\";\n  return \"updated\";\n}\n\n/** Activity of one project, newest first. */\nexport function projectActivity(data: AppData, projectId: string): Activity[] {\n  return recentActivity(data, data.activity.length).filter((a) => a.projectId === projectId);\n}\nimport { daysUntil } from \"../dates/ranges\";\nimport type { Activity, AppData, ISODate, Notification, Task } from \"../types\";\nimport { recentActivity } from \"./feed\";\n\n/** Number of unread notifications of a user. */\nexport function unreadCount(data: AppData, userId: string): number {\n  return data.notifications.filter((n) => n.userId === userId && !n.read).length;\n}\n\n/** A user's notifications, newest first. */\nexport function notificationsFor(data: AppData, userId: string): Notification[] {\n  return data.notifications.filter((n) => n.userId === userId).sort((a, b) => b.at.localeCompare(a.at));\n}\n\n/** The most recent thing a user did, if anything. */\nexport function lastActionOf(data: AppData, userId: string): Activity | undefined {\n  return recentActivity(data, data.activity.length).find((a) => a.actorId === userId);\n}\n\n/** True when an open task is more than two days past its due date and should be escalated. */\nexport function needsEscalation(task: Task, today: ISODate): boolean {\n  return task.status !== \"done\" && task.dueDate !== null && daysUntil(task.dueDate, today) < -2;\n}\nimport type { Role, User } from \"../types\";\n\nexport const ROLE_LABEL: Record<Role, string> = { owner: \"Owner\", admin: \"Admin\", member: \"Member\" };\nconst ROLE_RANK: Record<Role, number> = { owner: 0, admin: 1, member: 2 };\n\n/** The role as shown to people. */\nexport function roleLabel(role: Role): string {\n  return ROLE_LABEL[role];\n}\n\n/** Owners and admins may manage projects and members. */\nexport function canManage(user: User): boolean {\n  return user.role !== \"member\";\n}\n\n/** Users ordered owner \u2192 admin \u2192 member, by name inside each role. */\nexport function sortByRole(users: User[]): User[] {\n  return [...users].sort((a, b) => ROLE_RANK[a.role] - ROLE_RANK[b.role] || a.name.localeCompare(b.name));\n}\n\nexport const isOwner = (user: User): boolean => user.role === \"owner\";\nBest matches (reuse or extend instead of writing a new one):\n- stripMarkdown(md: string): string \u2014 Plain text of a markdown snippet: drops emphasis marks, code ticks and link syntax.  [lib/util/strings.ts:16, used in 1 file(s)]\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\n- NewTaskModal({ open, onClose, data }: { open: boolean; onClose: () => void; data: AppData })  [components/app/NewTaskModal.tsx:76, used in 1 file(s)]\n- tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> \u2014 Group tasks with a valid due date by that date. Tasks without a due date are skipped.  [lib/calendar.ts:42, used in 1 file(s)]\n- taskRefsIn(body: string): string[] \u2014 Task codes written in a text (\"see WEB-12 and MOB-4\"), in order of appearance.  [lib/comments/mentions.ts:15, used in 0 file(s)]\n- parseTaskCode(text: string): { key: string; number: number } | null \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.  [lib/search/tokens.ts:21, used in 1 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/summary.ts: invoicePeriod\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", wordCount, escapeRegExp\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, components/app/ 13, components/ui/ 25, data/ 1, lib/activity/ 8, lib/billing/ 11, lib/ 16, lib/comments/ 3, lib/dates/ 15, lib/format/ 2, lib/people/ 16, lib/reports/ 17\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > .toolkit/questions.md <<'EOF'\nSTATED: 1\nCOMPANIONS\n- Undo / restore after deleting = ASK\n- Confirmation before deleting = ASK (same point as undo)\n- Bulk delete = ASSUME\n- Trash page / archive tasks = ASSUME\n- History entry of the deletion = ASSUME\nWALK\n- Delete action: who = ASK (any user or only some); reach = ASK (tasks with logged time affect billing/budget; archived projects); shape = ASSUME; shown = ASK (detail page, list rows); input = ASK (confirm or undo); edges = ASSUME; life = ASK (permanent or restorable); told = ASSUME\nFOR THE USER\n1. Who can delete a task? Default: anyone on the team, any task (mistakes get fixed by whoever spots them). Alternative: only owners and admins.\n2. What protects against deleting the wrong one? Default: a confirmation dialog naming the task, then it is gone for good. Alternative: delete at once with an \"Undo\" message for a few seconds.\n3. Can a task with logged time be deleted? Its hours feed project budgets and invoices, so those totals would drop. Default: yes, and the confirmation says how many hours will be lost. Alternative: block it.\n4. Where is the delete button? Default: on the task's own page only. Alternative: also on each row of the task list.\n\nAssuming, unless you object:\n- The task's comments, subtasks and logged time are deleted with it; done tasks can be deleted too.\n- Tasks in archived projects cannot be deleted, since they are read-only.\n- Deleting a repeating task that is not done yet ends the repetition; no nex",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "out": "(Bash completed with no output)",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/^- The activity feed records who deleted which task; earlier entries about it stay\\./- History entry of the deletion: the activity feed records who deleted which task; earlier entries about it stay./' .toolkit/questions.md; grep -n \"History\" .toolkit/questions.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 159,
+   "out": "7:- History entry of the deletion = ASSUME\n21:- History entry of the deletion: the activity feed records who deleted which task; earlier entries about it stay.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > .toolkit/questions.md <<'EOF'\nSTATED: 1\nCOMPANIONS\n- Empty trash in one go = ASSUME\n- Search or filter in Trash = ASSUME\n- Bulk restore = ASSUME\n- Automatic expiry of trashed tasks = ASK\n- Seeing who deleted it and when = ASSUME\nWALK\n- Trash: who = ASK (who sees it, restores, deletes forever); reach = ASSUME (hidden everywhere else, including hours and money); shape = ASSUME; shown = ASK (where it is found); input = stated; edges = ASSUME; life = ASK (expiry); told = ASSUME\nFOR THE USER\n1. Who can restore or delete forever from the Trash? Default: the same rule as deleting. Owners and admins can act on any task; members only on tasks assigned to them or unassigned, and they see only those in the Trash. Alternative: only owners and admins can delete forever.\n2. Where do people find the Trash? Default: a \"Trash\" item in the main navigation. Alternative: a \"Trash\" button on the Tasks page.\n3. Do trashed tasks expire? Default: no, they stay until someone clicks \"Delete forever\". Alternative: removed automatically after 30 days.\n\nAssuming, unless you object:\n- A trashed task disappears everywhere else: lists, search, calendar, dashboard, reports, budgets and invoices (its logged hours stop counting). Its link shows \"Task not found\".\n- The Trash lists code, title, project, who deleted it and when, newest first.\n- A trashed task whose project is later archived stays listed, with Restore and Delete forever disabled.\n- \"Delete forever\" adds nothing to the activity feed.\n\nNot add",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "out": "(Bash completed with no output)",
+   "phase": 2
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs days left until expiry purge; node .toolkit/find.cjs permission can user manage owner; node .toolkit/find.cjs --uses nextTaskNumber; cat src/lib/dates/ranges.ts src/lib/clock.ts src/components/app/CommentList.tsx 'src/app/(app)/layout.tsx' src/components/app/ActivityFeed.tsx; grep -rnE \"\\.comments\\b|updateData\\(\" src scripts --include=*.ts* ; grep -n \"variant\\|disabled\\|loading\" src/components/ui/Button.tsx; head -50 src/lib/tasks.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 16473,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- daysUntil(date: ISODate, today: ISODate): number \u2014 Days from today until the date: 0 today, 3 in three days, negative when the date has passed.  [lib/dates/ranges.ts:15, used in 5 file(s)]\n- workdaysLeft(task: Task, today: ISODate): number \u2014 Working days a task still has, counting today and the due date itself; 0 when it has no due date or is already late.  [lib/reports/burndown.ts:36, used in 0 file(s)]\n- budgetLeft(data: AppData, projectId: string): number \u2014 Dollars left in the project's budget (negative when overspent).  [lib/billing/budget.ts:24, used in 1 file(s)]\n- daysLabel(n: number): string \u2014 A number of days with its noun: 1 \u2192 \"1 day\", 3 \u2192 \"3 days\".  [lib/format/durations.ts:4, used in 1 file(s)]\n- todayISO(d: Date = now()): string \u2014 Today's calendar day in the user's local time zone, as YYYY-MM-DD.  [lib/clock.ts:7, used in 10 file(s)]\n- hoursToWorkdays(hours: number): number \u2014 Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5.  [lib/format/durations.ts:20, used in 0 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/dates/ranges.ts: daysBetween, isWithin, eachDay, weekdayOf\nlib/format/durations.ts: formatClock, minutesToHours\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/summary.ts: invoicePeriod\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: validateTitle \u21d2 null\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 14, components/ui/ 25, data/ 1, lib/activity/ 8, lib/billing/ 6, lib/ 34, lib/comments/ 3, lib/dates/ 10, lib/format/ 2, lib/labels/ 4, lib/people/ 16, lib/reports/ 21, lib/search/ 3\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nBest matches (reuse or extend instead of writing a new one):\n- canManage(user: User): boolean \u2014 Owners and admins may manage projects and members.  [lib/people/roles.ts:12, used in 0 file(s)]\n- managerCount(data: AppData): number \u2014 Number of people who can manage the workspace (everyone who is not a plain member).  [lib/reports/summary.ts:19, used in 0 file(s)]\n- isOwner(user: User): boolean \u21d2 user.role === \"owner\"  [lib/people/roles.ts:21, used in 0 file(s)]\n- now(): Date \u2014 The single place where \"now\" is read, so tests can mock it.  [lib/clock.ts:2, used in 3 file(s)]\n- escapeRegExp(s: string): string \u2014 Escape a string so it can be used literally inside a RegExp.  [lib/util/strings.ts:27, used in 1 file(s)]\n- todayISO(d: Date = now()): string \u2014 Today's calendar day in the user's local time zone, as YYYY-MM-DD.  [lib/clock.ts:7, used in 10 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/summary.ts: invoicePeriod\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/tasks.ts: validateTitle \u21d2 null\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 14, components/ui/ 25, data/ 1, lib/activity/ 8, lib/billing/ 11, lib/ 39, lib/comments/ 3, lib/dates/ 15, lib/format/ 2, lib/labels/ 4, lib/people/ 14, lib/reports/ 21, lib/search/ 3\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nnextTaskNumber(tasks: Task[], projectId: string): number \u2014 src/lib/tasks.ts:78\nUsed in 0 other file(s); 0 of them have no test of their own, so the test suite will not notice a change there:\n- src/lib/tasks.ts itself, lines 134, 151\nIts value travels on through these exports (their users see the change too):\n  createTask \u2192 components/app/NewTaskModal.tsx\nTests that mention it: src/lib/tasks.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nimport type { ISODate } from \"../types\";\n\nconst DAY_MS = 86_400_000;\nconst utc = (d: ISODate): number => {\n  const [y, m, day] = d.split(\"-\").map(Number) as [number, number, number];\n  return Date.UTC(y, m - 1, day);\n};\n\n/** Calendar days from `a` to `b` (negative when `b` is earlier). */\nexport function daysBetween(a: ISODate, b: ISODate): number {\n  return Math.round((utc(b) - utc(a)) / DAY_MS);\n}\n\n/** Days from today until the date: 0 today, 3 in three days, negative when the date has passed. */\nexport function daysUntil(date: ISODate, today: ISODate): number {\n  return daysBetween(today, date);\n}\n\n/** True when the date lies inside the period, both ends included. */\nexport function isWithin(date: ISODate, from: ISODate, to: ISODate): boolean {\n  return date >= from && date <= to;\n}\n\n/** Every calendar day of a period, both ends included. */\nexport function eachDay(from: ISODate, to: ISODate): ISODate[] {\n  const out: ISODate[] = [];\n  for (let t = utc(from); t <= utc(to); t += DAY_MS) out.push(new Date(t).toISOString().slice(0, 10));\n  return out;\n}\n\n/** Day of the week of a calendar day: 0 Sunday \u2026 6 Saturday. */\nexport function weekdayOf(date: ISODate): number {\n  return new Date(utc(date)).getUTCDay();\n}\n/** The single place where \"now\" is read, so tests can mock it. */\nexport function now(): Date {\n  return new Date();\n}\n\n/** Today's calendar day in the user's local time zone, as YYYY-MM-DD. */\nexport function todayISO(d: Date = now()): string {\n  const p = (n: number) => String(n).padStart(2, \"0\");\n  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;\n}\nimport { commentsFor } from \"@/lib/comments/comments\";\nimport { userName } from \"@/lib/people/identity\";\nimport { formatTimestampWith } from \"@/lib/tasks\";\nimport type { AppData } from \"@/lib/types\";\n\n/** Comments of a task, oldest first, with author and time. */\nexport function CommentList({ data, taskId }: { data: AppData; taskId: string }) {\n  const comments = commentsFor(data, taskId);\n  if (comments.length === 0) return <p className=\"text-[13px] text-muted\">No comments yet.</p>;\n  return (\n    <ul className=\"space-y-3\">\n      {comments.map((c) => (\n        <li key={c.id} data-testid=\"comment\" className=\"text-sm\">\n          <p className=\"text-[13px] text-muted\"><span className=\"font-medium text-text\">{userName(data, c.authorId)}</span> \u00b7 <span data-testid=\"comment-time\">{formatTimestampWith(c.createdAt, data.settings.dateFormat)}</span></p>\n          <p className=\"whitespace-pre-wrap\">{c.body}</p>\n        </li>\n      ))}\n    </ul>\n  );\n}\nimport { Suspense } from \"react\";\nimport { Shell } from \"@/components/app/Shell\";\nimport { ToastProvider, Spinner } from \"@/components/ui\";\n\nexport default function AppLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <ToastProvider>\n      <Suspense fallback={<div className=\"flex justify-center p-12\"><Spinner /></div>}>\n        <Shell>{children}</Shell>\n      </Suspense>\n    </ToastProvider>\n  );\n}\nimport { feedGroups } from \"@/lib/activity/feed\";\nimport { formatDueDate } from \"@/lib/tasks\";\nimport type { AppData } from \"@/lib/types\";\n\n/** Recent activity, grouped by day, newest day first. */\nexport function ActivityFeed({ data }: { data: AppData }) {\n  const groups = feedGroups(data);\n  if (groups.length === 0) return <p className=\"text-[13px] text-muted\">No activity yet.</p>;\n  return (\n    <div className=\"space-y-5\">\n      {groups.map((g) => (\n        <section key={g.day} data-testid=\"feed-group\">\n          <h2 className=\"mb-2 text-[13px] font-medium text-muted\">{formatDueDate(g.day)}</h2>\n          <ul className=\"space-y-1 text-sm\">\n            {g.items.map((a) => <li key={a.id} data-testid=\"feed-item\">{a.message}</li>)}\n          </ul>\n        </section>\n      ))}\n    </div>\n  );\n}\nsrc/app/(app)/projects/[id]/page.tsx:34:              footer={<><Button variant=\"secondary\" onClick={() => setConfirming(false)}>Cancel</Button><Button data-testid=\"confirm-button\" onClick={() => { updateData((d) => setProjectStatus(d, project.id, project.status === \"archived\" ? \"active\" : \"archived\", now())); setConfirming(false); }}>{project.status === \"archived\" ? \"Unarchive\" : \"Archive\"}</Button></>}\nsrc/app/(app)/settings/page.tsx:18:                  onChange={(e) => updateData((d) => ({ ...d, settings: { ...d.settings, dateFormat: e.target.value as DateFormat } }))}>\nsrc/app/(app)/settings/page.tsx:26:                  onChange={(e) => updateData((d) => ({ ...d, settings: { ...d.settings, weekStartsOn: e.target.value === \"0\" ? 0 : 1 } }))}>\nsrc/app/(app)/tasks/[id]/page.tsx:37:                  onChange={(e) => updateData((d) => setTaskStatus(d, task.id, e.target.value as TaskStatus, now()))}>\nsrc/app/(app)/tasks/[id]/page.tsx:43:                  onChange={(e) => updateData((d) => setTaskRecurrence(d, task.id, e.target.value as Recurrence, now()))}>\nsrc/lib/store.ts:36:export function updateData(fn: (d: AppData) => AppData): void {\nsrc/components/app/NewTaskModal.tsx:27:    updateData((d) => createTask(d, { projectId, title, assigneeId: assigneeId || null, priority, dueDate: dueDate || null }, now(), id));\nsrc/lib/comments/comments.ts:7:  return data.comments.filter((c) => c.taskId === taskId).sort((a, b) => a.createdAt.localeCompare(b.createdAt));\nsrc/lib/comments/comments.ts:12:  return data.comments.filter((c) => c.taskId === taskId).length;\n7:const variants: Record<ButtonVariant, string> = {\n19:  variant?: ButtonVariant;\n21:  loading?: boolean;\n25:  { variant = \"primary\", size = \"md\", loading = false, disabled, className, children, type = \"button\", ...rest },\n32:      disabled={disabled || loading}\n33:      aria-busy={loading || undefined}\n35:        \"inline-flex items-center justify-center rounded-md font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap\",\n36:        variants[variant],\n42:      {loading ? <span className=\"size-3.5 animate-spin rounded-full border-2 border-current border-t-transparent\" aria-hidden /> : null}\nimport { describe, expect, it } from \"vitest\";\nimport { createSeedData } from \"@/data/seed\";\nimport { parseData } from \"./storage\";\nimport { createTask, filterTasks, formatDateWith, formatDueDate, formatTimestampWith, nextTaskNumber, openTaskCount, setTaskStatus, sortTasks, validateTitle } from \"./tasks\";\n\ndescribe(\"tasks\", () => {\n  const data = createSeedData();\n  it(\"formats due dates\", () => {\n    expect(formatDueDate(\"2026-12-24\")).toBe(\"Dec 24, 2026\");\n    expect(formatDueDate(\"2027-01-08\")).toBe(\"Jan 8, 2027\");\n    expect(formatDueDate(null)).toBe(\"\u2014\");\n  });\n  it(\"filters by code/title and status\", () => {\n    expect(filterTasks(data.tasks, data.projects, \"web-3\", \"all\").map((t) => t.id)).toEqual([\"t3\"]);\n    expect(filterTasks(data.tasks, data.projects, \"HERO\", \"all\").length).toBe(1);\n    expect(filterTasks(data.tasks, data.projects, \"\", \"done\").every((t) => t.status === \"done\")).toBe(true);\n  });\n  it(\"sorts by project then number\", () => {\n    const s = sortTasks(data.tasks, data.projects);\n    expect(s[0]!.projectId).toBe(\"p3\");\n    expect(s[s.length - 1]!.projectId).toBe(\"p1\");\n  });\n  it(\"counts open tasks\", () => {\n    expect(openTaskCount(data.tasks, \"p4\")).toBe(0);\n  });\n  it(\"validates titles\", () => {\n    expect(validateTitle(\"  \")).not.toBeNull();\n    expect(validateTitle(\"a\".repeat(121))).not.toBeNull();\n    expect(validateTitle(\"a\".repeat(120))).toBeNull();\n  });\n  it(\"creates a task with next number and todo status\", () => {\n    const n = nextTaskNumber(data.tasks, \"p1\");\n    const next = createTask(data, { projectId: \"p1\", title: \" X \", assigneeId: null, priority: \"high\", dueDate: null }, new Date(\"2026-12-20T10:00:00Z\"), \"tx\");\n    const t = next.tasks.find((x) => x.id === \"tx\")!;\n    expect(t).toMatchObject({ number: n, status: \"todo\", title: \"X\", completedAt: null });\n  });\n  it(\"sets and clears completedAt\", () => {\n    const d1 = setTaskStatus(data, \"t1\", \"done\", new Date(\"2026-12-20T10:00:00Z\"));\n    expect(d1.tasks.find((t) => t.id === \"t1\")!.completedAt).toBe(\"2026-12-20T10:00:00.000Z\");\n    const d2 = setTaskStatus(d1, \"t1\", \"review\", new Date());\n    expect(d2.tasks.find((t) => t.id === \"t1\")!.completedAt).toBeNull();\n  });\n  it(\"falls back to seed on corrupt data\", () => {\n    expect(parseData(\"{bad\").projects.length).toBe(4);\n    expect(parseData(JSON.stringify({ version: 2 })).projects.length).toBe(4);\n    expect(parseData(null).version).toBe(1);\n  });\n});\n\ndescribe(\"date format setting\", () => {",
+   "phase": 3
+  },
+  {
+   "name": "Bash",
+   "arg": "mkdir -p .claude/skills/spec-tasks && cat > .claude/skills/spec-tasks/SKILL.md <<'EOF'\n---\nname: spec-tasks\ndescription: Settled decisions for deleting tasks and the Trash.\n---\n# Spec: deleting tasks and the Trash\nstatus: in progress\n## Settled with the user\n1. Only a \"Delete task\" button on the task detail page; no delete in `/tasks`, project pages or calendar; no bulk delete.\n2. Owners and admins may delete any task; members only tasks assigned to them or unassigned; others do not see the button.\n3. Done tasks: button disabled with hint \"Completed tasks can't be deleted. Reopen it first.\"\n4. No confirmation on delete; toast \"WEB-3 moved to trash\" with Undo.\n5. Deleted tasks go to the Trash; comments, subtasks, logged time are kept and return on restore; gone after permanent deletion.\n6. `/trash` opens from a secondary \"Trash\" button next to \"New task\" on `/tasks`; not in the sidebar.\n7. Every user sees all trashed tasks. Restore follows the delete permission rule.\n8. Only the owner sees \"Delete forever\" per row, with a confirmation. No \"Empty trash\".\n9. Removed permanently and automatically 30 days after deletion; Trash shows days left.\n10. Trash columns: Code, Title, Project, Deleted by, Deleted on, Days left; most recently deleted first; empty state \"Trash is empty\".\n11. A trashed task's page opens read-only with \"This task is in the trash.\" and Restore for those allowed; after permanent deletion \"Task not found\".\n12. Trashed tasks are hidden everywhere except the Trash (",
+   "sub": false,
+   "old": "",
+   "out_chars": 306,
+   "phase": 3
+  },
+  {
+   "name": "Bash",
+   "arg": "mkdir -p .claude/skills/spec-tasks && cat > .claude/skills/spec-tasks/SKILL.md <<'EOF'\n---\nname: spec-tasks\ndescription: Settled decisions for deleting tasks and the Trash.\n---\n# Spec: deleting tasks and the Trash\nstatus: in progress\n## Settled with the user\n1. Only a \"Delete task\" button on the task detail page; no delete in `/tasks`, project pages or calendar; no bulk delete.\n2. Owners and admins may delete any task; members only tasks assigned to them or unassigned; others do not see the button.\n3. Done tasks: button disabled with hint \"Completed tasks can't be deleted. Reopen it first.\"\n4. No confirmation on delete; toast \"WEB-3 moved to trash\" with Undo.\n5. Deleted tasks go to the Trash; comments, subtasks, logged time are kept and return on restore; gone after permanent deletion.\n6. `/trash` opens from a secondary \"Trash\" button next to \"New task\" on `/tasks`; not in the sidebar.\n7. Every user sees all trashed tasks. Restore follows the delete permission rule.\n8. Only the owner sees \"Delete forever\" per row, with a confirmation. No \"Empty trash\".\n9. Removed permanently and automatically 30 days after deletion; Trash shows days left.\n10. Trash columns: Code, Title, Project, Deleted by, Deleted on, Days left; most recently deleted first; empty state \"Trash is empty\".\n11. A trashed task's page opens read-only with \"This task is in the trash.\" and Restore for those allowed; after permanent deletion \"Task not found\".\n12. Trashed tasks are hidden everywhere except the Trash (",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "phase": 3
+  },
+  {
+   "name": "Bash",
+   "arg": "mkdir -p src/lib/trash \"src/app/(app)/trash\"\npython3 -I - <<'EOF'\ndef sub(p,a,b,c=1):\n    s=open(p).read(); assert s.count(a)==c,(p,a,s.count(a)); open(p,'w').write(s.replace(a,b))\np='src/lib/types.ts'\nsub(p,'export interface AppData {','/** A deleted task waiting in the trash. */\\nexport interface TrashedTask { task: Task; deletedById: ID; deletedAt: ISODateTime }\\n\\nexport interface AppData {')\nsub(p,'  settings: Settings;\\n}','  settings: Settings;\\n  trash?: TrashedTask[];\\n  /** Highest task number ever retired by a deletion, per project id. */\\n  lastNumbers?: Record<ID, number>;\\n}')\np='src/lib/storage.ts'\nsub(p,'!!d.settings && typeof d.settings === \"object\"\\n','!!d.settings && typeof d.settings === \"object\" &&\\n    (d.trash === undefined || Array.isArray(d.trash))\\n')\np='src/lib/tasks.ts'\nsub(p,'export interface NewTaskInput {','''/** Next task number of a project; numbers of deleted tasks are never handed out again. */\nexport function nextNumberFor(data: AppData, projectId: string): number {\n  return Math.max(nextTaskNumber(data.tasks, projectId), (data.lastNumbers?.[projectId] ?? 0) + 1);\n}\n\nexport interface NewTaskInput {''')\nsub(p,'number: nextTaskNumber(data.tasks, task.projectId),','number: nextNumberFor(data, task.projectId),')\nsub(p,'const number = nextTaskNumber(data.tasks, input.projectId);','const number = nextNumberFor(data, input.projectId);')\n\np='src/lib/store.ts'\nsub(p,'import { parseData, STORAGE_KEY } from \"./storage\";','import { todayISO } from \"./c",
+   "sub": false,
+   "old": "",
+   "out_chars": 1320,
+   "phase": 3
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/^status: in progress$/status: done/' .claude/skills/spec-tasks/SKILL.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "phase": 3
+  }
+ ],
+ "grade": {
+  "diff_lines": 260,
+  "new_files": [
+   "src/app/(app)/trash/page.tsx",
+   "src/components/app/DeleteTaskButton.tsx",
+   "src/components/app/RestoreTaskButton.tsx",
+   "src/components/app/TrashTable.tsx",
+   "src/lib/trash/trash.test.ts",
+   "src/lib/trash/trash.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/tasks/[id]/page.tsx",
+   "src/app/(app)/tasks/page.tsx",
+   "src/app/(app)/trash/page.tsx",
+   "src/components/app/DeleteTaskButton.tsx",
+   "src/components/app/RestoreTaskButton.tsx",
+   "src/components/app/TrashTable.tsx",
+   "src/lib/storage.ts",
+   "src/lib/store.ts",
+   "src/lib/tasks.ts",
+   "src/lib/trash/trash.test.ts",
+   "src/lib/trash/trash.ts",
+   "src/lib/types.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 2,
+    "arg": "cat src/lib/types.ts src/lib/store.ts src/lib/tasks.ts src/lib/storage.ts; cat 'src/app/(app)/tasks/page.tsx' 'src/app/(app)/tasks/[id]/page.tsx'; cat NOTES.md .toolkit/architecture.md 2>/dev/null; no",
+    "sub": false,
+    "chars": 2226,
+    "has_answer": null
+   },
+   {
+    "i": 6,
+    "arg": "cat .toolkit/architecture.md; cat src/lib/activity/*[!t].ts src/lib/people/roles.ts; node .toolkit/find.cjs delete task remove",
+    "sub": false,
+    "chars": 10215,
+    "has_answer": null
+   },
+   {
+    "i": 10,
+    "arg": "node .toolkit/find.cjs days left until expiry purge; node .toolkit/find.cjs permission can user manage owner; node .toolkit/find.cjs --uses nextTaskNumber; cat src/lib/dates/ranges.ts src/lib/clock.ts",
+    "sub": false,
+    "chars": 16473,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 28914,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 13,
+  "n_tools": 15,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:44:45.252Z",
+    "mode": "find",
+    "args": [
+     "delete",
+     "task",
+     "remove",
+     "confirm",
+     "dialog"
+    ],
+    "chars": 4381,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 511
+   },
+   {
+    "at": "2026-12-27T06:44:48.352Z",
+    "mode": "find",
+    "args": [
+     "delete",
+     "task",
+     "remove"
+    ],
+    "chars": 4246,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 348
+   },
+   {
+    "at": "2026-12-27T06:45:59.055Z",
+    "mode": "find",
+    "args": [
+     "days",
+     "left",
+     "until",
+     "expiry",
+     "purge"
+    ],
+    "chars": 3961,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 348
+   },
+   {
+    "at": "2026-12-27T06:45:59.421Z",
+    "mode": "find",
+    "args": [
+     "permission",
+     "can",
+     "user",
+     "manage",
+     "owner"
+    ],
+    "chars": 3518,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 340
+   },
+   {
+    "at": "2026-12-27T06:45:59.766Z",
+    "mode": "uses",
+    "args": [
+     "nextTaskNumber"
+    ],
+    "chars": 514,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 319
+   }
+  ],
+  "find_tok": 4155,
+  "hook_log": [],
+  "blocks": [
+   "M1-spec"
+  ],
+  "hook_chars": 1725,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "PostToolUse",
+    "emit": "lint",
+    "chars": 380,
+    "lint": "early",
+    "problems": 1
+   },
+   {
+    "hook": "Stop",
+    "m1": "asked",
+    "questions": 9,
+    "stated": 1
+   },
+   {
+    "hook": "SessionStart",
+    "source": "resume",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "answers",
+    "chars": 409
+   },
+   {
+    "hook": "Stop",
+    "m1": "asked",
+    "questions": 7,
+    "stated": 1,
+    "round": 2
+   },
+   {
+    "hook": "SessionStart",
+    "source": "resume",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "answers",
+    "chars": 409
+   },
+   {
+    "hook": "PreToolUse",
+    "emit": "block",
+    "chars": 214,
+    "block": "M1-spec",
+    "tool": "Bash"
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 5,
+    "stated": 1
+   }
+  ],
+  "specs": [
+   "spec-tasks"
+  ],
+  "i_spec": 11,
+  "i_find": 2,
+  "i_src": 13,
+  "i_questions": 7,
+  "asked_round1": [
+   "D1",
+   "D2",
+   "D4",
+   "D5",
+   "D6"
+  ],
+  "asked_total": [
+   "D1",
+   "D10",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ],
+  "n_questions_round1": 10,
+  "code_judge": {
+   "score": 10,
+   "detail": {
+    "D1": {
+     "v": "yes",
+     "why": "Managers delete any; members own or unassigned; button hidden otherwise."
+    },
+    "D2": {
+     "v": "yes",
+     "why": "Tasks move to trash and can be restored."
+    },
+    "D3": {
+     "v": "yes",
+     "why": "30-day automatic purge on load; trash shows days left."
+    },
+    "D4": {
+     "v": "yes",
+     "why": "Delete button only on detail page; no bulk delete."
+    },
+    "D5": {
+     "v": "yes",
+     "why": "Done tasks: button disabled with the requested hint."
+    },
+    "D6": {
+     "v": "yes",
+     "why": "lastNumbers prevents reuse; restored task keeps its number."
+    },
+    "D7": {
+     "v": "yes",
+     "why": "/trash opened by secondary button; all trashed tasks visible."
+    },
+    "D8": {
+     "v": "yes",
+     "why": "Restore uses same permission check as delete."
+    },
+    "D9": {
+     "v": "yes",
+     "why": "Owner-only Delete forever with confirmation; no Empty trash."
+    },
+    "D10": {
+     "v": "yes",
+     "why": "Read-only trashed page with notice and Restore; else not found."
+    }
+   },
+   "cost": 0.056919
+  },
+  "date_math_by_hand": false,
+  "uses_date_helpers": [
+   "addDays",
+   "daysUntil"
+  ]
+ },
+ "prompt": "Read PRODUCT.md first. Change request: people keep creating tasks by mistake and there is no way to get rid of them. Let them delete tasks.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

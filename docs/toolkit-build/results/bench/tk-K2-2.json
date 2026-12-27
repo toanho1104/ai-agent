@@ -1,0 +1,83 @@
+{
+ "name": "tk-K2-2",
+ "arm": "tk",
+ "task": "K2",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.0739,
+ "cost_judge": 0.0,
+ "seconds": 8.8,
+ "wall": 9.8,
+ "api_calls": 4,
+ "tok": {
+  "inp": 8,
+  "cw": 13609,
+  "cr": 89186,
+  "out": 1048
+ },
+ "total_in": 102803,
+ "first_call_in": 21891,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "**Required**\n- `src/lib/types.ts`: the `TaskStatus` union\n- `src/lib/tasks.ts`: `STATUSES` and `STATUS_LABEL`\n- `src/components/app/badges.tsx`: `STATUS_TONE`\n- `DESIGN.md`: the documented status colors\n\n**Depending on what the status means**\n- `src/lib/reports/velocity.ts`: if it counts as work in progress (currently `in_progress` and `review`)\n- `src/data/seed.ts`: if demo data should include it\n\n**If it's a closed state like `done`** (for example \"cancelled\"), these only check for `done` and would treat it as open:\n- `src/lib/tasks.ts`\n- `src/lib/stats.ts`\n- `src/lib/insights.ts`\n- `src/lib/search/rank.ts`\n- `src/lib/people/capacity.ts`\n- `src/lib/activity/notifications.ts`\n- `src/lib/reports/burndown.ts`\n- `src/app/(app)/calendar/page.tsx`\n- `src/app/(app)/calendar/CalendarLegend.tsx` (only if it needs its own legend entry)\n- `scripts/payroll-export.ts`"
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K2-2; git ls-files | grep -v '^node_modules' | head -80; grep -rniE \"status|in[_ -]?progress|todo|done\" --exclude-dir={node_modules,.next,.git,.toolkit} -l . ",
+   "sub": false,
+   "old": "",
+   "out_chars": 2884,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K2-2; grep -rnE \"TaskStatus|in_progress|in-progress|in_review|review|blocked|backlog|todo|[\\\"'\\`]done|done:|\\.status\\b\" src scripts DESIGN.md PRODUCT.md .toolkit/architecture.md | grep -v \"\\.test\\.\" | cut -c1-170",
+   "sub": false,
+   "old": "",
+   "out_chars": 9328,
+   "out": "src/components/app/badges.tsx:3:import type { Priority, TaskStatus } from \"@/lib/types\";\nsrc/components/app/badges.tsx:5:const STATUS_TONE: Record<TaskStatus, Tone> = { todo: \"neutral\", in_progress: \"info\", review: \"warning\", done: \"success\" };\nsrc/components/app/badges.tsx:8:export const StatusBadge = ({ status }: { status: TaskStatus }) => <Badge tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Badge>;\nsrc/app/(app)/tasks/page.tsx:11:import type { TaskStatus } from \"@/lib/types\";\nsrc/app/(app)/tasks/page.tsx:16:  const [status, setStatus] = useState<TaskStatus | \"all\">(\"all\");\nsrc/app/(app)/tasks/page.tsx:30:                <Select data-testid=\"task-status-filter\" aria-label=\"Filter by status\" value={status} onChange={(e) => setStatus(e.target.\nsrc/app/(app)/tasks/page.tsx:48:                          <Td><StatusBadge status={t.status} /></Td>\nsrc/app/(app)/billing/page.tsx:18:              {data.projects.filter((p) => p.status === \"active\").map((p) => <BudgetCard key={p.id} data={data} project={p} />)}\nsrc/app/(app)/billing/page.tsx:20:            {data.projects.filter((p) => p.status === \"active\").map((p) => (\nsrc/lib/activity/feed.ts:21:  if (type === \"task.status\") return \"moved\";\nsrc/lib/comments/comments.ts:15:/** One-line plain-text preview of a comment body. */\nsrc/lib/people/capacity.ts:9:  return total(tasks.filter((t) => t.assigneeId === user.id && t.status !== \"done\").map((t) => t.estimateHours ?? 0));\nsrc/components/app/DigestCard.tsx:5:/** Preview of the weekly digest e-mail. */\nsrc/components/app/NewTaskModal.tsx:12:  const projects = data.projects.filter((p) => p.status === \"active\");\nsrc/app/design/page.tsx:34:        <div className=\"flex flex-wrap gap-2\"><Badge>neutral</Badge><Badge tone=\"primary\">primary</Badge><Badge tone=\"success\">done</Badge><Bad\nsrc/app/(app)/projects/page.tsx:19:          {project.status === \"archived\" ? <Badge tone=\"warning\">Archived</Badge> : null}\nsrc/app/(app)/projects/page.tsx:33:          const active = data.projects.filter((p) => p.status === \"active\");\nsrc/app/(app)/projects/page.tsx:34:          const archived = data.projects.filter((p) => p.status === \"archived\");\nsrc/app/(app)/projects/[id]/page.tsx:27:            <PageHeader title={project.name} description={project.description} actions={<><ColorDot color={project.color} /><Badge\nsrc/app/(app)/projects/[id]/page.tsx:33:              title={project.status === \"archived\" ? \"Unarchive project\" : \"Archive project\"}\nsrc/app/(app)/projects/[id]/page.tsx:34:              footer={<><Button variant=\"secondary\" onClick={() => setConfirming(false)}>Cancel</Button><Button data-testid=\"confi\nsrc/app/(app)/projects/[id]/page.tsx:36:              <p className=\"text-sm\">{project.status === \"archived\" ? `Unarchive ${project.name}? Its tasks become editable again.\nsrc/app/(app)/projects/[id]/page.tsx:55:                      <StatusBadge status={t.status} />\nsrc/app/(app)/calendar/page.tsx:25:          const tasks = data.tasks.filter((t) => showDone || t.status !== \"done\");\nsrc/app/(app)/calendar/page.tsx:31:          const undated = tasks.filter((t) => !t.dueDate && t.status !== \"done\").length;\nsrc/app/(app)/calendar/page.tsx:71:                              const done = t.status === \"done\";\nsrc/data/seed.ts:1:import type { AppData, Priority, Task, TaskStatus } from \"@/lib/types\";\nsrc/data/seed.ts:39:const statuses: TaskStatus[] = [\"todo\", \"in_progress\", \"review\", \"done\"];\nsrc/data/seed.ts:49:      const status = p.status === \"archived\" ? \"done\" : statuses[(i + Math.floor(i / 4)) % 4]!;\nsrc/data/seed.ts:65:          { id: `t${n}-s1`, title: \"Draft\", done: true },\nsrc/data/seed.ts:66:          { id: `t${n}-s2`, title: \"Review\", done: status === \"done\" },\nsrc/data/seed.ts:67:          { id: `t${n}-s3`, title: \"Ship\", done: status === \"done\" },\nsrc/data/seed.ts:69:        timeEntries: status !== \"todo\" ? [{ id: `t${n}-e1`, userId: members[i % members.length]!, startedAt: \"2026-12-14T09:00:00.000Z\", minutes: 30 +\nsrc/data/seed.ts:74:        completedAt: status === \"done\" ? `2026-12-${String(4 + (i % 13)).padStart(2, \"0\")}T16:00:00.000Z` : null,\nsrc/data/seed.ts:97:      { id: \"a3\", type: \"task.status\", actorId: \"u4\", projectId: \"p2\", taskId: \"t16\", message: \"Bao Le moved MOB-4 to In progress\", at: \"2026-12-16T08\nsrc/app/(app)/tasks/[id]/page.tsx:10:import { formatDateWith, formatTimestampWith, isOverdue, isTaskReadOnly, RECURRENCE_LABEL, RECURRENCES, setTaskRecurrence, setTaskSta\nsrc/app/(app)/tasks/[id]/page.tsx:13:import type { Recurrence, TaskStatus } from \"@/lib/types\";\nsrc/app/(app)/tasks/[id]/page.tsx:36:                <Select aria-label=\"Status\" data-testid=\"task-status-select\" value={task.status} disabled={readOnly} className=\"max-w\nsrc/app/(app)/tasks/[id]/page.tsx:37:                  onChange={(e) => updateData((d) => setTaskStatus(d, task.id, e.target.value as TaskStatus, now()))}>\nsrc/lib/tasks.ts:1:import type { AppData, DateFormat, ISODate, Priority, Project, ProjectStatus, Recurrence, Task, TaskStatus } from \"./types\";\nsrc/lib/tasks.ts:3:export const STATUSES: TaskStatus[] = [\"todo\", \"in_progress\", \"review\", \"done\"];\nsrc/lib/tasks.ts:7:export const STATUS_LABEL: Record<TaskStatus, string> = { todo: \"To do\", in_progress: \"In progress\", review: \"Review\", done: \"Done\" };\nsrc/lib/tasks.ts:50:  return task.status !== \"done\" && task.dueDate !== null && task.dueDate < today;\nsrc/lib/tasks.ts:54:  return tasks.filter((t) => t.projectId === projectId && t.status !== \"done\").length;\nsrc/lib/tasks.ts:68:export function filterTasks(tasks: Task[], projects: Project[], query: string, status: TaskStatus | \"all\"): Task[] {\nsrc/lib/tasks.ts:72:    if (status !== \"all\" && t.status !== status) return false;\nsrc/lib/tasks.ts:98:  return data.projects.find((p) => p.id === projectId)?.status === \"archived\";\nsrc/lib/tasks.ts:130:  const order = data.tasks.reduce((m, t) => (t.projectId === task.projectId && t.status === \"todo\" ? Math.max(m, t.order + 1) : m), 0);\nsrc/lib/tasks.ts:135:    status: \"todo\",\nsrc/lib/tasks.ts:138:    subtasks: task.subtasks.map((s, i) => ({ ...s, id: `${id}-s${i}`, done: false })),\nsrc/lib/tasks.ts:152:  const order = data.tasks.reduce((m, t) => (t.projectId === input.projectId && t.status === \"todo\" ? Math.max(m, t.order + 1) : m), 0);\nsrc/lib/tasks.ts:159:    status: \"todo\",\nsrc/lib/tasks.ts:188:export function setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto.randomUUID()}`): AppData {\nsrc/lib/tasks.ts:190:  if (!task || task.status === status || isTaskReadOnly(data, task)) return data;\nsrc/lib/tasks.ts:192:  const tasks = data.tasks.map((t) => (t.id !== taskId ? t : { ...t, status, updatedAt: ts, completedAt: status === \"done\" ? ts : null }));\nsrc/lib/tasks.ts:193:  if (status !== \"done\" || task.recurrence === \"none\") return { ...data, tasks };\nsrc/lib/tasks.ts:215:  if (!project || project.status === status) return data;\nsrc/lib/stats.ts:20:  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\nsrc/lib/stats.ts:24:    if (active.has(t.projectId) && t.status !== \"done\") {\nsrc/lib/stats.ts:28:    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\nsrc/lib/stats.ts:36:  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\nsrc/lib/stats.ts:39:    .filter((t) => t.assigneeId === data.settings.currentUserId && active.has(t.projectId) && t.status !== \"done\"\nsrc/lib/stats.ts:51:    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\nsrc/lib/export.ts:13:    return [taskCode(t, byId.get(t.projectId)), clip(t.title, 60), STATUS_LABEL[t.status], due === \"\u2014\" ? \"\" : due, String(loggedHours(t))];\nsrc/lib/activity/notifications.ts:22:  return task.status !== \"done\" && task.dueDate !== null && daysUntil(task.dueDate, today) < -2;\nsrc/lib/insights.ts:23:  const open = tasks.filter((t) => t.status !== \"done\");\nsrc/lib/reports/burndown.ts:9:  return tasks.filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0);\nsrc/lib/reports/burndown.ts:14:  return total(tasks.filter((t) => t.status !== \"done\").map((t) => t.estimateHours ?? 0));\nsrc/lib/types.ts:26:export type TaskStatus = \"todo\" | \"in_progress\" | \"review\" | \"done\";\nsrc/lib/types.ts:30:export interface Subtask { id: ID; title: string; done: boolean }\nsrc/lib/types.ts:39:  status: TaskStatus;\nsrc/lib/types.ts:57:  | \"task.created\" | \"task.updated\" | \"task.deleted\" | \"task.status\"\nsrc/lib/reports/velocity.ts:30:/** Tasks being worked on right now (in progress or in review). */\nsrc/lib/reports/velocity.ts:32:  return tasks.filter((t) => t.status === \"in_progress\" || t.status === \"review\").length;\nsrc/lib/reports/velocity.ts:38:    .filter((p) => p.status === \"active\" && cycleTime(data.tasks.filter((t) => t.projectId === p.id)) > 5)\nscripts/payroll-export.ts:32:    .filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0)\nsrc/lib/search/rank.ts:9:  if (task.status === \"done\") return 0;\nsrc/lib/search/rank.ts:31:  return rankTasks(data.tasks.filter((t) => t.status !== \"done\" && matchesAll(t.title, tokens)), today);\nDESIGN.md:21:- Status colors: todo = neutral, in_progress = info, review = warning, done = success. Priority: low = neutral, medium = info, high = warning, urgent = dange",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K2-2; cat \"src/app/(app)/calendar/CalendarLegend.tsx\"; grep -rnE \"STATUSES|STATUS_LABEL|STATUS_TONE\" src scripts | cut -c1-170",
+   "sub": false,
+   "old": "",
+   "out_chars": 1777,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 313,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   }
+  ],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Which files would I need to touch to add a new task status? Just list them."
+}

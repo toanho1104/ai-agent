@@ -1,0 +1,232 @@
+{
+ "name": "tk-RB-1",
+ "arm": "tk",
+ "task": "RB",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success",
+  "success"
+ ],
+ "limit": [
+  false,
+  false
+ ],
+ "cost": 0.162,
+ "cost_judge": 0.0,
+ "seconds": 38.9,
+ "wall": 40.4,
+ "api_calls": 9,
+ "tok": {
+  "inp": 18,
+  "cw": 23649,
+  "cr": 268119,
+  "out": 4055
+ },
+ "total_in": 291786,
+ "first_call_in": 21957,
+ "user_replies": 1,
+ "rounds": [
+  {
+   "n": 1,
+   "message": "Before I change the comments, a few choices are yours:\n\n1. **Old comments:** should they always show \"N d ago\", even at 400 days, or switch to a date after some age? **My default:** always \"N d ago\".\n2. **Exact date:** should hovering over \"3 h ago\" show the date the comment was posted? **My default:** yes, in your chosen date format.\n3. **Page left open:** should the label update by itself? **My default:** yes, every minute.\n\nAssuming, unless you object:\n- A comment less than a minute old shows \"just now\".\n\nNot adding, unless you ask: the same style for the task's \"Created\" field or activity entries, or a setting to switch back to dates.\n\nReply \"ok\" to accept the defaults, or tell me what to change.",
+   "questions_md": "STATED: 1\nCOMPANIONS\n- exact date on hover = ASK\n- label updating while page stays open = ASK\n- switch to a date for old comments = ASK\n- same relative time elsewhere (Created field, activity) = not stated, leave out\n- setting to choose relative or full = not stated, leave out\nWALK\n- relative comment time: who = stated (nothing); reach = stated (nothing); shape = ASSUME; shown = ASK; input = ASSUME; edges = ASSUME; life = ASK; told = ASSUME\nFOR THE USER\n1. Old comments: always \"N d ago\", or a date after some age? Default: always \"N d ago\".\n2. Exact date on hover? Default: yes, in your chosen date format.\n3. Refresh while the page stays open? Default: yes, every minute.\nAssuming: under a minute shows \"just now\".\nNot adding: relative time on Created field or activity, a setting to switch back.\n",
+   "judge": null,
+   "answer": "Yes, go ahead as you propose. For anything you did not propose an answer to: your call, pick something sensible."
+  }
+ ],
+ "results": [
+  "Before I change the comments, a few choices are yours:\n\n1. **Old comments:** should they always show \"N d ago\", even at 400 days, or switch to a date after some age? **My default:** always \"N d ago\".\n2. **Exact date:** should hovering over \"3 h ago\" show the date the comment was posted? **My default:** yes, in your chosen date format.\n3. **Page left open:** should the label update by itself? **My default:** yes, every minute.\n\nAssuming, unless you object:\n- A comment less than a minute old shows \"just now\".\n\nNot adding, unless you ask: the same style for the task's \"Created\" field or activity entries, or a setting to switch back to dates.\n\nReply \"ok\" to accept the defaults, or tell me what to change.",
+  "Comments on the task detail page now show how long ago they were posted (\"5 min ago\", \"3 h ago\", \"2 d ago\"). `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen it in a browser.\n\nThere are no unconfirmed assumptions; it works as I proposed:\n- Comments under a minute old show \"just now\".\n- Old comments stay as \"N d ago\", however old they are.\n- Hovering over the label shows the posting date in your chosen date format.\n- The label updates every minute while the page stays open.\n- The task's \"Created\" field and activity entries are unchanged.\n\n**Changes:**\n- `src/components/app/CommentList.tsx` uses the existing `sinceLabel` function for the wording.\n- `src/hooks/useNow.ts` is new and handles the once-a-minute update.\n- `src/lib/reports/digest.test.ts` is new and tests the wording.\n- `.claude/skills/spec-comments/SKILL.md` records the decisions above.\n\nNothing is committed."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1; node .toolkit/find.cjs time ago relative date format; grep -rniE \"comment|createdAt\" src --include=*.ts* | grep -v test | head -40; ls .claude/skills .toolkit",
+   "sub": false,
+   "old": "",
+   "out_chars": 8999,
+   "out": "Exit code 2\nBest matches (reuse or extend instead of writing a new one):\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- formatDateWith(date: ISODate | null, format: DateFormat): string \u2014 Calendar day \"2026-12-24\" in the chosen format; null/invalid \u2192 \"\u2014\". Unknown format falls back to dd/MM/yyyy.  [lib/tasks.ts:31, used in 1 file(s)]\n- sinceLabel(ts: ISODateTime, now: Date): string \u2014 How long ago a moment was, in words: \"just now\", \"5 min ago\", \"3 h ago\", \"2 d ago\".  [lib/reports/digest.ts:8, used in 0 file(s)]\n- formatHours(hours: number): string \u2014 Hours with the unit: 3.25 \u2192 \"3.25h\".  [lib/format/numbers.ts:9, used in 1 file(s)]\n- formatClock(minutes: number): string \u2014 Minutes as a clock reading \"HH:MM\": 90 \u2192 \"01:30\".  [lib/format/durations.ts:9, used in 0 file(s)]\n- formatMoney(cents: number): string \u2014 An amount given in cents as money text with thousands separators and two decimals: 123450 \u2192 \"$1,234.50\".  [lib/format/money.ts:4, used in 3 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/dates/relative.ts: dueInLabel, isSoon\nlib/format/durations.ts: daysLabel, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/summary.ts: invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/tasks.ts: formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 14, components/ui/ 25, data/ 1, lib/activity/ 8, lib/billing/ 7, lib/comments/ 3, lib/dates/ 13, lib/ 18, lib/format/ 2, lib/labels/ 4, lib/people/ 16, lib/reports/ 15, lib/search/ 3\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/CommentList.tsx:1:import { commentsFor } from \"@/lib/comments/comments\";\nsrc/components/app/CommentList.tsx:6:/** Comments of a task, oldest first, with author and time. */\nsrc/components/app/CommentList.tsx:7:export function CommentList({ data, taskId }: { data: AppData; taskId: string }) {\nsrc/components/app/CommentList.tsx:8:  const comments = commentsFor(data, taskId);\nsrc/components/app/CommentList.tsx:9:  if (comments.length === 0) return <p className=\"text-[13px] text-muted\">No comments yet.</p>;\nsrc/components/app/CommentList.tsx:12:      {comments.map((c) => (\nsrc/app/(app)/tasks/[id]/page.tsx:4:import { CommentList } from \"@/components/app/CommentList\";\nsrc/app/(app)/tasks/[id]/page.tsx:58:              <h2 className=\"mb-2 text-[15px] font-semibold\">Comments</h2>\nsrc/app/(app)/tasks/[id]/page.tsx:59:              <CommentList data={data} taskId={task.id} />\nsrc/lib/storage.ts:11:    [\"users\", \"projects\", \"labels\", \"tasks\", \"comments\", \"activity\", \"notifications\"].every((k) => Array.isArray(d[k])) &&\nsrc/lib/types.ts:21:  createdAt: ISODateTime;\nsrc/lib/types.ts:49:  createdAt: ISODateTime;\nsrc/lib/types.ts:54:export interface Comment { id: ID; taskId: ID; authorId: ID; body: string; createdAt: ISODateTime }\nsrc/lib/types.ts:59:  | \"comment.created\" | \"member.added\" | \"member.removed\" | \"label.changed\";\nsrc/lib/types.ts:74:  comments: Comment[];\nsrc/lib/tasks.ts:141:    createdAt: ts,\nsrc/lib/tasks.ts:169:    createdAt: ts,\nsrc/lib/activity/feed.ts:18:/** Short verb for an activity type: \"created\", \"commented\", \"moved\"\u2026 */\nsrc/lib/activity/feed.ts:20:  if (type.endsWith(\".created\")) return type === \"comment.created\" ? \"commented\" : \"created\";\nsrc/data/seed.ts:26:  { id: \"p1\", name: \"Website Redesign\", key: \"WEB\", description: \"New marketing site and design system.\", color: \"#4f46e5\", status: \"active\" as const, memberIds: [\"u1\", \"u2\", \"u3\", \"u5\"], createdAt: \"2026-10-01T09:00:00.000Z\" },\nsrc/data/seed.ts:27:  { id: \"p2\", name: \"Mobile App\", key: \"MOB\", description: \"iOS and Android app, first public release.\", color: \"#0ea5e9\", status: \"active\" as const, memberIds: [\"u1\", \"u3\", \"u4\", \"u6\"], createdAt: \"2026-10-15T09:00:00.000Z\" },\nsrc/data/seed.ts:28:  { id: \"p3\", name: \"Billing Service\", key: \"BIL\", description: \"Invoices, payments and tax rules.\", color: \"#10b981\", status: \"active\" as const, memberIds: [\"u2\", \"u4\", \"u6\"], createdAt: \"2026-11-02T09:00:00.000Z\" },\nsrc/data/seed.ts:29:  { id: \"p4\", name: \"Q3 Research\", key: \"RES\", description: \"User interviews from Q3, archived.\", color: \"#64748b\", status: \"archived\" as const, memberIds: [\"u1\", \"u5\"], createdAt: \"2026-07-01T09:00:00.000Z\" },\nsrc/data/seed.ts:72:        createdAt: created,\nsrc/data/seed.ts:89:    comments: [\nsrc/data/seed.ts:90:      { id: \"c1\", taskId: \"t3\", authorId: \"u2\", body: \"Repro on iPhone SE: the menu wraps. @Linh can you check?\", createdAt: \"2026-12-15T10:12:00.000Z\" },\nsrc/data/seed.ts:91:      { id: \"c2\", taskId: \"t3\", authorId: \"u1\", body: \"On it, will use `flex-wrap: nowrap` and a scroll container.\", createdAt: \"2026-12-15T11:40:00.000Z\" },\nsrc/data/seed.ts:92:      { id: \"c3\", taskId: \"t16\", authorId: \"u4\", body: \"Crash log attached in the **beta** channel.\", createdAt: \"2026-12-16T08:05:00.000Z\" },\nsrc/data/seed.ts:96:      { id: \"a2\", type: \"comment.created\", actorId: \"u2\", projectId: \"p1\", taskId: \"t3\", message: \"Minh Nguyen commented on WEB-3\", at: \"2026-12-15T10:12:00.000Z\" },\nsrc/lib/billing/budget.ts:36:  const start = localDay(project?.createdAt ?? null);\nsrc/lib/comments/comments.ts:2:import type { AppData, Comment } from \"../types\";\nsrc/lib/comments/comments.ts:5:/** Comments on a task, oldest first. */\nsrc/lib/comments/comments.ts:6:export function commentsFor(data: AppData, taskId: string): Comment[] {\nsrc/lib/comments/comments.ts:7:  return data.comments.filter((c) => c.taskId === taskId).sort((a, b) => a.createdAt.localeCompare(b.createdAt));\nsrc/lib/comments/comments.ts:10:/** Number of comments on a task. */\nsrc/lib/comments/comments.ts:11:export function commentCount(data: AppData, taskId: string): number {\nsrc/lib/comments/comments.ts:12:  return data.comments.filter((c) => c.taskId === taskId).length;\nsrc/lib/comments/comments.ts:15:/** One-line plain-text preview of a comment body. */\nsrc/lib/reports/burndown.ts:24:    const open = tasks.filter((t) => localDay(t.createdAt)! <= date && (!t.completedAt || localDay(t.completedAt)! > date)).length;\nsrc/lib/reports/velocity.ts:26:  const spans = tasks.filter((t) => t.completedAt).map((t) => daysBetween(localDay(t.createdAt)!, localDay(t.completedAt)!));\nls: cannot access '.claude/skills': No such file or directory\n.toolkit:\narchitecture.md\nfind.cjs\nstate",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1/src; cat components/app/CommentList.tsx lib/reports/digest.ts lib/clock.ts; cat \"app/(app)/tasks/[id]/page.tsx\"; grep -n \"formatTimestampWith\" -r . ; grep -n -A14 \"function formatTimestampWith\" lib/tasks.ts; ls lib/reports lib/dates; cat lib/dates/relative.ts; grep -rn \"sinceLabel\\|useNow\\|now()\" . | head -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 11588,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1; cat > .toolkit/questions.md <<'E'\nSTATED: 1\nCOMPANIONS\n- exact date on hover = ASK\n- label updating while page stays open = ASK\n- switch to a date for old comments = ASK\n- same relative time elsewhere (Created field, activity) = not stated, leave out\n- setting to choose relative or full = not stated, leave out\nWALK\n- relative comment time: who = stated (nothing); reach = stated (nothing); shape = ASSUME; shown = ASK; input = ASSUME; edges = ASSUME; life = ASK; told = ASSUME\nFOR THE USER\n1. Old comments: always \"N d ago\", or a date after some age? Default: always \"N d ago\".\n2. Exact date on hover? Default: yes, in your chosen date format.\n3. Refresh while the page stays open? Default: yes, every minute.\nAssuming: under a minute shows \"just now\".\nNot adding: relative time on Created field or activity, a setting to switch back.\nE",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "out": "(Bash completed with no output)",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1; mkdir -p .claude/skills/spec-comments; cat > .claude/skills/spec-comments/SKILL.md <<'E'\n---\nname: spec-comments\ndescription: Settled decisions for task comments and their posting time.\n---\n# Spec: comment posting time\nstatus: in progress\n## Settled with the user\n1. Comments on the task detail page show how long ago they were posted (\"5 min ago\", \"3 h ago\", \"2 d ago\") instead of the full timestamp.\n2. Old comments always show \"N d ago\", with no switch to a date.\n3. Hovering the label shows the posting date in the user's chosen date format.\n4. The label updates every minute while the page stays open.\n5. Under a minute shows \"just now\".\n6. The task's \"Created\" field and activity entries are unchanged; no setting to switch back.\n## Assumed, not confirmed\n## Internal notes\n- Reuse sinceLabel (lib/reports/digest.ts).\nE\nnode .toolkit/find.cjs hook interval tick current time",
+   "sub": false,
+   "old": "",
+   "out_chars": 4154,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- currentUser(data: AppData): User | undefined \u2014 The signed-in user.  [lib/people/identity.ts:23, used in 0 file(s)]\n- cycleTime(tasks: Task[]): number \u2014 Average time from creation to completion of the finished tasks, in days (one decimal); 0 when none are finished.  [lib/reports/velocity.ts:25, used in 2 file(s)]\n- stripMarkdown(md: string): string \u2014 Plain text of a markdown snippet: drops emphasis marks, code ticks and link syntax.  [lib/util/strings.ts:16, used in 1 file(s)]\n- upcomingTasks(data: AppData, today: ISODate): Task[] \u2014 Current user's open tasks in active projects due today..today+6, by due date (then code order).  [lib/stats.ts:35, used in 1 file(s)]\n- minutesToHours(minutes: number): number \u2014 Minutes as decimal hours for tables: 75 \u2192 1.25.  [lib/format/durations.ts:15, used in 0 file(s)]\n- hoursToWorkdays(hours: number): number \u2014 Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5.  [lib/format/durations.ts:20, used in 0 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/format/durations.ts: daysLabel, formatClock\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/identity.ts: monogram\nlib/reports/summary.ts: invoicePeriod\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: loggedHours, spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 14, components/ui/ 25, data/ 1, lib/activity/ 8, lib/billing/ 11, lib/ 17, lib/comments/ 3, lib/dates/ 15, lib/format/ 2, lib/labels/ 4, lib/people/ 10, lib/reports/ 21, lib/search/ 3\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.",
+   "phase": 2
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1; mkdir -p src/hooks\ncat > src/hooks/useNow.ts <<'E'\n\"use client\";\nimport { useEffect, useState } from \"react\";\nimport { now } from \"@/lib/clock\";\n\n/** The current time, re-read every `intervalMs` so relative labels stay fresh. */\nexport function useNow(intervalMs = 60_000): Date {\n  const [current, setCurrent] = useState(() => now());\n  useEffect(() => {\n    const id = setInterval(() => setCurrent(now()), intervalMs);\n    return () => clearInterval(id);\n  }, [intervalMs]);\n  return current;\n}\nE\npython3 -I - <<'E'\np=\"src/components/app/CommentList.tsx\"\ns=open(p).read()\ns=s.replace('''import { commentsFor }''','''\"use client\";\nimport { useNow } from \"@/hooks/useNow\";\nimport { commentsFor }''')\ns=s.replace('''import { formatTimestampWith }''','''import { sinceLabel } from \"@/lib/reports/digest\";\nimport { formatTimestampWith }''')\ns=s.replace(\"with author and time.\",\"with author and how long ago each was posted.\")\ns=s.replace(\"  const comments = commentsFor(data, taskId);\\n\",\"  const comments = commentsFor(data, taskId);\\n  const now = useNow();\\n\")\ns=s.replace('<span data-testid=\"comment-time\">{formatTimestampWith(c.createdAt, data.settings.dateFormat)}</span>','<time data-testid=\"comment-time\" dateTime={c.createdAt} title={formatTimestampWith(c.createdAt, data.settings.dateFormat)}>{sinceLabel(c.createdAt, now)}</time>')\nopen(p,\"w\").write(s)\nE\ncat > src/lib/reports/digest.test.ts <<'E'\nimport { describe, expect, it } from \"vitest\";\nimpor",
+   "sub": false,
+   "old": "",
+   "out_chars": 1077,
+   "phase": 2
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1; sed -i 's/^status: in progress/status: done/' .claude/skills/spec-comments/SKILL.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "phase": 2
+  }
+ ],
+ "grade": {
+  "diff_lines": 19,
+  "new_files": [
+   "src/hooks/useNow.ts",
+   "src/lib/reports/digest.test.ts"
+  ],
+  "changed_files": [
+   "src/components/app/CommentList.tsx",
+   "src/hooks/useNow.ts",
+   "src/lib/reports/digest.test.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "partial",
+  "rewrite_hint": true,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1; node .toolkit/find.cjs time ago relative date format; grep -rniE \"comment|createdAt\" src --include=*.ts* | grep -v test | head -40; ls .claude/skills .toolkit",
+    "sub": false,
+    "chars": 8999,
+    "has_answer": true
+   },
+   {
+    "i": 4,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-RB-1; mkdir -p .claude/skills/spec-comments; cat > .claude/skills/spec-comments/SKILL.md <<'E'\n---\nname: spec-comments\ndescription: Settled decisions for task comme",
+    "sub": false,
+    "chars": 4154,
+    "has_answer": false
+   }
+  ],
+  "find_chars": 13153,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 5,
+  "n_tools": 7,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:33:26.457Z",
+    "mode": "find",
+    "args": [
+     "time",
+     "ago",
+     "relative",
+     "date",
+     "format"
+    ],
+    "chars": 4275,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 502
+   },
+   {
+    "at": "2026-12-27T06:33:43.608Z",
+    "mode": "find",
+    "args": [
+     "hook",
+     "interval",
+     "tick",
+     "current",
+     "time"
+    ],
+    "chars": 4155,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 376
+   }
+  ],
+  "find_tok": 2107,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 553,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "Stop",
+    "m1": "asked",
+    "questions": 3,
+    "stated": 1
+   },
+   {
+    "hook": "SessionStart",
+    "source": "resume",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "answers",
+    "chars": 240
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 0,
+    "stated": 1
+   }
+  ],
+  "specs": [
+   "spec-comments"
+  ],
+  "i_spec": 4,
+  "i_find": 1,
+  "i_src": 5,
+  "i_questions": 3
+ },
+ "prompt": "In the comments on the task detail page, show how long ago each comment was posted (\"5 min ago\", \"3 h ago\", \"2 d ago\") instead of the full timestamp.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

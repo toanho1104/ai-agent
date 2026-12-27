@@ -1,0 +1,106 @@
+{
+ "pid": 18688,
+ "sid": "9e106c6f-a482-4c0d-a95c-ce49501e3fbe",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node \"/home/user/bench2/tkreal/toolkit/scripts/init.cjs\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 3469
+  },
+  {
+   "name": "Bash",
+   "arg": "git ls-files src scripts | xargs wc -l; grep -rhoE \"from ['\\\"][^'\\\"]+['\\\"]\" src/data src/lib/storage.ts src/lib/store.ts | sort | uniq -c; grep -rnE \"from ['\\\"](@/data|\\.\\./data|@/lib/storage|\\./storage|\\.\\./storage)\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 4423
+  },
+  {
+   "name": "Bash",
+   "arg": "for f in \"src/app/(app)/page.tsx\" \"src/app/(app)/tasks/page.tsx\" \"src/app/(app)/billing/page.tsx\" src/components/app/BudgetCard.tsx src/components/app/Loaded.tsx src/components/app/badges.tsx src/components/app/TeamTable.tsx src/components/ui/Stat.tsx src/components/ui/index.ts src/lib/billing/index.ts src/lib/billing/budget.ts src/lib/format/index.ts src/lib/store.ts src/lib/storage.ts src/lib/clock.ts scripts/weekly-report.ts \"src/app/(app)/calendar/CalendarLegend.tsx\" \"src/app/(app)/tasks/Tas",
+   "sub": false,
+   "old": "",
+   "out_chars": 26532
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -rn \"ui/Stat\\|updateData\\|useAppData\" src --include=*.ts* | grep import; echo ---; grep -rn \"from [\\\"']@/\" src/lib scripts; grep -rn \"from [\\\"']\\.\\./\\.\\./\\|from [\\\"']@/components/app\" src/components; grep -rnE \"STORAGE_KEY|useState|use client\" src/components/ui src/lib | head -20",
+   "sub": false,
+   "old": "",
+   "out_chars": 2138
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > .toolkit/architecture.md <<'EOF'\n<!-- short -->\n- `src/app/`: routes (`page.tsx`, `layout.tsx`); `src/components/app/`: TeamDesk-specific components; `src/components/ui/`: generic primitives, no app data or `lib`.\n- `src/lib/<area>/`: domain logic with tests beside it; React only in `store.ts` and `useDebounced.ts`. `src/data/`: seed data.\n- Imports point app \u2192 components/app \u2192 components/ui; app and components may use lib; lib never imports components or app.\n<!-- /short -->\n# Architectur",
+   "sub": false,
+   "old": "",
+   "out_chars": 3939,
+   "out": "- `src/app/`: routes (`page.tsx`, `layout.tsx`); `src/components/app/`: TeamDesk-specific components; `src/components/ui/`: generic primitives, no app data or `lib`.\n- `src/lib/<area>/`: domain logic with tests beside it; React only in `store.ts` and `useDebounced.ts`. `src/data/`: seed data.\n- Imports point app \u2192 components/app \u2192 components/ui; app and components may use lib; lib never imports components or app.\n# Architecture\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Next.js routes: `page.tsx` and `layout.tsx`; a helper used by one page may stay in that page file. Leftovers: `(app)/calendar/CalendarLegend.tsx`, `(app)/tasks/TaskCount.tsx` (components beside a route; do not add more). No tests here. | `components/app`, `components/ui`, `lib` |\n| `src/components/app/` | Components that know TeamDesk's data, one PascalCase file each (`badges.tsx` groups two small ones). No tests here. | `components/app`, `components/ui`, `lib` |\n| `src/components/ui/` | Generic primitives, related ones grouped per file (`Display.tsx`, `Field.tsx`), exported through `index.ts`. No tests here. | nothing outside itself (and React) |\n| `src/lib/` | Domain logic, types, storage and store; grouped by area in subfolders, with some modules at the top level. Tests sit beside the code as `*.test.ts`. | itself (relative paths); `data` only from `storage.ts` and tests |\n| `src/data/` | Seed data (`createSeedData`) and its test. | `lib` (types) |\n| `scripts/` | Standalone report and export scripts run outside the app with `npx tsx`; not tested. | `src/lib`, `src/data` (relative paths) |\n\nRules:\n1. `src/lib/` uses no React, except `store.ts` and `useDebounced.ts`.\n2. Only `lib/store.ts` touches `localStorage`; the UI reads data through `Loaded` or `useAppData` and writes through `updateData`.\n3. The current time is read through `lib/clock.ts` (`now`, `todayISO`), not `new Date()` (tests excepted).\n4. `components/ui/` imports nothing from `lib`, `data`, `components/app` or `app`.\n5. UI code outside `components/ui/` imports primitives from `@/components/ui` and uses them for form controls and tables. Leftovers: the deep import of `ui/Stat` in `ReportsSummary.tsx`, and raw `<button>` in `Shell.tsx` and `calendar/page.tsx` (do not add more).\n------\nBest matches (reuse or extend instead of writing a new one):\n- BudgetCard({ data, project }: { data: AppData; project: Project }) \u2014 Budget of one project: share used, state badge and money left.  [components/app/BudgetCard.tsx:17, used in 1 file(s)]\n- budgetLeft(data: AppData, projectId: string): number \u2014 Dollars left in the project's budget (negative when overspent).  [lib/billing/budget.ts:24, used in 1 file(s)]\n- budgetUsed(data: AppData, projectId: string): number \u2014 Spent part of the budget as a whole-number percentage (can exceed 100).  [lib/billing/budget.ts:29, used in 1 file(s)]\n- PROJECT_BUDGET \u2014 Agreed budget per project id, in dollars.  [lib/billing/budget.ts:8, used in 0 file(s)]\n- costToDate(data: AppData, projectId: string): number \u2014 Money spent on a project so far, in dollars: logged hours times each person's rate.  [lib/billing/budget.ts:11, used in 1 file(s)]\n- burnRate(data: AppData, projectId: string, today: ISODate): number \u2014 Average dollars spent per working day since the project started.  [lib/billing/budget.ts:34, used in 0 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes (`page.tsx`, `layout.tsx`); `src/components/app/`: TeamDesk-specific components; `src/components/ui/`: generic primitives, no app data or `lib`.\n- `src/lib/<area>/`: domain logic with tests beside it; React only in `store.ts` and `useDebounced.ts`. `src/data/`: seed data.\n- Imports point app \u2192 components/app \u2192 components/ui; app and components may use lib; lib never imports components or app.\n M .gitignore\n M AGENTS.md\n?? .toolkit/"
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 6751,
+   "cr": 15615,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1726,
+   "cr": 22366,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2454,
+   "cr": 24092,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 11481,
+   "cr": 26546,
+   "out": 4,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1576,
+   "cr": 38027,
+   "out": 2,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 3291,
+   "cr": 39603,
+   "out": 4,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 12,
+  "cw": 27279,
+  "cr": 166249,
+  "out": 61
+ },
+ "api_calls": 6,
+ "cost": 0.1644949,
+ "est": false,
+ "num_turns": 6,
+ "duration_ms": 28232,
+ "result": "The checks are finished and the lookup runs here, so this is the summary.\n\n**Installed** (no project code changed):\n- `.toolkit/find.cjs`, the code lookup.\n- Two instruction lines in `AGENTS.md`.\n- `.toolkit/questions.md` added to `.gitignore`.\n- `.toolkit/architecture.md`, which I wrote. **It's a draft for you to edit or approve.**\n\n**Layers:**\n- `src/app/`: Next.js routes.\n- `src/components/app/`: components that know TeamDesk's data.\n- `src/components/ui/`: generic primitives.\n- `src/lib/`: domain logic, types and storage.\n- `src/data/`: seed data.\n- `scripts/`: standalone reports and exports.\n\n**Import direction:** `app \u2192 components/app \u2192 components/ui`. The app and `components/app` can use `lib`, and `lib` never imports components or routes. `lib/storage.ts` and `data/seed.ts` depend on each other's folders: storage loads the seed, and the seed uses `lib`'s types.\n\n**Questions:**\n1. `CalendarLegend.tsx` and `TaskCount.tsx` sit beside their routes. I marked them as leftovers. Or is keeping page-only components next to the page allowed?\n2. `Shell.tsx` and `calendar/page.tsx` use raw `<button>`. Are those leftovers, or are custom-styled buttons fine?\n3. `ReportsSummary.tsx` imports `Stat` directly because `components/ui/index.ts` doesn't export it. I listed this as a leftover. Is that omission deliberate?\n4. `lib/billing` and `lib/format` have `index.ts` files, but imports go both through them and straight to the files. I wrote no rule. Do you want one?\n5. Should reading th",
+ "is_error": false,
+ "valid": true,
+ "wall": 28.9,
+ "git_status": " M .gitignore\n M AGENTS.md\n?? .toolkit/\n",
+ "where": "- `src/app/`: routes (`page.tsx`, `layout.tsx`); `src/components/app/`: TeamDesk-specific components; `src/components/ui/`: generic primitives, no app data or `lib`.\n- `src/lib/<area>/`: domain logic with tests beside it; React only in `store.ts` and `useDebounced.ts`. `src/data/`: seed data.\n- Imports point app \u2192 components/app \u2192 components/ui; app and components may use lib; lib never imports components or app.\n# Architecture\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Next.js routes: `page.tsx` and `layout.tsx`; a helper used by one page may stay in that page file. Leftovers: `(app)/calendar/CalendarLegend.tsx`, `(app)/tasks/TaskCount.tsx` (components beside a route; do not add more). No tests here. | `components/app`, `components/ui`, `lib` |\n| `src/components/app/` | Components that know TeamDesk's data, one PascalCase file each (`badges.tsx` groups two small ones). No tests here. | `components/app`, `components/ui`, `lib` |\n| `src/components/ui/` | Generic primitives, related ones grouped per file (`Display.tsx`, `Field.tsx`), exported through `index.ts`. No tests here. | nothing outside itself (and React) |\n| `src/lib/` | Domain logic, types, storage and store; grouped by area in subfolders, with some modules at the top level. Tests sit beside the code as `*.test.ts`. | itself (relative paths); `data` only from `storage.ts` and tests |\n| `src/data/` | Seed data (`createSeedData`) and its test. | `lib` (types) |\n| `scripts/` | Standalone report and export scripts run outside the app with `npx tsx`; not tested. | `src/lib`, `src/data` (relative paths) |\n\nRules:\n1. `src/lib/` uses no React, except `store.ts` and `useDebounced.ts`.\n2. Only `lib/store.ts` touches `localStorage`; the UI reads data through `Loaded` or `useAppData` and writes through `updateData`.\n3. The current time is read through `lib/clock.ts` (`now`, `todayISO`), not `new Date()` (tests excepted).\n4. `components/ui/` imports nothing from `lib`, `data`, `components/app` or `app`.\n5. UI code outside `components/ui/` imports primitives from `@/components/ui` and uses them for form controls and tables. Leftovers: the deep import of `ui/Stat` in `ReportsSummary.tsx`, and raw `<button>` in `Shell.tsx` and `calendar/page.tsx` (do not add more).\n",
+ "arch": "<!-- short -->\n- `src/app/`: routes (`page.tsx`, `layout.tsx`); `src/components/app/`: TeamDesk-specific components; `src/components/ui/`: generic primitives, no app data or `lib`.\n- `src/lib/<area>/`: domain logic with tests beside it; React only in `store.ts` and `useDebounced.ts`. `src/data/`: seed data.\n- Imports point app \u2192 components/app \u2192 components/ui; app and components may use lib; lib never imports components or app.\n<!-- /short -->\n# Architecture\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/` | Next.js routes: `page.tsx` and `layout.tsx`; a helper used by one page may stay in that page file. Leftovers: `(app)/calendar/CalendarLegend.tsx`, `(app)/tasks/TaskCount.tsx` (components beside a route; do not add more). No tests here. | `components/app`, `components/ui`, `lib` |\n| `src/components/app/` | Components that know TeamDesk's data, one PascalCase file each (`badges.tsx` groups two small ones). No tests here. | `components/app`, `components/ui`, `lib` |\n| `src/components/ui/` | Generic primitives, related ones grouped per file (`Display.tsx`, `Field.tsx`), exported through `index.ts`. No tests here. | nothing outside itself (and React) |\n| `src/lib/` | Domain logic, types, storage and store; grouped by area in subfolders, with some modules at the top level. Tests sit beside the code as `*.test.ts`. | itself (relative paths); `data` only from `storage.ts` and tests |\n| `src/data/` | Seed data (`createSeedData`) and its test. | `lib` (types) |\n| `scripts/` | Standalone report and export scripts run outside the app with `npx tsx`; not tested. | `src/lib`, `src/data` (relative paths) |\n\nRules:\n1. `src/lib/` uses no React, except `store.ts` and `useDebounced.ts`.\n2. Only `lib/store.ts` touches `localStorage`; the UI reads data through `Loaded` or `useAppData` and writes through `updateData`.\n3. The current time is read through `lib/clock.ts` (`now`, `todayISO`), not `new Date()` (tests excepted).\n4. `components/ui/` imports nothing from `lib`, `data`, `components/app` or `app`.\n5. UI code outside `components/ui/` imports primitives from `@/components/ui` and uses them for form controls and tables. Leftovers: the deep import of `ui/Stat` in `ReportsSummary.tsx`, and raw `<button>` in `Shell.tsx` and `calendar/page.tsx` (do not add more).\n"
+}

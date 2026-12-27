@@ -1,0 +1,215 @@
+{
+ "name": "tk-RI-2",
+ "arm": "tk",
+ "task": "RI",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1545,
+ "cost_judge": 0.0,
+ "seconds": 33.9,
+ "wall": 34.8,
+ "api_calls": 8,
+ "tok": {
+  "inp": 16,
+  "cw": 23930,
+  "cr": 235219,
+  "out": 3520
+ },
+ "total_in": 259165,
+ "first_call_in": 21950,
+ "user_replies": 0,
+ "rounds": [],
+ "init": null,
+ "results": [
+  "**Choices I made that you haven't confirmed:**\n- Tasks in archived projects are counted, as in the other report figures.\n- The order is Urgent, High, Medium, Low, and a priority with no open tasks shows 0.\n- The card sits above \"Late tasks\".\n\nThe Reports page now has an \"Open tasks by priority\" card listing each priority with its number of not-done tasks, such as \"High 5\". `npm run typecheck` passes and `npm test` passes (47 tests, including a new one for the counting). As you asked, I didn't run the build or dev server, so I haven't seen the card on screen.\n\n- The card is in `src/components/app/PriorityCard.tsx`.\n- The counting is `openByPriority` in `src/lib/reports/burndown.ts`.\n- I also recorded these decisions in `.claude/skills/spec-reports/SKILL.md`."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2; git status --short; git ls-files | grep -v lock | head -80; ls .claude/skills; node .toolkit/find.cjs report priority task status",
+   "sub": false,
+   "old": "",
+   "out_chars": 7179,
+   "out": ".gitignore\n.toolkit/architecture.md\n.toolkit/find.cjs\n.vitest/json/output.json\nAGENTS.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\npackage.json\npublic/file.svg\npublic/globe.svg\npublic/next.svg\npublic/vercel.svg\npublic/window.svg\nscripts/payroll-export.ts\nscripts/weekly-report.ts\nsrc/app/(app)/activity/page.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/(app)/team/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/ActivityFeed.tsx\nsrc/components/app/BudgetCard.tsx\nsrc/components/app/CapacityCard.tsx\nsrc/components/app/CommentList.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/InvoiceTable.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/PersonChip.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/TeamTable.tsx\nsrc/components/app/badges.tsx\nsrc/components/ui/Button.tsx\nsrc/components/ui/Display.tsx\nsrc/components/ui/Field.tsx\nsrc/components/ui/Overlay.tsx\nsrc/components/ui/Stat.tsx\nsrc/components/ui/Table.tsx\nsrc/components/ui/Toast.tsx\nsrc/components/ui/cn.ts\nsrc/components/ui/index.ts\nsrc/data/seed.test.ts\nsrc/data/seed.ts\nsrc/lib/activity/feed.test.ts\nsrc/lib/activity/feed.ts\nsrc/lib/activity/notifications.ts\nsrc/lib/billing/budget.ts\nsrc/lib/billing/index.ts\nsrc/lib/billing/invoices.ts\nsrc/lib/billing/rates.ts\nsrc/lib/billing/tax.ts\nsrc/lib/calendar.test.ts\nsrc/lib/calendar.ts\nsrc/lib/comments/comments.ts\nsrc/lib/comments/mentions.ts\nsrc/lib/dates/dates.test.ts\nsrc/lib/dates/quarters.ts\nsrc/lib/dates/ranges.ts\nsrc/lib/dates/relative.ts\nsrc/lib/dates/workdays.ts\nsrc/lib/export.ts\nsrc/lib/format/durations.ts\nsrc/lib/format/index.ts\nls: cannot access '.claude/skills': No such file or directory\nBest matches (reuse or extend instead of writing a new one):\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- reportLines(data: AppData, today: ISODate): string[] \u2014 The lines of the report, one per person plus the summary lines.  [scripts/weekly-report.ts:20, used in 0 file(s)]\n- setProjectStatus(data: AppData, projectId: string, status: ProjectStatus, now: Date): AppData \u21d2 { ...data, projects: data.projects.map((p) => (p.id === proj  [lib/tasks.ts:213, used in 1 file(s)]\n- taskRefsIn(body: string): string[] \u2014 Task codes written in a text (\"see WEB-12 and MOB-4\"), in order of appearance.  [lib/comments/mentions.ts:15, used in 0 file(s)]\n- parseTaskCode(text: string): { key: string; number: number } | null \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.  [lib/search/tokens.ts:21, used in 1 file(s)]\n- countNoun(n: number, singular: string, plural: string = `${singular}s`): string \u2014 A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\".  [lib/text.ts:10, used in 2 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/labels/labels.ts: labelById, taskLabels, labelUsage, unusedLabels\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/summary.ts: invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\napp/(app)/tasks/: TaskCount\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\ncomponents/ui/: Button, Card, CardHeader, Badge, ColorDot, Avatar, Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Field, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Stat, Table, Th, Td, ToastProvider, useToast\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 2, app/(app)/calendar/ 1, data/ 1, lib/activity/ 8, lib/billing/ 11, lib/comments/ 3, lib/dates/ 15, lib/ 13, lib/format/ 2, lib/people/ 16, lib/reports/ 11\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2/src; cat \"app/(app)/reports/page.tsx\" components/app/ReportsSummary.tsx components/app/CapacityCard.tsx components/app/badges.tsx; cat lib/util/collections.ts; grep -n -i \"priority\" lib/types.ts lib/tasks.ts; grep -rn \"PRIORITY\\|isProjectArchived\\|openTaskCount\" --include=*.ts* . | grep -v test | head -40; node ../.toolkit/find.cjs open tasks count archived",
+   "sub": false,
+   "old": "",
+   "out_chars": 12894,
+   "out": "\"use client\";\nimport { DigestCard } from \"@/components/app/DigestCard\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { ReportsSummary } from \"@/components/app/ReportsSummary\";\nimport { Card, CardHeader, PageHeader } from \"@/components/ui\";\nimport { MONTH_NAMES } from \"@/lib/calendar\";\nimport { todayISO } from \"@/lib/clock\";\nimport { lateTasks, worstDelay } from \"@/lib/reports/burndown\";\nimport { weekBounds } from \"@/lib/reports/velocity\";\nimport { taskCode } from \"@/lib/tasks\";\nimport type { ISODate } from \"@/lib/types\";\n\nfunction periodLabel(from: ISODate, to: ISODate): string {\n  const day = (d: ISODate) => Number(d.slice(8, 10));\n  const month = (d: ISODate) => MONTH_NAMES[Number(d.slice(5, 7)) - 1]!.slice(0, 3);\n  const year = (d: ISODate) => d.slice(0, 4);\n  if (year(from) !== year(to)) return `${day(from)} ${month(from)} ${year(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  if (month(from) !== month(to)) return `${day(from)} ${month(from)} \u2013 ${day(to)} ${month(to)} ${year(to)}`;\n  return `${day(from)}\u2013${day(to)} ${month(to)} ${year(to)}`;\n}\n\nexport default function ReportsPage() {\n  const today = todayISO();\n  return (\n    <Loaded>\n      {(data) => {\n        const week = weekBounds(today, data.settings.weekStartsOn);\n        const late = lateTasks(data.tasks, today);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Reports\" description={periodLabel(week.from, week.to)} />\n            <ReportsSummary data={data} />\n            <DigestCard data={data} today={today} />\n            <Card>\n              <CardHeader title=\"Late tasks\" description={late.length ? `Worst delay: ${worstDelay(data.tasks, today)} days` : \"Nothing is late\"} />\n              <ul className=\"p-5 text-sm\">\n                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\n              </ul>\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\nimport { Card } from \"@/components/ui\";\nimport { Stat } from \"@/components/ui/Stat\";\nimport { METRIC_LABEL, metricValue, type MetricKey } from \"@/lib/reports/registry\";\nimport type { AppData } from \"@/lib/types\";\n\nconst UNIT: Record<MetricKey, string> = { cycle: \" d\", throughput: \"\", wip: \"\" };\nconst KEYS: MetricKey[] = [\"cycle\", \"throughput\", \"wip\"];\n\n/** Headline numbers of the reports page. */\nexport function ReportsSummary({ data }: { data: AppData }) {\n  return (\n    <Card className=\"grid gap-6 p-5 sm:grid-cols-3\">\n      {KEYS.map((k) => <Stat key={k} label={METRIC_LABEL[k]} value={<span data-testid={`metric-${k}`}>{metricValue(k, data)}{UNIT[k]}</span>} />)}\n    </Card>\n  );\n}\nimport { Card, CardHeader, ProgressBar } from \"@/components/ui\";\nimport { capacityRows } from \"@/lib/people/capacity\";\nimport type { AppData } from \"@/lib/types\";\n\nfunction loadState(load: number): \"ok\" | \"busy\" | \"over\" {\n  if (load > 1) return \"over\";\n  return load > 0.85 ? \"busy\" : \"ok\";\n}\n\nconst STATE_CLASS = { ok: \"text-muted\", busy: \"text-warning\", over: \"text-danger\" } as const;\n\n/** Who is how busy: one row per person with a bar and a percentage. */\nexport function CapacityCard({ data }: { data: AppData }) {\n  return (\n    <Card>\n      <CardHeader title=\"Capacity\" description=\"Assigned hours against what one person can carry\" />\n      <ul className=\"space-y-3 p-5\">\n        {capacityRows(data).map((row) => {\n          const state = loadState(row.load);\n          return (\n            <li key={row.user.id} data-testid=\"capacity-row\" data-state={state} className=\"grid grid-cols-[10rem_1fr_3rem] items-center gap-3 text-sm\">\n              <span>{row.user.name}</span>\n              <ProgressBar value={row.load * 100} label={`Load of ${row.user.name}`} />\n              <span data-testid=\"capacity-pct\" className={STATE_CLASS[state]}>{Math.round(row.load * 100)}%</span>\n            </li>\n          );\n        })}\n      </ul>\n    </Card>\n  );\n}\nimport { Badge, type Tone } from \"@/components/ui\";\nimport { PRIORITY_LABEL, STATUS_LABEL } from \"@/lib/tasks\";\nimport type { Priority, TaskStatus } from \"@/lib/types\";\n\nconst STATUS_TONE: Record<TaskStatus, Tone> = { todo: \"neutral\", in_progress: \"info\", review: \"warning\", done: \"success\" };\nconst PRIORITY_TONE: Record<Priority, Tone> = { low: \"neutral\", medium: \"info\", high: \"warning\", urgent: \"danger\" };\n\nexport const StatusBadge = ({ status }: { status: TaskStatus }) => <Badge tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Badge>;\nexport const PriorityBadge = ({ priority }: { priority: Priority }) => <Badge tone={PRIORITY_TONE[priority]}>{PRIORITY_LABEL[priority]}</Badge>;\n/** Count items per key: tally([\"a\",\"b\",\"a\"], x => x) \u2192 { a: 2, b: 1 }. */\nexport function tally<T>(items: T[], key: (item: T) => string): Record<string, number> {\n  const out: Record<string, number> = {};\n  for (const it of items) out[key(it)] = (out[key(it)] ?? 0) + 1;\n  return out;\n}\n\n/** Put items into lists by key, keeping the order in which keys first appear. */\nexport function bucketBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {\n  const out = new Map<string, T[]>();\n  for (const it of items) {\n    const k = key(it);\n    const list = out.get(k);\n    if (list) list.push(it);\n    else out.set(k, [it]);\n  }\n  return out;\n}\n\n/** The list without repeated values, first occurrence wins. */\nexport function uniq<T>(items: T[]): T[] {\n  return [...new Set(items)];\n}\n\n/** A sorted copy, ascending by the given key. */\nexport function sortBy<T>(items: T[], key: (item: T) => number | string): T[] {\n  return [...items].sort((a, b) => {\n    const ka = key(a), kb = key(b);\n    return ka < kb ? -1 : ka > kb ? 1 : 0;\n  });\n}\n\n/** Split a list into pieces of at most `size` items. */\nexport function chunk<T>(items: T[], size: number): T[][] {\n  const out: T[][] = [];\n  for (let i = 0; i < items.length; i += Math.max(1, size)) out.push(items.slice(i, i + Math.max(1, size)));\n  return out;\n}\n\nexport const lastOf = <T>(items: T[]): T | undefined => items[items.length - 1];\n\n/** Look-up table from id to item. */\nexport function indexById<T extends { id: string }>(items: T[]): Map<string, T> {\n  return new Map(items.map((it) => [it.id, it]));\n}\n\n/** Two lists: the items that pass the test and the ones that do not. */\nexport function partition<T>(items: T[], test: (item: T) => boolean): [T[], T[]] {\n  const yes: T[] = [], no: T[] = [];\n  for (const it of items) (test(it) ? yes : no).push(it);\n  return [yes, no];\n}\nlib/types.ts:27:export type Priority = \"low\" | \"medium\" | \"high\" | \"urgent\";\nlib/types.ts:40:  priority: Priority;\nlib/tasks.ts:1:import type { AppData, DateFormat, ISODate, Priority, Project, ProjectStatus, Recurrence, Task, TaskStatus } from \"./types\";\nlib/tasks.ts:6:export const PRIORITIES: Priority[] = [\"low\", \"medium\", \"high\", \"urgent\"];\nlib/tasks.ts:8:export const PRIORITY_LABEL: Record<Priority, string> = { low: \"Low\", medium: \"Medium\", high: \"High\", urgent: \"Urgent\" };\nlib/tasks.ts:86:  priority: Priority;\nlib/tasks.ts:160:    priority: input.priority,\ncomponents/app/NewTaskModal.tsx:6:import { createTask, PRIORITIES, PRIORITY_LABEL, validateTitle } from \"@/lib/tasks\";\ncomponents/app/NewTaskModal.tsx:65:            {PRIORITIES.map((pr) => <option key={pr} value={pr}>{PRIORITY_LABEL[pr]}</option>)}\napp/(app)/projects/page.tsx:5:import { openTaskCount } from \"@/lib/tasks\";\napp/(app)/projects/page.tsx:9:  const open = openTaskCount(data.tasks, project.id);\nlib/tasks.ts:8:export const PRIORITY_LABEL: Record<Priority, string> = { low: \"Low\", medium: \"Medium\", high: \"High\", urgent: \"Urgent\" };\nlib/tasks.ts:53:export function openTaskCount(tasks: Task[], projectId: string): number {\nlib/tasks.ts:97:export function isProjectArchived(data: AppData, projectId: string): boolean {\nlib/tasks.ts:103:  return isProjectArchived(data, task.projectId);\nlib/tasks.ts:148:  if (isProjectArchived(data, input.projectId)) return data;\ncomponents/app/badges.tsx:2:import { PRIORITY_LABEL, STATUS_LABEL } from \"@/lib/tasks\";\ncomponents/app/badges.tsx:6:const PRIORITY_TONE: Record<Priority, Tone> = { low: \"neutral\", medium: \"info\", high: \"warning\", urgent: \"danger\" };\ncomponents/app/badges.tsx:9:export const PriorityBadge = ({ priority }: { priority: Priority }) => <Badge tone={PRIORITY_TONE[priority]}>{PRIORITY_LABEL[priority]}</Badge>;\nlib/search/rank.ts:5:const PRIORITY_WEIGHT = { low: 0, medium: 10, high: 20, urgent: 30 } as const;\nlib/search/rank.ts:10:  let score = PRIORITY_WEIGHT[task.priority];\nBest matches (reuse or extend instead of writing a new one):\n- openTaskCount(tasks: Task[], projectId: string): number \u21d2 tasks.filter((t) => t.projectId === projectId && t.status !=  [lib/tasks.ts:53, used in 1 file(s)]\n- TaskCount({ n }: { n: number })  [app/(app)/tasks/TaskCount.tsx:3, used in 1 file(s)]\n- isProjectArchived(data: AppData, projectId: string): boolean \u21d2 data.projects.find((p) => p.id === projectId)?.status === \"a  [lib/tasks.ts:97, used in 0 file(s)]\n- countNoun(n: number, singular: string, plural: string = `${singular}s`): string \u2014 A count with its noun in the right number: (1, \"task\") \u2192 \"1 task\", (3, \"task\") \u2192 \"3 tasks\".  [lib/text.ts:10, used in 2 file(s)]\n- wordCount(s: string): number \u2014 Number of words in a text.  [lib/util/strings.ts:21, used in 0 file(s)]\n- taskRefsIn(body: string): string[] \u2014 Task codes written in a text (\"see WEB-12 and MOB-4\"), in order of appearance.  [lib/comments/mentions.ts:15, used in 0 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: commentsFor, commentCount, excerpt\nlib/comments/mentions.ts: mentionsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, escapeRegExp\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, components/app/ 14, components/ui/ 25, data/ 1, lib/activity/ 4, lib/billing/ 11, lib/ 17, lib/comments/ 1, lib/dates/ 15, lib/format/ 2, lib/labels/ 4, lib/people/ 16, lib/reports/ 6\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2; grep -rn \"archived\" src/lib src/components src/app DESIGN.md PRODUCT.md README.md --include=* | grep -v test | head -30; cat src/lib/reports/velocity.ts src/lib/reports/burndown.ts | head -80",
+   "sub": false,
+   "old": "",
+   "out_chars": 5841,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2; cat > .toolkit/questions.md <<'E'\nSTATED: 3\nCOMPANIONS\n- click a priority to see its tasks = ASSUME\n- filter the counts by project or person = ASSUME\n- chart or bars = ASSUME\n- trend over time = ASSUME\n- export = ASSUME\nWALK\n- priority card: who = ASSUME (same as the rest of Reports); reach = ASSUME (archived projects: other report figures count all tasks); shape = stated; shown = stated; input = mine; edges = mine; life = mine; told = ASSUME (no notices)\nFOR THE USER\nNONE: feature\nE\nmkdir -p .claude/skills/spec-reports; cat > .claude/skills/spec-reports/SKILL.md <<'E'\n---\nname: spec-reports\ndescription: Settled decisions for the Reports page cards.\n---\n# Spec: Reports\nstatus: in progress\n## Settled with the user\n1. The Reports page has a card \"Open tasks by priority\".\n2. It lists each priority with its number of open tasks, e.g. \"High 5\".\n3. Open means status is not done.\n## Assumed, not confirmed\n- Tasks in archived projects are counted, as in the other report figures.\n- Order is Urgent, High, Medium, Low; a priority with no open tasks shows 0.\n- The card sits above \"Late tasks\".\n## Internal notes\n- Counting in src/lib/reports, UI in src/components/app.\nE\ncat src/lib/reports/burndown.test.ts | head -20; ls src/lib/reports",
+   "sub": false,
+   "old": "",
+   "out_chars": 138,
+   "out": "cat: src/lib/reports/burndown.test.ts: No such file or directory\nburndown.ts\ndigest.ts\nregistry.ts\nsummary.ts\nvelocity.test.ts\nvelocity.ts",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2; python3 - <<'E'\np='src/lib/reports/burndown.ts'\ns=open(p).read()\ns=s.replace('import type { ISODate, Task } from \"../types\";','import { PRIORITIES } from \"../tasks\";\\nimport type { ISODate, Priority, Task } from \"../types\";')\ns=s.replace('import { total } from \"../util/num\";','import { tally } from \"../util/collections\";\\nimport { total } from \"../util/num\";')\ns=s.replace('export interface BurndownPoint','''/** Open tasks per priority, most urgent first; a priority with none has 0. */\nexport function openByPriority(tasks: Task[]): { priority: Priority; open: number }[] {\n  const counts = tally(tasks.filter((t) => t.status !== \"done\"), (t) => t.priority);\n  return [...PRIORITIES].reverse().map((priority) => ({ priority, open: counts[priority] ?? 0 }));\n}\n\nexport interface BurndownPoint''')\nopen(p,'w').write(s)\np='src/app/(app)/reports/page.tsx'\ns=open(p).read()\ns=s.replace('import { Loaded } from \"@/components/app/Loaded\";\\n','import { Loaded } from \"@/components/app/Loaded\";\\nimport { PriorityCard } from \"@/components/app/PriorityCard\";\\n')\ns=s.replace('            <Card>\\n              <CardHeader title=\"Late','            <PriorityCard tasks={data.tasks} />\\n            <Card>\\n              <CardHeader title=\"Late')\nopen(p,'w').write(s)\nE\ncat > src/components/app/PriorityCard.tsx <<'E'\nimport { Card, CardHeader } from \"@/components/ui\";\nimport { openByPriority } from \"@/lib/reports/burndown\";\nimport { PRIORITY_LABEL } from \"@/lib/t",
+   "sub": false,
+   "old": "",
+   "out_chars": 1120,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2; sed -i 's/^status: in progress/status: done/' .claude/skills/spec-reports/SKILL.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 27,
+  "new_files": [
+   "src/components/app/PriorityCard.tsx",
+   "src/lib/reports/burndown.test.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/reports/page.tsx",
+   "src/components/app/PriorityCard.tsx",
+   "src/lib/reports/burndown.test.ts",
+   "src/lib/reports/burndown.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2; git status --short; git ls-files | grep -v lock | head -80; ls .claude/skills; node .toolkit/find.cjs report priority task status",
+    "sub": false,
+    "chars": 7179,
+    "has_answer": true
+   },
+   {
+    "i": 2,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-RI-2/src; cat \"app/(app)/reports/page.tsx\" components/app/ReportsSummary.tsx components/app/CapacityCard.tsx components/app/badges.tsx; cat lib/util/collections.ts;",
+    "sub": false,
+    "chars": 12894,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 20073,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 5,
+  "n_tools": 7,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:50:20.435Z",
+    "mode": "find",
+    "args": [
+     "report",
+     "priority",
+     "task",
+     "status"
+    ],
+    "chars": 5041,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 346
+   },
+   {
+    "at": "2026-12-27T06:50:22.872Z",
+    "mode": "find",
+    "args": [
+     "open",
+     "tasks",
+     "count",
+     "archived"
+    ],
+    "chars": 4383,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 450
+   }
+  ],
+  "find_tok": 2356,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 485,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "PostToolUse",
+    "emit": "spec-first",
+    "chars": 172
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "clear-feature",
+    "stated": 3
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 3,
+    "stated": 3
+   }
+  ],
+  "specs": [
+   "spec-reports"
+  ],
+  "i_spec": 4,
+  "i_find": 1,
+  "i_src": 5,
+  "i_questions": 4
+ },
+ "prompt": "On the Reports page add a card \"Open tasks by priority\" that lists each priority with its number of open (not done) tasks, e.g. \"High 5\".\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

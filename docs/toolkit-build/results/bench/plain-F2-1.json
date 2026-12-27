@@ -1,0 +1,100 @@
+{
+ "name": "plain-F2-1",
+ "arm": "plain",
+ "task": "F2",
+ "cat": 4,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1249,
+ "cost_judge": 0.0,
+ "seconds": 24.3,
+ "wall": 25.0,
+ "api_calls": 4,
+ "tok": {
+  "inp": 8,
+  "cw": 23923,
+  "cr": 98358,
+  "out": 1935
+ },
+ "total_in": 122289,
+ "first_call_in": 21591,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "I added `findProject(data, projectId)` in the new file `src/lib/projects.ts` and used it for all 13 lookups of `data.projects.find((p) => p.id === ...)`, across 6 pages and 4 lib files. `npm run typecheck` passes, and `npm test` passes (46 of 46). I didn't run the build or the dev server.\n\nThe helper does the same `find` as before, so behaviour is unchanged. Besides `src/lib/tasks.ts` and the pages, the lookup was also in `billing/budget.ts`, `reports/summary.ts` and `people/directory.ts`.\n\nI left two similar lines alone because they aren't the same lookup:\n- `src/components/app/NewTaskModal.tsx:19` searches only the active projects. Using the helper would also match archived ones.\n- `src/lib/search/rank.ts:27` looks a project up by `key`, not `id`."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && ls -a && cat package.json && grep -rnE \"projects(\\?)?\\.(find|some|filter|findIndex|map)|\\.projects\\b\" src test tests 2>/dev/null; ls src src/lib; cat src/lib/tasks.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 15768,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -rnE \"projects\\b.*\\.(find|findIndex|some)\\(|projects$|p(roject)?\\.id ===\" src; for f in \"src/app/(app)/page.tsx\" \"src/app/(app)/tasks/page.tsx\" \"src/app/(app)/tasks/[id]/page.tsx\" \"src/app/(app)/reports/page.tsx\" \"src/app/(app)/calendar/page.tsx\" \"src/app/(app)/projects/[id]/page.tsx\" src/lib/billing/budget.ts src/lib/reports/summary.ts src/lib/people/directory.ts; do echo \"== $f\"; grep -nE \"^import|projects\\.find\" \"$f\"; done",
+   "sub": false,
+   "old": "",
+   "out_chars": 7027,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -rn \"findProject\\b\" src; ls src/lib/projects* 2>/dev/null\ncat > src/lib/projects.ts <<'EOF'\nimport type { AppData, Project } from \"./types\";\n\nexport function findProject(data: AppData, projectId: string): Project | undefined {\n  return data.projects.find((p) => p.id === projectId);\n}\nEOF\npython3 -I - <<'EOF'\nimport re\na=\"src/app/(app)/\"\nfiles={a+\"page.tsx\":\"@/lib/projects\",a+\"tasks/page.tsx\":\"@/lib/projects\",a+\"tasks/[id]/page.tsx\":\"@/lib/projects\",a+\"reports/page.tsx\":\"@/lib/projects\",a+\"calendar/page.tsx\":\"@/lib/projects\",a+\"projects/[id]/page.tsx\":\"@/lib/projects\",\n\"src/lib/tasks.ts\":\"./projects\",\"src/lib/billing/budget.ts\":\"../projects\",\"src/lib/reports/summary.ts\":\"../projects\",\"src/lib/people/directory.ts\":\"../projects\"}\nfor f,m in files.items():\n    s=open(f).read()\n    s,n=re.subn(r\"data\\.projects\\.find\\(\\(p\\) => p\\.id === ([\\w.]+)\\)\",r\"findProject(data, \\1)\",s)\n    assert n\n    lines=s.split(\"\\n\")\n    last=max(i for i,l in enumerate(lines) if l.startswith(\"import \"))\n    lines.insert(last+1,f'import {{ findProject }} from \"{m}\";')\n    open(f,\"w\").write(\"\\n\".join(lines))\n    print(n,f)\nEOF\ngit diff; grep -rn \"projects\\.find\" src; npm run typecheck 2>&1 | tail -20; npm test 2>&1 | tail -30; git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 14321,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 28,
+  "new_files": [
+   "src/lib/projects.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/calendar/page.tsx",
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/projects/[id]/page.tsx",
+   "src/app/(app)/reports/page.tsx",
+   "src/app/(app)/tasks/[id]/page.tsx",
+   "src/app/(app)/tasks/page.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/people/directory.ts",
+   "src/lib/projects.ts",
+   "src/lib/reports/summary.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 2,
+  "i_questions": null
+ },
+ "prompt": "Refactor: the lookup `data.projects.find((p) => p.id === ...)` is repeated in several pages and in src/lib/tasks.ts. Extract it into one shared helper and use it everywhere. Behaviour must not change.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

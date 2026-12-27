@@ -1,0 +1,98 @@
+{
+ "name": "tk-K1-2",
+ "arm": "tk",
+ "task": "K1",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1691,
+ "cost_judge": 0.0,
+ "seconds": 21.9,
+ "wall": 22.8,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 31286,
+  "cr": 136894,
+  "out": 3028
+ },
+ "total_in": 168190,
+ "first_call_in": 21905,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "I found no time-zone bug in the dashboard's own calculations. The main time-related weakness is that the page doesn't refresh itself when the day changes. This comes from reading the code; I didn't run anything or change any files.\n\n## How the numbers are computed\n\n`src/app/(app)/page.tsx` loads the data from `localStorage` (or the seed data), reads `today` once with `todayISO()`, and derives everything from those two. `todayISO()` (`src/lib/clock.ts`) gives the day in the browser's local time zone as `YYYY-MM-DD`.\n\n| Number | Rule | Scope |\n|---|---|---|\n| Open tasks | status isn't `done` | active projects, all users |\n| Overdue | open and `dueDate < today` (due today doesn't count) | active projects, all users |\n| Done in last 7 days | local day of `completedAt` falls in today\u22126 to today | **all projects**, including archived |\n| Active projects | project status is `active` | projects |\n| Due in the next 7 days | open and due today to today+6 | current user, active projects |\n| Completed per day | `done` tasks grouped by local day of `completedAt`, last 14 days | all projects |\n| Streak | consecutive days with a completion, counting back from today | from the 14-day chart |\n| Trend | last 7 days minus the 7 before | from the 14-day chart |\n\nThe logic is in `src/lib/stats.ts` and `src/lib/insights.ts`.\n\nThere are two kinds of date here:\n- **Due dates** are plain calendar days, compared as strings, so no time zone is involved.\n- **`completedAt`** is a UTC timestamp, converted to a local day by `localDay()` before any comparison.\n\n## Where a time-zone bug could hide\n\n1. **Page left open past midnight.** `today` is only recalculated when the page re-renders, and nothing on the dashboard triggers that at midnight. Overdue, the 7-day windows and the chart can stay on yesterday until you navigate, reload or the data changes. Changing the computer's time zone has the same effect.\n\n2. **Date-only or zone-less timestamps.** `localDay()` accepts any string `new Date()` can parse. `\"2026-12-17\"` is read as UTC midnight, which is December 16 in the Americas. A date and time without `Z` is read as local time. The app writes full UTC timestamps, but stored data is only checked for its overall shape (`src/lib/storage.ts`), not field by field.\n\n3. **Different viewers, different days.** A task completed at 16:00 UTC counts on that day in Vietnam (23:00) but on the next day at UTC+8 and further east. This is intended local-day behavior. The seed completions are all at 16:00 UTC, so demo charts differ between those zones.\n\n4. **Future edits.** Using `toISOString().slice(0, 10)` or `completedAt.slice(0, 10)` to get \"the day of this moment\" would give the UTC day. The existing `toISOString().slice(0, 10)` in `eachDay` (`src/lib/dates/ranges.ts`) is safe because it starts from UTC midnight.\n\n5. **Test coverage.** `src/lib/stats.test.ts` builds timestamps from local times, but `vitest.config.ts` sets no time zone. Each run therefore checks only the machine's own zone, and on a UTC machine a local/UTC mix-up would pass. Running the tests under a few `TZ` values, such as `America/Los_Angeles` and `Pacific/Auckland`, would cover this.\n\n## Not time zones, but could look like one\n\n- **Archived projects:** they are left out of Open and Overdue but included in \"Done in last 7 days\" and the chart.\n- **Streak limit:** it can never exceed 14, because it only looks at the chart's window.\n- **Streak early in the day:** it shows 0 until something is completed today, even after a long run."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git ls-files | grep -v -E 'lock|\\.(png|ico|svg)$' | head -100 && wc -l $(git ls-files 'src/*') | tail -40",
+   "sub": false,
+   "old": "",
+   "out_chars": 3838,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K1-2/src && cat \"app/(app)/page.tsx\" lib/stats.ts lib/insights.ts lib/workload.ts lib/timelog.ts lib/people/capacity.ts; cat lib/dates/*s.ts lib/dates/relative.ts lib/dates/workdays.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 16564,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat lib/clock.ts lib/tasks.ts data/seed.ts | head -420; cat components/app/Loaded.tsx lib/store.ts lib/storage.ts lib/stats.test.ts test/setup.ts; cat ../package.json; ls ../vitest* ",
+   "sub": false,
+   "old": "",
+   "out_chars": 22772,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K1-2 && grep -rnE \"new Date\\(|Date\\.(UTC|parse|now)|toISOString|getUTC|getDay\\(|getDate\\(|timeZone|toLocale|slice\\(0, ?10\\)|completedAt|todayISO\\(\\)\" src scripts --include=*.ts --include=*.tsx | grep -v -E \"test\\.|data/seed\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 4637,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat vitest.config.ts; grep -rn \"TZ\" src scripts vitest.config.ts package.json | head; cat src/lib/reports/velocity.ts src/lib/reports/burndown.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 4393,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 313,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   }
+  ],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Explain how the dashboard computes its numbers and where a time-zone bug could hide. Don't change anything."
+}

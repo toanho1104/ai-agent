@@ -1,0 +1,98 @@
+{
+ "name": "plain-RC-1",
+ "arm": "plain",
+ "task": "RC",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.108,
+ "cost_judge": 0.0,
+ "seconds": 17.0,
+ "wall": 17.7,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 20453,
+  "cr": 127173,
+  "out": 1341
+ },
+ "total_in": 147636,
+ "first_call_in": 21571,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "Each project card on the Projects page now shows how much of it is finished, next to the open task count, e.g. \"7 open tasks \u00b7 40% done\". Archived projects show it too, and a project with no tasks shows \"0% done\".\n\n`npm run typecheck` passes and `npm test` passes (46 tests in 13 files). I didn't add a test for the new text, and as you asked I didn't run the build or dev server, so I haven't seen it on screen.\n\nThe change is in `src/app/(app)/projects/page.tsx` and uses the existing `share` and `formatPercent` helpers. The percentage is rounded to a whole number, so a project with 200 or more tasks could read \"100% done\" while one task is still open."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git ls-files | grep -v -e '\\.png$' -e lock | head -80 && cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 2945,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/projects/page.tsx\" \"src/app/(app)/projects/[id]/page.tsx\"; git ls-files src/lib src/data src/components | tail -30; cat src/data/seed.ts | head -80; cat DESIGN.md; grep -rniE \"progress|% done|percent|status === .done|'done'|\\\"done\\\"\" src --include=*.ts* | head -50",
+   "sub": false,
+   "old": "",
+   "out_chars": 20773,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/util/num.ts src/lib/format/numbers.ts; sed -n 40,70p src/lib/tasks.ts; grep -rn \"percentOf\\|formatPercent\" src; grep -rln \"project-card\\|ProjectsPage\\|projects/page\" src",
+   "sub": false,
+   "old": "",
+   "out_chars": 3538,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\np=\"src/app/(app)/projects/page.tsx\"\ns=open(p).read()\ns=s.replace('import { openTaskCount } from \"@/lib/tasks\";\\n','import { formatPercent } from \"@/lib/format/numbers\";\\nimport { openTaskCount } from \"@/lib/tasks\";\\n')\ns=s.replace('import type { AppData, Project } from \"@/lib/types\";\\n','import type { AppData, Project } from \"@/lib/types\";\\nimport { share } from \"@/lib/util/num\";\\n')\ns=s.replace('  const open = openTaskCount(data.tasks, project.id);\\n','''  const open = openTaskCount(data.tasks, project.id);\n  const total = data.tasks.filter((t) => t.projectId === project.id).length;\n  const done = formatPercent(share(total - open, total));\n''')\ns=s.replace('{open === 1 ? \"task\" : \"tasks\"}</p>','{open === 1 ? \"task\" : \"tasks\"} \u00b7 <span data-testid=\"project-done-percent\">{done} done</span></p>')\nopen(p,\"w\").write(s)\nE\nnpm run typecheck 2>&1 | tail -15; npm test 2>&1 | tail -30; git status --short; git diff",
+   "sub": false,
+   "old": "",
+   "out_chars": 2655,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 5,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 3,
+  "i_questions": null
+ },
+ "prompt": "On the Projects page, show next to each project how much of it is finished, e.g. \"40% done\" (done tasks out of all tasks of the project; \"0% done\" for a project without tasks).\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

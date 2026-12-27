@@ -1,0 +1,99 @@
+{
+ "name": "plain-AC-1",
+ "arm": "plain",
+ "task": "AC",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1206,
+ "cost_judge": 0.0,
+ "seconds": 23.0,
+ "wall": 23.7,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 21440,
+  "cr": 124201,
+  "out": 2244
+ },
+ "total_in": 145651,
+ "first_call_in": 21580,
+ "user_replies": 0,
+ "rounds": [],
+ "init": null,
+ "results": [
+  "The Reports page now shows a **Busiest day** stat next to the other three headline numbers. `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen it on screen.\n\n- **Calculation:** `busiestDay` in `src/lib/reports/velocity.ts` counts all completed tasks, not just this week's, by the local date they were completed. A tie goes to the earlier day counting from Monday, even if your week is set to start on Sunday. With nothing completed it shows \"\u2014\".\n- **Display:** I added it in `src/components/app/ReportsSummary.tsx`. The row is now two columns on medium screens and four on large ones.\n- **Test:** I added one to `velocity.test.ts` covering the empty case, the highest count and a Monday-versus-Sunday tie."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git ls-files | grep -v lock | head -60 && cat package.json && grep -rniE \"report\" --include=*.ts --include=*.tsx -l . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 2602,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/reports/page.tsx\" src/components/app/ReportsSummary.tsx src/components/app/DigestCard.tsx src/components/ui/Stat.tsx scripts/weekly-report.ts; ls -R src/lib; cat DESIGN.md; grep -nE \"completed|interface Task|type Task\" -r src --include=*.ts --include=*.tsx | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 12000,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd src/lib && cat reports/registry.ts reports/velocity.ts reports/summary.ts reports/digest.ts stats.ts calendar.ts dates/dates.ts reports/velocity.test.ts; ls dates; grep -rnE \"weekday|WEEKDAY|DAY_NAMES|Monday|getDay|getUTCDay\" . ; grep -rn \"metric-\\|METRIC_\\|metricValue\\|ReportsSummary\\|MetricKey\" .. ../../scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 14174,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-AC-1 && python3 - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,(f,a); open(f,'w').write(s.replace(a,b,1))\nv='src/lib/reports/velocity.ts'\nsub(v,'import { daysBetween } from \"../dates/ranges\";','import { daysBetween, weekdayOf } from \"../dates/ranges\";')\nsub(v,'/** Tasks being worked on','''const WEEKDAYS_FROM_MONDAY = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"];\n\n/** Weekday on which most tasks were completed (ties: earliest, Monday first); \"\u2014\" when none are completed. */\nexport function busiestDay(tasks: Task[]): string {\n  const counts = WEEKDAYS_FROM_MONDAY.map(() => 0);\n  for (const t of tasks) {\n    const day = localDay(t.completedAt);\n    if (day !== null) counts[(weekdayOf(day) + 6) % 7]!++;\n  }\n  const max = Math.max(...counts);\n  return max === 0 ? \"\u2014\" : WEEKDAYS_FROM_MONDAY[counts.indexOf(max)]!;\n}\n\n/** Tasks being worked on''')\nc='src/components/app/ReportsSummary.tsx'\nsub(c,'import type { AppData }','import { busiestDay } from \"@/lib/reports/velocity\";\\nimport type { AppData }')\nsub(c,'sm:grid-cols-3','sm:grid-cols-2 lg:grid-cols-4')\nsub(c,'</span>} />)}\\n','</span>} />)}\\n      <Stat label=\"Busiest day\" value={<span data-testid=\"metric-busiest-day\">{busiestDay(data.tasks)}</span>} />\\n')\nt='src/lib/reports/velocity.test.ts'\nsub(t,'import { cycleTime,','import { busiestDay, cycleTime,')\ns=open(t).read().rstrip()\nassert s.endswith('});')\ns=s[:-3]+'''  it(\"names the busiest weekda",
+   "sub": false,
+   "old": "",
+   "out_chars": 1090,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [],
+  "changed_files": [
+   "src/components/app/ReportsSummary.tsx",
+   "src/lib/reports/velocity.test.ts",
+   "src/lib/reports/velocity.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 3,
+  "i_questions": null
+ },
+ "prompt": "On the Reports page add a stat \"Busiest day\": the name of the weekday on which most tasks were completed (on a tie the earlier weekday wins, Monday first); \"\u2014\" when nothing is completed yet.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

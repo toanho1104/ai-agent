@@ -1,0 +1,87 @@
+{
+ "name": "plain-K3-1",
+ "arm": "plain",
+ "task": "K3",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1677,
+ "cost_judge": 0.0,
+ "seconds": 21.9,
+ "wall": 22.6,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 31392,
+  "cr": 129460,
+  "out": 2918
+ },
+ "total_in": 160862,
+ "first_call_in": 21509,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "The UI would mostly still render. What breaks is writing data, because the app assumes one user, one browser and instant, reliable saves. This assumes the simplest swap: `GET` and `PUT` of the whole `AppData` blob.\n\n**Data loss or corruption**\n- **Last write wins.** `updateData` (`src/lib/store.ts:36`) saves the entire dataset, so two people editing different tasks overwrite each other.\n- **Seed data could replace real data.** `parseData` returns demo data for anything missing or invalid (`src/lib/storage.ts:17`). If an error response goes through it, the user sees demo data, and their next edit saves it over the real data.\n- **Failed saves are silent.** The `catch` around `setItem` ignores errors. The new task modal closes immediately, and nothing can show \"not saved\", retry or roll back.\n- **Duplicate task codes.** `nextTaskNumber` is calculated on the client, so two users can both create `WEB-13`. Activity IDs like `a-p-p1-3`, built from the list length, can collide too.\n\n**Multiple users**\n- **Everyone is Linh.** `currentUserId` is stored in the shared `settings` and seeded as `u1`. Every action would be attributed to Linh, and identity has to come from a login instead.\n- **Preferences become shared.** One person changing date format or week start changes it for everyone.\n- **No access control.** I found no auth or API routes. The archive button has no role check, and read-only archived projects are enforced only in client code. The server would have to enforce both, and limit who receives what.\n\n**Loading and syncing**\n- **Reads are synchronous.** `getSnapshot` expects data immediately. `Loaded` already shows a spinner while data is `null`, but there's no error state, so a failed request needs one.\n- **Live updates stop.** The `storage` event only syncs tabs in one browser. You would need polling, refetch on focus or server push.\n- **Offline use stops working** once the page depends on the API to load and save.\n\n**If the server applies changes itself**\nThis is the better design, but:\n- `updateData` takes a function, which can't be sent over HTTP. Each write needs a named operation such as \"create task\" or \"set status\".\n- `setTaskStatus` generates a random ID by default, so an optimistic client and the server would create different IDs for the next recurring task.\n- A recurring task with no due date uses \"today\" in the machine's time zone. On a server, that can be the wrong day for the user.\n\n**What survives**\n- The pure logic in `src/lib` can be reused, apart from the ID and time zone points above.\n- The `parseData` tests would still pass, but they wouldn't catch any of these problems. I saw no tests for `store.ts`.\n- `scripts/payroll-export.ts` and `weekly-report.ts` don't break, but they **already report demo data**, not what users entered. A server API would give them a real source once they're changed to use it. Check this now if anyone relies on the payroll CSV.\n\n`PRODUCT.md` also states \"No backend\", so that rule would need to change first.\n\nIf you go ahead, I'd settle identity and per-operation writes with server-assigned task numbers before building the endpoints. A whole-blob `PUT` is only reasonable for a single user, and even then needs a version check and no seed fallback on errors.\n\nI got this from reading the code. I didn't run anything or change any files."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K3-1; git ls-files | head -80; echo ---; grep -rnE \"localStorage|sessionStorage|storage\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git --exclude=package-lock.json . | head -80",
+   "sub": false,
+   "old": "",
+   "out_chars": 3054,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K3-1; cat PRODUCT.md README.md; cd src; cat lib/store.ts lib/storage.ts lib/clock.ts lib/export.ts data/seed.ts | head -400; cat components/app/Loaded.tsx; cat ../scripts/*.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 17209,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K3-1/src; grep -rnE \"useStore|useAppData|updateData|setData|update\\(|mutate|resetData|from \\\"@/lib/store\\\"|randomUUID|Date\\.now|new Date\\(|nextId|newId|uid\\(|currentUser|CURRENT_USER|me\\b\" app components lib --include=*.ts* | grep -v test",
+   "sub": false,
+   "old": "",
+   "out_chars": 2193,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K3-1; echo \"## writers/readers\"; grep -rnE \"updateData|useAppData|createSeedData|parseData|STORAGE_KEY\" src scripts | grep -v \"^src/data/seed.ts\"; echo \"## Loaded users\"; grep -rn \"<Loaded\" src | cut -c1-150; echo \"## currentUser / ids / time\"; grep -rnE \"currentUserId|randomUUID|Math\\.random|Date\\.now|new Date\\(\\)|now\\(\\)|todayISO\\(|\\.length \\+ 1|Math\\.max\" src scripts --include=*.ts* | grep -v \"\\.test\\.\" | cut -c1-170; echo \"## auth/api\"; ls src/app src/app/api 2>/dev/null; grep -n \"role\\|canEdit\\|can[A-Z]\" src/lib/people/roles.ts; cat src/lib/types.ts; cat NOTES.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 10039,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K3-1/src; cat lib/tasks.ts components/app/NewTaskModal.tsx lib/people/identity.ts; cat \"app/(app)/projects/[id]/page.tsx\" \"app/(app)/tasks/[id]/page.tsx\"; cat lib/projects*.ts lib/projects/*.ts 2>/dev/null; grep -rn \"theme\" --include=*.ts* app components | head",
+   "sub": false,
+   "old": "",
+   "out_chars": 23774,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Suppose we moved storage from localStorage to a server API. What would break? No code changes."
+}

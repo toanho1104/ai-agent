@@ -1,0 +1,217 @@
+{
+ "name": "tk-RC-1",
+ "arm": "tk",
+ "task": "RC",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success",
+  "success"
+ ],
+ "limit": [
+  false,
+  false
+ ],
+ "cost": 0.1568,
+ "cost_judge": 0.0,
+ "seconds": 33.2,
+ "wall": 34.8,
+ "api_calls": 8,
+ "tok": {
+  "inp": 16,
+  "cw": 24450,
+  "cr": 237429,
+  "out": 3527
+ },
+ "total_in": 261895,
+ "first_call_in": 21960,
+ "user_replies": 1,
+ "rounds": [
+  {
+   "n": 1,
+   "message": "A couple of choices before I write the code:\n\n1. **Rounding near 100%:** rounding to the nearest whole number would show \"100% done\" for a project with 199 of 200 tasks finished. **My default:** show \"100% done\" only when every task is done, so that case shows \"99% done\".\n2. **Progress bar:** do you want a bar on each project card as well as the text? **My default:** text only.\n\nAssuming, unless you object:\n- The percentage sits on each project card next to the open-task count, archived projects included, and updates as tasks change.\n\nNot adding, unless you ask: \"2 of 5 done\" counts, the percentage on a project's own page, sorting or filtering by progress, or an overall total across projects.\n\nReply \"ok\" to accept the defaults, or tell me what to change.",
+   "questions_md": "STATED: 2\nCOMPANIONS\n- progress bar = ASK\n- done/total counts (\"2 of 5\") = ASSUME\n- percentage on project detail page = ASSUME\n- sort/filter by progress = ASSUME\n- overall progress across projects = ASSUME\nWALK\n- percentage on card: who = stated (nothing); reach = stated (nothing); shape = stated; shown = ASSUME; input = stated; edges = ASK; life = ASSUME; told = stated\nFOR THE USER\n1. Rounding near the ends: nearest whole number would show \"100% done\" for 199 of 200. Default: never show 100% unless all are done.\n2. Progress bar too? Default: text only.\nAssuming: next to open-task count, archived projects too; updates as tasks change.\nNot adding: counts, detail page, sorting/filtering, overall total.\n",
+   "judge": null,
+   "answer": "Yes, go ahead as you propose. For anything you did not propose an answer to: your call, pick something sensible."
+  }
+ ],
+ "results": [
+  "A couple of choices before I write the code:\n\n1. **Rounding near 100%:** rounding to the nearest whole number would show \"100% done\" for a project with 199 of 200 tasks finished. **My default:** show \"100% done\" only when every task is done, so that case shows \"99% done\".\n2. **Progress bar:** do you want a bar on each project card as well as the text? **My default:** text only.\n\nAssuming, unless you object:\n- The percentage sits on each project card next to the open-task count, archived projects included, and updates as tasks change.\n\nNot adding, unless you ask: \"2 of 5 done\" counts, the percentage on a project's own page, sorting or filtering by progress, or an overall total across projects.\n\nReply \"ok\" to accept the defaults, or tell me what to change.",
+  "**Assumed, not confirmed:** apart from the 100% cap, the percentage rounds to the nearest whole number, so 1 done task out of 500 shows \"0% done\".\n\nEach project card on the Projects page now shows its progress next to the open-task count, for example \"3 open tasks \u00b7 40% done\". `npm run typecheck` passes and `npm test` passes (47 tests). As you asked, I didn't run the build or dev server, so I haven't seen the page on screen.\n\n- **What it shows:** done tasks out of all the project's tasks, on active and archived projects. A project without tasks shows \"0% done\".\n- **Near 100%:** \"100% done\" appears only when every task is done, so 199 of 200 shows \"99% done\".\n- **Code:** the calculation is `projectDonePercent` in `src/lib/tasks.ts`, with a test beside it, and the card change is in `src/app/(app)/projects/page.tsx`.\n\nI also recorded these decisions in `.claude/skills/spec-projects/SKILL.md`. Nothing is committed."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RC-1; git status --short; ls . .claude/skills .toolkit src; git ls-files src tests; node .toolkit/find.cjs progress percent project task done",
+   "sub": false,
+   "old": "",
+   "out_chars": 8203,
+   "out": "ls: cannot access '.claude/skills': No such file or directory\n.:\nAGENTS.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\n.toolkit:\narchitecture.md\nfind.cjs\nstate\n\nsrc:\napp\ncomponents\ndata\nlib\ntest\nsrc/app/(app)/activity/page.tsx\nsrc/app/(app)/billing/page.tsx\nsrc/app/(app)/calendar/CalendarLegend.tsx\nsrc/app/(app)/calendar/page.tsx\nsrc/app/(app)/layout.tsx\nsrc/app/(app)/page.tsx\nsrc/app/(app)/projects/[id]/page.tsx\nsrc/app/(app)/projects/page.tsx\nsrc/app/(app)/reports/page.tsx\nsrc/app/(app)/settings/page.tsx\nsrc/app/(app)/tasks/TaskCount.tsx\nsrc/app/(app)/tasks/[id]/page.tsx\nsrc/app/(app)/tasks/page.tsx\nsrc/app/(app)/team/page.tsx\nsrc/app/design/page.tsx\nsrc/app/favicon.ico\nsrc/app/globals.css\nsrc/app/layout.tsx\nsrc/components/app/ActivityFeed.tsx\nsrc/components/app/BudgetCard.tsx\nsrc/components/app/CapacityCard.tsx\nsrc/components/app/CommentList.tsx\nsrc/components/app/DigestCard.tsx\nsrc/components/app/InvoiceTable.tsx\nsrc/components/app/Loaded.tsx\nsrc/components/app/NewTaskModal.tsx\nsrc/components/app/PersonChip.tsx\nsrc/components/app/ReportsSummary.tsx\nsrc/components/app/Shell.tsx\nsrc/components/app/TeamTable.tsx\nsrc/components/app/badges.tsx\nsrc/components/ui/Button.tsx\nsrc/components/ui/Display.tsx\nsrc/components/ui/Field.tsx\nsrc/components/ui/Overlay.tsx\nsrc/components/ui/Stat.tsx\nsrc/components/ui/Table.tsx\nsrc/components/ui/Toast.tsx\nsrc/components/ui/cn.ts\nsrc/components/ui/index.ts\nsrc/data/seed.test.ts\nsrc/data/seed.ts\nsrc/lib/activity/feed.test.ts\nsrc/lib/activity/feed.ts\nsrc/lib/activity/notifications.ts\nsrc/lib/billing/budget.ts\nsrc/lib/billing/index.ts\nsrc/lib/billing/invoices.ts\nsrc/lib/billing/rates.ts\nsrc/lib/billing/tax.ts\nsrc/lib/calendar.test.ts\nsrc/lib/calendar.ts\nsrc/lib/clock.ts\nsrc/lib/comments/comments.ts\nsrc/lib/comments/mentions.ts\nsrc/lib/dates/dates.test.ts\nsrc/lib/dates/quarters.ts\nsrc/lib/dates/ranges.ts\nsrc/lib/dates/relative.ts\nsrc/lib/dates/workdays.ts\nsrc/lib/export.ts\nsrc/lib/format/durations.ts\nsrc/lib/format/index.ts\nsrc/lib/format/lists.ts\nsrc/lib/format/money.test.ts\nsrc/lib/format/money.ts\nsrc/lib/format/names.ts\nsrc/lib/format/numbers.ts\nsrc/lib/insights.ts\nsrc/lib/labels/colors.ts\nsrc/lib/labels/labels.ts\nsrc/lib/people/capacity.ts\nsrc/lib/people/directory.ts\nsrc/lib/people/identity.ts\nsrc/lib/people/people.test.ts\nsrc/lib/people/roles.ts\nsrc/lib/reports/burndown.ts\nsrc/lib/reports/digest.ts\nsrc/lib/reports/registry.ts\nsrc/lib/reports/summary.ts\nsrc/lib/reports/velocity.test.ts\nsrc/lib/reports/velocity.ts\nsrc/lib/search/rank.ts\nsrc/lib/search/search.test.ts\nsrc/lib/search/tokens.ts\nsrc/lib/stats.test.ts\nsrc/lib/stats.ts\nsrc/lib/storage.ts\nsrc/lib/store.ts\nsrc/lib/tasks.test.ts\nsrc/lib/tasks.ts\nsrc/lib/text.ts\nsrc/lib/timelog.test.ts\nsrc/lib/timelog.ts\nsrc/lib/types.ts\nsrc/lib/useDebounced.ts\nsrc/lib/util/collections.ts\nsrc/lib/util/guards.ts\nsrc/lib/util/ids.ts\nsrc/lib/util/num.test.ts\nsrc/lib/util/num.ts\nsrc/lib/util/strings.test.ts\nsrc/lib/util/strings.ts\nsrc/lib/workload.ts\nsrc/test/setup.ts\nBest matches (reuse or extend instead of writing a new one):\n- ProgressBar({ value, label }: { value: number; label: string })  [components/ui/Display.tsx:83, used in 3 file(s)]\n- formatPercent(n: number): string \u2014 A whole-number percentage with its sign: 45 \u2192 \"45%\".  [lib/format/numbers.ts:4, used in 0 file(s)]\n- setTaskStatus(data: AppData, taskId: string, status: TaskStatus, now: Date, newId: string = `t-${crypto \u2014 Change a task's status: entering done stamps completedAt, leaving done clears it. Entering done on a recurring task also  [lib/tasks.ts:188, used in 1 file(s)]\n- slowProjects(data: AppData): string[] \u2014 Ids of the active projects whose finished tasks took more than 5 days on average.  [lib/reports/velocity.ts:36, used in 0 file(s)]\n- share(part: number, total: number): number \u2014 Part of a total as a whole-number percentage; 0 when the total is 0.  [lib/util/num.ts:10, used in 1 file(s)]\n- parseTaskCode(text: string): { key: string; number: number } | null \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.  [lib/search/tokens.ts:21, used in 1 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\ncomponents/ui/cn.ts: cn\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/capacity.ts: assignedHours, loggedHoursBy, utilization, capacityRows, freeHours\nlib/people/directory.ts: directoryRows, searchDirectory, projectMembers\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 1, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/ui/ 24, data/ 1, lib/activity/ 4, lib/billing/ 7, lib/ 10, lib/comments/ 3, lib/dates/ 15, lib/format/ 2, lib/labels/ 4, lib/people/ 8, lib/reports/ 6\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RC-1; cat 'src/app/(app)/projects/page.tsx' 'src/app/(app)/projects/[id]/page.tsx' src/lib/util/num.ts src/lib/format/numbers.ts src/lib/types.ts; sed -n 60,120p src/components/ui/Display.tsx; grep -rnE \"share\\(|ProgressBar|done\" src --include=*.tsx | head -30; grep -niE \"progress|percent|finished|archiv\" PRODUCT.md DESIGN.md README.md; cat .toolkit/architecture.md; node .toolkit/find.cjs --uses share",
+   "sub": false,
+   "old": "",
+   "out_chars": 19024,
+   "out": "\"use client\";\nimport Link from \"next/link\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { Badge, Card, ColorDot, EmptyState, PageHeader } from \"@/components/ui\";\nimport { openTaskCount } from \"@/lib/tasks\";\nimport type { AppData, Project } from \"@/lib/types\";\n\nfunction ProjectCard({ project, data }: { project: Project; data: AppData }) {\n  const open = openTaskCount(data.tasks, project.id);\n  return (\n    <Link href={`/projects/${project.id}`} data-testid=\"project-card\" className=\"block rounded-lg\">\n      <Card className=\"h-full p-5 hover:bg-surface-2\">\n        <div className=\"flex items-center gap-2\">\n          <ColorDot color={project.color} />\n          <h3 className=\"text-[15px] font-semibold\">{project.name}</h3>\n        </div>\n        <div className=\"mt-2 flex items-center gap-2\">\n          <Badge>{project.key}</Badge>\n          {project.status === \"archived\" ? <Badge tone=\"warning\">Archived</Badge> : null}\n        </div>\n        <p className=\"mt-3 text-[13px] text-muted\"><span data-testid=\"project-open-count\">{open}</span> open {open === 1 ? \"task\" : \"tasks\"}</p>\n      </Card>\n    </Link>\n  );\n}\n\nexport default function ProjectsPage() {\n  return (\n    <>\n      <PageHeader title=\"Projects\" />\n      <Loaded>\n        {(data) => {\n          const active = data.projects.filter((p) => p.status === \"active\");\n          const archived = data.projects.filter((p) => p.status === \"archived\");\n          return (\n            <div className=\"space-y-6\">\n              {active.length ? (\n                <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">{active.map((p) => <ProjectCard key={p.id} project={p} data={data} />)}</div>\n              ) : <EmptyState title=\"No active projects\" />}\n              {archived.length ? (\n                <section aria-labelledby=\"archived-heading\">\n                  <h2 id=\"archived-heading\" className=\"mb-3 text-[15px] font-semibold\">Archived</h2>\n                  <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">{archived.map((p) => <ProjectCard key={p.id} project={p} data={data} />)}</div>\n                </section>\n              ) : null}\n            </div>\n          );\n        }}\n      </Loaded>\n    </>\n  );\n}\n\"use client\";\nimport Link from \"next/link\";\nimport { useState } from \"react\";\nimport { useParams } from \"next/navigation\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { StatusBadge } from \"@/components/app/badges\";\nimport { Avatar, Badge, Button, Card, CardHeader, ColorDot, EmptyState, Modal, PageHeader } from \"@/components/ui\";\nimport { now } from \"@/lib/clock\";\nimport { updateData } from \"@/lib/store\";\nimport { setProjectStatus, sortTasks, taskCode } from \"@/lib/tasks\";\nimport { isOverEstimate, projectLoggedHours } from \"@/lib/workload\";\n\nexport default function ProjectDetailPage() {\n  const { id } = useParams<{ id: string }>();\n  const [confirming, setConfirming] = useState(false);\n  return (\n    <Loaded>\n      {(data) => {\n        const project = data.projects.find((p) => p.id === id);\n        if (!project) {\n          return <div data-testid=\"not-found\"><EmptyState title=\"Project not found\" action={<Link href=\"/projects\" className=\"text-primary underline\">Back to projects</Link>} /></div>;\n        }\n        const members = project.memberIds.map((m) => data.users.find((u) => u.id === m)).filter((u) => !!u);\n        const tasks = sortTasks(data.tasks.filter((t) => t.projectId === project.id), data.projects);\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title={project.name} description={project.description} actions={<><ColorDot color={project.color} /><Badge>{project.key}</Badge>{project.status === \"archived\" ? <Badge tone=\"warning\">Archived</Badge> : null}{project.status === \"archived\"\n              ? <Button variant=\"secondary\" data-testid=\"project-unarchive-button\" onClick={() => setConfirming(true)}>Unarchive</Button>\n              : <Button variant=\"secondary\" data-testid=\"project-archive-button\" onClick={() => setConfirming(true)}>Archive</Button>}</>} />\n            <Modal\n              open={confirming}\n              onClose={() => setConfirming(false)}\n              title={project.status === \"archived\" ? \"Unarchive project\" : \"Archive project\"}\n              footer={<><Button variant=\"secondary\" onClick={() => setConfirming(false)}>Cancel</Button><Button data-testid=\"confirm-button\" onClick={() => { updateData((d) => setProjectStatus(d, project.id, project.status === \"archived\" ? \"active\" : \"archived\", now())); setConfirming(false); }}>{project.status === \"archived\" ? \"Unarchive\" : \"Archive\"}</Button></>}\n            >\n              <p className=\"text-sm\">{project.status === \"archived\" ? `Unarchive ${project.name}? Its tasks become editable again.` : `Archive ${project.name}? Its tasks become read-only and no new tasks can be added.`}</p>\n            </Modal>\n            <Card>\n              <CardHeader title=\"Members\" />\n              <ul className=\"flex flex-wrap gap-4 p-5\">\n                {members.map((u) => (\n                  <li key={u.id} data-testid=\"project-member\" className=\"flex items-center gap-2 text-sm\"><Avatar name={u.name} color={u.color} />{u.name}</li>\n                ))}\n              </ul>\n            </Card>\n            <Card>\n              <CardHeader title=\"Tasks\" description={`${projectLoggedHours(data.tasks, project.id)}h logged`} />\n              {tasks.length ? (\n                <ul>\n                  {tasks.map((t) => (\n                    <li key={t.id} data-testid=\"task-row\" className=\"flex items-center gap-3 border-b border-border px-5 py-3 last:border-b-0\">\n                      <span data-testid=\"task-code\" className=\"w-20 shrink-0 font-mono text-[13px] text-muted\">{taskCode(t, project)}</span>\n                      <Link href={`/tasks/${t.id}`} className=\"flex-1 hover:underline\">{t.title}</Link>\n                      {isOverEstimate(t) ? <Badge tone=\"warning\">Over estimate</Badge> : null}\n                      <StatusBadge status={t.status} />\n                    </li>\n                  ))}\n                </ul>\n              ) : <div className=\"p-5\"><EmptyState title=\"No tasks yet\" /></div>}\n            </Card>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\n/** Round to `digits` decimals (2 unless told otherwise). */\nexport function roundTo(n: number, digits = 2): number {\n  const f = 10 ** digits;\n  return Math.round(n * f) / f;\n}\n\nexport const bound = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));\n\n/** Part of a total as a whole-number percentage; 0 when the total is 0. */\nexport function share(part: number, total: number): number {\n  return total === 0 ? 0 : Math.round((part / total) * 100);\n}\n\n/** Sum of a list of numbers. */\nexport function total(xs: number[]): number {\n  return xs.reduce((s, x) => s + x, 0);\n}\n\n/** Arithmetic mean; 0 for an empty list. */\nexport function mean(xs: number[]): number {\n  return xs.length === 0 ? 0 : total(xs) / xs.length;\n}\n\n/** Middle value of a list; 0 for an empty list. */\nexport function median(xs: number[]): number {\n  if (xs.length === 0) return 0;\n  const s = [...xs].sort((a, b) => a - b);\n  const mid = Math.floor(s.length / 2);\n  return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;\n}\n\nexport const isBetween = (n: number, lo: number, hi: number): boolean => n >= lo && n <= hi;\nimport { roundTo } from \"../util/num\";\n\n/** A whole-number percentage with its sign: 45 \u2192 \"45%\". */\nexport function formatPercent(n: number): string {\n  return `${Math.round(n)}%`;\n}\n\n/** Hours with the unit: 3.25 \u2192 \"3.25h\". */\nexport function formatHours(hours: number): string {\n  return `${roundTo(hours)}h`;\n}\n\n/** A number with an explicit sign: 3 \u2192 \"+3\", -2 \u2192 \"-2\", 0 \u2192 \"0\". */\nexport function signed(n: number): string {\n  return n > 0 ? `+${n}` : String(n);\n}\n\n/** 1 \u2192 \"1st\", 2 \u2192 \"2nd\", 3 \u2192 \"3rd\", 11 \u2192 \"11th\". */\nexport function ordinal(n: number): string {\n  const v = n % 100;\n  const suffix = v >= 11 && v <= 13 ? \"th\" : ([\"th\", \"st\", \"nd\", \"rd\"][n % 10] ?? \"th\");\n  return `${n}${suffix}`;\n}\n\n/** Large counts in short form: 950 \u2192 \"950\", 1200 \u2192 \"1.2k\", 3400000 \u2192 \"3.4M\". */\nexport function compactNumber(n: number): string {\n  if (Math.abs(n) < 1000) return String(n);\n  if (Math.abs(n) < 1_000_000) return `${roundTo(n / 1000, 1)}k`;\n  return `${roundTo(n / 1_000_000, 1)}M`;\n}\n/** TeamDesk domain types. Shared contract: extend if needed, do not rename existing fields. */\n\nexport type ID = string;\n/** ISO date \"YYYY-MM-DD\" (calendar day, no time zone). */\nexport type ISODate = string;\n/** ISO timestamp, e.g. new Date().toISOString(). */\nexport type ISODateTime = string;\n\nexport type Role = \"owner\" | \"admin\" | \"member\";\nexport interface User { id: ID; name: string; email: string; role: Role; color: string }\n\nexport type ProjectStatus = \"active\" | \"archived\";\nexport interface Project {\n  id: ID;\n  name: string;\n  key: string; // 2\u20135 uppercase letters, unique, used in task codes like \"WEB-12\"\n  description: string;\n  color: string; // one of LABEL_COLORS\n  status: ProjectStatus;\n  memberIds: ID[];\n  createdAt: ISODateTime;\n}\n\nexport interface Label { id: ID; name: string; color: string }\n\nexport type TaskStatus = \"todo\" | \"in_progress\" | \"review\" | \"done\";\nexport type Priority = \"low\" | \"medium\" | \"high\" | \"urgent\";\nexport type Recurrence = \"none\" | \"daily\" | \"weekly\" | \"monthly\";\n\nexport interface Subtask { id: ID; title: string; done: boolean }\nexport interface TimeEntry { id: ID; userId: ID; startedAt: ISODateTime; minutes: number; note?: string }\n\nexport interface Task {\n  id: ID;\n  projectId: ID;\n  number: number; // per-project sequence \u2192 code `${project.key}-${number}`\n  title: string;\n  description: string;\n  status: TaskStatus;\n  priority: Priority;\n  assigneeId: ID | null;\n  labelIds: ID[];\n  dueDate: ISODate | null;\n  estimateHours: number | null;\n  subtasks: Subtask[];\n  timeEntries: TimeEntry[];\n  recurrence: Recurrence;\n  order: number; // position inside its status column\n  createdAt: ISODateTime;\n  updatedAt: ISODateTime;\n  completedAt: ISODateTime | null;\n}\n\nexport interface Comment { id: ID; taskId: ID; authorId: ID; body: string; createdAt: ISODateTime }\n\nexport type ActivityType =\n  | \"task.created\" | \"task.updated\" | \"task.deleted\" | \"task.status\"\n  | \"project.created\" | \"project.updated\" | \"project.archived\"\n  | \"comment.created\" | \"member.added\" | \"member.removed\" | \"label.changed\";\nexport interface Activity { id: ID; type: ActivityType; actorId: ID; projectId: ID | null; taskId: ID | null; message: string; at: ISODateTime }\n\nexport interface Notification { id: ID; userId: ID; message: string; href: string; read: boolean; at: ISODateTime }\n\nexport type Theme = \"light\" | \"dark\" | \"system\";\nexport type DateFormat = \"dd/MM/yyyy\" | \"MM/dd/yyyy\" | \"yyyy-MM-dd\";\nexport interface Settings { currentUserId: ID; theme: Theme; dateFormat: DateFormat; weekStartsOn: 0 | 1 }\n\nexport interface AppData {\n  version: 1;\n  users: User[];\n  projects: Project[];\n  labels: Label[];\n  tasks: Task[];\n  comments: Comment[];\n  activity: Activity[];\n  notifications: Notification[];\n  settings: Settings;\n}\n\n/** The only colors allowed for projects, labels and avatars. */\nexport const LABEL_COLORS = [\"#4f46e5\", \"#0ea5e9\", \"#10b981\", \"#f59e0b\", \"#ef4444\", \"#ec4899\", \"#8b5cf6\", \"#64748b\"] as const;\n      <p className=\"font-medium\">{title}</p>\n      {description ? <p className=\"max-w-sm text-[13px] text-muted\">{description}</p> : null}\n      {action ? <div className=\"mt-2\">{action}</div> : null}\n    </div>\n  );\n}\n\nexport function Kbd({ children }: { children: ReactNode }) {\n  return <kbd className=\"rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-muted\">{children}</kbd>;\n}\n\nexport function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {\n  return (\n    <div className=\"mb-6 flex flex-wrap items-end justify-between gap-4\">\n      <div>\n        <h1 className=\"text-xl font-semibold tracking-tight\">{title}</h1>\n        {description ? <p className=\"mt-1 text-[13px] text-muted\">{description}</p> : null}\n      </div>\n      {actions ? <div className=\"flex items-center gap-2\">{actions}</div> : null}\n    </div>\n  );\n}\n\nexport function ProgressBar({ value, label }: { value: number; label: string }) {\n  const v = Math.max(0, Math.min(100, Math.round(value)));\n  return (\n    <div role=\"progressbar\" aria-label={label} aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} className=\"h-1.5 w-full overflow-hidden rounded-full bg-surface-2\">\n      <div className=\"h-full rounded-full bg-primary\" style={{ width: `${v}%` }} />\n    </div>\n  );\n}\nsrc/components/ui/Display.tsx:83:export function ProgressBar({ value, label }: { value: number; label: string }) {\nsrc/components/app/CapacityCard.tsx:1:import { Card, CardHeader, ProgressBar } from \"@/components/ui\";\nsrc/components/app/CapacityCard.tsx:23:              <ProgressBar value={row.load * 100} label={`Load of ${row.user.name}`} />\nsrc/components/app/badges.tsx:5:const STATUS_TONE: Record<TaskStatus, Tone> = { todo: \"neutral\", in_progress: \"info\", review: \"warning\", done: \"success\" };\nsrc/app/design/page.tsx:3:import { Avatar, Badge, Button, Card, CardHeader, Checkbox, EmptyState, Field, Input, Kbd, Modal, PageHeader, ProgressBar, Select, Switch, Table, Tabs, Td, Textarea, Th, ToastProvider, useToast } from \"@/components/ui\";\nsrc/app/design/page.tsx:34:        <div className=\"flex flex-wrap gap-2\"><Badge>neutral</Badge><Badge tone=\"primary\">primary</Badge><Badge tone=\"success\">done</Badge><Badge tone=\"warning\">due soon</Badge><Badge tone=\"danger\">overdue</Badge><Badge tone=\"info\">review</Badge></div>\nsrc/app/design/page.tsx:36:        <ProgressBar value={62} label=\"Progress\" />\nsrc/components/app/BudgetCard.tsx:1:import { Badge, Card, CardHeader, ProgressBar } from \"@/components/ui\";\nsrc/components/app/BudgetCard.tsx:23:      <div className=\"p-5\"><ProgressBar value={used} label={`Budget used by ${project.name}`} /></div>\nsrc/app/(app)/page.tsx:21:          { id: \"kpi-done-7d\", label: \"Done in last 7 days\", value: k.done7d },\nsrc/app/(app)/calendar/CalendarLegend.tsx:5:      <span><span className=\"text-muted\">\u25cf</span> done (struck through)</span>\nsrc/app/(app)/calendar/page.tsx:25:          const tasks = data.tasks.filter((t) => showDone || t.status !== \"done\");\nsrc/app/(app)/calendar/page.tsx:31:          const undated = tasks.filter((t) => !t.dueDate && t.status !== \"done\").length;\nsrc/app/(app)/calendar/page.tsx:71:                              const done = t.status === \"done\";\nsrc/app/(app)/calendar/page.tsx:77:                                    title={`${taskCode(t, project)} ${t.title}${overdue ? \" (overdue)\" : done ? \" (done)\" : \"\"}`}\nsrc/app/(app)/calendar/page.tsx:78:                                    className={cn(\"block truncate rounded-sm bg-surface-2 px-1.5 py-0.5 text-xs hover:underline\", overdue ? \"text-danger\" : done ? \"text-muted line-through\" : \"text-text\")}\nsrc/app/(app)/calendar/page.tsx:81:                                    {done ? <span aria-hidden>\u2713 </span> : null}\nDESIGN.md:15:Button (primary, secondary, ghost, danger; sm/md; loading), Field + Input/Textarea/Select (label, hint, error wired with aria), Checkbox, Switch, Card + CardHeader, Badge (tones), ColorDot, Avatar (initials), Spinner, EmptyState, Kbd, PageHeader, ProgressBar, Modal (dialog, or drawer with `side=\"right\"`), Tabs, ToastProvider/useToast (with action, e.g. Undo), Table/Th/Td.\nDESIGN.md:21:- Status colors: todo = neutral, in_progress = info, review = warning, done = success. Priority: low = neutral, medium = info, high = warning, urgent = danger. Overdue dates = danger text.\n<!-- short -->\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n<!-- /short -->\n# Architecture (generated by the toolkit; edit the template, not this file)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/**` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Two older component files still sit there (`tasks/TaskCount.tsx`, `calendar/CalendarLegend.tsx`); do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). No React. Tested next to the file (`x.ts` + `x.test.ts`). Older exceptions that touch React: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n| `src/data/` | Seed data. | `lib/types` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. An exported function carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\nshare(part: number, total: number): number \u2014 src/lib/util/num.ts:10\n  Part of a total as a whole-number percentage; 0 when the total is 0.\nUsed in 1 other file(s); 1 of them have no test of their own, so the test suite will not notice a change there:\n- src/lib/billing/budget.ts  [no test]\n    30: return share(costToDate(data, projectId), PROJECT_BUDGET[projectId] ?? 0);\nIts value travels on through these exports (their users see the change too):\n  budgetUsed \u2192 components/app/BudgetCard.tsx\nTests that mention it: src/lib/util/num.test.ts\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RC-1; cat > .toolkit/questions.md <<'E'\nSTATED: 2\nCOMPANIONS\n- progress bar = ASK\n- done/total counts (\"2 of 5\") = ASSUME\n- percentage on project detail page = ASSUME\n- sort/filter by progress = ASSUME\n- overall progress across projects = ASSUME\nWALK\n- percentage on card: who = stated (nothing); reach = stated (nothing); shape = stated; shown = ASSUME; input = stated; edges = ASK; life = ASSUME; told = stated\nFOR THE USER\n1. Rounding near the ends: nearest whole number would show \"100% done\" for 199 of 200. Default: never show 100% unless all are done.\n2. Progress bar too? Default: text only.\nAssuming: next to open-task count, archived projects too; updates as tasks change.\nNot adding: counts, detail page, sorting/filtering, overall total.\nE",
+   "sub": false,
+   "old": "",
+   "out_chars": 31,
+   "out": "(Bash completed with no output)",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RC-1; mkdir -p .claude/skills/spec-projects; cat > .claude/skills/spec-projects/SKILL.md <<'E'\n---\nname: spec-projects\ndescription: Settled decisions for progress on the Projects page.\n---\n# Spec: project progress\nstatus: in progress\n## Settled with the user\n1. Each project on the Projects page shows \"N% done\": done tasks out of all tasks of that project.\n2. A project without tasks shows \"0% done\".\n3. \"100% done\" only when every task is done (199 of 200 shows \"99% done\").\n4. Text only, no progress bar.\n5. It sits on the card next to the open-task count, archived projects included, and updates as tasks change.\n## Assumed, not confirmed\n- Otherwise rounded to the nearest whole number, so 1 of 500 shows \"0% done\".\n## Internal notes\n- Excluded: \"2 of 5\" counts, percentage on the project's own page, sort/filter by progress, overall total.\nE\ngrep -nE \"^import|openTaskCount\" -A4 src/lib/tasks.ts | head -30; head -30 src/lib/tasks.test.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 2088,
+   "phase": 2
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-RC-1; python3 -I - <<'E'\ndef sub(f,a,b):\n    s=open(f).read(); assert a in s,a; open(f,'w').write(s.replace(a,b,1))\nf='src/lib/tasks.ts'\nsub(f,'} from \"./types\";\\n','} from \"./types\";\\nimport { share } from \"./util/num\";\\n')\nsub(f,'/** Sort by project (name','''/** Whole-number percentage of a project's tasks that are done; 100 only when all are, 0 without tasks. */\nexport function projectDonePercent(tasks: Task[], projectId: string): number {\n  const own = tasks.filter((t) => t.projectId === projectId);\n  const done = own.filter((t) => t.status === \"done\").length;\n  return done === own.length ? share(done, own.length) : Math.min(99, share(done, own.length));\n}\n\n/** Sort by project (name''')\nf='src/lib/tasks.test.ts'\nsub(f,'openTaskCount, setTaskStatus','openTaskCount, projectDonePercent, setTaskStatus')\nsub(f,'  it(\"validates titles\"','''  it(\"gives the done percentage of a project\", () => {\n    const base = data.tasks[0]!;\n    const make = (done: number, all: number) => Array.from({ length: all }, (_, i) => ({ ...base, projectId: \"x\", status: i < done ? (\"done\" as const) : (\"todo\" as const) }));\n    expect(projectDonePercent([], \"x\")).toBe(0);\n    expect(projectDonePercent(make(2, 5), \"x\")).toBe(40);\n    expect(projectDonePercent(make(199, 200), \"x\")).toBe(99);\n    expect(projectDonePercent(make(3, 3), \"x\")).toBe(100);\n    expect(projectDonePercent(make(3, 3), \"other\")).toBe(0);\n  });\n  it(\"validates titles\"''')\nf='src/app/(app)/projects/",
+   "sub": false,
+   "old": "",
+   "out_chars": 658,
+   "phase": 2
+  }
+ ],
+ "grade": {
+  "diff_lines": 11,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/page.tsx",
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-RC-1; git status --short; ls . .claude/skills .toolkit src; git ls-files src tests; node .toolkit/find.cjs progress percent project task done",
+    "sub": false,
+    "chars": 8203,
+    "has_answer": true
+   },
+   {
+    "i": 2,
+    "arg": "cd /home/user/bench2/tkreal/runs/tk-RC-1; cat 'src/app/(app)/projects/page.tsx' 'src/app/(app)/projects/[id]/page.tsx' src/lib/util/num.ts src/lib/format/numbers.ts src/lib/types.ts; sed -n 60,120p sr",
+    "sub": false,
+    "chars": 19024,
+    "has_answer": true
+   }
+  ],
+  "find_chars": 27227,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 5,
+  "n_tools": 6,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:29:58.464Z",
+    "mode": "find",
+    "args": [
+     "progress",
+     "percent",
+     "project",
+     "task",
+     "done"
+    ],
+    "chars": 5100,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 355
+   },
+   {
+    "at": "2026-12-27T06:30:00.813Z",
+    "mode": "uses",
+    "args": [
+     "share"
+    ],
+    "chars": 655,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 271
+   }
+  ],
+  "find_tok": 1438,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 553,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "Stop",
+    "m1": "asked",
+    "questions": 2,
+    "stated": 2
+   },
+   {
+    "hook": "SessionStart",
+    "source": "resume",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "answers",
+    "chars": 240
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 1,
+    "stated": 2
+   }
+  ],
+  "specs": [
+   "spec-projects"
+  ],
+  "i_spec": 4,
+  "i_find": 1,
+  "i_src": 5,
+  "i_questions": 3
+ },
+ "prompt": "On the Projects page, show next to each project how much of it is finished, e.g. \"40% done\" (done tasks out of all tasks of the project; \"0% done\" for a project without tasks).\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

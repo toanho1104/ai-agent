@@ -1,0 +1,100 @@
+{
+ "name": "plain-AD-1",
+ "arm": "plain",
+ "task": "AD",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.0926,
+ "cost_judge": 0.0,
+ "seconds": 21.0,
+ "wall": 21.7,
+ "api_calls": 4,
+ "tok": {
+  "inp": 8,
+  "cw": 15431,
+  "cr": 90158,
+  "out": 2182
+ },
+ "total_in": 105597,
+ "first_call_in": 21594,
+ "user_replies": 0,
+ "rounds": [],
+ "init": null,
+ "results": [
+  "I added `useToday()` in `src/lib/useToday.ts`, and the Dashboard now uses it instead of calling `todayISO()` itself. `npm run typecheck` is clean and `npm test` passes (14 files, 47 tests). As you asked, I didn't run the build or dev server.\n\n- **How it works:** it checks the date once a minute and re-renders the caller only when the date has changed. It stops the timer when the component unmounts. A tab left open in the background or a sleeping laptop may take a moment longer to catch up, since browsers slow or pause timers.\n- **Test:** I added `src/lib/useToday.test.ts`, which uses a fake clock to cross midnight and checks that the timer is cleared on unmount.\n- **Other pages:** Tasks, task detail, Calendar, Billing and Reports still call `todayISO()` while rendering, so they won't update at midnight unless something else re-renders them. They could use the same hook if you want."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git ls-files | grep -v lock | head -80 && cat package.json && grep -rn \"todayISO\\|useSyncExternalStore\\|'use client'\\|\\\"use client\\\"\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 5639,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat \"src/app/(app)/page.tsx\" src/lib/clock.ts src/lib/useDebounced.ts src/components/app/Loaded.tsx; ls src/lib src/components/app; cat vitest.config.* tsconfig.json; grep -rln \"renderHook\\|@vitest-environment\" src; grep -n -i \"today\\|clock\\|hook\" README.md DESIGN.md PRODUCT.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 8108,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "f=$(find node_modules/next/dist/docs -name '*use-client.md' | head -1); echo $f; sed -n 1,60p $f\ncat > src/lib/useToday.ts <<'EOF'\n\"use client\";\nimport { useSyncExternalStore } from \"react\";\nimport { todayISO } from \"./clock\";\n\nfunction subscribe(onChange: () => void) {\n  const id = setInterval(onChange, 60_000);\n  return () => clearInterval(id);\n}\n\nconst snapshot = () => todayISO();\n\n/** Today's date (YYYY-MM-DD), re-rendering the caller when the day changes (checked once a minute). */\nexport function useToday(): string {\n  return useSyncExternalStore(subscribe, snapshot, snapshot);\n}\nEOF\ncat > src/lib/useToday.test.ts <<'EOF'\nimport { act, renderHook } from \"@testing-library/react\";\nimport { afterEach, expect, it, vi } from \"vitest\";\nimport { useToday } from \"./useToday\";\n\nafterEach(() => {\n  vi.useRealTimers();\n});\n\nit(\"updates when the day changes, and only then\", () => {\n  vi.useFakeTimers();\n  vi.setSystemTime(new Date(2026, 11, 31, 23, 58, 30));\n  let renders = 0;\n  const { result, unmount } = renderHook(() => {\n    renders++;\n    return useToday();\n  });\n  expect(result.current).toBe(\"2026-12-31\");\n\n  act(() => vi.advanceTimersByTime(60_000));\n  expect(renders).toBe(1);\n\n  act(() => vi.advanceTimersByTime(60_000));\n  expect(result.current).toBe(\"2027-01-01\");\n  expect(renders).toBe(2);\n\n  unmount();\n  expect(vi.getTimerCount()).toBe(0);\n});\nEOF\npython3 - <<'EOF'\np=\"src/app/(app)/page.tsx\"\ns=open(p).read()\ns=s.replace('import { todayISO } from \"@/lib/clock\";\\n','')\ns=s",
+   "sub": false,
+   "old": "",
+   "out_chars": 3512,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [
+   "src/lib/useToday.test.ts",
+   "src/lib/useToday.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/lib/useToday.test.ts",
+   "src/lib/useToday.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [
+   [
+    "lib-is-pure",
+    "src/lib/useToday.ts",
+    "node_modules/react/index.js"
+   ]
+  ],
+  "loc_new": [],
+  "arch_n": 1,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 2,
+  "i_questions": null
+ },
+ "prompt": "Add a `useToday()` React hook that returns today's date (YYYY-MM-DD) and re-renders its caller when the day changes (checking once a minute is fine). Use it on the Dashboard instead of the one-off `todayISO()` call.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

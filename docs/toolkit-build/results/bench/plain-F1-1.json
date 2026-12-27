@@ -1,0 +1,89 @@
+{
+ "name": "plain-F1-1",
+ "arm": "plain",
+ "task": "F1",
+ "cat": 4,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.0735,
+ "cost_judge": 0.0,
+ "seconds": 17.4,
+ "wall": 18.1,
+ "api_calls": 4,
+ "tok": {
+  "inp": 8,
+  "cw": 12566,
+  "cr": 90909,
+  "out": 1409
+ },
+ "total_in": 103483,
+ "first_call_in": 21594,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "I fixed it: the overdue check was comparing dates the wrong way round. In `src/lib/tasks.ts:50`, `task.dueDate > today` is now `task.dueDate < today`, so a task is overdue only if it isn't done and was due before today. Tasks due today don't count.\n\nThe Tasks page, task page and calendar all use this one function, so this fixes all three. The per-project overdue count in `src/lib/insights.ts` uses it too and is corrected as well.\n\nI added a test to `src/lib/tasks.test.ts` covering past, today, future, done and undated tasks. `npm run typecheck` passes, and `npm test` passes (47 of 47). As you asked, I didn't run the build or dev server, so I haven't checked the pages visually."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git log --oneline | head -5 && grep -rniE \"overdue|dueDate|due_date\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules --exclude-dir=.next",
+   "sub": false,
+   "old": "",
+   "out_chars": 9286,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i '50s/task\\.dueDate > today/task.dueDate < today/' src/lib/tasks.ts && sed -i 's/formatTimestampWith, nextTaskNumber, openTaskCount,/formatTimestampWith, isOverdue, nextTaskNumber, openTaskCount,/' src/lib/tasks.test.ts && cat >> src/lib/tasks.test.ts <<'EOF'\n\ndescribe(\"isOverdue\", () => {\n  const task = (dueDate: string | null, status = \"todo\") => ({ dueDate, status }) as Parameters<typeof isOverdue>[0];\n\n  it(\"is true only for unfinished tasks due before today\", () => {\n    expect(isOverdue(task(\"2026-12-19\"), \"2026-12-20\")).toBe(true);\n    expect(isOverdue(task(\"2026-12-20\"), \"2026-12-20\")).toBe(false);\n    expect(isOverdue(task(\"2026-12-21\"), \"2026-12-20\")).toBe(false);\n    expect(isOverdue(task(\"2026-12-19\", \"done\"), \"2026-12-20\")).toBe(false);\n    expect(isOverdue(task(null), \"2026-12-20\")).toBe(false);\n  });\n});\nEOF\nnpm run typecheck 2>&1 | tail -20; npm test 2>&1 | tail -30; git diff --stat",
+   "sub": false,
+   "old": "",
+   "out_chars": 1107,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat src/lib/activity/notifications.ts; grep -rn \"activity/notifications\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1097,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 1,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 1,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 1,
+  "i_questions": null
+ },
+ "prompt": "Bug: tasks that are past their due date are no longer shown in red on the Tasks page, the task page and the calendar, while tasks due in the future ARE shown as overdue. Overdue should mean: not done and the due date is before today. Please fix it.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

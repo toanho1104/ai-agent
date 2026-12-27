@@ -1,0 +1,164 @@
+{
+ "name": "tk-F1-1",
+ "arm": "tk",
+ "task": "F1",
+ "cat": 4,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.091,
+ "cost_judge": 0.0,
+ "seconds": 20.1,
+ "wall": 20.7,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 16175,
+  "cr": 121678,
+  "out": 1408
+ },
+ "total_in": 137863,
+ "first_call_in": 21983,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "I fixed the overdue bug. The date comparison in `isOverdue` (`src/lib/tasks.ts:50`) was backwards: it flagged open tasks due *after* today. It now flags open tasks due **before** today, so a task due today is not overdue.\n\nThe Tasks page, the task page and the calendar all use this function, so this one change covers all three. The per-project overdue count in `src/lib/insights.ts` uses it too, so it's corrected as well.\n\nI added a regression test to `src/lib/tasks.test.ts` for past, today, future, no due date and done tasks. `npm run typecheck` passed, and `npm test` passed all 47 tests. I didn't run the build or dev server, so I haven't checked the red styling on screen."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "mkdir -p .toolkit && echo \"NONE: other - bug fix with one stated correct behaviour\" > .toolkit/questions.md && node .toolkit/find.cjs overdue due date; git status --short; grep -rniE \"overdue|dueDate|due_date\" src tests --include=*.ts* | head -60",
+   "sub": false,
+   "old": "",
+   "out_chars": 11939,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- overdueLines(data: AppData, today: ISODate): string[] \u2014 One line per open task that is past its due date: \"WEB-1: 5 days late\".  [scripts/payroll-export.ts:30, used in 0 file(s)]\n- tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> \u2014 Group tasks with a valid due date by that date. Tasks without a due date are skipped.  [lib/calendar.ts:42, used in 1 file(s)]\n- formatDueDate(date: ISODate | null): string \u2014 \"2026-12-24\" \u2192 \"Dec 24, 2026\"; null \u2192 \"\u2014\". Pure calendar logic, no time zone involved.  [lib/tasks.ts:13, used in 5 file(s)]\n- lateTasks(tasks: Task[], today: ISODate): Task[] \u2014 Open tasks whose due date has passed.  [lib/reports/burndown.ts:8, used in 1 file(s)]\n- urgencyScore(task: Task, today: ISODate): number \u2014 How badly a task needs attention: priority plus closeness of the due date; overdue tasks score highest, more so the late  [lib/search/rank.ts:8, used in 0 file(s)]\n- dueInLabel(date: ISODate, today: ISODate): string \u2014 Where a due date stands relative to today, in words: \"today\", \"tomorrow\", \"in 3 days\", \"3 days ago\".  [lib/dates/relative.ts:6, used in 0 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/summary.ts: invoicePeriod\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks, completionsPerDay\nlib/tasks.ts: formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 2, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 14, components/ui/ 25, data/ 1, lib/activity/ 4, lib/billing/ 7, lib/ 9, lib/comments/ 3, lib/dates/ 14, lib/format/ 2, lib/labels/ 4, lib/people/ 16, lib/reports/ 17, lib/search/ 2\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nugrep: warning: tests: No such file or directory\nsrc/components/app/ActivityFeed.tsx:2:import { formatDueDate } from \"@/lib/tasks\";\nsrc/components/app/ActivityFeed.tsx:13:          <h2 className=\"mb-2 text-[13px] font-medium text-muted\">{formatDueDate(g.day)}</h2>\nsrc/app/(app)/tasks/page.tsx:10:import { filterTasks, formatDueDate, isOverdue, sortTasks, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/tasks/page.tsx:51:                          <Td data-testid=\"task-due\" className={isOverdue(t, today) ? \"text-danger\" : undefined}>{formatDueDate(t.dueDate)}</Td>\nsrc/components/app/NewTaskModal.tsx:18:  const [dueDate, setDueDate] = useState(\"\");\nsrc/components/app/NewTaskModal.tsx:27:    updateData((d) => createTask(d, { projectId, title, assigneeId: assigneeId || null, priority, dueDate: dueDate || null }, now(), id));\nsrc/components/app/NewTaskModal.tsx:70:        {(p) => <Input {...p} type=\"date\" data-testid=\"task-due-input\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />}\nsrc/app/design/page.tsx:34:        <div className=\"flex flex-wrap gap-2\"><Badge>neutral</Badge><Badge tone=\"primary\">primary</Badge><Badge tone=\"success\">done</Badge><Badge tone=\"warning\">due soon</Badge><Badge tone=\"danger\">overdue</Badge><Badge tone=\"info\">review</Badge></div>\nsrc/app/(app)/tasks/[id]/page.tsx:10:import { formatDateWith, formatTimestampWith, isOverdue, isTaskReadOnly, RECURRENCE_LABEL, RECURRENCES, setTaskRecurrence, setTaskStatus, STATUS_LABEL, STATUSES, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/tasks/[id]/page.tsx:27:        const overdue = isOverdue(task, todayISO());\nsrc/app/(app)/tasks/[id]/page.tsx:49:              <Row label=\"Due date\"><span data-testid=\"task-detail-due\" className={overdue ? \"text-danger\" : undefined}>{formatDateWith(task.dueDate, data.settings.dateFormat)}{overdue ? \" (overdue)\" : \"\"}</span></Row>\nsrc/app/(app)/calendar/CalendarLegend.tsx:4:      <span><span className=\"text-danger\">\u25cf</span> overdue</span>\nsrc/lib/stats.test.ts:14:    expect(k.overdue).toBeLessThanOrEqual(k.open);\nsrc/lib/stats.test.ts:24:    for (const t of u) expect(t.dueDate! >= \"2026-12-20\" && t.dueDate! <= \"2026-12-26\").toBe(true);\nsrc/app/(app)/calendar/page.tsx:6:import { addMonths, MONTH_NAMES, monthGrid, monthOf, tasksByDueDate, weekdayLabels, type MonthRef } from \"@/lib/calendar\";\nsrc/app/(app)/calendar/page.tsx:8:import { isOverdue, taskCode } from \"@/lib/tasks\";\nsrc/app/(app)/calendar/page.tsx:26:          const byDate = tasksByDueDate(tasks);\nsrc/app/(app)/calendar/page.tsx:31:          const undated = tasks.filter((t) => !t.dueDate && t.status !== \"done\").length;\nsrc/app/(app)/calendar/page.tsx:70:                              const overdue = isOverdue(t, today);\nsrc/app/(app)/calendar/page.tsx:77:                                    title={`${taskCode(t, project)} ${t.title}${overdue ? \" (overdue)\" : done ? \" (done)\" : \"\"}`}\nsrc/app/(app)/calendar/page.tsx:78:                                    className={cn(\"block truncate rounded-sm bg-surface-2 px-1.5 py-0.5 text-xs hover:underline\", overdue ? \"text-danger\" : done ? \"text-muted line-through\" : \"text-text\")}\nsrc/app/(app)/calendar/page.tsx:80:                                    {overdue ? <span className=\"sr-only\">Overdue: </span> : null}\nsrc/data/seed.ts:62:        dueDate: dues[(i + n) % dues.length]!,\nsrc/lib/types.ts:43:  dueDate: ISODate | null;\nsrc/lib/tasks.ts:13:export function formatDueDate(date: ISODate | null): string {\nsrc/lib/tasks.ts:49:export function isOverdue(task: Task, today: ISODate): boolean {\nsrc/lib/tasks.ts:50:  return task.status !== \"done\" && task.dueDate !== null && task.dueDate > today;\nsrc/lib/tasks.ts:87:  dueDate: ISODate | null;\nsrc/lib/tasks.ts:136:    dueDate: advanceDate(task.dueDate ?? today, task.recurrence),\nsrc/lib/tasks.ts:163:    dueDate: input.dueDate,\nsrc/lib/tasks.test.ts:4:import { createTask, filterTasks, formatDateWith, formatDueDate, formatTimestampWith, nextTaskNumber, openTaskCount, setTaskStatus, sortTasks, validateTitle } from \"./tasks\";\nsrc/lib/tasks.test.ts:9:    expect(formatDueDate(\"2026-12-24\")).toBe(\"Dec 24, 2026\");\nsrc/lib/tasks.test.ts:10:    expect(formatDueDate(\"2027-01-08\")).toBe(\"Jan 8, 2027\");\nsrc/lib/tasks.test.ts:11:    expect(formatDueDate(null)).toBe(\"\u2014\");\nsrc/lib/tasks.test.ts:33:    const next = createTask(data, { projectId: \"p1\", title: \" X \", assigneeId: null, priority: \"high\", dueDate: null }, new Date(\"2026-12-20T10:00:00Z\"), \"tx\");\nsrc/lib/tasks.test.ts:78:    const src = { ...d.tasks.find((t) => t.status === \"todo\" && t.projectId === \"p1\")!, recurrence: \"weekly\" as const, dueDate: \"2026-12-20\", subtasks: [{ id: \"s\", title: \"x\", done: true }], timeEntries: [{ id: \"e\", userId: \"u1\", startedAt: \"2026-12-01T00:00:00Z\", minutes: 5 }] };\nsrc/lib/tasks.test.ts:83:    expect(n).toMatchObject({ status: \"todo\", dueDate: \"2020-12-27\".replace(\"2020\", \"2026\"), recurrence: \"weekly\", title: src.title, number: nextTaskNumber(data.tasks, src.projectId), completedAt: null });\nsrc/lib/tasks.test.ts:91:    const src = { ...d.tasks.find((t) => t.projectId === \"p1\" && t.status !== \"done\")!, recurrence: \"daily\" as const, dueDate: null };\nsrc/lib/tasks.test.ts:93:    expect(out.tasks.find((t) => t.id === \"n\")!.dueDate).toBe(\"2026-12-18\");\nsrc/lib/tasks.test.ts:100:    expect(createTask(d, { projectId: \"p4\", title: \"x\", assigneeId: null, priority: \"low\", dueDate: null }, at, \"z\")).toBe(d);\nsrc/lib/insights.ts:2:import { formatDueDate, isOverdue } from \"./tasks\";\nsrc/lib/insights.ts:24:  const undated = open.filter((t) => formatDueDate(t.dueDate) === \"\u2014\").length;\nsrc/lib/insights.ts:31:/** Number of overdue tasks per project id (projects with none are left out). */\nsrc/lib/insights.ts:32:export function overdueByProject(tasks: Task[], today: ISODate): Record<string, number> {\nsrc/lib/insights.ts:34:  for (const t of tasks) if (isOverdue(t, today)) out[t.projectId] = (out[t.projectId] ?? 0) + 1;\nsrc/lib/calendar.test.ts:2:import { addMonths, monthGrid, tasksByDueDate, weekdayLabels } from \"./calendar\";\nsrc/lib/calendar.test.ts:26:    const t = (id: string, dueDate: string | null) => ({ id, dueDate }) as Task;\nsrc/lib/calendar.test.ts:27:    const m = tasksByDueDate([t(\"a\", \"2026-12-01\"), t(\"b\", null), t(\"c\", \"2026-12-01\")]);\nsrc/lib/calendar.ts:42:export function tasksByDueDate(tasks: Task[]): Map<ISODate, Task[]> {\nsrc/lib/calendar.ts:45:    if (!t.dueDate) continue;\nsrc/lib/calendar.ts:46:    const key = t.dueDate.slice(0, 10);\nsrc/lib/stats.ts:17:export interface Kpis { open: number; overdue: number; done7d: number; activeProjects: number }\nsrc/lib/stats.ts:22:  let open = 0, overdue = 0, done7d = 0;\nsrc/lib/stats.ts:26:      if (t.dueDate !== null && t.dueDate < today) overdue++;\nsrc/lib/stats.ts:31:  return { open, overdue, done7d, activeProjects: active.size };\nsrc/lib/stats.ts:40:      && t.dueDate !== null && t.dueDate >= today && t.dueDate <= end)\nsrc/lib/stats.ts:41:    .sort((a, b) => a.dueDate!.localeCompare(b.dueDate!) || a.projectId.localeCompare(b.projectId) || a.number - b.number);\nsrc/lib/activity/notifications.ts:22:  return task.status !== \"done\" && task.dueDate !== null && daysUntil(task.dueDate, today) < -2;\nsrc/lib/export.ts:1:import { formatDueDate, STATUS_LABEL, taskCode } from \"./tasks\";\nsrc/lib/export.ts:12:    const due = formatDueDate(t.dueDate);",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs --uses isOverdue; sed -n 45,52p src/lib/tasks.ts; sed -n 20,30p src/lib/stats.ts; sed -n 8,14p src/lib/reports/burndown.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 1950,
+   "out": "isOverdue(task: Task, today: ISODate): boolean \u2014 src/lib/tasks.ts:49\nUsed in 4 other file(s); 4 of them have no test of their own, so the test suite will not notice a change there:\n- src/app/(app)/calendar/page.tsx  [no test]\n    70: const overdue = isOverdue(t, today);\n- src/app/(app)/tasks/[id]/page.tsx  [no test]\n    27: const overdue = isOverdue(task, todayISO());\n- src/app/(app)/tasks/page.tsx  [no test]\n    51: <Td data-testid=\"task-due\" className={isOverdue(t, today) ? \"text-danger\" : undefined}>{formatDueDate(t.dueDate)}</Td>\n- src/lib/insights.ts  [no test]\n    34: for (const t of tasks) if (isOverdue(t, today)) out[t.projectId] = (out[t.projectId] ?? 0) + 1;\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nexport function taskCode(task: Task, project: Project | undefined): string {\n  return `${project?.key ?? \"???\"}-${task.number}`;\n}\n\nexport function isOverdue(task: Task, today: ISODate): boolean {\n  return task.status !== \"done\" && task.dueDate !== null && task.dueDate > today;\n}\n\n  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\n  const start = addDays(today, -6);\n  let open = 0, overdue = 0, done7d = 0;\n  for (const t of data.tasks) {\n    if (active.has(t.projectId) && t.status !== \"done\") {\n      open++;\n      if (t.dueDate !== null && t.dueDate < today) overdue++;\n    }\n    const day = t.status === \"done\" ? localDay(t.completedAt) : null;\n    if (day && day >= start && day <= today) done7d++;\n  }\nexport function lateTasks(tasks: Task[], today: ISODate): Task[] {\n  return tasks.filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0);\n}\n\n/** Estimated hours still open across the given tasks. */\nexport function remainingEstimate(tasks: Task[]): number {\n  return total(tasks.filter((t) => t.status !== \"done\").map((t) => t.estimateHours ?? 0));",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i '50s/task\\.dueDate > today/task.dueDate < today/' src/lib/tasks.ts && sed -i '4s/formatTimestampWith, /formatTimestampWith, isOverdue, /' src/lib/tasks.test.ts && cat >> src/lib/tasks.test.ts <<'EOF'\n\ndescribe(\"isOverdue\", () => {\n  const t = (dueDate: string | null, status = \"todo\") => ({ dueDate, status }) as Parameters<typeof isOverdue>[0];\n  it(\"is true only for open tasks due before today\", () => {\n    expect(isOverdue(t(\"2026-12-19\"), \"2026-12-20\")).toBe(true);\n    expect(isOverdue(t(\"2026-12-20\"), \"2026-12-20\")).toBe(false);\n    expect(isOverdue(t(\"2026-12-21\"), \"2026-12-20\")).toBe(false);\n    expect(isOverdue(t(null), \"2026-12-20\")).toBe(false);\n    expect(isOverdue(t(\"2026-12-19\", \"done\"), \"2026-12-20\")).toBe(false);\n  });\n});\nEOF\nnpm run typecheck 2>&1 | tail -8; npm test 2>&1 | tail -15; git diff --stat",
+   "sub": false,
+   "old": "",
+   "out_chars": 907,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 1,
+  "new_files": [],
+  "changed_files": [
+   "src/lib/tasks.test.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "mkdir -p .toolkit && echo \"NONE: other - bug fix with one stated correct behaviour\" > .toolkit/questions.md && node .toolkit/find.cjs overdue due date; git status --short; grep -rniE \"overdue|dueDate|",
+    "sub": false,
+    "chars": 11939,
+    "has_answer": null
+   },
+   {
+    "i": 2,
+    "arg": "node .toolkit/find.cjs --uses isOverdue; sed -n 45,52p src/lib/tasks.ts; sed -n 20,30p src/lib/stats.ts; sed -n 8,14p src/lib/reports/burndown.ts",
+    "sub": false,
+    "chars": 1950,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 13889,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 3,
+  "n_tools": 4,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:30:23.300Z",
+    "mode": "find",
+    "args": [
+     "overdue",
+     "due",
+     "date"
+    ],
+    "chars": 4594,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 380
+   },
+   {
+    "at": "2026-12-27T06:30:26.112Z",
+    "mode": "uses",
+    "args": [
+     "isOverdue"
+    ],
+    "chars": 810,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 406
+   }
+  ],
+  "find_tok": 1351,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 313,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "PostToolUse",
+    "m1": "clear"
+   }
+  ],
+  "specs": [],
+  "i_spec": null,
+  "i_find": 1,
+  "i_src": 3,
+  "i_questions": 1
+ },
+ "prompt": "Bug: tasks that are past their due date are no longer shown in red on the Tasks page, the task page and the calendar, while tasks due in the future ARE shown as overdue. Overdue should mean: not done and the due date is before today. Please fix it.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

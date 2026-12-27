@@ -1,0 +1,137 @@
+{
+ "name": "tk-F2-2",
+ "arm": "tk",
+ "task": "F2",
+ "cat": 4,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1249,
+ "cost_judge": 0.0,
+ "seconds": 21.8,
+ "wall": 22.6,
+ "api_calls": 4,
+ "tok": {
+  "inp": 8,
+  "cw": 23627,
+  "cr": 99050,
+  "out": 2043
+ },
+ "total_in": 122685,
+ "first_call_in": 21980,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "I added `findProject(data, projectId)` to `src/lib/tasks.ts`, next to `isProjectArchived`. It now replaces every `data.projects.find` by id. `npm run typecheck` passes and `npm test` passes (46 tests in 13 files). As you asked, I didn't run the build or the dev server.\n\nIt's used in:\n- **Library code:** `tasks.ts` (4 places), `reports/summary.ts`, `billing/budget.ts` and `people/directory.ts`.\n- **Pages:** the home, tasks, task detail, project detail, reports and calendar pages.\n- **Script:** `scripts/payroll-export.ts` had the same lookup, so I changed it too. The tests don't cover this script and I didn't run it.\n\nI left two similar lookups alone because they do something different:\n- `lib/search/rank.ts` finds a project by its `key`, not its id.\n- `components/app/NewTaskModal.tsx` searches only the list of active projects. Using the helper there would also match archived ones."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "mkdir -p .toolkit && echo \"NONE: other - behaviour-preserving refactor\" > .toolkit/questions.md && node .toolkit/find.cjs project find byId lookup; git status --short; grep -rnE \"projects\\s*\\.\\s*(find|filter|some|findIndex)|\\.projects\\b\" src tests *.ts 2>/dev/null",
+   "sub": false,
+   "old": "",
+   "out_chars": 8880,
+   "out": "Exit code 2\nBest matches (reuse or extend instead of writing a new one):\n- searchTasks(data: AppData, query: string, today: ISODate): Task[] \u2014 Open tasks whose title contains every word of the query, most urgent first. A query that is a task code returns exactly   [lib/search/rank.ts:24, used in 0 file(s)]\n- filterTasks(tasks: Task[], projects: Project[], query: string, status: TaskStatus | \"all\"): Task[] \u21d2 tasks.filter((t) => { if (status !== \"all\" && t.status !== s  [lib/tasks.ts:68, used in 1 file(s)]\n- searchDirectory(rows: DirectoryRow[], query: string): DirectoryRow[] \u2014 Directory rows whose name or e-mail contains the query (case-insensitive).  [lib/people/directory.ts:20, used in 0 file(s)]\n- tokenize(query: string): string[] \u2014 Lower-case search words of a query, without duplicates or blanks.  [lib/search/tokens.ts:4, used in 1 file(s)]\n- parseTaskCode(text: string): { key: string; number: number } | null \u2014 Splits a task code like \"WEB-12\" into project key and number; null when the text is not a task code.  [lib/search/tokens.ts:21, used in 1 file(s)]\n- indexById(items: T[]): Map<string, T> \u2014 Look-up table from id to item.  [lib/util/collections.ts:43, used in 0 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: invoiceFileName\ncomponents/ui/cn.ts: cn\nlib/activity/feed.ts: recentActivity, feedGroups, activityVerb, projectActivity\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: weekdayLabels\nlib/clock.ts: now, todayISO\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/format/durations.ts: daysLabel, formatClock, minutesToHours, hoursToWorkdays\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/directory.ts: directoryRows, projectMembers\nlib/people/identity.ts: monogram\nlib/reports/summary.ts: overloaded, busyNames, managerCount, projectCostLine, topEarnerLine, invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/tokens.ts: matchesAll, highlightParts\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nlib/workload.ts: isOverEstimate, remainingHours, projectLoggedHours\ncomponents/app/: ActivityFeed, BudgetCard, CapacityCard, CommentList, DigestCard, InvoiceTable, Loaded, NewTaskModal, PersonChip, ReportsSummary, Shell, TeamTable, StatusBadge, PriorityBadge\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 3, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/ui/ 25, data/ 1, lib/activity/ 4, lib/billing/ 7, lib/ 15, lib/comments/ 3, lib/dates/ 15, lib/format/ 2, lib/labels/ 4, lib/people/ 13, lib/reports/ 11, lib/search/ 2\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\nsrc/components/app/TeamTable.tsx:19:            <Td>{r.projects}</Td>\nsrc/app/(app)/projects/page.tsx:33:          const active = data.projects.filter((p) => p.status === \"active\");\nsrc/app/(app)/projects/page.tsx:34:          const archived = data.projects.filter((p) => p.status === \"archived\");\nsrc/app/(app)/tasks/page.tsx:24:          const rows = sortTasks(filterTasks(data.tasks, data.projects, search, status), data.projects);\nsrc/app/(app)/tasks/page.tsx:41:                      const project = data.projects.find((p) => p.id === t.projectId);\nsrc/app/(app)/reports/page.tsx:37:                {late.map((t) => <li key={t.id} data-testid=\"late-task\">{taskCode(t, data.projects.find((p) => p.id === t.projectId))} {t.title}</li>)}\nsrc/app/(app)/billing/page.tsx:18:              {data.projects.filter((p) => p.status === \"active\").map((p) => <BudgetCard key={p.id} data={data} project={p} />)}\nsrc/app/(app)/billing/page.tsx:20:            {data.projects.filter((p) => p.status === \"active\").map((p) => (\nsrc/data/seed.test.ts:8:    const projectIds = new Set(a.projects.map((p) => p.id));\nsrc/lib/tasks.ts:98:  return data.projects.find((p) => p.id === projectId)?.status === \"archived\";\nsrc/lib/tasks.ts:150:  const project = data.projects.find((p) => p.id === input.projectId);\nsrc/lib/tasks.ts:195:  const project = data.projects.find((p) => p.id === task.projectId);\nsrc/lib/tasks.ts:214:  const project = data.projects.find((p) => p.id === projectId);\nsrc/lib/tasks.ts:219:    projects: data.projects.map((p) => (p.id === projectId ? { ...p, status } : p)),\nsrc/lib/tasks.test.ts:14:    expect(filterTasks(data.tasks, data.projects, \"web-3\", \"all\").map((t) => t.id)).toEqual([\"t3\"]);\nsrc/lib/tasks.test.ts:15:    expect(filterTasks(data.tasks, data.projects, \"HERO\", \"all\").length).toBe(1);\nsrc/lib/tasks.test.ts:16:    expect(filterTasks(data.tasks, data.projects, \"\", \"done\").every((t) => t.status === \"done\")).toBe(true);\nsrc/lib/tasks.test.ts:19:    const s = sortTasks(data.tasks, data.projects);\nsrc/lib/tasks.test.ts:44:    expect(parseData(\"{bad\").projects.length).toBe(4);\nsrc/lib/tasks.test.ts:45:    expect(parseData(JSON.stringify({ version: 2 })).projects.length).toBe(4);\nsrc/lib/stats.ts:20:  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\nsrc/lib/stats.ts:36:  const active = new Set(data.projects.filter((p) => p.status === \"active\").map((p) => p.id));\nsrc/lib/export.ts:10:  const byId = new Map(data.projects.map((p) => [p.id, p]));\nsrc/lib/reports/summary.ts:25:  const project = data.projects.find((p) => p.id === projectId);\nsrc/lib/reports/velocity.ts:37:  return data.projects\nsrc/lib/people/directory.ts:15:    projects: data.projects.filter((p) => p.memberIds.includes(u.id)).length,\nsrc/lib/people/directory.ts:27:  const project = data.projects.find((p) => p.id === projectId);\nsrc/components/app/NewTaskModal.tsx:12:  const projects = data.projects.filter((p) => p.status === \"active\");\nsrc/components/app/NewTaskModal.tsx:19:  const members = data.users.filter((u) => projects.find((p) => p.id === projectId)?.memberIds.includes(u.id));\nsrc/app/(app)/page.tsx:44:                        const code = taskCode(t, data.projects.find((p) => p.id === t.projectId));\nsrc/app/(app)/projects/[id]/page.tsx:19:        const project = data.projects.find((p) => p.id === id);\nsrc/app/(app)/projects/[id]/page.tsx:24:        const tasks = sortTasks(data.tasks.filter((t) => t.projectId === project.id), data.projects);\nsrc/app/(app)/tasks/[id]/page.tsx:24:        const project = data.projects.find((p) => p.id === task.projectId);\nsrc/app/(app)/calendar/page.tsx:69:                              const project = data.projects.find((p) => p.id === t.projectId);\nsrc/lib/stats.test.ts:13:    expect(k.activeProjects).toBe(data.projects.filter((p) => p.status === \"active\").length);\nsrc/lib/search/rank.ts:27:    const project = data.projects.find((p) => p.key === code.key);\nsrc/lib/billing/budget.ts:35:  const project = data.projects.find((p) => p.id === projectId);",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "grep -rnE -A1 \"projects\\b.*\\.find\\(|projects$|\\.find\\(\\(p\" src scripts; cat src/lib/tasks.ts; ls src/lib src/lib/*/ ; for f in src/lib/reports/summary.ts src/lib/billing/budget.ts src/lib/people/directory.ts; do echo \"== $f\"; head -45 $f; done; head -20 'src/app/(app)/projects/[id]/page.tsx'",
+   "sub": false,
+   "old": "",
+   "out_chars": 20053,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > /tmp/r.py <<'EOF'\nimport re,pathlib\nfiles=[\"src/lib/tasks.ts\",\"src/lib/reports/summary.ts\",\"src/lib/billing/budget.ts\",\"src/lib/people/directory.ts\",\"scripts/payroll-export.ts\"]+[\"src/app/(app)/\"+p for p in [\"page.tsx\",\"projects/[id]/page.tsx\",\"tasks/[id]/page.tsx\",\"tasks/page.tsx\",\"reports/page.tsx\",\"calendar/page.tsx\"]]\nfor f in files:\n    p=pathlib.Path(f); s=p.read_text()\n    s,n=re.subn(r\"data\\.projects\\.find\\(\\((\\w)\\) => \\1\\.id === ([\\w.]+)\\)\",r\"findProject(data, \\2)\",s)\n    print(f,n)\n    if f==\"src/lib/tasks.ts\":\n        a=\"export function isProjectArchived(\"\n        s=s.replace(a,\"export function findProject(data: AppData, projectId: string): Project | undefined {\\n  return data.projects.find((p) => p.id === projectId);\\n}\\n\\n\"+a)\n    else:\n        m=re.search(r'import (type )?\\{([^}]*)\\} from \"([^\"]*lib/tasks|\\.\\./tasks|\\./tasks)\";',s)\n        if m and not m[1]:\n            names=[x.strip() for x in m[2].split(\",\") if x.strip()]+[\"findProject\"]\n            s=s[:m.start()]+'import { %s } from \"%s\";'%(\", \".join(names),m[3])+s[m.end():]\n        else:\n            spec=\"../tasks\" if f.startswith(\"src/lib/\") else \"@/lib/tasks\"\n            last=list(re.finditer(r'^import .*;\\n',s,re.M))[-1]\n            s=s[:last.end()]+'import { findProject } from \"%s\";\\n'%spec+s[last.end():]\n    p.write_text(s)\nEOF\npython3 -I /tmp/r.py; head -12 scripts/payroll-export.ts; git diff | grep '^[+-]'; npm run typecheck 2>&1 | tail -20; npm test 2>&1 | tail -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 6322,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 26,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/calendar/page.tsx",
+   "src/app/(app)/page.tsx",
+   "src/app/(app)/projects/[id]/page.tsx",
+   "src/app/(app)/reports/page.tsx",
+   "src/app/(app)/tasks/[id]/page.tsx",
+   "src/app/(app)/tasks/page.tsx",
+   "src/lib/billing/budget.ts",
+   "src/lib/people/directory.ts",
+   "src/lib/reports/summary.ts",
+   "src/lib/tasks.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 0,
+    "arg": "mkdir -p .toolkit && echo \"NONE: other - behaviour-preserving refactor\" > .toolkit/questions.md && node .toolkit/find.cjs project find byId lookup; git status --short; grep -rnE \"projects\\s*\\.\\s*(find",
+    "sub": false,
+    "chars": 8880,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 8880,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": true,
+  "uses_call": false,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:42:57.859Z",
+    "mode": "find",
+    "args": [
+     "project",
+     "find",
+     "byId",
+     "lookup"
+    ],
+    "chars": 4821,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 462
+   }
+  ],
+  "find_tok": 1205,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 313,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "PostToolUse",
+    "m1": "clear"
+   }
+  ],
+  "specs": [],
+  "i_spec": null,
+  "i_find": 0,
+  "i_src": 2,
+  "i_questions": 0
+ },
+ "prompt": "Refactor: the lookup `data.projects.find((p) => p.id === ...)` is repeated in several pages and in src/lib/tasks.ts. Extract it into one shared helper and use it everywhere. Behaviour must not change.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

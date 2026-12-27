@@ -1,0 +1,91 @@
+{
+ "name": "tk-K3-2",
+ "arm": "tk",
+ "task": "K3",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1425,
+ "cost_judge": 0.0,
+ "seconds": 18.6,
+ "wall": 19.3,
+ "api_calls": 5,
+ "tok": {
+  "inp": 10,
+  "cw": 26560,
+  "cr": 126716,
+  "out": 2353
+ },
+ "total_in": 153286,
+ "first_call_in": 21898,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "**The main break: reads and writes are synchronous today, and a server makes them asynchronous and fallible.** Most of the UI would still compile and render. The serious failures are silent data loss. This is from reading the code; I changed and ran nothing.\n\n**Data loss**\n- **A failed load can wipe real data.** `parseData` (`src/lib/storage.ts`) returns seed data when the input is null, corrupt or an unknown version. If a failed GET or an error body goes through it, the user sees demo data, and their next edit saves that over the real data.\n- **Users overwrite each other.** `updateData` (`src/lib/store.ts`) saves the whole `AppData` object each time. With a shared server, the last write wins, even if the two people edited different tasks.\n- **Failed saves go unnoticed.** The write sits in an empty `catch`, and the screen updates regardless. An async request wouldn't even be caught by that `try`, and the change would disappear on reload.\n- **Rapid edits can arrive out of order,** so an older copy of the data ends up stored.\n\n**Loading and freshness**\n- **`getSnapshot` can't await a request.** `useSyncExternalStore` needs an immediate, stable value, so the store needs a separate fetch that fills the cache.\n- **`Loaded` has only a spinner and content.** A failed request would leave it spinning forever unless you add error and retry states.\n- **Cross-tab sync stops.** It relies on the `storage` event. The cached `state` would stay stale until reload unless you add polling or push.\n\n**Multiple users**\n- **Everyone is the same person.** `currentUserId` is stored in the data and seeded as `u1`, so actions would all be attributed to Linh Tran. You'd need authentication.\n- **Personal settings become global.** Theme, date format and week start live in the same object.\n- **Permissions aren't enforced.** The archived-project read-only rule runs only in the browser, so the API would have to check it too.\n- **IDs and numbers can collide.** Task numbers (`WEB-12`) come from the client's copy, so two people can create the same one. The project archive activity ID uses `activity.length` and can collide too. New task IDs use random UUIDs and are fine.\n\n**What probably wouldn't break**\n- **Pages and pure logic:** pages get data through `Loaded` and write through `updateData`, and the functions in `src/lib` take `AppData` as a parameter.\n- **The scripts:** `payroll-export.ts` and `weekly-report.ts` never read `localStorage`. They already report on seed data, not what users entered, which matters for payroll. A server API would let you fix that.\n\n**Tests won't warn you.** I found no test file for `store.ts` or `storage.ts`, so a passing suite says little about this change.\n\n`PRODUCT.md` also states \"No backend\" as a product constraint, so that would need to change. If you go ahead, I'd replace whole-object saves with per-action endpoints first (create task, set status and so on). That addresses most of the overwrite and numbering problems."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K3-2; git ls-files | grep -v lock | head -60; grep -rnE \"localStorage|sessionStorage|addEventListener\\(.storage|useSyncExternalStore\" src",
+   "sub": false,
+   "old": "",
+   "out_chars": 2153,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K3-2; cat src/lib/store.ts src/components/app/Loaded.tsx .toolkit/architecture.md; ls src/lib scripts; cat scripts/*.ts; grep -rnE \"useAppData|updateAppData|saveAppData|setAppData|resetAppData|STORAGE_KEY|lib/store|<Loaded\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 9871,
+   "out": "\"use client\";\nimport { useSyncExternalStore } from \"react\";\nimport { parseData, STORAGE_KEY } from \"./storage\";\nimport type { AppData } from \"./types\";\n\nlet state: AppData | null = null;\nconst listeners = new Set<() => void>();\n\nfunction read(): AppData {\n  let raw: string | null = null;\n  try { raw = window.localStorage.getItem(STORAGE_KEY); } catch { /* storage unavailable */ }\n  return parseData(raw);\n}\n\nfunction getSnapshot(): AppData {\n  if (!state) state = read();\n  return state;\n}\n\nfunction emit() { listeners.forEach((l) => l()); }\n\nfunction onStorage(e: StorageEvent) {\n  if (e.key === STORAGE_KEY || e.key === null) { state = read(); emit(); }\n}\n\nfunction subscribe(l: () => void) {\n  if (listeners.size === 0) window.addEventListener(\"storage\", onStorage);\n  listeners.add(l);\n  return () => {\n    listeners.delete(l);\n    if (listeners.size === 0) window.removeEventListener(\"storage\", onStorage);\n  };\n}\n\n/** Replace the data and persist immediately. */\nexport function updateData(fn: (d: AppData) => AppData): void {\n  const next = fn(getSnapshot());\n  state = next;\n  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* quota or unavailable */ }\n  emit();\n}\n\n/** AppData shared by all pages; null until the client has loaded it. */\nexport function useAppData(): AppData | null {\n  return useSyncExternalStore(subscribe, getSnapshot, () => null);\n}\n\"use client\";\nimport type { ReactNode } from \"react\";\nimport { Spinner } from \"@/components/ui\";\nimport { useAppData } from \"@/lib/store\";\nimport type { AppData } from \"@/lib/types\";\n\n/** Renders children once AppData has been loaded from localStorage. */\nexport function Loaded({ children }: { children: (data: AppData) => ReactNode }) {\n  const data = useAppData();\n  if (!data) return <div className=\"flex justify-center py-12\"><Spinner /></div>;\n  return <>{children(data)}</>;\n}\n<!-- short -->\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\n<!-- /short -->\n# Architecture (generated by the toolkit; edit the template, not this file)\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/app/**` | Routes only: thin `page.tsx` / `layout.tsx` that compose components. No business logic, no exported helpers, no other files. Two older component files still sit there (`tasks/TaskCount.tsx`, `calendar/CalendarLegend.tsx`); do not add more. | anything below |\n| `src/components/app/` | Feature UI. One component per file. | `components/ui`, `hooks`, `lib` |\n| `src/components/ui/` | UI kit (buttons, fields, modal, table, badges, stat). Reuse it; do not re-create these. It knows nothing about app data. | nothing outside `components/ui` |\n| `src/hooks/` | React hooks shared by pages and components (create the folder with the first hook). | `lib` |\n| `src/lib/` | Framework-free TypeScript logic, grouped by topic (`format/`, `dates/`, `people/`, `billing/`, `reports/`, `search/`, `labels/`, `activity/`, `comments/`, `util/`). No React. Tested next to the file (`x.ts` + `x.test.ts`). Older exceptions that touch React: `store.ts`, `useDebounced.ts`; do not add more. | `lib`, `data` |\n| `src/lib/clock.ts` | The one place that reads \"now\". Everything else takes the date as a parameter or calls it. | nothing |\n| `src/data/` | Seed data. | `lib/types` |\n| `scripts/` | Command-line reports run outside the app. They import from `src/lib` and have no tests. | `lib`, `data` |\n\nRules:\n1. One home per concept. A calculation or formatter used by a page lives in `src/lib`, not in the page or a component. Extend an existing module before adding a new file.\n2. Imports point downward: `app \u2192 components \u2192 hooks \u2192 lib`. Nothing imports from `src/app`. No import cycles.\n3. An exported function carries a one-line `/** ... */` saying what it does; the lookup tool shows it.\n4. When a shared function has to behave differently for one caller, add a parameter or a new function; do not silently change what the others get.\nscripts:\npayroll-export.ts\nweekly-report.ts\n\nsrc/lib:\nactivity\nbilling\ncalendar.test.ts\ncalendar.ts\nclock.ts\ncomments\ndates\nexport.ts\nformat\ninsights.ts\nlabels\npeople\nreports\nsearch\nstats.test.ts\nstats.ts\nstorage.ts\nstore.ts\ntasks.test.ts\ntasks.ts\ntext.ts\ntimelog.test.ts\ntimelog.ts\ntypes.ts\nuseDebounced.ts\nutil\nworkload.ts\n/**\n * Payroll and overdue export for finance. Run by hand at month end: `npx tsx scripts/payroll-export.ts > payroll.csv`.\n * Not covered by the test suite.\n */\nimport { createSeedData } from \"../src/data/seed\";\nimport { hourlyRate as rate } from \"../src/lib/billing/rates\";\nimport { todayISO } from \"../src/lib/clock\";\nimport { daysUntil } from \"../src/lib/dates/ranges\";\nimport { loggedHoursBy } from \"../src/lib/people/capacity\";\nimport { taskCode } from \"../src/lib/tasks\";\nimport type { AppData, ISODate } from \"../src/lib/types\";\nimport { roundTo } from \"../src/lib/util/num\";\n\n/** One CSV line per person: name, logged hours, pay in dollars with cents. */\nexport function payrollRows(data: AppData): string[] {\n  return data.users.map((u) => {\n    const hours = loggedHoursBy(u.id, data.tasks);\n    const pay = roundTo(hours * rate(u) * 1.0825);\n    return `${u.name},${hours},${pay.toFixed(2)}`;\n  });\n}\n\n/** File name for the export of one invoice: \"WEB-2026-12\" \u2192 \"web_202612.csv\". */\nexport function invoiceFileName(number: string): string {\n  const [key, year, month] = number.split(\"-\");\n  return `${key!.toLowerCase()}_${year}${month}.csv`;\n}\n\n/** One line per open task that is past its due date: \"WEB-1: 5 days late\". */\nexport function overdueLines(data: AppData, today: ISODate): string[] {\n  return data.tasks\n    .filter((t) => t.status !== \"done\" && t.dueDate !== null && daysUntil(t.dueDate, today) < 0)\n    .map((t) => `${taskCode(t, data.projects.find((p) => p.id === t.projectId))}: ${-daysUntil(t.dueDate!, today)} days late`);\n}\n\nif (process.argv[1]?.endsWith(\"payroll-export.ts\")) {\n  const data = createSeedData();\n  console.log([...payrollRows(data), ...overdueLines(data, todayISO())].join(\"\\n\"));\n}\n/**\n * Monday report for the ops channel. Run by cron outside the app: `npx tsx scripts/weekly-report.ts`.\n * Not covered by the test suite.\n */\nimport { createSeedData } from \"../src/data/seed\";\nimport { recentActivity } from \"../src/lib/activity/feed\";\nimport { todayISO } from \"../src/lib/clock\";\nimport { workdaysBetween } from \"../src/lib/dates/workdays\";\nimport { utilization } from \"../src/lib/people/capacity\";\nimport { cycleTime } from \"../src/lib/reports/velocity\";\nimport type { AppData, ISODate } from \"../src/lib/types\";\n\n/** Last calendar day of the month a date falls in. */\nfunction monthEnd(date: ISODate): ISODate {\n  const [y, m] = date.split(\"-\").map(Number) as [number, number];\n  return `${date.slice(0, 8)}${String(new Date(y, m, 0).getDate()).padStart(2, \"0\")}`;\n}\n\n/** The lines of the report, one per person plus the summary lines. */\nexport function reportLines(data: AppData, today: ISODate): string[] {\n  const people = data.users.map((u) => {\n    const load = utilization(u, data.tasks);\n    return `${u.name}: ${Math.round(load * 100)}% booked${load > 1 ? \" (OVER)\" : \"\"}`;\n  });\n  const latest = recentActivity(data, 3)[0];\n  return [\n    ...people,\n    // today and the last day of the month both count as working days left\n    `Workdays left this month: ${workdaysBetween(today, monthEnd(today))}`,\n    `Avg cycle: ${cycleTime(data.tasks)} d`,\n    `Latest: ${latest ? latest.message : \"nothing\"}`,\n  ];\n}\n\nif (process.argv[1]?.endsWith(\"weekly-report.ts\")) console.log(reportLines(createSeedData(), todayISO()).join(\"\\n\"));\nsrc/components/app/Loaded.tsx:4:import { useAppData } from \"@/lib/store\";\nsrc/components/app/Loaded.tsx:9:  const data = useAppData();\nsrc/components/app/NewTaskModal.tsx:5:import { updateData } from \"@/lib/store\";\nsrc/components/app/Shell.tsx:6:import { useAppData } from \"@/lib/store\";\nsrc/components/app/Shell.tsx:29:  const data = useAppData();\nsrc/app/(app)/projects/page.tsx:31:      <Loaded>\nsrc/app/(app)/page.tsx:12:    <Loaded>\nsrc/app/(app)/tasks/page.tsx:22:      <Loaded>\nsrc/app/(app)/team/page.tsx:11:      <Loaded>\nsrc/app/(app)/projects/[id]/page.tsx:9:import { updateData } from \"@/lib/store\";\nsrc/app/(app)/projects/[id]/page.tsx:17:    <Loaded>\nsrc/app/(app)/settings/page.tsx:4:import { updateData } from \"@/lib/store\";\nsrc/app/(app)/settings/page.tsx:10:    <Loaded>\nsrc/app/(app)/billing/page.tsx:14:      <Loaded>\nsrc/app/(app)/reports/page.tsx:25:    <Loaded>\nsrc/app/(app)/calendar/page.tsx:23:      <Loaded>\nsrc/lib/store.ts:3:import { parseData, STORAGE_KEY } from \"./storage\";\nsrc/lib/store.ts:11:  try { raw = window.localStorage.getItem(STORAGE_KEY); } catch { /* storage unavailable */ }\nsrc/lib/store.ts:23:  if (e.key === STORAGE_KEY || e.key === null) { state = read(); emit(); }\nsrc/lib/store.ts:39:  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* quota or unavailable */ }\nsrc/lib/store.ts:44:export function useAppData(): AppData | null {\nsrc/app/(app)/activity/page.tsx:10:      <Loaded>{(data) => <ActivityFeed data={data} />}</Loaded>\nsrc/app/(app)/tasks/[id]/page.tsx:9:import { updateData } from \"@/lib/store\";\nsrc/app/(app)/tasks/[id]/page.tsx:18:    <Loaded>\nsrc/lib/storage.ts:4:export const STORAGE_KEY = \"teamdesk:data\";",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K3-2/src; cat lib/storage.ts lib/types.ts; cat components/app/NewTaskModal.tsx components/app/Shell.tsx \"app/(app)/tasks/[id]/page.tsx\" \"app/(app)/projects/[id]/page.tsx\" \"app/(app)/settings/page.tsx\"; grep -rnE \"createSeedData|newId|randomUUID|Date\\.now|currentUser\" --include=*.ts* . | grep -v test; cat lib/clock.ts",
+   "sub": false,
+   "old": "",
+   "out_chars": 25281,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/tk-K3-2; sed -n 1,20p src/data/seed.ts; sed -n 75,110p src/data/seed.ts; sed -n 150,235p src/lib/tasks.ts; grep -rnE \"localStorage|updateData|teamdesk:\" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git --exclude-dir=src . | cut -c1-160 | head -20; git ls-files | grep -E \"test|spec|e2e\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 6910,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 313,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   }
+  ],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Suppose we moved storage from localStorage to a server API. What would break? No code changes."
+}

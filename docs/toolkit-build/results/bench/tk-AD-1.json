@@ -1,0 +1,210 @@
+{
+ "name": "tk-AD-1",
+ "arm": "tk",
+ "task": "AD",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.1388,
+ "cost_judge": 0.0,
+ "seconds": 35.5,
+ "wall": 36.3,
+ "api_calls": 7,
+ "tok": {
+  "inp": 14,
+  "cw": 19828,
+  "cr": 196576,
+  "out": 3976
+ },
+ "total_in": 216418,
+ "first_call_in": 21983,
+ "user_replies": 0,
+ "rounds": [],
+ "init": null,
+ "results": [
+  "**Assumed, not confirmed:** when the day changes, an open Dashboard just updates, with no notice.\n\nI added `useToday()` in `src/hooks/useToday.ts`, and the Dashboard now uses it in place of the `todayISO()` call. It checks once a minute and re-renders only when the date actually changes.\n\n`npm run typecheck` passes, and `npm test` passes (47 tests), including a new one for the hook. That test covers the rollover into a new day, no extra re-renders afterwards, and the timer being cleared on unmount. As you asked, I didn't run the build or the dev server.\n\n- **Other pages:** Calendar, Tasks, task detail, Billing and Reports still read the date with `todayISO()`, so they don't update on their own at midnight. They could use the same hook if you want that.\n- **Spec file:** I recorded the decisions for this change in `.claude/skills/spec-dashboard/SKILL.md`.\n\nNothing is committed."
+ ],
+ "tools": [
+  {
+   "name": "Skill",
+   "arg": "toolkit:clarify-requirements",
+   "sub": false,
+   "old": "",
+   "out_chars": 45,
+   "out": "Launching skill: toolkit:clarify-requirements",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "node .toolkit/find.cjs today date hook day; node .toolkit/find.cjs --uses todayISO; git status --short; ls . src .toolkit .claude/skills; cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 7792,
+   "out": "Best matches (reuse or extend instead of writing a new one):\n- daysUntil(date: ISODate, today: ISODate): number \u2014 Days from today until the date: 0 today, 3 in three days, negative when the date has passed.  [lib/dates/ranges.ts:15, used in 5 file(s)]\n- todayISO(d: Date = now()): string \u2014 Today's calendar day in the user's local time zone, as YYYY-MM-DD.  [lib/clock.ts:7, used in 10 file(s)]\n- completionsPerDay(tasks: Task[], today: ISODate, days = 14): DayCount[] \u2014 Completions per local day for the last `days` days, today included, oldest first.  [lib/stats.ts:47, used in 2 file(s)]\n- dueInLabel(date: ISODate, today: ISODate): string \u2014 Where a due date stands relative to today, in words: \"today\", \"tomorrow\", \"in 3 days\", \"3 days ago\".  [lib/dates/relative.ts:6, used in 0 file(s)]\n- daysLabel(n: number): string \u2014 A number of days with its noun: 1 \u2192 \"1 day\", 3 \u2192 \"3 days\".  [lib/format/durations.ts:4, used in 1 file(s)]\n- hoursToWorkdays(hours: number): number \u2014 Decimal hours as working days of 8 hours, one decimal: 12 \u2192 1.5.  [lib/format/durations.ts:20, used in 0 file(s)]\nOther exported names, in case it goes by another name: general-purpose helpers and the files that fit these words (open the file for details):\nscripts/payroll-export.ts: payrollRows, invoiceFileName, overdueLines\ncomponents/ui/cn.ts: cn\nlib/activity/notifications.ts: unreadCount, notificationsFor, lastActionOf, needsEscalation\nlib/billing/budget.ts: costToDate, budgetLeft, budgetUsed, burnRate\nlib/billing/invoices.ts: invoiceLines, invoiceTotal, invoiceNumber, billableDays\nlib/billing/tax.ts: taxFor, withTax, netOf\nlib/calendar.ts: monthOf, addMonths, monthGrid, weekdayLabels, tasksByDueDate\nlib/clock.ts: now\nlib/comments/comments.ts: excerpt\nlib/comments/mentions.ts: mentionsIn, taskRefsIn\nlib/dates/quarters.ts: quarterOf, quarterLabel, quarterStart, sameQuarter\nlib/dates/ranges.ts: daysBetween, isWithin, eachDay, weekdayOf\nlib/dates/relative.ts: isSoon\nlib/dates/workdays.ts: isWeekend, workdaysBetween, addWorkdays, nextWorkday\nlib/format/durations.ts: formatClock, minutesToHours\nlib/format/lists.ts: humanList, truncateList, bulletList\nlib/format/money.ts: formatMoney, moneyShort, formatAmount, parseMoney\nlib/format/names.ts: shortName, sortName\nlib/format/numbers.ts: formatPercent, formatHours, signed, ordinal, compactNumber\nlib/insights.ts: streak, weekTrend, digestLines, overdueByProject\nlib/labels/colors.ts: contrastText, colorFor, isPaletteColor\nlib/people/identity.ts: monogram\nlib/reports/burndown.ts: lateTasks, remainingEstimate, burndownSeries, worstDelay, workdaysLeft\nlib/reports/summary.ts: invoicePeriod\nlib/reports/velocity.ts: weekBounds, weeklyThroughput, cycleTime, wipCount, slowProjects, throughputPerWorkday\nlib/search/rank.ts: urgencyScore, rankTasks, searchTasks\nlib/search/tokens.ts: tokenize, matchesAll, highlightParts, parseTaskCode\nlib/stats.ts: addDays, localDay, computeKpis, upcomingTasks\nlib/tasks.ts: formatDueDate, formatDateWith, formatTimestampWith, taskCode \u21d2 `${project?.key ?? \"???\"}-${task.number}`, isOverdue, openTaskCount, sortTasks, filterTasks, nextTaskNumber, validateTitle \u21d2 null, isProjectArchived, isTaskReadOnly, advanceDate, nextOccurrence, createTask, setTaskStatus, setTaskRecurrence, setProjectStatus\nlib/text.ts: pad2 \u21d2 String(n).padStart(2, \"0\"), clip, countNoun\nlib/timelog.ts: spanLabel\nlib/useDebounced.ts: useDebounced\nlib/util/collections.ts: tally, bucketBy, uniq, sortBy, chunk, lastOf \u21d2 items[items.length - 1], indexById, partition\nlib/util/guards.ts: isDefined, assertNever, isNonEmpty \u21d2 xs.length > 0\nlib/util/ids.ts: makeId, shortId, isId\nlib/util/num.ts: roundTo, bound \u21d2 Math.min(hi, Math.max(lo, n)), share, total, mean, median, isBetween \u21d2 n >= lo && n <= hi\nlib/util/strings.ts: squash \u21d2 s.replace(/\\s+/g, \" \").trim(), capitalize, kebab, isBlank \u21d2 !s || s.trim() === \"\", stripMarkdown, wordCount, escapeRegExp\nLeft out, nothing there fits these words (other words or `node .toolkit/find.cjs --all` list them): scripts/ 1, app/(app)/calendar/ 1, app/(app)/tasks/ 1, components/app/ 14, components/ui/ 25, data/ 1, lib/activity/ 4, lib/billing/ 3, lib/comments/ 3, lib/ 9, lib/format/ 2, lib/labels/ 4, lib/people/ 16, lib/reports/ 11\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/app/`: routes only (`page.tsx`, `layout.tsx`); no other files, no logic, no exported helpers. The two component files already there are leftovers: do not add more.\n- `src/components/app/`: feature UI, one component per file. `src/components/ui/`: UI kit, imports nothing outside itself.\n- `src/hooks/`: React hooks (create the folder with the first one). `src/lib/` has no React; `store.ts` and `useDebounced.ts` there are leftovers.\n- `src/lib/<topic>/`: framework-free logic, tested next to the file; extend an existing module before adding a file. Only `lib/clock.ts` reads \"now\".\n- Imports point downward: app \u2192 components \u2192 hooks \u2192 lib. Nothing imports from `src/app`.\ntodayISO(d: Date = now()): string \u2014 src/lib/clock.ts:7\n  Today's calendar day in the user's local time zone, as YYYY-MM-DD.\nUsed in 10 other file(s); 9 of them have no test of their own, so the test suite will not notice a change there:\n- scripts/payroll-export.ts  [no test]\n    38: console.log([...payrollRows(data), ...overdueLines(data, todayISO())].join(\"\\n\"));\n- scripts/weekly-report.ts  [no test]\n    35: if (process.argv[1]?.endsWith(\"weekly-report.ts\")) console.log(reportLines(createSeedData(), todayISO()).join(\"\\n\"));\n- src/app/(app)/billing/page.tsx  [no test]\n    10: const today = todayISO();\n- src/app/(app)/calendar/page.tsx  [no test]\n    14: const today = todayISO();\n- src/app/(app)/page.tsx  [no test]\n    14: const today = todayISO();\n- src/app/(app)/reports/page.tsx  [no test]\n    23: const today = todayISO();\n- src/app/(app)/tasks/[id]/page.tsx  [no test]\n    27: const overdue = isOverdue(task, todayISO());\n- src/app/(app)/tasks/page.tsx  [no test]\n    25: const today = todayISO();\n- src/lib/reports/registry.ts  [no test]\n    12: throughput: (data) => weeklyThroughput(data.tasks, todayISO()),\n- src/lib/stats.ts\n    7: return todayISO(new Date(y, m - 1, d + n));\n    14: return Number.isNaN(d.getTime()) ? null : todayISO(d);\nIts value travels on through these exports (their users see the change too):\n  addDays \u2192 lib/dates/workdays.ts, lib/reports/burndown.ts, lib/reports/velocity.ts\n  localDay \u2192 lib/activity/feed.ts, lib/billing/budget.ts, lib/reports/burndown.ts, lib/reports/velocity.ts\nNo test mentions it.\nIf you change what it returns, accepts or means: open each place above and make it right for the new behaviour.\nls: cannot access '.claude/skills': No such file or directory\n.:\nAGENTS.md\nDESIGN.md\nPRODUCT.md\nREADME.md\neslint.config.mjs\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\nscripts\nsrc\ntsconfig.json\nvitest.config.ts\n\n.toolkit:\narchitecture.md\nfind.cjs\nstate\n\nsrc:\napp\ncomponents\ndata\nlib\ntest\n{\n  \"name\": \"teamdesk\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\",\n    \"test\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@testing-library/dom\": \"^10.4.2\",\n    \"@testing-library/jest-dom\": \"^8.0.0\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.15\",\n    \"@types/node\": \"^22.20.8\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.3\",\n    \"jsdom\": \"^31.3.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\",\n    \"vitest\": \"^5.1.2\"\n  }\n}",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > .toolkit/questions.md <<'EOF'\nSTATED: 4\nCOMPANIONS\n- live date on other pages = stated (Dashboard only)\n- immediate refresh on tab focus = mine\n- notice that the day changed = ASSUME\n- live relative times within a day = ASSUME\n- user-chosen time zone = ASSUME\nWALK\n- useToday on Dashboard: who = stated (nothing); reach = stated (nothing); shape = stated; shown = stated; input = mine; edges = mine; life = stated; told = mine\nFOR THE USER\nNONE: feature\nEOF\nmkdir -p .claude/skills/spec-dashboard; cat \"src/app/(app)/page.tsx\" src/lib/clock.ts src/lib/useDebounced.ts vitest.config.ts; ls src/test src/hooks src/components/app .claude/skills/*; grep -rn \"todayISO\\|useFakeTimers\\|now()\" src/components src/lib/store.ts src/test | head -30",
+   "sub": false,
+   "old": "",
+   "out_chars": 6542,
+   "out": "\"use client\";\nimport Link from \"next/link\";\nimport { Loaded } from \"@/components/app/Loaded\";\nimport { Card, CardHeader, EmptyState, PageHeader } from \"@/components/ui\";\nimport { todayISO } from \"@/lib/clock\";\nimport { completionsPerDay, computeKpis, upcomingTasks, type DayCount } from \"@/lib/stats\";\nimport { streak, weekTrend } from \"@/lib/insights\";\nimport { formatDueDate, taskCode } from \"@/lib/tasks\";\n\nexport default function DashboardPage() {\n  return (\n    <Loaded>\n      {(data) => {\n        const today = todayISO();\n        const k = computeKpis(data, today);\n        const upcoming = upcomingTasks(data, today);\n        const chart = completionsPerDay(data.tasks, today, 14);\n        const kpis = [\n          { id: \"kpi-open\", label: \"Open tasks\", value: k.open },\n          { id: \"kpi-overdue\", label: \"Overdue\", value: k.overdue },\n          { id: \"kpi-done-7d\", label: \"Done in last 7 days\", value: k.done7d },\n          { id: \"kpi-active-projects\", label: \"Active projects\", value: k.activeProjects },\n        ];\n        return (\n          <div className=\"space-y-6\">\n            <PageHeader title=\"Dashboard\" />\n            <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-4\">\n              {kpis.map((c) => (\n                <Card key={c.id} data-testid={c.id} className=\"p-5\">\n                  <p className=\"text-[13px] text-muted\">{c.label}</p>\n                  <p data-testid=\"kpi-value\" className={`mt-1 text-2xl font-semibold ${c.id === \"kpi-overdue\" && c.value > 0 ? \"text-danger\" : \"\"}`}>{c.value}</p>\n                </Card>\n              ))}\n            </div>\n            <div className=\"grid gap-6 lg:grid-cols-2\">\n              <Card>\n                <CardHeader title=\"Due in the next 7 days\" description=\"Your open tasks\" />\n                <div className=\"p-5\">\n                  {upcoming.length === 0 ? (\n                    <EmptyState title=\"Nothing due this week\" description=\"You have no open tasks due in the next 7 days.\" />\n                  ) : (\n                    <ul className=\"divide-y divide-border\">\n                      {upcoming.map((t) => {\n                        const code = taskCode(t, data.projects.find((p) => p.id === t.projectId));\n                        return (\n                          <li key={t.id} data-testid=\"upcoming-item\">\n                            <Link href={`/tasks/${t.id}`} className=\"flex items-center justify-between gap-3 py-2 hover:underline\">\n                              <span className=\"min-w-0 truncate\"><span className=\"font-mono text-[13px] text-muted\">{code}</span> {t.title}</span>\n                              <span className=\"shrink-0 text-[13px] text-muted\">{formatDueDate(t.dueDate)}</span>\n                            </Link>\n                          </li>\n                        );\n                      })}\n                    </ul>\n                  )}\n                </div>\n              </Card>\n              <Card>\n                <CardHeader title=\"Completed per day\" description={`Last 14 days \u00b7 streak ${streak(data.tasks, today)} \u00b7 trend ${weekTrend(data.tasks, today)}`} />\n                <div className=\"p-5\"><CompletionChart days={chart} /></div>\n              </Card>\n            </div>\n          </div>\n        );\n      }}\n    </Loaded>\n  );\n}\n\nfunction CompletionChart({ days }: { days: DayCount[] }) {\n  const W = 420, H = 180, padL = 24, padB = 22, padT = 12;\n  const max = Math.max(1, ...days.map((d) => d.count));\n  const slot = (W - padL) / days.length;\n  const bw = slot * 0.65;\n  const ch = H - padB - padT;\n  const total = days.reduce((s, d) => s + d.count, 0);\n  return (\n    <svg viewBox={`0 0 ${W} ${H}`} role=\"img\" aria-label={`Tasks completed per day over the last 14 days, ${total} in total`} className=\"h-auto w-full\" data-testid=\"completion-chart\">\n      {[0, max].map((v) => {\n        const y = padT + ch - (v / max) * ch;\n        return (\n          <g key={v}>\n            <line x1={padL} x2={W} y1={y} y2={y} stroke=\"var(--border)\" strokeWidth={1} />\n            <text x={padL - 6} y={y + 4} textAnchor=\"end\" fontSize={10} fill=\"var(--muted)\">{v}</text>\n          </g>\n        );\n      })}\n      {days.map((d, i) => {\n        const h = (d.count / max) * ch;\n        const x = padL + i * slot + (slot - bw) / 2;\n        return (\n          <g key={d.date}>\n            <rect data-testid=\"chart-bar\" data-date={d.date} data-count={d.count} role=\"img\" aria-label={`${d.date}: ${d.count} completed`}\n              x={x} y={padT + ch - h} width={bw} height={h} rx={2} fill=\"var(--primary)\">\n              <title>{`${d.date}: ${d.count} completed`}</title>\n            </rect>\n            {i % 2 === 1 || i === days.length - 1 ? <text x={x + bw / 2} y={H - 6} textAnchor=\"middle\" fontSize={9} fill=\"var(--muted)\">{d.date.slice(5)}</text> : null}\n          </g>\n        );\n      })}\n    </svg>\n  );\n}\n/** The single place where \"now\" is read, so tests can mock it. */\nexport function now(): Date {\n  return new Date();\n}\n\n/** Today's calendar day in the user's local time zone, as YYYY-MM-DD. */\nexport function todayISO(d: Date = now()): string {\n  const p = (n: number) => String(n).padStart(2, \"0\");\n  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;\n}\n\"use client\";\nimport { useEffect, useState } from \"react\";\n\n/** The value, but only after it has stopped changing for `ms` milliseconds. */\nexport function useDebounced<T>(value: T, ms = 250): T {\n  const [v, setV] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setV(value), ms);\n    return () => clearTimeout(id);\n  }, [value, ms]);\n  return v;\n}\nimport { defineConfig } from \"vitest/config\";\nimport react from \"@vitejs/plugin-react\";\nimport { fileURLToPath } from \"node:url\";\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: { alias: { \"@\": fileURLToPath(new URL(\"./src\", import.meta.url)) } },\n  test: { environment: \"jsdom\", setupFiles: [\"./src/test/setup.ts\"], include: [\"src/**/*.test.{ts,tsx}\"] },\n});\nls: cannot access 'src/hooks': No such file or directory\n.claude/skills/spec-dashboard:\n\nsrc/components/app:\nActivityFeed.tsx\nBudgetCard.tsx\nCapacityCard.tsx\nCommentList.tsx\nDigestCard.tsx\nInvoiceTable.tsx\nLoaded.tsx\nNewTaskModal.tsx\nPersonChip.tsx\nReportsSummary.tsx\nShell.tsx\nTeamTable.tsx\nbadges.tsx\n\nsrc/test:\nsetup.ts\nsrc/components/ui/Toast.tsx:22:      const id = Date.now() + Math.random();\nsrc/components/app/NewTaskModal.tsx:27:    updateData((d) => createTask(d, { projectId, title, assigneeId: assigneeId || null, priority, dueDate: dueDate || null }, now(), id));",
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat > .claude/skills/spec-dashboard/SKILL.md <<'EOF'\n---\nname: spec-dashboard\ndescription: Settled decisions for the Dashboard's current date.\n---\n# Spec: dashboard\nstatus: in progress\n## Settled with the user\n1. `useToday()` returns today's date as YYYY-MM-DD.\n2. It re-renders its caller when the day changes; checking once a minute is enough.\n3. The Dashboard uses it instead of its one-off `todayISO()` call.\n## Assumed, not confirmed\n- The day change is silent (no notice); an open Dashboard just updates.\n## Internal notes\n- Hook lives in `src/hooks/useToday.ts`; \"now\" is still read only through `lib/clock.ts`.\n- Other pages keep their `todayISO()` calls.\nEOF\nmkdir -p src/hooks\ncat > src/hooks/useToday.ts <<'EOF'\n\"use client\";\nimport { useSyncExternalStore } from \"react\";\nimport { todayISO } from \"@/lib/clock\";\n\nfunction subscribe(onChange: () => void): () => void {\n  const id = setInterval(onChange, 60_000);\n  return () => clearInterval(id);\n}\n\nconst snapshot = () => todayISO();\n\n/** Today's date (YYYY-MM-DD); re-renders the caller when the day changes, checked once a minute. */\nexport function useToday(): string {\n  return useSyncExternalStore(subscribe, snapshot, snapshot);\n}\nEOF\ncat > src/hooks/useToday.test.ts <<'EOF'\nimport { act, renderHook } from \"@testing-library/react\";\nimport { afterEach, beforeEach, expect, test, vi } from \"vitest\";\nimport { useToday } from \"./useToday\";\n\nbeforeEach(() => {\n  vi.useFakeTimers();\n  vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 30",
+   "sub": false,
+   "old": "",
+   "out_chars": 306,
+   "phase": 1
+  },
+  {
+   "name": "Write",
+   "arg": "/home/user/bench2/tkreal/runs/tk-AD-1/.claude/skills/spec-dashboard/SKILL.md",
+   "sub": false,
+   "old": "",
+   "out_chars": 172,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "mkdir -p src/hooks\ncat > src/hooks/useToday.ts <<'EOF'\n\"use client\";\nimport { useSyncExternalStore } from \"react\";\nimport { todayISO } from \"@/lib/clock\";\n\nfunction subscribe(onChange: () => void): () => void {\n  const id = setInterval(onChange, 60_000);\n  return () => clearInterval(id);\n}\n\nconst snapshot = () => todayISO();\n\n/** Today's date (YYYY-MM-DD); re-renders the caller when the day changes, checked once a minute. */\nexport function useToday(): string {\n  return useSyncExternalStore(subscribe, snapshot, snapshot);\n}\nEOF\ncat > src/hooks/useToday.test.ts <<'EOF'\nimport { act, renderHook } from \"@testing-library/react\";\nimport { afterEach, beforeEach, expect, test, vi } from \"vitest\";\nimport { useToday } from \"./useToday\";\n\nbeforeEach(() => {\n  vi.useFakeTimers();\n  vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 30));\n});\nafterEach(() => {\n  vi.useRealTimers();\n});\n\ntest(\"re-renders only when the day changes\", () => {\n  let renders = 0;\n  const { result, unmount } = renderHook(() => {\n    renders++;\n    return useToday();\n  });\n  expect(result.current).toBe(\"2026-12-31\");\n\n  act(() => vi.advanceTimersByTime(60_000));\n  expect(result.current).toBe(\"2027-01-01\");\n  expect(renders).toBe(2);\n\n  act(() => vi.advanceTimersByTime(5 * 60_000));\n  expect(renders).toBe(2);\n\n  unmount();\n  expect(vi.getTimerCount()).toBe(0);\n});\nEOF\nf=\"src/app/(app)/page.tsx\"\nsed -i 's|^import { todayISO } from \"@/lib/clock\";|import { useToday } from \"@/hooks/useToday\";|; s|^export default functio",
+   "sub": false,
+   "old": "",
+   "out_chars": 1913,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "sed -i 's/status: in progress/status: done/' .claude/skills/spec-dashboard/SKILL.md && git status --short",
+   "sub": false,
+   "old": "",
+   "out_chars": 172,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 17,
+  "new_files": [
+   "src/hooks/useToday.test.ts",
+   "src/hooks/useToday.ts"
+  ],
+  "changed_files": [
+   "src/app/(app)/page.tsx",
+   "src/hooks/useToday.test.ts",
+   "src/hooks/useToday.ts"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "find_calls": [
+   {
+    "i": 1,
+    "arg": "node .toolkit/find.cjs today date hook day; node .toolkit/find.cjs --uses todayISO; git status --short; ls . src .toolkit .claude/skills; cat package.json",
+    "sub": false,
+    "chars": 7792,
+    "has_answer": null
+   }
+  ],
+  "find_chars": 7792,
+  "skill_calls": [
+   {
+    "i": 0,
+    "arg": "toolkit:clarify-requirements",
+    "sub": false,
+    "chars": 45
+   }
+  ],
+  "first_src_write_idx": 3,
+  "n_tools": 7,
+  "find_before_write": true,
+  "uses_call": true,
+  "find_log": [
+   {
+    "at": "2026-12-27T06:49:25.513Z",
+    "mode": "find",
+    "args": [
+     "today",
+     "date",
+     "hook",
+     "day"
+    ],
+    "chars": 4965,
+    "index": true,
+    "reminder": false,
+    "where": true,
+    "ms": 322
+   },
+   {
+    "at": "2026-12-27T06:49:25.851Z",
+    "mode": "uses",
+    "args": [
+     "todayISO"
+    ],
+    "chars": 1659,
+    "index": false,
+    "reminder": false,
+    "where": false,
+    "ms": 309
+   }
+  ],
+  "find_tok": 1656,
+  "hook_log": [],
+  "blocks": [
+   "M1-spec"
+  ],
+  "hook_chars": 699,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   },
+   {
+    "hook": "PostToolUse",
+    "emit": "spec-first",
+    "chars": 172
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "clear-feature",
+    "stated": 4
+   },
+   {
+    "hook": "PreToolUse",
+    "emit": "block",
+    "chars": 214,
+    "block": "M1-spec",
+    "tool": "Bash"
+   },
+   {
+    "hook": "PreToolUse",
+    "m1": "spec-ok",
+    "unconfirmed": 1,
+    "stated": 4
+   }
+  ],
+  "specs": [
+   "spec-dashboard"
+  ],
+  "i_spec": 2,
+  "i_find": 1,
+  "i_src": 3,
+  "i_questions": 2
+ },
+ "prompt": "Add a `useToday()` React hook that returns today's date (YYYY-MM-DD) and re-renders its caller when the day changes (checking once a minute is fine). Use it on the Dashboard instead of the one-off `todayISO()` call.\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

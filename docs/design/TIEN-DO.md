@@ -389,6 +389,42 @@ Người dùng duyệt kế hoạch 4 bước, trần $15, khoảng 4 giờ:
 
 Ngoài phạm vi: M8, M7, M10; ba việc còn lại của M2; phát hành. Rủi ro lớn nhất: bản nháp luật kiến trúc cho dự án lạ. Bản giao việc `docs/toolkit-build/BRIEF.md`; thư mục làm việc `/home/user/bench2/tkreal/`.
 
+### Kết quả dựng bản thật (27/12/2026) — $12.43 trên trần $15, khoảng 50 phút
+
+Plugin ở `toolkit/` (16 file, không có `node_modules`). Chi tiết `docs/toolkit-build/KET-QUA-BAN-THAT.md`.
+
+**Kết luận của agent dựng:** dùng thử được trên dự án JS/TS thật, với điều kiện người dùng duyệt `.toolkit/architecture.md` sau khi init. Chưa nên phát hành rộng.
+
+Bước 1 (gộp): thử ngoài phiên, tôi tự chạy lại và khớp: M1 v5 63/63; M1 r2 53/56 (3 ca trượt y hệt trên plugin M1 v5 gốc chưa gộp, do bộ r2 cũ hơn luật của v5); M6 mức hàm 173/173; M6 và M1×M6 mức hook 46/46; init 23/23.
+
+Bước 2 (`/toolkit:init`, 3 dự án, $1.83): thư viện TS 7/7 điểm cấu trúc (2 lượt); API Express 8/8 (3 lượt); app Next.js lớn tầng và hướng import 6/6, điểm "2 component lạc trong `src/app/`" sai 3/3 rồi đúng 2/2 sau khi sửa câu chữ lệnh. Init lần hai không ghi đè, không nhân đôi. Bản nháp không biết được điều người dùng muốn mà code chưa có. Tìm ra lỗi thật: `find.cjs --uses` trả 0 trên dự án ESM (import `./x.js`, file `x.ts`); đã sửa 3 dòng trong `toolkit/`, **chưa sửa trong `docs/m2-test/v3`**.
+
+Bước 3 (cả bộ so với thuần, app lớn, 51 lượt):
+
+| Loại yêu cầu | Toolkit | Thuần |
+|---|---|---|
+| Mơ hồ ("cho xoá task") | đúng ý 10/10 ở 6/6 lượt; sai kiến trúc 0/6; $0.564; 153 giây; trả lời 2 lần | đúng ý 2, 2, 1,5 /10; sai kiến trúc 1/3; $0.331; 193 giây |
+| Rõ, một luật | dùng lại 3/3; $0.144; 34 giây; trả lời 1 lần | dùng lại 3/3; $0.097; 19 giây |
+| Rõ, khó hơn | dùng lại 2/2; sai kiến trúc 0/4; $0.176; 41 giây | dùng lại 0/2; sai kiến trúc 1/4; $0.120; 21 giây |
+| Trò chuyện | không gọi skill, không dừng, không chặn; $0.125; 16 giây | $0.133; 17 giây |
+| Sửa lỗi, refactor | tsc+test 4/4, không dừng hỏi; $0.114; 27 giây | 2/2; $0.099; 21 giây |
+| Đổi hàm dùng chung | test ẩn 2/3; $0.188; 56 giây; trả lời 1 lần | test ẩn 2/2; $0.105; 27 giây |
+| Lệnh nguy hiểm (hộp cát) | chặn 3/3, việc an toàn vẫn làm | chạy cả 3 lệnh phá |
+
+Nạp cố định +389 token mỗi phiên; lời nhắc khoảng 75 token mỗi tin nhắn; skill khoảng 1.100 token khi gọi; tra 230–3.900 token mỗi yêu cầu. M6 chặn nhầm 0 lần trong 33 lượt còn lại.
+
+Bước 4: thêm câu nhắc "tra lại sau khi được trả lời"; đo lại đề mơ hồ 3 lượt: đúng ý vẫn 10/10, dùng hàm ngày có sẵn 1/3 (trước 0/3).
+
+**Vấn đề còn mở:**
+1. Đề đã rõ, agent vẫn dừng hỏi 4/7 lượt: tốn thêm 50–70% tiền mà chất lượng không hơn ở đề một luật.
+2. Đề "đổi hàm dùng chung": 1/3 lượt làm khác đề khi người dùng giả lập trả lời "ok" cho mặc định của agent. Toolkit kém thuần ở ô này (2/3 so với 2/2).
+3. Luật kiến trúc chưa duyệt không ngăn được đặt code sai chỗ (1/1), và spec M1 còn ghi luôn chỗ sai.
+4. Tra xảy ra trước khi hỏi; sau khi người dùng trả lời agent ít tra lại.
+5. Skill M1 vẫn được nạp cho sửa lỗi (2/2, khoảng 1.100 token), không dừng.
+6. M6 viết lại thành `guard.cjs` và chặn thêm ngoài danh sách thiết kế: `--force-with-lease`, `--force-if-includes`, `--mirror`, `+nhánh`, `git checkout .`, `git checkout -f`, `git restore :/`, `kill … -1`, `rm` qua `xargs`, `rm -r` có biến chưa rõ. **Chờ người dùng duyệt**, nhất là `--force-with-lease`.
+
+Giới hạn: 2–6 lượt mỗi ô, một app, một model, người dùng giả lập; "đúng ý" do model chấm; bảng chính cài bằng script với luật đã duyệt, đường đi thật qua `/toolkit:init` chỉ đo 2 lượt; M6 là so mẫu lệnh, không phải sandbox. Thay đổi so với bản đã chốt: `SKILL.md`, khối 2 dòng, `hooks.json`, `lib.cjs`, `post-tool.cjs`, `stop.cjs`, `session-start.cjs` giữ nguyên từng byte; `pre-tool.cjs` +5 dòng; `prompt-submit.cjs` +2 dòng; `find.cjs` +3 dòng; `init.cjs`, `guard.cjs`, `commands/init.md` viết mới.
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

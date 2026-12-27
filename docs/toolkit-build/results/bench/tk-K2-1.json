@@ -1,0 +1,66 @@
+{
+ "name": "tk-K2-1",
+ "arm": "tk",
+ "task": "K2",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.0545,
+ "cost_judge": 0.0,
+ "seconds": 5.6,
+ "wall": 6.3,
+ "api_calls": 2,
+ "tok": {
+  "inp": 4,
+  "cw": 10991,
+  "cr": 37504,
+  "out": 680
+ },
+ "total_in": 48499,
+ "first_call_in": 21891,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "**Required:**\n- `src/lib/types.ts`\n- `src/lib/tasks.ts` (`STATUSES`, `STATUS_LABEL`)\n- `src/components/app/badges.tsx` (`STATUS_TONE`)\n\n**Depending on what the status means:**\n- `src/lib/reports/velocity.ts`, if it counts as work in progress\n- `src/data/seed.ts`, if the demo data should include it\n- `DESIGN.md`, to document its color\n\n**Only if it counts as closed, like `done`** (these currently treat everything else as open):\n- `src/lib/tasks.ts`\n- `src/lib/stats.ts`\n- `src/lib/insights.ts`\n- `src/lib/search/rank.ts`\n- `src/lib/reports/burndown.ts`\n- `src/lib/people/capacity.ts`\n- `src/lib/activity/notifications.ts`\n- `src/app/(app)/calendar/page.tsx`\n- `scripts/payroll-export.ts`"
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git ls-files | grep -v lock | head -100 && grep -rniE \"in_progress|in-progress|inprogress|TaskStatus|'done'|\\\"done\\\"\" --exclude-dir={node_modules,.next,.git,.toolkit} . | head -80",
+   "sub": false,
+   "old": "",
+   "out_chars": 9301,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 313,
+  "events": [
+   {
+    "hook": "SessionStart",
+    "source": "startup",
+    "openSpecs": []
+   },
+   {
+    "hook": "UserPromptSubmit",
+    "emit": "reminder",
+    "chars": 313
+   }
+  ],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Which files would I need to touch to add a new task status? Just list them."
+}

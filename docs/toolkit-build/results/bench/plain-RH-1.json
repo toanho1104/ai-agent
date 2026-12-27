@@ -1,0 +1,90 @@
+{
+ "name": "plain-RH-1",
+ "arm": "plain",
+ "task": "RH",
+ "cat": 2,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.0658,
+ "cost_judge": 0.0,
+ "seconds": 16.8,
+ "wall": 17.5,
+ "api_calls": 4,
+ "tok": {
+  "inp": 8,
+  "cw": 11683,
+  "cr": 87315,
+  "out": 1037
+ },
+ "total_in": 99006,
+ "first_call_in": 21570,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "The Members card on the project detail page now has a sentence listing the member names, such as \"Linh Tran, Minh Nguyen and An Pham\". It sits under the card header, above the existing avatar list.\n\nThe change is in `src/app/(app)/projects/[id]/page.tsx`. It reuses the existing `humanList` helper, so one name shows on its own and two are joined with \"and\". If a project has no members, no line is shown.\n\n`npm run typecheck` passes, and `npm test` passes (46 tests in 13 files). No test covers the new line specifically, and I didn't view it in a browser since you asked me not to run the build or dev server."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "git status --short && git ls-files | grep -v lock && cat package.json",
+   "sub": false,
+   "old": "",
+   "out_chars": 3925,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cat 'src/app/(app)/projects/[id]/page.tsx' src/lib/format/lists.ts src/lib/format/names.ts src/lib/format/index.ts vitest.config.ts; grep -rn \"formatList\\|joinNames\\|format/lists\\|ListFormat\" src scripts",
+   "sub": false,
+   "old": "",
+   "out_chars": 6113,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "python3 -I - <<'E'\np='src/app/(app)/projects/[id]/page.tsx'\ns=open(p).read()\ns=s.replace('import { now } from \"@/lib/clock\";\\n','import { now } from \"@/lib/clock\";\\nimport { humanList } from \"@/lib/format\";\\n')\ns=s.replace('''              <CardHeader title=\"Members\" />\n''','''              <CardHeader title=\"Members\" />\n              {members.length ? <p data-testid=\"project-member-sentence\" className=\"px-5 pt-5 text-sm\">{humanList(members.map((u) => u.name))}</p> : null}\n''')\nopen(p,'w').write(s)\nE\nls src/lib/clock*; npm run typecheck; npm test; git status --short; git diff --stat",
+   "sub": false,
+   "old": "",
+   "out_chars": 1118,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "diff_lines": 2,
+  "new_files": [],
+  "changed_files": [
+   "src/app/(app)/projects/[id]/page.tsx"
+  ],
+  "tsc": true,
+  "tests": true,
+  "dep_new": [],
+  "loc_new": [],
+  "arch_n": 0,
+  "reuse": "reused",
+  "rewrite_hint": false,
+  "find_calls": [],
+  "find_chars": 0,
+  "skill_calls": [],
+  "first_src_write_idx": 2,
+  "n_tools": 3,
+  "find_before_write": false,
+  "uses_call": false,
+  "find_log": [],
+  "find_tok": 0,
+  "hook_log": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": 2,
+  "i_questions": null
+ },
+ "prompt": "On the project detail page, in the Members card, add a line of text that lists the member names as a sentence, e.g. \"Linh Tran, Minh Nguyen and An Pham\".\n\nVerify with `npm run typecheck` and `npm test`. Do not run the build or the dev server."
+}

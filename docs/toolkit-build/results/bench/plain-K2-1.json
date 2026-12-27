@@ -1,0 +1,63 @@
+{
+ "name": "plain-K2-1",
+ "arm": "plain",
+ "task": "K2",
+ "cat": 3,
+ "valid": true,
+ "stops": [
+  "success"
+ ],
+ "limit": [
+  false
+ ],
+ "cost": 0.0789,
+ "cost_judge": 0.0,
+ "seconds": 6.0,
+ "wall": 6.7,
+ "api_calls": 3,
+ "tok": {
+  "inp": 6,
+  "cw": 16311,
+  "cr": 66319,
+  "out": 703
+ },
+ "total_in": 82636,
+ "first_call_in": 21502,
+ "user_replies": 0,
+ "rounds": [],
+ "results": [
+  "**Required**\n- `src/lib/types.ts`: add it to the `TaskStatus` union\n- `src/lib/tasks.ts`: add it to `STATUSES` and `STATUS_LABEL`\n- `src/components/app/badges.tsx`: add it to `STATUS_TONE`\n\n**Depending on what the status means**\n- `src/lib/reports/velocity.ts`: `wipCount`, if it counts as work in progress\n- `src/data/seed.ts`: the `statuses` array, if demo data should include it\n- `DESIGN.md`: the status color mapping\n\nIf the new status is another \"finished\" state, such as \"cancelled\", also review the `!== \"done\"` checks in `src/lib/tasks.ts`, `src/lib/stats.ts`, `src/lib/reports/burndown.ts`, `src/app/(app)/calendar/page.tsx` and `scripts/payroll-export.ts`."
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K2-1; git ls-files | grep -v -e '\\.png$' -e '\\.ico$' | head -80; grep -rniE 'status|in.?progress|done|todo' --exclude-dir={node_modules,.next,.git} --exclude=*lock* . | cut -c1-160 | head -120",
+   "sub": false,
+   "old": "",
+   "out_chars": 16092,
+   "phase": 1
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/plain-K2-1; grep -rnE 'in_progress|STATUSES|STATUS_LABEL|TaskStatus|\"review\"|In progress|wip' src scripts | grep -v '^src/lib/types.ts' | cut -c1-220",
+   "sub": false,
+   "old": "",
+   "out_chars": 5040,
+   "phase": 1
+  }
+ ],
+ "grade": {
+  "changed_files": [],
+  "find_calls": [],
+  "skill_calls": [],
+  "blocks": [],
+  "hook_chars": 0,
+  "events": [],
+  "specs": [],
+  "i_spec": null,
+  "i_find": null,
+  "i_src": null,
+  "i_questions": null
+ },
+ "prompt": "Which files would I need to touch to add a new task status? Just list them."
+}

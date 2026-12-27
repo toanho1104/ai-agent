@@ -1,0 +1,78 @@
+{
+ "pid": 7545,
+ "sid": "4ea5c882-148c-423f-aa07-6bba767eaada",
+ "tools": [
+  {
+   "name": "Bash",
+   "arg": "node \"/home/user/bench2/tkreal/toolkit/scripts/init.cjs\"",
+   "sub": false,
+   "old": "",
+   "out_chars": 2548
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/init-lib-duration-1; for f in $(git ls-files src test; ls package.json tsconfig*.json CLAUDE.md README.md 2>/dev/null); do echo \"=== $f\"; cat \"$f\"; done",
+   "sub": false,
+   "old": "",
+   "out_chars": 8892
+  },
+  {
+   "name": "Bash",
+   "arg": "cd /home/user/bench2/tkreal/runs/init-lib-duration-1; cat > .toolkit/architecture.md <<'EOF'\n<!-- short -->\n- `src/parse/`: text \u2192 ms. `src/format/`: ms \u2192 text. `src/core/`: calculations on ms and parts.\n- `src/internal/`: unit tables and small private helpers. `src/types.ts`: shared types. Public API is exported from `src/index.ts`.\n- Imports point index \u2192 parse, format \u2192 core \u2192 internal \u2192 types. `parse/` and `format/` do not import each other.\n<!-- /short -->\n# Architecture\n\n| Path | Holds | M",
+   "sub": false,
+   "old": "",
+   "out_chars": 2519,
+   "out": "- `src/parse/`: text \u2192 ms. `src/format/`: ms \u2192 text. `src/core/`: calculations on ms and parts.\n- `src/internal/`: unit tables and small private helpers. `src/types.ts`: shared types. Public API is exported from `src/index.ts`.\n- Imports point index \u2192 parse, format \u2192 core \u2192 internal \u2192 types. `parse/` and `format/` do not import each other.\n# Architecture\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/index.ts` | The public entry: re-exports only | `parse/`, `format/`, `core/`, `types.ts` |\n| `src/parse/` | One file per notation (`human.ts`, `iso.ts`); `index.ts` picks between them | `internal/`, `types.ts` |\n| `src/format/` | One file per output style, each exporting a `format\u2026` function | `core/`, `internal/`, `types.ts` |\n| `src/core/` | Arithmetic, and splitting/joining durations | `internal/`, `types.ts` |\n| `src/internal/` | Unit tables (`units.ts`), `assert`, `plural`; not exported from the package | `types.ts` |\n| `src/types.ts` | Shared types | nothing |\n| `test/` | Vitest files, `<area>.test.ts` | `src/index.js` |\n\nRules:\n1. Anything public is re-exported from `src/index.ts`, and tests import it from there.\n2. Unit sizes, order and long names come from `src/internal/units.ts`; do not redefine them elsewhere.\n3. Formatters break a duration into units with `split()` from `src/core/split.ts`.\n4. Rejected input throws a `RangeError` through `assert()` from `src/internal/assert.ts`.\n5. Relative imports end in `.js`; type-only imports use `import type`.\n-----\nBest matches (reuse or extend instead of writing a new one):\n- formatClock(ms: Millis): string \u2014 Stopwatch text: \"1:30:05\", or \"0:45\" under an hour.  [format/clock.ts:5, used in 0 file(s)]\n- format(ms: Millis, opt: FormatOptions = {}): string \u2014 \"1h 30m\"; with long: \"1 hour 30 minutes\". `largest` keeps only the first n parts. Zero is \"0s\".  [format/human.ts:6, used in 0 file(s)]\n- formatIso(ms: Millis): string \u2014 ISO 8601 text, e.g. \"PT1H30M\"; zero is \"PT0S\".  [format/iso.ts:4, used in 0 file(s)]\nNot it? `node .toolkit/find.cjs --all` lists every exported name by file.\nWhere new code goes (full table: node .toolkit/find.cjs --where):\n- `src/parse/`: text \u2192 ms. `src/format/`: ms \u2192 text. `src/core/`: calculations on ms and parts.\n- `src/internal/`: unit tables and small private helpers. `src/types.ts`: shared types. Public API is exported from `src/index.ts`.\n- Imports point index \u2192 parse, format \u2192 core \u2192 internal \u2192 types. `parse/` and `format/` do not import each other.\n-----\n?? .gitignore\n?? .toolkit/\n?? CLAUDE.md"
+  }
+ ],
+ "stop": "success",
+ "limit_hit": false,
+ "msgs": [
+  {
+   "inp": 2,
+   "cw": 8093,
+   "cr": 13890,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 1317,
+   "cr": 21983,
+   "out": 17,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 4244,
+   "cr": 23300,
+   "out": 3,
+   "sub": false
+  },
+  {
+   "inp": 2,
+   "cw": 2301,
+   "cr": 27544,
+   "out": 4,
+   "sub": false
+  }
+ ],
+ "tok": {
+  "inp": 8,
+  "cw": 15955,
+  "cr": 86717,
+  "out": 41
+ },
+ "api_calls": 4,
+ "cost": 0.0944577,
+ "est": false,
+ "num_turns": 4,
+ "duration_ms": 16149,
+ "result": "The toolkit is set up, and I changed no project code. The lookup runs here and prints the short rules.\n\n**Installed**\n- `.toolkit/find.cjs`, the code lookup.\n- `CLAUDE.md`, a new file holding the two instruction lines.\n- `.gitignore`, which now ignores `.toolkit/state/` and `.toolkit/questions.md`.\n- `.toolkit/architecture.md`, which I drafted.\n\n**Layers and import direction**\n- `src/index.ts`: the public entry, re-exports only. It imports from `parse/`, `format/`, `core/` and `types.ts`.\n- `parse/`: turns text into milliseconds. It imports `internal/` and `types.ts`.\n- `format/`: turns milliseconds into text. It imports `core/`, `internal/` and `types.ts`.\n- `core/`: does arithmetic, splitting and joining. It imports `internal/` and `types.ts`.\n- `internal/`: holds unit tables and helpers. It imports only `types.ts`, which imports nothing.\n\nThe survey marked some folder pairs as importing \"both ways\". That comes from counting `index.ts` and `types.ts` together as `src/`. Listed separately, I saw no cycles.\n\n**Questions for you**\n1. `parse/` currently imports nothing from `core/`. Is that intentional, or may parsers use `core/` (for example `join()`) in future? The draft doesn't allow it.\n2. Should `parse/` and `format/` stay independent of each other? They are now, and I wrote that as a rule.\n3. Must all rejected input throw a `RangeError` through `assert()`? The parsers, `split` and `roundTo` do this, but `add`, `as` and `join` don't validate at all. I don't know whether th",
+ "is_error": false,
+ "valid": true,
+ "wall": 16.9,
+ "git_status": "?? .gitignore\n?? .toolkit/\n?? CLAUDE.md\n",
+ "where": "- `src/parse/`: text \u2192 ms. `src/format/`: ms \u2192 text. `src/core/`: calculations on ms and parts.\n- `src/internal/`: unit tables and small private helpers. `src/types.ts`: shared types. Public API is exported from `src/index.ts`.\n- Imports point index \u2192 parse, format \u2192 core \u2192 internal \u2192 types. `parse/` and `format/` do not import each other.\n# Architecture\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/index.ts` | The public entry: re-exports only | `parse/`, `format/`, `core/`, `types.ts` |\n| `src/parse/` | One file per notation (`human.ts`, `iso.ts`); `index.ts` picks between them | `internal/`, `types.ts` |\n| `src/format/` | One file per output style, each exporting a `format\u2026` function | `core/`, `internal/`, `types.ts` |\n| `src/core/` | Arithmetic, and splitting/joining durations | `internal/`, `types.ts` |\n| `src/internal/` | Unit tables (`units.ts`), `assert`, `plural`; not exported from the package | `types.ts` |\n| `src/types.ts` | Shared types | nothing |\n| `test/` | Vitest files, `<area>.test.ts` | `src/index.js` |\n\nRules:\n1. Anything public is re-exported from `src/index.ts`, and tests import it from there.\n2. Unit sizes, order and long names come from `src/internal/units.ts`; do not redefine them elsewhere.\n3. Formatters break a duration into units with `split()` from `src/core/split.ts`.\n4. Rejected input throws a `RangeError` through `assert()` from `src/internal/assert.ts`.\n5. Relative imports end in `.js`; type-only imports use `import type`.\n",
+ "arch": "<!-- short -->\n- `src/parse/`: text \u2192 ms. `src/format/`: ms \u2192 text. `src/core/`: calculations on ms and parts.\n- `src/internal/`: unit tables and small private helpers. `src/types.ts`: shared types. Public API is exported from `src/index.ts`.\n- Imports point index \u2192 parse, format \u2192 core \u2192 internal \u2192 types. `parse/` and `format/` do not import each other.\n<!-- /short -->\n# Architecture\n\n| Path | Holds | May import |\n|---|---|---|\n| `src/index.ts` | The public entry: re-exports only | `parse/`, `format/`, `core/`, `types.ts` |\n| `src/parse/` | One file per notation (`human.ts`, `iso.ts`); `index.ts` picks between them | `internal/`, `types.ts` |\n| `src/format/` | One file per output style, each exporting a `format\u2026` function | `core/`, `internal/`, `types.ts` |\n| `src/core/` | Arithmetic, and splitting/joining durations | `internal/`, `types.ts` |\n| `src/internal/` | Unit tables (`units.ts`), `assert`, `plural`; not exported from the package | `types.ts` |\n| `src/types.ts` | Shared types | nothing |\n| `test/` | Vitest files, `<area>.test.ts` | `src/index.js` |\n\nRules:\n1. Anything public is re-exported from `src/index.ts`, and tests import it from there.\n2. Unit sizes, order and long names come from `src/internal/units.ts`; do not redefine them elsewhere.\n3. Formatters break a duration into units with `split()` from `src/core/split.ts`.\n4. Rejected input throws a `RangeError` through `assert()` from `src/internal/assert.ts`.\n5. Relative imports end in `.js`; type-only imports use `import type`.\n"
+}

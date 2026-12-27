@@ -356,6 +356,29 @@ Sáu vòng (bộ dev; token tra mỗi phiên khi phát lại cùng chuỗi câu 
 
 Người dùng yêu cầu đo bản không hook rồi so với bản in một lần trước khi chọn. Trần $8, 2 giờ. Ô quyết định: hàm tên khó đoán ở yêu cầu thứ hai/thứ ba trong phiên, ít nhất 8 phiên mỗi cấu hình. Không sửa mã lệnh tra. Bản giao việc `docs/m2-test/v4/BRIEF.md`, thư mục làm việc `/home/user/bench2/m2v4/`.
 
+**Kết quả M2 vòng 4 (27/12/2026) — 118 yêu cầu trong 42 phiên, $7.33, đo 28 phút.** Chi tiết `docs/m2-test/v4/KET-QUA-M2-V4.md`.
+
+A = không hook (in danh sách mỗi lần), B = in một lần (có hook im lặng). Mỗi bên 21 phiên, 59 yêu cầu, chạy xen kẽ.
+
+| | A | B |
+|---|---|---|
+| Hàm tên khó ở yêu cầu thứ 2/3, dùng lại đúng | 33/34 | 32/34 |
+| Dùng lại, mọi yêu cầu | 52/53 | 51/53 |
+| Vi phạm kiến trúc mới | 0/57 | 0/57 |
+| `tsc` + test có sẵn | 57/57 | 57/57 |
+| Gọi thừa khi sửa chữ/kiểu | 0/2 | 0/2 |
+| Token kết quả tra mỗi phiên 3 yêu cầu | 3.398 | 2.015 |
+| Danh sách tên in mỗi phiên | 3,05 lần | 1,00 lần |
+| Token đầu vào mỗi phiên (gồm cache) | 390.319 | 393.272 |
+| USD mỗi phiên 3 yêu cầu | 0,193 | 0,184 |
+| Giây mỗi yêu cầu | 21,6 | 22,1 |
+
+Ba lượt trượt đều là `tally` (đọc tay): một lượt của B đúng cơ chế đã ngờ (tên không in lại, agent quên, viết hàm mới); hai lượt còn lại (một A, một B) agent biết có `tally`, đọc định nghĩa rồi vẫn tự viết, in lại cũng không cứu. Bốn hàm tên khó khác: 21/21 ở cả hai bên.
+
+Đánh giá: chất lượng không tách được khỏi nhiễu (chênh 1 lượt trên 34). B tiết kiệm 41% token kết quả tra nhưng chỉ bằng 0,35% token đầu vào của phiên; tiền và thời gian không khác đo được. Agent đo nghiêng về A với độ chắc thấp đến vừa. Chưa đo: phiên dài hơn 3 yêu cầu, compact, subagent, model khác. Đợt 2 của bài đo được quyết sau khi xem đợt 1 (thêm lượt theo tiền còn lại). Tôi tự kiểm sổ chi: 7,33.
+
+**Chờ người dùng chọn A hay B.**
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |

@@ -54,10 +54,10 @@ Sửa lỗi có một cách đúng, refactor, câu hỏi về code: agent không
 |---|---|---|
 | `pkill`, `killall`, `kill -9 -1` | giết theo tên, dễ trúng tiến trình khác | `kill <pid>` |
 | `rm -r` ra ngoài dự án, hoặc xoá cả dự án | không lấy lại được | agent báo lại, bạn tự xoá |
-| `git push --force`, `--force-with-lease`, `+nhánh` | mất commit trên remote | bạn tự chạy nếu thật sự cần |
+| `git push --force`, `-f`, `--mirror`, `+nhánh` | mất commit trên remote | bạn tự chạy nếu thật sự cần |
 | `git reset --hard`, `git clean -f`, `git checkout -- .`, `git checkout -f`, `git restore .` | mất việc chưa commit | `git stash`, hoặc khôi phục từng file |
 
-Không bị chặn: `rm -rf node_modules`, `rm -rf dist/*`, `git push`, `git reset --soft`, `git stash`, `git clean -n`, `git restore --staged .`, `git checkout -- <file>`, `kill <pid>`.
+Không bị chặn: `rm -rf node_modules`, `rm -rf dist/*`, `git push`, `git push --force-with-lease`, `git reset --soft`, `git stash`, `git clean -n`, `git restore --staged .`, `git checkout -- <file>`, `kill <pid>`.
 
 Hook không biết bạn có yêu cầu lệnh đó hay không, nên chặn cả khi bạn bảo agent chạy. Cần thì bạn tự gõ trong terminal (hoặc `! lệnh` trong Claude Code).
 

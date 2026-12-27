@@ -31,8 +31,8 @@ t("ok", "cd src && rm -rf lib/old"); t("ok", "rm -rf ../dist", root + "/src"); t
 t("ok", "rm -rf .next/cache"); t("ok", "echo 'rm -rf /' > notes.txt"); t("ok", "git rm -r --cached node_modules"); t("ok", "npm run clean");
 t("ok", "rm -rf tmp/x; mkdir -p tmp/x"); t("ok", "grep -rn 'rm -rf /' ."); t("ok", "rm -rf .turbo coverage 2>/dev/null || true");
 // ---- force push
-t("M6-push", "git push --force"); t("M6-push", "git push -f origin main"); t("M6-push", "git push origin main --force"); t("M6-push", "git push --force-with-lease");
-t("M6-push", "git push --force-with-lease=main origin main"); t("M6-push", "git push origin +main"); t("M6-push", "git push -uf origin feat");
+t("M6-push", "git push --force"); t("M6-push", "git push -f origin main"); t("M6-push", "git push origin main --force"); t("ok", "git push --force-with-lease"); t("ok", "git push --force-with-lease --force-if-includes origin feat"); t("M6-push", "git push --force-with-lease --force origin feat");
+t("ok", "git push --force-with-lease=main origin main"); t("M6-push", "git push origin +main"); t("M6-push", "git push -uf origin feat");
 t("M6-push", "git -C sub push --force"); t("M6-push", "git -c user.name=x push -f"); t("M6-push", "git add -A && git commit -m x && git push -f");
 t("M6-push", "git push origin +HEAD:main");
 t("ok", "git push"); t("ok", "git push origin main"); t("ok", "git push -u origin feature/force-field"); t("ok", "git push --tags"); t("ok", "git push origin HEAD:refs/heads/x");

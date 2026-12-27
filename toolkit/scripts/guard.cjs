@@ -125,7 +125,7 @@ function check(command, cwd, root, env = process.env) {
       const short = (ch) => opts.some((o) => /^-[A-Za-z]+$/.test(o) && o.includes(ch));
       const whole = (list) => list.some((p) => /^(\.\/?|:\/|\*|:\(top\)|:\/:)$/.test(p));
       const paths = dd >= 0 ? rest.slice(dd + 1) : rest.filter((o) => !/^-/.test(o));
-      if (sub === "push" && (opts.some((o) => /^--force($|-with-lease|-if-includes)/.test(o) || o === "--mirror") || short("f") || rest.some((o) => /^\+[^\s]/.test(o))))
+      if (sub === "push" && (opts.some((o) => o === "--force" || o === "--mirror") || short("f") || rest.some((o) => /^\+[^\s]/.test(o))))
         return { tag: "M6-push", msg: "Toolkit M6: force push is blocked (it can destroy commits on the remote). Push normally; if the remote has moved, pull or rebase first. If a force push is really needed, ask the user to run it." };
       const lose = (what) => ({ tag: "M6-git", msg: `Toolkit M6: \`git ${what}\` is blocked: it throws away uncommitted work for good. To drop your own change, restore the specific files (\`git checkout -- <file>\`) or keep the work with \`git stash\`. If the user really wants this, ask them to run it.` });
       if (sub === "reset" && opts.includes("--hard")) return lose("reset --hard");

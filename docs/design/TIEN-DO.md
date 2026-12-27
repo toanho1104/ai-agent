@@ -425,6 +425,8 @@ Bước 4: thêm câu nhắc "tra lại sau khi được trả lời"; đo lại
 
 Giới hạn: 2–6 lượt mỗi ô, một app, một model, người dùng giả lập; "đúng ý" do model chấm; bảng chính cài bằng script với luật đã duyệt, đường đi thật qua `/toolkit:init` chỉ đo 2 lượt; M6 là so mẫu lệnh, không phải sandbox. Thay đổi so với bản đã chốt: `SKILL.md`, khối 2 dòng, `hooks.json`, `lib.cjs`, `post-tool.cjs`, `stop.cjs`, `session-start.cjs` giữ nguyên từng byte; `pre-tool.cjs` +5 dòng; `prompt-submit.cjs` +2 dòng; `find.cjs` +3 dòng; `init.cjs`, `guard.cjs`, `commands/init.md` viết mới.
 
+**Người dùng quyết ngày 27/12/2026: bỏ chặn `git push --force-with-lease`.** Đã sửa `toolkit/scripts/guard.cjs`: chỉ còn chặn `--force`, `-f`, `--mirror`, `+nhánh`; `--force-with-lease` (kể cả kèm `--force-if-includes`) được phép. README và bộ thử đã cập nhật. Thử lại: M6 mức hàm 175/175, mức hook 46/46, M1 63/63. Các phần chặn thêm khác của M6 (`git checkout .`, `git checkout -f`, `git restore :/`, `kill … -1`, `rm` qua `xargs`, `rm -r` có biến chưa rõ) vẫn giữ, người dùng chưa nói gì về chúng.
+
 ## 6. Thứ gì nằm ở đâu
 
 | Nội dung | Vị trí |
